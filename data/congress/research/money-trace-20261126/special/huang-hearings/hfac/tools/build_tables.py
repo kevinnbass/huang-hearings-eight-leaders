@@ -88,9 +88,15 @@ w('where_ended.tsv', ['member', 'recipient_id', 'recipient', 'recipient_kind', '
 
 # ------------------------------------------------------------------ ranks (rankings.tsv, counted basis)
 rk = {r['key']: r for r in rd(M / 'rankings.tsv')}
-w('ranks.tsv', ['member', 'name', 'counted', 'rank_counted', 'printed_rank_text', 'people', 'gifts', 'largest_gift', 'own_doc', 'party_other_named', 'party_doc'],
+# v6 (R200): the rank printed is rank_counted (rankings.tsv), never printed_rank_text, which records what earlier cards printed (Meeks: #12 there, #13 on the counted basis);
+# "(tied)" when another member of the same chamber holds the same rank_counted; the denominator is the one printed_rank_text gives (433 House members)
+def rank_text(k):
+    r = rk[k]; n = re.search(r'of all (\d+) House', r['printed_rank_text']).group(1)
+    tied = sum(1 for x in rk.values() if x['chamber'] == r['chamber'] and x['rank_counted'] == r['rank_counted']) > 1
+    return f"#{r['rank_counted']}{' (tied)' if tied else ''} of all {n} House members"
+w('ranks.tsv', ['member', 'name', 'counted', 'rank_counted', 'printed_rank_text', 'people', 'gifts', 'largest_gift', 'own_doc', 'party_other_named', 'party_doc', 'rank_text_counted'],
   [[k, rk[k]['name'], rk[k]['counted'], rk[k]['rank_counted'], rk[k]['printed_rank_text'], rk[k]['people'], rk[k]['gifts'], rk[k]['largest_gift'],
-    rk[k]['own_doc'], rk[k]['party_other_named'], rk[k]['party_doc']] for k, _ in PAIR])
+    rk[k]['own_doc'], rk[k]['party_other_named'], rk[k]['party_doc'], rank_text(k)] for k, _ in PAIR])
 
 # ------------------------------------------------------------------ givers and their gifts to the other hearing leaders (donor_member)
 people = sorted({g[5] for g in gifts})
@@ -160,13 +166,13 @@ w('posts_span.tsv', ['bioguide', 'first', 'last', 'posts'], [[k] + v for k, v in
 
 # ------------------------------------------------------------------ plain text of every saved page (quotation check reads these)
 for p in sorted(PG.iterdir()):
-    if p.is_dir() or p.name in ('SOURCES.tsv',) or p.suffix == '.log': continue
+    if p.is_dir() or p.name in ('SOURCES.tsv',) or p.suffix == '.log' or p.name.startswith('census-'): continue   # v6: the Census table is read as data, not text
     out = TX / (p.name + '.txt')
     if p.suffix == '.pdf':
         subprocess.run(['pdftotext', '-layout', str(p), str(out)], check=True)
     else:
         t = p.read_text(encoding='utf-8', errors='replace')
-        if p.suffix in ('.html', '.xml'):
+        if p.suffix in ('.html', '.xml', '.htm'):
             t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', t, flags=re.S | re.I)
             t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
         out.write_text(t)
@@ -289,8 +295,28 @@ w('pfa_tv_mast.tsv', ['station', 'kind', 'spots', 'gross_usd', 'aired_station_ti
 # ------------------------------------------------------------------ v5 (cross-check X01): pair_summary's Dec. 1 role no longer merges the two joint letters
 PS = T / 'pair_summary.tsv'
 ps = list(csv.DictReader(open(PS, newline='', encoding='utf-8'), delimiter='\t')); hdr = list(ps[0].keys())
+rkt = {r['member']: r for r in rd(T / 'ranks.tsv')}
 for r in ps:
+    # v6 (R200): the pair's money columns and rank follow ranks.tsv (rank_counted), so the combined set reads the current rank
+    k = r['key']; r['counted_usd'] = rkt[k]['counted']; r['rank_counted'] = rkt[k]['rank_counted']; r['rank_text'] = rkt[k]['rank_text_counted']
+    r['givers'] = rkt[k]['people']; r['gifts'] = rkt[k]['gifts']; r['largest_gift'] = rkt[k]['largest_gift']
     if r['key'] == 'mast':
         r['dec1_role'] = ('Chair: co-signed, with Moolenaar and Crawford, the joint letter of Nov. 4 (released Nov. 5) asking Huang for a closed-door briefing on Nov. 18, '
                           'and the joint letter of Nov. 12 requesting the Dec. 1 closed-door transcribed interview or a subpoena')
 w('pair_summary.tsv', hdr, [[r[h] for h in hdr] for r in ps])
+
+# ------------------------------------------------------------------ v6 (re-read of card 6): the Google entry's zip codes against the Census Bureau's district-by-zip table (119th Congress)
+# pages/census-tab20_cd11920_zcta520_natl.txt (copied read-only from the three-chairmen repository data/ads_key/raw/census, sha256 in SOURCES.tsv)
+zips = re.findall(r'(\d{5}),Florida', a['Geo_Targeting_Included'])
+cdz = {}
+for r in csv.DictReader(open(PG / 'census-tab20_cd11920_zcta520_natl.txt', newline='', encoding='utf-8-sig'), delimiter='|'):
+    if r['GEOID_ZCTA5_20'] in zips and int(r['AREALAND_PART'] or 0) > 0: cdz.setdefault(r['GEOID_ZCTA5_20'], []).append((r['GEOID_CD119_20'], int(r['AREALAND_PART'])))
+w('pfa_ad_zips_cd.tsv', ['zip', 'districts_cd119', 'fl21_land_share', 'in_fl21', 'wholly_fl21'],
+  [[z, ';'.join(c for c, _ in cdz.get(z, [])), f"{sum(x for c, x in cdz.get(z, []) if c == '1221') / max(1, sum(x for _, x in cdz.get(z, []))):.3f}",
+    'yes' if any(c == '1221' for c, _ in cdz.get(z, [])) else 'no', 'yes' if cdz.get(z) and all(c == '1221' for c, _ in cdz[z]) else 'no'] for z in zips])
+# Public First Action's July 17 release: the number it states and the names it lists (page text)
+pt = re.sub(r'\s+', ' ', (TX / 'pfa-consensus-20260717.html.txt').read_text(errors='replace'))
+seg = pt[pt.index('Over the next month'):]; seg = seg[:seg.index('“The loudest voices')]
+names = re.findall(r'Rep\. ([A-Z][\w.]*(?: [A-Z][\w.]*)*) ?, ([A-Z]{2}-\d\d)', seg)
+stated = re.search(r'records of (\d+) Republican members', seg).group(1)
+w('pfa_release_list.tsv', ['n', 'name', 'district', 'stated_n'], [[i + 1, n, d, stated] for i, (n, d) in enumerate(names)])

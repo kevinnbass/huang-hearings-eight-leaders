@@ -28,6 +28,10 @@ FILES += [
     ('xc5-khanna-1901934.fec', HERE.parents[2] / 'filings/C00503185/1901934.fec', 'Ro for Congress (C00503185) FEC report 1901934, 2025 Q2 (Apr. 1-June 30, 2025), as saved by the money trace; lines 586-587 reattribution memo lines', 'v5: $7,000 reattributed to a person filed with employer Anthropic, memo lines, not counted'),
     ('xc5-fec-schedule-a-anthropic-p002.json', HERE.parents[4] / 'research/primary/C05-anthropic-employees-direct-giving/sched_a_2026_employer_ANTHROPIC_p002.json', 'FEC API schedule_a, contributor_employer ANTHROPIC, 2026 cycle, page 2 (saved by the pack, lane C05); holds ActBlue (C00401224) report 1909062 line SA11AI_718970028: $50, 2025-06-13, earmarked for Ro for Congress', 'v5: the one gift dated by the conduit’s report'),
 ]
+# v6 (ruling R200 round, 2026-11-30): the report holding the counted Aug. 19, 2026 line flagged "Refund or reattribution will be made within 60 days"
+FILES += [
+    ('xc6-khanna-2025567.fec', HERE.parents[2] / 'filings/C00503185/2025567.fec', 'Ro for Congress (C00503185) FEC report 2025567, 2026 Q3 (July 1-Sept. 30, 2026), as saved by the money trace; line 3881 (Jandali, $3,500, 2026-08-19) flagged for refund or reattribution', 'v6: the flagged counted line on cards 8 and 9'),
+]
 
 
 def sha(p):

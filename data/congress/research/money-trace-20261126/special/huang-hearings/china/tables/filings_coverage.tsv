@@ -1,0 +1,3 @@
+member_key	committee_id	reports_on_file	latest_file	latest_form	report_code	coverage_from	coverage_through	election_date	next_report_due	counted_lines_from_these_files
+moolenaar	C00561530	9	2039153	F3N	12G	2026-10-01	2026-10-14	2026-11-03	2026-12-03	7
+khanna	C00503185	9	2036910	F3N	12G	2026-10-01	2026-10-14	2026-11-03	2026-12-03	18

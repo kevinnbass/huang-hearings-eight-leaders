@@ -81,7 +81,7 @@ sd = {c.findtext('bioguideId'): c.findtext('sponsorshipDate') for c in bl.findal
 gd = sorted(g['date'] for g in gifts)
 bef, aft = max(d for d in gd if d < sd), min(d for d in gd if d > sd)
 check('card 2 thread: BLADE Aug. 5 and the gifts of Aug. 4 and Aug. 10 as dates', (bef, sd, aft) == ('2026-08-04', '2026-08-05', '2026-08-10')
-      and all(x in TXT[2] for x in ('Aug. 4 One gift, $3,500', 'Aug. 5 Hagerty', 'Aug. 10 One gift, $12,000')), f'{bef} {sd} {aft}', control_ok=('Aug. 3 One gift' in TXT[2]))
+      and all(x in TXT[2] for x in ('one, $3,500, Aug. 4', 'Aug. 5 Hagerty', 'one, $12,000, Aug. 10')), f'{bef} {sd} {aft}', control_ok=('Aug. 3 One gift' in TXT[2]))
 # bills 5 / 4 / 1 / none moved
 bills = rd(T / 'bills.tsv')
 named = [b for b in bills if int(b['reports_either']) > 0]
@@ -196,7 +196,7 @@ quotes = []
 for i, t in TXT_ALL.items():
     for m in re.finditer(r'“([^”]{12,})”', t):
         quotes.append((i, m.group(1)))
-TERMS = {'House version'}   # quotation marks around a defined term, not a quotation
+TERMS = {'House version', 'people who list Anthropic as their employer'}   # quotation marks around a defined term, not a quotation
 bad = [(i, q[:80]) for i, q in quotes if q not in TERMS and not quote_ok(q)]
 # hearing-title quotation carries a trailing full stop inside the marks by house style: strip one trailing period and retry
 bad = [(i, q) for i, q in bad if not quote_ok(q.rstrip('.'))]
@@ -212,7 +212,7 @@ for i in TXT_ALL:
     h = (B / f'banking-{i}.html').read_text(encoding='utf-8')
     rows = max(len(re.findall(r'<tr', h)) - 1, len(re.findall(r'class="gv"', h)), len(re.findall(r'<li[\s>]', h)))
     check(f'card {i}: at most 14 rows in a list or table', rows <= 14, f'{rows}', control_ok=(15 <= 14))
-    check(f'card {i}: fairness line and Built date', 'A record shows dates, not a motive.' in TXT_ALL[i] and 'Built Nov. 29, 2026' in TXT_ALL[i])
+    check(f'card {i}: fairness line and Built date', 'A record shows dates, not a motive.' in TXT_ALL[i] and 'Built Nov. 30, 2026' in TXT_ALL[i])
 # identity not by colour alone: the timeline uses distinct shapes and a text legend
 h2 = (B / 'banking-2.html').read_text(encoding='utf-8')
 shapes = sum(1 for k in ('<circle', '<rect', 'Z" fill', '<polygon') if k in h2)
@@ -244,7 +244,7 @@ check('BK1-12 card 2: 7 of the 9 gifts in July stated; the fairness line in the 
 # BK1-13: full title as filed
 check('BK1-13 BLADE full title with “of 2026”', 'Blocking Large-scale Adversarial Distillation Efforts Act of 2026' in TXT[2], control_ok=('Efforts Act of 2026' in V1[2]['text']))
 # BK1-15: machine transcript, speaker by context
-check('BK1-15 June 11 words labelled as a machine transcript, speaker by context', 'machine transcript' in TXT[2] and 'speaker by context' in TXT[2] and 'machine-made' in TXT[8],
+check('BK1-15 June 11 words labelled as a machine transcript, speaker by context', 'machine-made transcript' in TXT[2] and 'no speaker named' in TXT[2] and 'machine-made' in TXT[8],
       control_ok=('machine' in V1[2]['text']))
 # BK1-20: every dated row in card 2 carries the chart's own shape; June 11 drawn as a flag; Warren's Feb. 10 mark not hidden
 H2 = (B / f"banking-{POS['timeline']}.html").read_text(encoding='utf-8')
@@ -257,7 +257,7 @@ tri = [(float(a), float(b)) for a, b in re.findall(r'<path d="M([\d.]+),([\d.]+)
 sq = [(float(a), float(b)) for a, b in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)"', CH)]
 overlap = [t for t in tri for q in sq if abs(t[0] - (q[0] + 4.4)) < 9 and abs(t[1] - q[1]) < 9]
 flags_in_chart = CH.count('stroke-width="1.4"/>')
-check('BK1-20 card 2: a chart shape on every dated row; June 11 a flag; no triangle hidden under a square', nrows == nicons and nrows >= 8 and flags_in_chart >= 3 and not overlap,
+check('BK1-20 card 2: a chart shape on every dated row; June 11 a flag; no triangle hidden under a square', nrows == nicons and nrows >= 6 and flags_in_chart >= 3 and not overlap,
       f'{nrows} rows, {nicons} icons, {flags_in_chart} flags, overlap {overlap}', control_ok=(lambda h: (lambda ch: not [t for t in [(float(a), float(b)) for a, b in re.findall(r'<path d="M([\d.]+),([\d.]+) L[\d.]+,[\d.]+ L[\d.]+,[\d.]+ Z" fill="#6F7B62"', ch)]
             for q in [(float(a), float(b)) for a, b in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)"', ch)] if abs(t[0] - (q[0] + 4.4)) < 9 and abs(t[1] - q[1]) < 9]
             and ch.count('stroke-width="1.4"/>') >= 3)(h[h.index('<svg width="390"'):].split('</svg>')[0]))((HERE / 'build-v1/banking-2.html').read_text(encoding='utf-8')))
@@ -270,7 +270,7 @@ nine_sn = {r[7].upper() for r in anth}
 named9 = [r for r in kids if r[7].strip('"').upper() in nine_sn]
 names_n = len({(r[7], r[8]) for r in kids})
 check('BK1-26 card 3: NRSC memo lines name none of the nine, said plainly; headline no longer says the money went to the NRSC',
-      len(par) == 2 and len(kids) == 13 and not named9 and f'{names_n} other people in {len(kids)} memo lines' in TXT[3] and 'None of the nine Anthropic employees is among them' in TXT[3]
+      len(par) == 2 and len(kids) == 13 and not named9 and f'{names_n} other people in {len(kids)} memo lines' in TXT[3] and 'None of the nine is among them' in TXT[3]
       and 'party committee he chairs' not in HL[3], f'{len(kids)} lines, {names_n} people', control_ok=('party committee he chairs' not in V1[3]['headline']))
 # BK1-35: Scott's own words, not "owes"
 check('BK1-35 card 5 headline quotes Scott’s words; no “Both say Huang owes”', 'The American people deserve answers.' in HL[5] and 'Both say Huang owes' not in HL[5],
@@ -317,8 +317,8 @@ check('BK2-13 card contact: no unsupported topics sentence; Warren’s quoted wo
       'Warren told reporters they discussed' not in TXT[6] and wq in axf and 'adding that they also spoke about AI safety' in axf and wq in norm(TXT[6]),
       control_ok=('Warren told reporters they discussed' not in V2[6]['text']))
 check('BK2-19 card 2: the fairness line once', TXT[2].count('A record shows dates, not a motive') == 1, control_ok=(V2[2]['text'].count('A record shows dates, not a motive') == 1))
-check('BK2-20 card method: sources saved in pages/ or referenced in place', 'saved in pages/ or referenced in place' in TXT[8], control_ok=('referenced in place' in V2[8]['text']))
-check('v4 footer: “Independently audited; v4.” on every card', all('Independently audited; v4.' in t for t in TXT_ALL.values()), control_ok=all('Independently audited; v4.' in t for t in V2.values()))
+check('BK2-20 card method: every cited source saved with its sha256 (v5: in plain words)', 'every cited source is saved with a fingerprint (sha256)' in TXT[8], control_ok=('every cited source is saved with a fingerprint' in V2[8]['text']))
+check('v5 footer: “Independently audited; v5.” on every card', all('Independently audited; v5.' in t for t in TXT_ALL.values()), control_ok=all('Independently audited; v5.' in t for t in V2.values()))
 # the NRSC lines, recomputed from the NRSC's and AnthroPAC's own filings (not from tables/)
 FD = Path((_RC + '/research/money-trace-20261126/filings'))
 nine_keys = {(r[7].upper(), r[8].upper()) for r in anth}
@@ -346,7 +346,7 @@ check(f'NRSC card: the nine’s direct total ${tot9:,.0f} from 3 people, every l
       and f'${tot9:,.0f}' in TN and all(f'${d[2]:,.0f}' in TN for d in direct), control_ok=('$118,601' in TN))
 hn = BYKEY['nrsc']['headline']
 check('NRSC card cannot be read as the $75,000: “Separately” in the headline, “Separate from the $75,000” kicker, “None of it is part of the $75,000”; money headline unchanged',
-      hn.startswith('Separately') and 'Separate from the $75,000' in TN and 'None of it is part of the $75,000' in TN and 'no report yet shows where their $75,000 went' in HL[3]
+      hn.startswith('Separately') and 'Separate from the $75,000' in TN and 'None of it is part of the $75,000' in TN and 'no report yet' in TXT[3] and '$75,000 in no report yet' in TXT[3]
       and POS['nrsc'] == POS['money'] + 1, hn, control_ok=('Separately' in 'Three of the nine gave $118,600 to the NRSC'))
 ag = rd(T / 'nrsc_direct_agreement.tsv')
 check('NRSC lines agree with donor_other_federal.tsv and network/anthropac_gifts.tsv (both directions)', len(ag) == 6 and all(a['agree'] == 'yes' for a in ag),
@@ -369,7 +369,7 @@ def straight(t):
     return bool(re.search(r'\bstraight\b|\bthemselves\b', t))
 check('BK3-14 card 4: no “straight”/“themselves”; each line as filed (directly or through WinRed)', not straight(TN4) and lab_ok, control_ok=not straight(V3K['nrsc']['text']))
 check('BK3-16 card 4 says what the NRSC is and that it funds the party’s races, not his campaign',
-      'the Senate Republicans’ campaign committee, which Scott chairs' in TN4 and 'not his own campaign' in TN4, control_ok=('not his own campaign' in V3K['nrsc']['text']))
+      'the Senate Republicans’ campaign committee, which Scott chairs' in TN4 and 'contributions to candidates’ campaigns, none to his' in TN4, control_ok=('none to his' in V3K['nrsc']['text']) and ('not his own campaign' in V3K['nrsc']['text']))
 # BK3-13: the nine's gifts passed on by other joint committees, recomputed from the NRSC filings
 via = []
 for f_ in sorted((FD / 'C00027466').glob('*.fec')):
@@ -390,7 +390,159 @@ check('BK3-21 card 7: Warren added AI safety, Axios reports (source: “adding t
       control_ok=('Axios adds' not in V3K['contact']['text']))
 check('BK3-14 no “straight” on any card', not any(re.search(r'\bstraight\b', t, re.I) for t in TXT_ALL.values()), control_ok=not any(re.search(r'\bstraight\b', r['text'], re.I) for r in V3K.values()))
 check('BK3-27 card 9 describes card 4’s sources (all 10 NRSC reports, AnthroPAC 2013792, R199)',
-      'all 10 NRSC reports' in TXT[8] and '2013792' in TXT[8] and 'R199' in TXT[8], control_ok=('all 10 NRSC reports' in V3K['method']['text']))
+      'all 10 NRSC reports' in TXT[8] and '2013792' in TXT[8] and 'dated by the day it sent the money' in TXT[8], control_ok=('all 10 NRSC reports' in V3K['method']['text']))
+
+
+# ------------------------------------------------ v5: audit r2 (readers N and S) and the session's rulings, each with a control on the v4 build or the planted copies
+import json as _json
+V4K = {r['key']: r for r in rd(HERE / 'build-v4/cards_text.tsv')}
+K5 = BYKEY
+A2 = HERE / 'audit-r2'
+def vis(p):
+    h = Path(p).read_text(encoding='utf-8')
+    t = re.sub(r'<style.*?</style>', ' ', h, flags=re.S)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
+# planted controls: the real build has the true text; the planted copies have the planted text, so each test can fail
+pl = {(r['set'], r['copy'], r['card']): r for r in rd(HERE.parent / 'audit-r2-controls' / 'r2-planted.tsv') if r['set'] == 'banking'}
+t_rank = lambda t: '#19 of 100 senators' in t and '#16 of 100' not in t
+t_share = lambda t: '22.4%' in t and '24.2%' not in t
+t_fair = lambda t: 'A record shows dates, not a motive.' in t and 'why the money came' not in t
+check('R2 planted: card 1 rank #19 (control: copy_n)', t_rank(K5['lead']['text']) and pl[('banking', 'copy_n', '1')]['original'] == '#19 of 100',
+      control_ok=t_rank(vis(A2 / 'copy_n/banking-1.html')))
+check('R2 planted: card 3 share 22.4% (control: copy_n)', t_share(K5['money']['text']) and t_share(K5['money']['headline']), control_ok=t_share(vis(A2 / 'copy_n/banking-3.html')))
+check('R2 planted: card 2 fairness line (control: copy_s)', t_fair(K5['timeline']['text']) and t_fair(vis(HERE / 'build-v4/banking-2.html')), control_ok=t_fair(vis(A2 / 'copy_s/banking-2.html')))
+# R2N-02: one square on a member's lane per bill they cosponsor that Anthropic's reports name (inside Banking or not)
+EV = rd(T / 'events.tsv')
+def lane_squares(h):
+    ch = h[h.index('<svg width="390"'):]
+    ch = ch[:ch.index('</svg>')]
+    return [float(y) + 4.4 for _, y in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)"', ch)]
+mnb_all = [r for r in rd(Path((_RC + '/research/money-trace-20261126/bills/member_named_bills.tsv'))) if r['key'] in ('warren', 'scott') and int(r['reports']) > 0]
+def sq_ok(h):
+    ys = lane_squares(h)
+    return sum(1 for y in ys if abs(y - 162) < 2) == sum(1 for r in mnb_all if r['key'] == 'warren') and sum(1 for y in ys if abs(y - 108) < 2) == sum(1 for r in mnb_all if r['key'] == 'scott')
+check('R2N-02 card 2: one square per bill the member cosponsors that Anthropic’s reports name', sq_ok(H2) and 'Kids Online Safety Act (S. 1748)' in TXT[2],
+      f"warren {sum(1 for r in mnb_all if r['key'] == 'warren')}", control_ok=sq_ok((HERE / 'build-v4/banking-2.html').read_text(encoding='utf-8')))
+# R2N-05: the only transfer; recomputed (all SB22/SB18 lines are the Aug. 28 lines to the NRSC)
+check('R2N-05 card 3: the only transfer the fund made that quarter', 'the only transfer the fund made that quarter' in TXT[3] and len(sb) == 2 and all(r[6] == 'NRSC' and r[19] == '20260828' for r in sb),
+      control_ok=('the only transfer the fund made that quarter' in V4K['money']['text']))
+# R2N-06: NRSC contributions to candidates (SB23), 2026, none to C00540302, recomputed from the filings
+sb23 = []
+for f_ in sorted((FD / 'C00027466').glob('*.fec')):
+    for l in f_.read_text(encoding='latin-1').split('\n'):
+        q = [x.strip('"') for x in l.split('\x1c')]
+        if q[0] == 'SB23' and len(q) > 24 and q[19] >= '20260101':
+            sb23.append(q[24])
+s23 = f'list {len(sb23)} contributions to candidates’ campaigns, none to his'
+check('R2N-06 card 4: NRSC contributions to candidates, none to Scott’s campaign', len(sb23) > 0 and 'C00540302' not in sb23 and s23 in TN4, f'{len(sb23)}', control_ok=(s23 in V4K['nrsc']['text']))
+# R2N-07: the NRSC's payments to Anthropic, recomputed
+payl = []
+for f_ in sorted((FD / 'C00027466').glob('*.fec')):
+    for l in f_.read_text(encoding='latin-1').split('\n'):
+        q = [x.strip('"') for x in l.split('\x1c')]
+        if q[0].startswith('SB') and len(q) > 20 and re.search(r'\bANTHROPIC\b', q[6]) and q[19] >= '20260101':
+            payl.append(Decimal(q[20]))
+pt = f'${sum(payl):,.2f}'
+check('R2N-07 card 9: the NRSC’s three subscription payments to Anthropic', len(payl) == 3 and pt == '$192.01' and pt in TXT[8] and 'not gifts, and not counted' in TXT[8],
+      control_ok=(pt in V4K['method']['text']))
+# R2N-08: counting basis and the report naming the GAIN AI Act without a number, recomputed from the saved LD-2s
+lk = _json.loads((P / 'lda-anthropic-from-2025-10-lake.json').read_text(encoding='utf-8'))
+nn = [x for x in lk if (int(x['filing_year']), x['filing_period']) == (2025, 'fourth_quarter') and re.search(r'\bGAIN\b', ' '.join(d or '' for d in x['descriptions'] or []))
+      and not re.search(r'3150|5885', ' '.join(d or '' for d in x['descriptions'] or []))]
+for pth in ('lda-anthropic-2026-p1.json', 'lda-anthropic-2026-p2.json'):
+    for x in _json.loads((P / pth).read_text(encoding='utf-8'))['results']:
+        t_ = ' '.join(a.get('description') or '' for a in x['lobbying_activities'])
+        if x['filing_year'] == 2026 and re.search(r'\bGAIN\b|Guaranteeing Access', t_, re.I) and not re.search(r'3150|5885', t_):
+            nn.append(x)
+s38 = f'S. 3150: 2, plus {len(nn)} that names the GAIN AI Act without a number'
+check('R2N-08 card 5: counting basis and the GAIN AI Act report without a number', len(nn) == 1 and nn[0]['filing_uuid'].startswith('7d16065c') and s38 in TXT[4]
+      and 'its House version by number' in TXT[4], s38, control_ok=(s38 in V4K['bills']['text']))
+# R2S-02: card 2 headline holds under every reading; the committee's release says Scott led the hearing
+rel = page_text(P / 'banking_ai_release_20260611.html')
+h2_ok = lambda h: 'the chair cited the letter, by a machine-made transcript' in h and 'Scott cited' not in h
+check('R2S-02 card 2 headline holds under every reading of the transcript', h2_ok(K5['timeline']['headline']) and 'Chairman Scott Leads AI Hearing' in rel and 'the committee says Scott led the hearing' in TXT[2],
+      control_ok=h2_ok(V4K['timeline']['headline']))
+# R2S-03
+nl = 'A gift beside an act on this axis states no link between them.'
+check('R2S-03 card 2: in-card no-link line; gifts in one row', nl in TXT[2] and 'One gift' not in TXT[2], control_ok=(nl in V4K['timeline']['text']))
+# R2S-04 / ruling on card 7
+h7 = K5['contact']['headline']
+h7_ok = lambda h, t: 'pressed' not in h and 'with nothing from' not in h and h.startswith('Warren met Anthropic’s chief executive, wrote to the Pentagon') \
+    and 'Her committees’ reports show no gifts from people who list Anthropic as their employer' in h and 'no claim is made that one explains the other' in t and 'Scott' not in h
+check('R2S-04 card 7 headline: acts in order, no “pressed”, $0 as its own sentence', h7_ok(h7, K5['contact']['text']), h7, control_ok=h7_ok(V4K['contact']['headline'], V4K['contact']['text']))
+# R2S-05
+wq5 = 'Huang and NVIDIA still owe Congress answers.'
+check('R2S-05 card 6 headline in Warren’s own words', f'Warren: “{wq5}”' in K5['posts']['headline'] and quote_ok(wq5) and wq5 in TXT[5],
+      control_ok=(f'Warren: “{wq5}”' in V4K['posts']['headline']))
+# R2S-06: dates from the 8-Ks
+r8 = re.search(r'On (\w+) (\d+), 2026, the Board of Directors, or the Board, of NVIDIA Corporation accepted the resignation', vis(P / 'nvda-20261111-8k.htm'))
+i8 = re.search(r'On (\w+) (\d+), 2026, the Board of Directors of NVIDIA Corporation reinstated', vis(P / 'nvda-20261122-8k.htm'))
+s6 = f'on Nov. {r8.group(2)}, 2026, and reinstated him on Nov. {i8.group(2)}' if r8 and i8 else 'x'
+check('R2S-06 card 6: resignation and reinstatement dates from the 8-Ks', r8 and i8 and r8.group(1) == i8.group(1) == 'November' and s6 in TXT[5], s6, control_ok=(s6 in V4K['posts']['text']))
+# R2S-07
+hm = sum(1 for b in named if b['house_ordered_reported'] or b['house_passed'])
+s7 = f'none has moved past referral in the Senate, and a House committee approved the House versions of {["no", "one", "two", "three", "four", "five"][hm]}'
+check('R2S-07 card 5 headline: Senate and House stated', s7 in K5['bills']['headline'] and hm == 3, control_ok=(s7 in V4K['bills']['headline']))
+# R2S-08: card 7 uses card 2's shapes (by kind), never per-person CSS shapes
+H7 = (B / f"banking-{POS['contact']}.html").read_text(encoding='utf-8')
+def shapes_ok(h7, h2):
+    if re.search(r'<li class="(sc|wa|an)"', h7):
+        return False
+    lg2 = h2[h2.index('<div class="lg2">'):]
+    lg2 = lg2[:lg2.index('</div>')]
+    kinds2 = set(re.findall(r'<svg[^>]*>(.*?)</svg>', lg2))
+    icons7 = re.findall(r'<span class="i"><svg[^>]*>(.*?)</svg>', h7)
+    return bool(icons7) and sum(1 for x in icons7 if x not in kinds2) == sum(1 for x in icons7 if 'fill="#FFFFFF"' in x)
+check('R2S-08 card 7: card 2 shapes, no per-person shapes', shapes_ok(H7, H2), control_ok=shapes_ok((HERE / 'build-v4/banking-7.html').read_text(encoding='utf-8'), H2))
+# R2S-09
+n9 = 'Elizabeth Edwards Appell (filed by the NRSC as Edwards-Appell)'
+check('R2S-09 card 4: names in card 8 form', n9 in TN4 and 'EDWARDS-APPELL, ELIZABETH' not in TN4 and 'Elizabeth Edwards Appell' in TXT[7], control_ok=(n9 in V4K['nrsc']['text']))
+# R2S-10
+w10 = 'WinRed, a conduit that passes gifts on'
+check('R2S-10 card 4: WinRed explained at first use', w10 in K5['nrsc']['headline'], control_ok=(w10 in V4K['nrsc']['headline']))
+# R2S-11
+def terms_ok(t):
+    i = t.find('joint fundraising committee')
+    return 'ranking member, the senior senator of the minority party' in t and i >= 0 and t[i:i + 40].startswith('joint fundraising committee (a committee')
+check('R2S-11 card 1: terms defined at first use', terms_ok(TXT[1]), control_ok=terms_ok(V4K['lead']['text']))
+# R2S-12
+cmr = rd(P / 'fec_cm26_scott_committees.tsv')
+check('R2S-12 two leadership PACs', sum(1 for r in cmr if r['cmte_dsgn'] == 'D') == 2 and 'his two leadership PACs' in TXT[1] and 'his campaign or leadership PACs' in TXT[3]
+      and 'his PAC ' not in TXT[1], control_ok=('his two leadership PACs' in V4K['lead']['text']))
+# R2S-13
+w13 = lambda t: 'filed for Jan. 1, 2025 to Sept. 30, 2026' in t and 'filed for Jan. 1, 2025 to Oct. 14, 2026' in t
+check('R2S-13 card 1: both filing windows', w13(TXT[1]) and (FX['scott_reports_from'], FX['scott_reports_to']) == ('2025-01-01', '2026-09-30'), control_ok=w13(V4K['lead']['text']))
+# R2S-14
+o14 = lambda h, all_: ';' not in h and 'itemised' not in all_
+check('R2S-14 card 3: one point; US spelling', o14(K5['money']['headline'], ' '.join(TXT_ALL.values())), control_ok=o14(V4K['money']['headline'], ' '.join(r['text'] for r in V4K.values())))
+# R2S-15/16/17
+INT = re.compile(r'R199|project’s|pages/|SOURCES|\.tsv|rankings table|receiver table|where-it-went|companion rule')
+check('R2S-15/16/17 no internal labels on any card', not any(INT.search(t) for t in TXT_ALL.values()), str([i for i, t in TXT_ALL.items() if INT.search(t)]),
+      control_ok=not any(INT.search(r['text']) for r in V4K.values()))
+# R2S-19
+axb = norm((P / 'axios-amodei-banking-rendered.txt').read_text(encoding='utf-8'))
+check('R2S-19 card 7: the announcement stated', 'plans to introduce a bipartisan bill with Sen. Jim Banks' in TXT[6]
+      and 'plans to introduce bipartisan legislation with Sen. Jim Banks (R-Ind.) banning the sale of certain AI chips to China' in axb and re.search(r'Senate version of the \S*AI Overwatch Act', axb) is not None,
+      control_ok=('plans to introduce a bipartisan bill' in V4K['contact']['text']))
+# R2S-20
+c20 = lambda t: 'MTS (as filed)' in t and 'Gifts given on one day can come from a single fundraising event; the record does not say.' in t
+check('R2S-20 card 8: one-day line and MTS as filed', c20(TXT[7]), control_ok=c20(V4K['givers']['text']))
+# R2S-21
+check('R2S-21 card 2 kicker', 'The record by date' in TXT[2] and 'On one axis' not in TXT[2], control_ok=('On one axis' not in V4K['timeline']['text']))
+# RULING-01: employer wording, true of every counted giver as filed
+emp_ok = lambda tx: not any(re.search(r'Anthropic employees|Anthropic’s employees', t) for t in tx) and all('people who list Anthropic as their employer' in tx[i - 1] for i in (1, 3, 7, 8, 9))
+check('RULING-01 no “Anthropic employees” on any card', emp_ok([TXT_ALL[i] for i in sorted(TXT_ALL)]) and {g['employer_as_filed'] for g in gifts} <= {'ANTHROPIC', 'ANTHROPIC PBC'},
+      control_ok=emp_ok([V4K[k]['text'] for k in ('lead', 'timeline', 'money', 'nrsc', 'bills', 'posts', 'contact', 'givers', 'method')]))
+# every non-confirmed finding of both readers has exactly one disposition row (the footer's "Independently audited; v5." rests on this)
+def disp_ok(drows):
+    want = []
+    for rdr, pre in (('read_n', 'R2N'), ('read_s', 'R2S')):
+        nc = [r for r in rd(A2 / rdr / 'findings.tsv') if r['verdict'] != 'confirmed']
+        want += [(f'{pre}-{i:02d}', rdr, r['verdict']) for i, r in enumerate(nc, 1)]
+    got = [(d['finding_key'], d['reader'], d['verdict']) for d in drows if d['finding_key'].startswith('R2')]
+    return sorted(got) == sorted(want) and len(got) == len(set(got)) and all(d['disposition'] and d['check'] for d in drows)
+DR = rd(A2 / 'dispositions.tsv')
+check('R2 dispositions: one row per non-confirmed finding of both readers', disp_ok(DR) and all('v5.' in t for t in TXT_ALL.values()), f'{len(DR)} rows', control_ok=disp_ok(DR[1:]))
 
 # ------------------------------------------------ write
 with open(OUTD / 'checks_result.tsv', 'w', newline='', encoding='utf-8') as f:

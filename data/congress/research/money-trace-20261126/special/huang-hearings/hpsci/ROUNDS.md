@@ -4,7 +4,7 @@
 - Set out to: a 6-8 card set for Crawford (chair) and Himes (ranking member), House Intelligence, as Huang comes before the committee on Dec. 1.
 - Changed: new folder special/huang-hearings/hpsci: tools/collect.py, fetch.py, h2t.py (copied), build_tables.py, build_cards.py, checks.py,
   quotes_spec.tsv, card_style.css (copied from kreiss-tomkins); 20 tables; story.tsv, cards_dropped.tsv, DATA.md, PREP.md; 7 cards
-  (cards_text.tsv e84550f0...) to /home/kevin/Downloads/huang-hearing-hpsci-cards-v1/; audit/ packet (SUBAGENT_PROMPT.txt, not launched).
+  (cards_text.tsv e84550f0...) to <owner's machine>/huang-hearing-hpsci-cards-v1; audit/ packet (SUBAGENT_PROMPT.txt, not launched).
   Pages fetched: HPSCI releases Nov. 5, 13, 17, 23; committee Democrats' Nov. 23 Himes statement; Foreign Affairs Nov. 17; indexes as controls.
   Pages copied (sha256 in pages/SOURCES.tsv): lane pages (mt6-crawford, mt6-himes, sweep-endorsed-bills, mt6-amo), nvidia store, chairmen repo (Nov. 12 letter).
 - Checks: checks: 15, FAIL 0 (each with a planted control).
@@ -21,7 +21,7 @@
   (AnthroPAC at recipients' report dates with payer_date kept; not_counted.tsv without the wrong "115 lines" columns, with the audit's recount; reconciliation
   read by column name from the republished chairmen repo v4), checks.py (24: C16-C23 new, each with a planted control; C17 fails on any street/address word),
   quotes_spec.tsv (L2, T2), collect.py (Atlantic Council page). v1 kept: tools/*_v1.py.txt, story_v1.tsv, tables/not_counted_v1.tsv, build-v1/.
-  Cards (cards_text.tsv 729cf036...) to /home/kevin/Downloads/huang-hearing-hpsci-cards-v2/; audit/dispositions.tsv; audit-v2/ (diff_v1_v2.tsv 76 rows,
+  Cards (cards_text.tsv 729cf036...) to <owner's machine>/huang-hearing-hpsci-cards-v2; audit/dispositions.tsv; audit-v2/ (diff_v1_v2.tsv 76 rows,
   dispositions_v1.tsv, cards/, SUBAGENT_PROMPT.txt, not launched).
 - Checks: checks: 24, FAIL 0, three runs in a row.
 - Failed in round and fixed: build_tables crashed on the chairmen repo's new column names (outside change: the repo was republished as v4 at 22:20 CST; its
@@ -32,13 +32,13 @@
 - Round 2 addendum (ruling R199, Kevin, 2026-11-30T04:35Z: a PAC's gift dated by the day the PAC reported sending it): AnthroPAC squares on card 4 put back on
   July 7 and Sept. 25, 2026 (AnthroPAC's reports), legend "Anthropic's PAC (on the day it reported sending)"; tables/other_money.tsv date = PAC date, recipient_date kept;
   C21 rewritten (control: squares at the receiving dates fails); audit/dispositions.tsv A23 notes the re-change; PNGs redelivered in place to
-  /home/kevin/Downloads/huang-hearing-hpsci-cards-v2/ and audit-v2/cards/. checks: 24, FAIL 0 (three runs). Cause class: owner ruling.
+  <owner's machine>/huang-hearing-hpsci-cards-v2 and audit-v2/cards/. checks: 24, FAIL 0 (three runs). Cause class: owner ruling.
 
 ## Round 3 (2026-11-29, hpsci pair set v3)
 - Set out to: fix the three wording findings of the v2 re-read (audit-v2/findings.tsv V16, V21, V25: 23 confirmed, 3 wording, none wrong) and mark the set audited.
 - Changed: tools/build_cards.py (card 4 letter sentence with L2 and L3; periods moved outside cut quotations on cards 2 and 3; card 7 "every cited page" and the Bills
   clause's verbs; footer "Independently audited; v3." on every card), quotes_spec.tsv (L2 lengthened, L3 new), checks.py (28: C24-C27 new, each with a planted control).
-  v2 kept: tools/*_v2.py.txt, story_v2.tsv, build-v2/. audit-v2/dispositions.tsv (3 rows). Cards to /home/kevin/Downloads/huang-hearing-hpsci-cards-v3/.
+  v2 kept: tools/*_v2.py.txt, story_v2.tsv, build-v2/. audit-v2/dispositions.tsv (3 rows). Cards to <owner's machine>/huang-hearing-hpsci-cards-v3
 - Checks: checks: 28, FAIL 0, three runs in a row.
 - Failed in round and fixed: the new C24 found two more periods inside cut quotations (card 2, Heck's Atlantic Council title; card 3, "provisions related to
   Artificial Intelligence") that the v2 re-read had not flagged. Cause class: defect.
@@ -46,7 +46,7 @@
 - Round 3 addendum (layout only, coordinator 2026-11-30): card 4's joint-committee rings were moved 4 px right per earlier gift in the month (Crawford's second Oct. 5
   ring drawn 7.19 days late, all/tables/pair_shift.tsv); now no sideways shift: same-month gifts and same-day landmarks stack vertically; build/marks.tsv records
   x_shift_days for every drawn mark; new C28 (every drawn mark within 7 days; control: the old 4 px shift = 7.19 days fails). checks: 29, FAIL 0 (three runs).
-  PNGs redelivered in place to /home/kevin/Downloads/huang-hearing-hpsci-cards-v3/; card heights unchanged; footer stays "Independently audited; v3." Cause class: defect.
+  PNGs redelivered in place to <owner's machine>/huang-hearing-hpsci-cards-v3; card heights unchanged; footer stays "Independently audited; v3." Cause class: defect.
 
 ## Round 4 (2026-11-30, hpsci pair set v4)
 - Set out to: apply the nvidia session's lobbying read (/home/kevin/nvidia/research/nv13_v4_20261130/lobbying/REPORT.md, rows/reports_naming_bills.tsv sha 311c4737...):
@@ -56,7 +56,7 @@
   Senate amendment 3505"; rows and the H.R. 9624 sentence shortened to stay under 3,300 px; footer "Independently audited; v4."; built Nov. 30), build_tables.py
   (tables/bill_reports_no_number.tsv, tables/reconcile_nvidia_read.tsv: 10 here = 12 there less 2 unnumbered GAIN AI Act reports, ba2fc44f and 7d16065c),
   collect.py (pages/ld2-ba2fc44f-...html), checks.py (31: C29 headline wording, control the v3 headline; C30 the unnumbered count and 10 + 2 = 12, control a wrong count).
-  v3 kept: tools/*_v3.py.txt, story_v3.tsv, build-v3/. Cards to /home/kevin/Downloads/huang-hearing-hpsci-cards-v4/.
+  v3 kept: tools/*_v3.py.txt, story_v3.tsv, build-v3/. Cards to <owner's machine>/huang-hearing-hpsci-cards-v4
 - Checks: checks: 31, FAIL 0, three runs in a row.
 - Failed in round and fixed: card 3 grew to 3,558 px with the new note (defect) -> rows, H.R. 9624 sentence and headline tightened (3,270 px).
 - Not re-audited: the v4 changes (card 3 headline, total row, note; card 3 wording of the H.R. 9624 and unnamed-bills lines). Next round: a short re-read of card 3.
@@ -79,7 +79,29 @@
 - Failed in round and fixed (defect): card 3 3,366 px and card 4 3,342 px with the additions -> total row, Nvidia clause, card 4 row and April 16 line shortened.
   C5 rejected the ellipsis-marked quotation -> it now strips a marked cut before matching.
 - Did not work: the first re-read pass counted Nvidia filings, not reports (amendments 3A/4A counted twice) -> latest version per registrant and quarter.
-- Delivered: /home/kevin/Downloads/huang-hearing-hpsci-cards-v5/ (7 PNGs + cards_text.tsv). Dispositions: audit-xcheck/dispositions.tsv.
+- Delivered: <owner's machine>/huang-hearing-hpsci-cards-v5 (7 PNGs + cards_text.tsv). Dispositions: audit-xcheck/dispositions.tsv.
 - Footer keeps "Independently audited; v5": the changes are the listed wording/count fixes plus one wording fix from the requested re-read. A fresh reader
   could still check the new card 4 sentence on the April 16, 2025 letter and the card 7 census split (both by script, C31 and C35).
 - Next round must check first: PREP.md open questions; Crawford Victory Committee post-general report (due Dec. 3); X17 (Nov. 15 repost) needs a read of X.
+
+## Round 6 (2026-11-30, hpsci pair set v6; audit-r2 fix round)
+- Set out to: disposition every non-confirmed finding of the two audit-r2 readers (read_n numbers, read_s story) under the session's rulings, and mark the set v6.
+- Records opened first: rankings.tsv and build-v5 text (planted #21, 11 reports, "for a reason" are copy-only); hfac-20251219 release ("to compete, and ..."); CBS transcript
+  (cut both ends); MeriTalk (whole H2 sentence); Nov. 4 and Nov. 12 letters (Mast, Foreign Affairs; Moolenaar, Select Committee on the CCP); AOL/Fox ("Commerce Secretary
+  Howard Lutnick"); LD-203 8aa234bf (Andy Keiser, Navigators) and e86ac139 (Jasmine Zaki, Ballard) against Ballard's Q2 2026 Anthropic LD-2 8db3955e (Zaki not listed);
+  FEC 1920779 (Bills memo lines, net 0); BILLSTATUS-119hr3514 (short title); LDA API Nvidia (H.R. 3447: 13 filings, 11 reports); 196 Himes bills + related bills vs 69 LD-2s.
+- Changed: order (who gave 1 up to card 2; statements 3; bills 4; timeline 5; words 6); card 3 lost its table (points to card 4) and took the H.R. 9624 box (card 4
+  height); headlines of cards 2, 3, 4, 6; card 5 note, rows, Nov. 18 triangle dropped, band label over grid, November clusters labelled; card 7 lobbyist rule, memo lines,
+  sources wording; card 1 chairmen named, ranking member and leadership PAC explained; footer v6. No card dropped or merged (card 3 keeps its own point).
+  tools: build_tables.py (--cached reads tables/member_*.json, no member_db.py call; new himes_bills_vs_reports, anthropic_bills_named, nvidia_filings_vs_reports,
+  lobbyist_basis, himes_memo_lines, people_named; subject_bills short_title), collect.py (ld203-items-three.jsonl, BILLSTATUS-119hr3514.xml, fec-1920779.fec),
+  build_cards.py, checks.py (57: C36-C54 new; earlier checks renumbered; controls = v5 build renumbered, v4 for the v5 checks); story.tsv.
+  v5 kept: build-v5/, tools-v5/, tables-v5/, story-v5.tsv, pages/SOURCES_v5.tsv.txt.
+- Dispositions: audit-r2/dispositions.tsv, 32 rows (31 non-confirmed findings + read_n's Nvidia-amendments note): 3 planted controls caught, 26 taken, 1 resolved by
+  rewording (SA 3505 text), 1 process claim made checkable (footer), 1 declined (read_s-011, optional headline; A21 stands); "congress-legislators" kept as a public source name.
+- Checks: checks: 57, FAIL 0, three runs in a row on the final bytes (cards_text.tsv b8ebea71...). Heights 3225, 2625, 2868, 3168, 3288, 3063, 2817 (width 1290).
+- Failed in round and fixed (defect): cards 1, 4, 5 over 3,300 px (3321/3663/3519) -> H.R. 9624 box to card 3, note and headline tightened, svg 8 px shorter;
+  cluster label covered the July 9 triangle -> moved below the lane; FEC parse empty (str.splitlines splits on 0x1c) -> split('\n'); C41b/C42/C48 check bugs.
+- Delivered: <owner's machine>/huang-hearing-hpsci-cards-v6 (7 PNGs + cards_text.tsv).
+- Next round must check first: a fresh read of the v6 changes (card order, cards 3-4 headlines, card 7 lobbyist and memo text, card 5 clusters) has not been done;
+  PREP.md open questions; Crawford Victory Committee post-general report (due Dec. 3).

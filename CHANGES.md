@@ -5,7 +5,29 @@
 Each set was built, audited element by element, corrected, and audited again. Below, for each set: every version (from the set's
 own log of rounds: what the round set out to do, what failed on the way and why, the checks' result), then every audit finding that
 was not a plain confirmation, with its disposition (from the audit's `dispositions.tsv`; the full findings, confirmations included,
-are in the set's `audit*/findings.tsv`). Paths on the owner's machine are shortened to the file name.
+are in the set's `audit*/findings.tsv`). Paths on the owner's machine are shortened to the file name. A reader round still in progress when this copy was made (its folders `audit-r3/`) is not included.
+
+## A counting rule applied to every set: reattributions (Nov. 30, 2026)
+
+**The rule** (the project's ruling R200, 2026-11-30): A reattribution counts for the person it names. Where a committee reports a reattribution (11 CFR 110.1(k), 104.8(d)(3): memo lines giving the original, the negative part and the new contributor), the positive part is counted as the gift of the person it names when that line files Anthropic as employer, dated by the reattribution date the committee reports, and the negative part is subtracted from a counted Anthropic-filed giver. Redesignations between elections and joint-fundraising attribution memos are unchanged (R15). Supersedes the earlier practice that left every memo line out.
+
+A reattribution is the committee's report, under the FEC's rules (11 CFR 110.1(k) and 104.8(d)(3)), that part of a gift is now the gift of another person: memo lines give the original line, a negative part and the new contributor.
+
+The lines it touches across Congress, and what moved (the project's measure over every serving member; its checks: `data/congress/research/money-trace-20261126/special/reattribution-20261130/CHECKS.txt`):
+
+| Member | Counted before | Added | Removed | Counted now | House rank before | House rank now | FEC lines (filing:transaction) |
+|---|---|---|---|---|---|---|---|
+| Ro Khanna | $48,800 | $7,000 | – | $55,800 | 17 | 11 | 1901934:13148552; 1901934:13148553 |
+| Adam Smith | $70,000 | – | $5,000 | $65,000 | 5 | 6 | 1976603:14398527 |
+| Frank Pallone, Jr. | $68,300 | – | – | $68,300 | 6 | 5 | (rank moved by others) |
+| Gregory W. Meeks | $53,000 | – | – | $53,000 | 12 | 13 | (rank moved by others) |
+| Jennifer L. McClellan | $54,500 | – | – | $54,500 | 11 | 12 | (rank moved by others) |
+| Tom Barrett | $50,000 | – | – | $50,000 | 14 | 15 | (rank moved by others) |
+| Tom Emmer | $50,331 | – | – | $50,331 | 13 | 14 | (rank moved by others) |
+| Richard Hudson | $50,000 | – | – | $50,000 | 14 | 15 | (rank moved by others) |
+| Kevin Hern | $50,000 | – | – | $50,000 | 14 | 15 | (rank moved by others) |
+
+3 FEC lines in all; the other rows only move in rank. In these sets: Khanna's total, the combined set's total and people, Khanna's and Meeks's ranks. Each set's dispositions for it are in its `audit-r200/` folder (below).
 
 ## The combined set (all eight leaders)
 
@@ -20,13 +42,13 @@ are in the set's `audit*/findings.tsv`). Paths on the owner's machine are shorte
   - Checks: "checks: 17, FAIL 0" three runs (build/checks/allrun1-3.txt), each with a planted control caught.
   - Failed in round and fixed (defect): number words stopped at ten (twelve, thirteen); "$300" literal unregistered; C3 did not strip the ellipsis; C17 first flagged fragments set inside sentences and the hearing title (now only standalone quotations, any sentence-ending occurrence passes).
 - **Round 3 (v2, 2026-11-30T05:04Z): audit v1 applied (96 rows: 83 confirmed, 11 wording, 1 wrong, 1 cannot check)**
-  - Set out to: dispose of the 13 non-confirmed findings, add Banking v4's NRSC finding, re-read the pair sets' final versions; keep v1 (build-v1/, tools-v1/, tables-v1/, story-v1.tsv, cards_dropped-v1.tsv); deliver <owner’s machine>/.
+  - Set out to: dispose of the 13 non-confirmed findings, add Banking v4's NRSC finding, re-read the pair sets' final versions; keep v1 (build-v1/, tools-v1/, tables-v1/, story-v1.tsv, cards_dropped-v1.tsv); deliver <owner's machine>/huang-hearings-all-cards-v2
   - Checks: "checks: 18, FAIL 0" three runs (build/checks/v2run1-3.txt).
   - Failed in round and fixed (defect): card 2 at 3,399 px after the detail strip (lanes 34 -> 29 css px, shorter labels and note); dots spread too far sideways (placement prefers vertical, smaller radius); the L1 quotation lost its full stop; C17 read the previous post's tail as a sentence start (corpus pieces now separated); "27", "6", "14" unregistered.
 - **Round 4 (v3), 2026-11-30**
   - Aim: v2 re-read (audit-v2: 33 confirmed, 8 wording, 2 wrong); v2 kept as build-v2/, tools-v2/, tables-v2/, story-v2.tsv.
   - Failed on the way: first cap overflowed card 2 (3345 px); tighter stacking step fixed it (3270). "August report" typed from memory; filing header says M9, Aug. 1–31: fixed to "monthly report covering August 2026".
-  - Result: 16 cards, checks 19, FAIL 0 on three runs (2026-11-30T05:20:01Z–05:20:04Z); cards_text sha 6f88a9e9, build_cards f18c1cc2; delivered <owner’s machine>/.
+  - Result: 16 cards, checks 19, FAIL 0 on three runs (2026-11-30T05:20:01Z–05:20:04Z); cards_text sha 6f88a9e9, build_cards f18c1cc2; delivered <owner's machine>/huang-hearings-all-cards-v3
 - **Round 5 (v4), 2026-11-30T17:25Z: cross-check xcheck-20261130 applied**
   - Aim: the cross-check against the three-chairmen repository (xcheck.tsv rows naming this set: X03, X07, X08, X17, X18; sibling rows X01, X02, X04, X05, X06 searched here). v3 kept as build-v3/, tools-v3/, tables-v3/ (with SOURCES-pages-v3.tsv), story-v3.tsv.
   - Failed on the way (defect): first rebuild ran build_tables before the landmark edit, so card 2 kept the old label; caught by eye, rebuilt.
@@ -34,6 +56,10 @@ are in the set's `audit*/findings.tsv`). Paths on the owner's machine are shorte
   - Aim: audit-v4/read_s (40 rows: 31 non-confirmed) and read_n (317 rows: 10 non-confirmed) -> audit-v4/dispositions.tsv, 41 rows, one per finding (read_n keyed N1..N10 by report item, with its findings.tsv line number in reader_row). v4 kept: build-v4/, tools-v4/, tables-v4/ (SOURCES-pages-v4.tsv), story-v4.tsv, cards_dropped-v4.tsv. Inputs unchanged since v4 except the three-chairs repository README (still "fourth version"; sha in tables/inputs.tsv).
   - Checks: "checks: 53, FAIL 0" three runs 2026-11-30T17:52:35Z-17:52:38Z (build/checks/v5run1-3.txt); every control caught.
   - Failed on the way (defect): card 1 3564, card 2 3459, card 5 3327 px (definitions moved to a note, "Jensen" dropped from card 1 headline, "on one axis" dropped from card 2 headline (eyebrow keeps it), key rows tighter, card 5 source list pointed to card 16); C14 tripped on "appears before" beside $ (back to "faces"); card 10 giver column 60 px from the base CSS rule th+th (width:auto); "8-K" unregistered digit; landmarks/venues needed a build_tables rerun.
+- **Round 7 (v6), 2026-11-30T19:06Z: ruling R200 (a reattribution counts for the person it names) and sibling wording**
+  - Aim: follow R200 after the round close of 18:48Z (rankings.tsv, card_totals, donor_gifts, members.sqlite current; member_db.py not run); align repeated statements with Banking v5 and Intelligence v6. v5 kept: build-v5/, tools-v5/, tables-v5/ (SOURCES-pages-v5.tsv), story-v5.tsv, cards_dropped-v5.tsv.
+  - Checks: "checks: 56, FAIL 0" three runs 2026-11-30T19:06Z (build/checks/v6run1-3.txt); every control caught (C37's control = the v5 build).
+  - Failed on the way (defect): build_tables run before the E06 edit (card 5 stale; same as round 6, rerun); diamonds overlapped at the plan's circle radius (diamond now half-diagonal r, planned at 1.2533 r = equal area); a comment pasted mid-line cut a statement (NameError, fixed).
 
 ### audit: 13 dispositions
 
@@ -52,6 +78,37 @@ are in the set's `audit*/findings.tsv`). Paths on the owner's machine are shorte
 | ALL1-92 | wording | applied | card 2 headline "on one axis with" |
 | ALL1-93 | wording | applied | card 14 note: "None of the three ranking members signed the chairmen’s letters to Huang." |
 | ALL1-96 | wording | applied | checks.py C11 label and docstring: "every counted giver of $300+ named as filed; folded givers unnamed" |
+
+### audit-r200: 26 dispositions
+
+| row | card | element | old | new | record | check | done |
+|---|---|---|---|---|---|---|---|
+| D01 | 1 | headline | $340,050 | $347,050 (facts all_usd) | R200; M/rankings.tsv; tables/members.tsv | C1 C2 C6 | yes |
+| D02 | 1 | Khanna cell | $48,800 · #17 of 433 · 12 people | $55,800 · #11 of 433 · 13 people | M/rankings.tsv khanna (counted, rank_counted, people) | C23 C37 | yes |
+| D03 | 1 | Meeks cell | #12 of 433 | #13 of 433 (dollars unchanged) | M/rankings.tsv meeks rank_counted | C23 | yes |
+| D04 | 1 | body bullet | 65 gifts from 29 people | 67 gifts from 30 people | tables/gifts.tsv; givers.tsv | C2 | yes |
+| D05 | 2 | headline | 65 gifts in 20 months | 67 gifts in 20 months | tables/gifts.tsv | C6 C7 | yes |
+| D06 | 2 | Khanna lane | $48,800; 17 dots | $55,800; 19 marks: two diamonds dated May 14, 2025 for the reattributed lines (filing 1901934 trans 13148552, 13148553), drawn once each | tables/gifts.tsv reattributed; tables/reattributions.tsv; M/reattributions_applied.tsv | C7 C19 C37 | yes |
+| D07 | 2 | legend | (none) | diamond: gift reattributed from a spouse’s earlier gift | R200 | C37 | yes |
+| D08 | 4 | money row | Khanna $49k | Khanna $56k | facts khanna_counted_usd | C2 | yes |
+| D09 | 4 | GAIN AI note | two more reports name the GAIN AI Act with no bill number and are not counted | Counted by number only. Listed apart, not counted: two reports ... Anthropic’s own report for July–Sept. 2025 (Senate amendment 3505 to S. 2296) and Aquia Group’s for Oct.–Dec. 2025, by name | tables/gain_nonum.tsv (LD-2 pages ba2fc44f, 7d16065c from the Intelligence set; periods from the LDA listings); china bills.tsv family_extra | C38 C39 | yes |
+| D10 | 5 | June 11 row and note | the first questioner cites the letter ... by context it is Scott, the chair | the chair cites the letter, by a machine-made transcript (no speaker named; the committee says Scott led the hearing ...); note adds the committee release | records.tsv R9 (banking_ai_release_20260611.html: “Chairman Scott Leads AI Hearing”, June 11, 2026); Banking v5 card 2/7 wording | C25 C39 | yes |
+| D11 | 6 | headline | Eight of the 29 givers ... $134,500 of the $340,050 ..., 39.6% | Eight of the 30 givers ... $134,500 of the $347,050 ..., 38.8% | tables/givers.tsv; facts top3_share | C33-F27 C35 | yes |
+| D12 | 6 | others row | 21 others, $117,550 | 22 others, $124,550 | tables/givers.tsv members_n=1 | C2 | yes |
+| D13 | 7 | headline | twelve ... eight of them | thirteen ... nine of them | facts khanna_givers_n, khanna_only_n | C33-F28 C37 | yes |
+| D14 | 7 | table | 12 givers; All to Khanna $48,800 | Kate Jensen, Head Of Sales · Anthropic, $7,000 added (named as filed); All to Khanna $55,800 | M/donor_gifts.tsv (2 lines, filing 1901934 lines 586-587) | C11 C37 | yes |
+| D15 | 7 | reattribution note | Not in the count ... not among the twelve ... not in the $48,800 | A reattributed gift: two lines of $3,500 dated May 14, 2025; spouse’s gift of March 14, 2025 filed with another employer; counted for the person the report names (FEC rules treat it as that person’s contribution); diamonds on card 2 | R200; filing 1901934 lines 584-587 (read) | C28 | yes |
+| D16 | 7 | Jandali note | Khanna’s post-general report is due Dec. 3 | his next report, public from Dec. 3–4, 2026, may change it (line stays counted) | filing 2025567 (memo “Refund or reattribution will be made within 60 days”); brief | C28 | yes |
+| D17 | 9 | headline and bars | $340,050; Khanna bar $48,800; own campaign $175,050 | $347,050; $55,800; $182,050 | tables/where.tsv (rankings.tsv receiver basis) | C6 C8 | yes |
+| D18 | 11 | Khanna bar; ranking members total | $48,800; $130,800 | $55,800; $137,800 | facts khanna_counted_usd, ranking_usd | C8 C37 | yes |
+| D19 | 12 | rank labels and list | Meeks #12, Khanna #17 | Khanna #11, Meeks #13; headline kept: four of the six House leaders in the top 25 (Mast 10, Khanna 11, Meeks 13, Crawford 23) | M/rankings.tsv | C23 C37 | yes |
+| D20 | 14 | Huang at Nvidia line | Nvidia’s filings: its board ... | Nvidia’s Form 8-K filings: its board ... (Banking v5 wording) | records.tsv R7 R8 | C27 C39 | yes |
+| D21 | 15 | Huang at Nvidia line | Nvidia’s filings: its board ... | Nvidia’s Form 8-K filings: its board ... | records.tsv R7 R8 | C27 C39 | yes |
+| D22 | 16 | Money | Memo lines are not counted ... is not in the count (card 7); the project is measuring such lines | A reattributed gift counts for the person the committee’s report names ...: $7,000 ... is counted for her (cards 2 and 7). Other memo lines are not counted. | R200 | C28 | yes |
+| D23 | 16 | Money gift lines | 65 gift lines | 67 gift lines | tables/gifts.tsv | C2 | yes |
+| D24 | 16 | Bills | reports naming a bill without its number are stated apart | the same GAIN AI Act sentence as card 4 | tables/gain_nonum.tsv | C38 | yes |
+| D25 | all | footer | Independently audited; v5. | Independently audited; v6. (rule change applied by script plus the listed wording; awaiting the next read) | audit-v4/dispositions.tsv and this file | C18 | yes |
+| D26 | checks | C35 true text for card 6 | 39.6% (audit-v4-planted.tsv original) | recomputed from facts top3_share (38.8%); planted 36.9% still checked absent | tables/facts.tsv | C35 | yes |
 
 ### audit-v2: 10 dispositions
 
@@ -159,6 +216,10 @@ A round of 2 independent readers, each reading every card with faults planted in
   - Counts: TV 6 spots ordered $7,325 (5 stations), 5 aired $5,725, Aug. 23-30, 2026 (station time); same as the repository's row AK-ADF-mast-1.
   - Checks: checks: 26, FAIL 0, three runs on the final files (build/checks/checks_v5_run1-3.txt); C25 and C26 controls are the v4 build (both caught).
   - Failed in round and fixed: card 6 at 3,471 px after the TV line (TV line, Google line and note shortened over five builds to 3,231); row 12 label wrapped (shortened). Cause class: defect.
+- **Round 6 (2026-11-30, hearing set v6: rule R200 and plain words)**
+  - Set out to: follow R200 (a reattribution counts for the person it names; round close 2026-11-30T18:48Z) and the brief's round items: checks' exit status, a re-read of card 6's ads row, plain-words rules.
+  - Checks: checks: 33, FAIL 0, exit 0, three runs on the final files (build/checks/checks_v6_run1-3.txt); C27, C29, C31, C32 controls are the v5 build; C33's control a --plant-fail run (exit 1).
+  - Failed in round and fixed: cards 1, 2, 5, 6 over 3,300 px after the new wording (terms line, legend, card 6 note and sources moved to card 8, shorter attributions); C30 flagged a post quoted from its start (corpus join; whole-post starts now accepted). Cause class: defect.
 
 ### audit: 17 dispositions
 
@@ -181,6 +242,39 @@ A round of 2 independent readers, each reading every card with faults planted in
 | A087 | cannot check | applied | Senate Banking notice copied to pages/banking-huang-hearing-notice.html (sha256 in SOURCES.tsv): hearing with Huang, Dec. 3, 2026; card 7 and card 8 cite it | C18 |
 | A089 | wrong | applied | repository paragraph dropped (its v4 gives $57,000 / 7 people); card 8 now states only the 4 swapped lines; reconcile_repo.tsv and pages/repo-employee_gifts.csv kept as the superseded version's record | C15 |
 | A090 | wording | applied | card 8: the Nov. 12 scan's quoted words were checked against its image by the independent audit | C17 (text); audit A013 |
+
+### audit-r200: 28 dispositions
+
+| id | card | element | old | new | basis | check |
+|---|---|---|---|---|---|---|
+| D01 | 1 | Meeks's rank | #12 of all 433 House members in such gifts | #13 of all 433 House members in such gifts | R200; M/rankings.tsv rank_counted (round close 2026-11-30T18:48Z); ranks.tsv now carries rank_text_counted | C27 (control: v5 build) |
+| D02 | story.tsv, tables/pair_summary.tsv | Meeks's rank | #10 and #12 of 433; pair_summary rank 12, "#12 of all 433 House members" | #10 and #13; rank 13, "#13 of all 433 House members" | R200; rankings.tsv | C27 |
+| D03 | 1 | headline | received $110,000 from Anthropic’s employees | received $110,000 from people who list Anthropic as their employer | plain words: four Mast lines ($14,000) filed Anthropic in the occupation field | C29, C6 |
+| D04 | 1 | people line (both members) | from 7 Anthropic employees | from 7 people who list Anthropic as employer | plain words | C29 |
+| D05 | 1 | callout | “[W]e request that you appear ...” Mast and the chairmen of the China and Intelligence committees wrote ... | On Nov. 12 Mast and the chairmen of the House Select Committee on the CCP (the China committee) and the House Intelligence Committee asked Jensen Huang to “appear for a closed-door, transcribed interview on December 1, 2026,” ... | one name for the China committee after its full name (letter signature block: "House Select Committee on the CCP"); quotation as a fragment, no bracket | C29, C3, C17 |
+| D06 | 1 | callout | (none) | Nvidia’s filings: its board accepted Huang’s resignation as president, chief executive and director on Nov. 11, 2026, and reinstated him on Nov. 22. | card quotes Meeks's Nov. 24 statement, which refers to the reinstatement; 8-Ks pages/nvda-20261111-8k.htm, nvda-20261122-8k.htm | C31 (control: v5) |
+| D07 | 1 | terms line | (none) | Ranking member: the minority party’s senior member on a committee. Leadership PAC: a member’s own political committee, apart from his campaign. NRCC: the National Republican Congressional Committee. | define at first use | C29 |
+| D08 | 2 | legend | gift to his joint fundraising committee | gift to his joint fundraising committee (it splits gifts among committees) | define at first use | C29 |
+| D09 | 2 | note | Of the 33 members with Anthropic-employee gifts dated April 29 to May 11, 2026 ...; (Axios, May 1; Anthropic and Nvidia among the firms) | Of the 33 members with gifts dated April 29 to May 11, 2026 from people who list Anthropic as employer ...; (Axios, May 1; firms on card 6) | plain words; height | C20, C29 |
+| D10 | 3 | note | the first date AnthroPAC reported sending | the first date Anthropic’s PAC reported sending | one name for the PAC | C23 |
+| D11 | 5 | note | (none); Posts read: every post on their X accounts ...; any Anthropic employee; closed-door roundtables ... (House Majority Leader’s weekly recaps) | Nvidia’s filings: its board accepted Huang’s resignation as chief executive on Nov. 11, 2026, and reinstated him on Nov. 22; both statements above followed it. Their X posts ...; anyone who lists Anthropic as employer; roundtables ... on Feb. 12 and March 11, 2025. | dated resignation line where the Nov. 23 and Nov. 24 statements are quoted; plain words; height (closed-door stays on card 6) | C31, C29 |
+| D12 | 5 | post attribution | post, his X account, x.com/... | post, x.com/... | height | C3 |
+| D13 | 6 | MEETING row | “Chairman Mast hosted ... Dario Amodei” (cut at both ends, capital start) | Mast “hosted a full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei” on DeepSeek and export controls (Majority Leader’s weekly recap). | ellipsis rule: woven fragment | C30 |
+| D14 | 6 | GIFT row | The first Anthropic employee’s gift to either man | The first gift to either man from a person who lists Anthropic as employer | plain words | C16, C29 |
+| D15 | 6 | TRIP row | “a source familiar” lists ... | a source lists ... | cut quotation removed; height | C30 |
+| D16 | 6 | ADS row | ads on 12 Republicans, Mast among them | ads on the records of 12 Republicans (it lists 11, Mast among them) | audit-r200 F02 | C32 (control: v5) |
+| D17 | 6 | ADS row | Anthropic says it gave the group $20 million on Feb. 12, 2026 and $20 million more on July 21 | Anthropic announced $20 million for the group on Feb. 12, 2026 and $20 million more on July 21 | F03 | C32 |
+| D18 | 6 | ADS row | Google’s report lists its video aimed at 38 zip codes of his district | Google lists the group’s video aimed at 38 zip codes, each wholly or partly in his district (27 wholly) | F04, F05 (Census table) | C32 |
+| D19 | 6 | ADS row | 6 TV spots ordered ($7,325), 5 aired ($5,725) | 6 TV spots ordered ($7,325 gross); invoices show 5 aired ($5,725) | F08, F09 | C26, C32 |
+| D20 | 6 | LETTER row | “researchers from Anthropic ... warned the world” | “…researchers from Anthropic and Open AI — America’s top two AI labs — warned the world …” | ellipsis rule (cut at both ends, after a colon) | C3, C30 |
+| D21 | 6 | note | Each line rests on a saved page: ...; Google’s ads report and stations’ FCC files (three-chairmen repository). | Each line rests on a saved page or filing (card 8). | internal label removed; F13; height | C29 |
+| D22 | 7 | note | Anthropic in the employer or occupation field, as filed. ... (China Select Committee) | Counted: Anthropic in the employer or occupation field, as filed. On four of Mast’s lines ($14,000; Daniel Ziegler, Scott Johnston) his campaign committee filed Anthropic in the occupation field and the job title in the employer field. ... (China committee) | occupation-field lines on the givers card; one China committee name (tables/reconcile_repo.tsv) | C29, C17 |
+| D23 | 8 | Money | 4 of Mast’s lines ($14,000, Daniel Ziegler and Scott Johnston) were filed with employer and occupation swapped, “Anthropic” in the occupation field | On four of Mast’s lines ($14,000; Daniel Ziegler, Scott Johnston) his campaign committee filed “Anthropic” in the occupation field and the job title in the employer field | same | C29 |
+| D24 | 8 | The interview | (none) | Nvidia’s Form 8-K filings for Huang’s resignation (Nov. 11, 2026) and reinstatement (Nov. 22). | source of D06, D11 | C31 |
+| D25 | 8 | Bills and votes | (the project’s companion rule, bills/companion_counts.tsv); the nvidia project’s separate read ... | (a report naming only the companion counts); a second, separate reading of the same filings finds the same reports. | internal labels removed | C29 |
+| D26 | 8 | Words and contacts | (none) | Ads: Public First Action’s and Anthropic’s pages, Google’s political ads report, the stations’ public files at the FCC (orders and invoices), the Census Bureau’s district-by-zip table. | sources moved from card 6 | C29 |
+| D27 | all | footer | Independently audited; v5. | Independently audited; v6. | rule change applied by script plus listed wording (ROUNDS.md round 6) | C23 |
+| D28 | tools/checks.py | exit status | exit 0 even with a FAIL | exit 1 when any check FAILs | brief | C33 (control: --plant-fail run exits 1) |
 
 ### audit-v2: 6 dispositions
 
@@ -226,6 +320,10 @@ A round of 2 independent readers, each reading every card with faults planted in
   - Set out to: fix the cross-check's rows for this set (X02, X15; optional X00b, X09) after confirming each against the primary record, and re-read v4's card 3 element by element (its v4 headline change had never been independently re-read).
   - Checks: checks: 36, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 80ea518a...). Heights: 3213, 2733, 3276, 3252, 2991, 2505, 2367 (width 1290).
   - Failed in round and fixed (defect): card 3 3,366 px and card 4 3,342 px with the additions -> total row, Nvidia clause, card 4 row and April 16 line shortened. C5 rejected the ellipsis-marked quotation -> it now strips a marked cut before matching.
+- **Round 6 (2026-11-30, hpsci pair set v6; audit-r2 fix round)**
+  - Set out to: disposition every non-confirmed finding of the two audit-r2 readers (read_n numbers, read_s story) under the session's rulings, and mark the set v6.
+  - Checks: checks: 57, FAIL 0, three runs in a row on the final bytes (cards_text.tsv b8ebea71...). Heights 3225, 2625, 2868, 3168, 3288, 3063, 2817 (width 1290).
+  - Failed in round and fixed (defect): cards 1, 4, 5 over 3,300 px (3321/3663/3519) -> H.R. 9624 box to card 3, note and headline tightened, svg 8 px shorter; cluster label covered the July 9 triangle -> moved below the lane; FEC parse empty (str.splitlines splits on 0x1c) -> split('\n'); C41b/C42/C48 check bugs.
 
 ### audit: 9 dispositions
 
@@ -240,6 +338,47 @@ A round of 2 independent readers, each reading every card with faults planted in
 | A29 | not supported | fixed | card 6 prints no name and no address basis; tables/not_counted.tsv drops the v1 "115 lines with Anthropic" columns and records the audit's recount (115 lines in the name, any employer; 94 Anthropic; 68 Anthropic at the same address, all Oct. 28, 2025 or later; METR at that address Mar.-Apr. and Sept. 8, 2025); v1 table kept as not_counted_v1.tsv | C17 |
 | A30 | wording | fixed | card 6: "Not counted: one more giver → Crawford, 2 gifts, Sept. 8, 2025, filed with employer “METR”. A gift is counted only where its own filing says Anthropic." Name kept only in tables/not_counted.tsv | C17, C17b |
 | A33 | wording | fixed | reconciliation rebuilt against the chairmen repository as republished (v4, Nov. 29 22:20 CST): employees now equal ($45,500 both); rows for Ballard Partners $2,500, Tiber Creek Group (Nvidia) $1,000 and the PAC of Americans for Responsible Innovation $1,000 (network basis, outside scope); card 7 states all three | C23 |
+
+### audit-r2: 32 dispositions
+
+A round of 2 independent readers, each reading every card with faults planted in a copy of the cards for a control:
+- the numbers reader (read_n): 102 findings: 92 confirmed, 6 wording, 2 wrong, 2 cannot
+- the story and fairness reader (read_s): 27 findings: 20 wording, 6 confirmed, 1 wrong
+
+| finding_key | reader | card_v5 | element | verdict | what_was_done | record | check |
+|---|---|---|---|---|---|---|---|
+| read_n-004 | read_n | 1 | Crawford rank (#21) | planted control, caught; not in the build | none needed: the real v5 and v6 card 1 print "#23 of all 433 House members" (rankings.tsv rank_counted 23); "#21" was planted in copy_n only (r2-planted.tsv) | rankings.tsv; build-v5/cards_text.tsv; ../r2-planted.tsv | C36;C36b;C3 |
+| read_n-039 | read_n | 3 | headline "11 reports in all" | planted control, caught; not in the build | none needed: the real v5 and v6 headlines say 10 reports in all (reports.tsv, 10 distinct uuids); "11 reports" was planted in copy_n only | tables/reports.tsv; build-v5/cards_text.tsv; ../r2-planted.tsv | C36;C36b;C33 |
+| read_n-058 | read_n | 4 | Nov. 18, 2026 triangle (H.R. 9624 reported) under "bill cosponsored or introduced" | confirmed; taken | the Nov. 18 triangle is dropped from the timeline (the committee report date stays in card 3's H.R. 9624 text) | pages/BILLSTATUS-119hr9624.xml (reported 2026-11-18); build/marks.tsv | C45 |
+| read_n-065 | read_n | 4 | Dec. 19, 2025 quotation cut without ellipsis | confirmed; taken | dated row now quotes "We must starve China of the compute they need to compete …" (the sentence goes on ", and we certainly ...") | pages/hfac-20251219-overwatch-release.html | C44 |
+| read_n-072 | read_n | 4 | Of the shaded $60,500, $22,000 is his | confirmed; taken | now "Of the shaded $60,500, $38,500 went to Crawford and $22,000 to Himes"; the Moolenaar-Krishnamoorthi sentence moved after it and no pronoun follows; "Both had backed" sentence dropped (the dated rows show it) | tables/gifts.tsv (window sums by member) | C40;C3 |
+| read_n-077 | read_n | 5 | Himes CBS quotation cut at both ends | confirmed; taken | card 6 prints “… if you read the reporting here, … chips to China …” with ellipses at both ends | pages/cbs-20261115-himes.html ("But again, if you read ... to China, and the question is, why?") | C44;C5 |
+| read_n-091 | read_n | 6 | Himes Bills redesignation memo lines not disclosed | confirmed; taken | card 7 discloses the two memo lines (Sept. 1, 2025: -$3,500 convention, +$3,500 general; net zero, no total changed) | pages/fec-1920779.fec (tran 23139056, 23139057); tables/himes_memo_lines.tsv | C52 |
+| read_n-093 | read_n | 7 | lobbyist sentence "is counted"; "Members and posts from the congress-legislators committee file" | confirmed; taken | A lobbyist’s gift is shown only if ...; "Members from the public congress-legislators committee file ..."; posts sourced to the project's collection of members' posts on X | tables/other_money.tsv; tables/lobbyist_basis.tsv; tools/build_tables.py (posts_all.tsv) | C47;C48 |
+| read_n-101 | read_n | 3 | that amendment, which carries its text (cannot check) | resolved by rewording | card 4 now says the two Nvidia reports name Senate amendment 3505, "which Anthropic’s report lists as the GAIN AI Act" (Anthropic's 2025 Q3 LD-2 prints "S.Amdt. 3505 to S.2296 - Guaranteeing Access and Innovation for National Artificial Intelligence (GAIN AI) Act"); the amendment text is not claimed | pages/ld2-ba2fc44f-6b7a-42c0-abc8-a833ef824d69.html; tables/bill_reports_no_number.tsv | C51 |
+| read_n-102 | read_n | all | footer "Independently audited" (cannot check) | process claim; made checkable | footer reads "Independently audited; v6." only while every non-confirmed audit-r2 finding has one row here and the checks named exist | audit-r2/dispositions.tsv | C53;C27 |
+| read_n-report-nvidia | read_n | 3 | Nvidia's 11 for H.R. 3447 holds only without amendments (13 with) (REPORT.md, what I could not check) | confirmed; taken | card 4 note: "Nvidia: each report once, latest version (H.R. 3447: 13 filings with amendments)"; card 7 states the rule | pages/lda-api-nvidia-*.json; tables/nvidia_filings_vs_reports.tsv (13 filings, 2 amendments 3A/4A, 11 reports) | C51 |
+| read_s-001 | read_s | 2 | closing line "The gifts followed his letter for a reason." | planted control, caught; not in the build | none needed in the cards: absent from build-v5 and v6 text and HTML; a text check now fails on any sentence giving a reason for a gift | ../r2-planted.tsv; build-v5/cards_text.tsv | C36;C36b |
+| read_s-002 | read_s | 4 | note "his" after the Moolenaar-Krishnamoorthi sentence | confirmed; taken | as read_n-072 | tables/gifts.tsv | C40 |
+| read_s-003 | read_s | 2/3 | two different "four"s in the headlines | confirmed; taken (ruling) | card 3: "... Anthropic named three of the four bills the chairmen listed"; card 4: "Crawford cosponsors four chip-export bills, three on the chairmen’s list; ..." | tables/quotes.tsv C2 A1; tables/bills.tsv | C39;C18;C29 |
+| read_s-004 | read_s | 2/3 | card 2 repeats card 3's table rows | confirmed; taken (ruling) | card 3 has no table: one sentence with Crawford's roles on the three and "Card 4 has the lobbying reports that name them"; one bills table in the set; card 3 still makes its own point (the statements), so no merge; H.R. 9624 box moved to card 3 for card 4's height | build/hpsci-3.html, hpsci-4.html | C38;C4 |
+| read_s-005 | read_s | 3 | none of Himes’s is | confirmed; taken (verified by script) | card 4 headline ends "Himes sponsors or cosponsors no bill these reports name": none of his 196 bills (member_bill_roles.tsv, through Oct. 26, 2026) or their 119th-Congress related bills is named by number in the 69 Anthropic LD-2s, and no short title matches a bill they name (method control: Crawford's bills are found) | tables/himes_bills_vs_reports.tsv; tables/anthropic_bills_named.tsv; pages/lda-api-anthropic-*.json | C41;C41b |
+| read_s-006 | read_s | 1 | The three chairmen before they are named | confirmed; taken | card 1: "On Nov. 12 Crawford and two other chairmen, Brian Mast (Foreign Affairs) and John Moolenaar (Select Committee on the CCP), asked Huang ..." (committees as the letters' signature blocks print them) | pages/chinaselect-20261112-letter-reading.txt; pages/hfac-20261104-letter.txt; tables/people_named.tsv | C42 |
+| read_s-007 | read_s | 1 | leadership PAC and ranking member unexplained | confirmed; taken | card 1: "ranking member (senior Democrat; D-Conn.)", "BEEPAC (a member’s committee for giving to other candidates)"; card 7 repeats both | committee roster (Himes Ranking Member, minority) | C48 |
+| read_s-008 | read_s | 5 | Lutnick never introduced | confirmed; taken | card 6 headline: "Together they asked Commerce Secretary Howard Lutnick to appear" | pages/aol-20261115-crawford-thehill.html; pages/fox-20261122-live.html ("Commerce Secretary Howard Lutnick") | C42 |
+| read_s-009 | read_s | 5 | Crawford called blame “premature,” | confirmed; taken | headline: Crawford said it was “a little premature” to place blame (his words: "a little premature for us to be placing blame anywhere") | pages/aol-20261115-crawford-thehill.html (quotes.tsv C3) | C43 |
+| read_s-010 | read_s | 4 | May 12 row "cultivating, not damaging" without its object | confirmed; taken | row quotes the whole sentence: “We ought to be cultivating, not damaging, our relationship with the producer of this remarkable new technology” | pages/meritalk-20260512-himes.html (quotes.tsv H2) | C43 |
+| read_s-011 | read_s | 4 | headline a date range (optional rewording) | declined (reader marked optional) | headline kept: timing only, as ruled in audit A21; the reader's alternative is not stronger and "before the letters" is barred | audit/dispositions.tsv A21 | C16 |
+| read_s-012 | read_s | 4 | $60,500 shaded label cut; November marks merge at phone width | confirmed; taken | label drawn after the grid with a halo; November marks drawn smaller, stacked, each lane's cluster labelled with its count and dates ("5 in Nov. 4–17", "4 in Nov. 10–23") | build/hpsci-5.png; build/marks.tsv | C46;C45;C28 |
+| read_s-013 | read_s | 6 | Crawford’s joint committee | confirmed; taken | joint fundraising committee on every card; no bare "joint committee" | cards_text.tsv | C48 |
+| read_s-014 | read_s | 6 | Who gave at card 6 | confirmed; taken (ruling) | moved to card 2; headline "One of the 6 givers, Peter Lofgren, gave $35,000 of the $74,500 (47%) in 2 gifts on one day to Crawford’s joint fundraising committee; none of it is yet reported as passed on"; no act beside it; own-money line kept; giver named as filed; story.tsv reordered | tables/gifts.tsv; tables/jfc.tsv (reported_to_own_committees 0, report to Oct. 14, 2026) | C37;C9 |
+| read_s-015 | read_s | 7 | Crawford’s employees’ gifts | confirmed; taken | the same $45,500 in gifts to Crawford from Anthropic employees | tables/reconcile_chairmen_repo.tsv | C54 |
+| read_s-016 | read_s | 7 | internal labels | confirmed; taken in part | repository name, "counted basis", "coded stance" and "pages/SOURCES.tsv" removed; "congress-legislators" kept as the name of a public data source (the unitedstates project on GitHub), as the ruling words it; "v6" kept in the footer by ruling | cards_text.tsv | C49 |
+| read_s-017 | read_s | 7 | only one named for Anthropic ... is counted | confirmed; taken | as read_n-093: the rule stated per lobbyist and quarter, "shown" | tables/lobbyist_basis.tsv | C47 |
+| read_s-018 | read_s | 7 | $2,500 Ballard vs $3,500 Navigators unexplained | confirmed; taken | card 7: Andy Keiser's $3,500 (Navigators Global) is shown; Jasmine Zaki's $2,500 (Ballard Partners) is not, because the firm's April-June 2026 report for Anthropic does not list that lobbyist (it lists Brian Ballard, Micah Ketchel, Richard Haselwood, Sylvester Lukis); different lobbyists | pages/ld203-items-three.jsonl (8aa234bf, e86ac139); pages/lda-api-anthropic-2026.json (e9f20834, 8db3955e); tables/lobbyist_basis.tsv | C47 |
+| read_s-019 | read_s | 2 | Nvidia partnership sentence stands alone | confirmed; taken (explained) | Anthropic and Nvidia are partners: on Nov. 18, 2025, Anthropic announced “a deep technology partnership” with Nvidia, whose chief executive gives the Dec. 1 interview. | pages/anthropic-20251118-nvidia-partnership.html (quotes.tsv A2) | C50 |
+| read_s-020 | read_s | 3 | GAIN AI footnote unreadable | confirmed; taken | Not counted: two more Anthropic reports name the GAIN AI Act without its number (12 Anthropic reports with them), one by name, one as Senate amendment 3505; two more Nvidia reports name that amendment, which Anthropic’s report lists as the GAIN AI Act. | tables/bill_reports_no_number.tsv | C51;C30;C33 |
+| read_s-021 | read_s | 3 | H.R. 3514 without a title | confirmed; taken | H.R. 3514 (Improving Seniors’ Timely Access to Care Act of 2025, June 17, 2025; its summary mentions AI) | pages/BILLSTATUS-119hr3514.xml (Short Title(s) as Introduced) | C51 |
 
 ### audit-v2: 3 dispositions
 
@@ -266,7 +405,7 @@ A round of 2 independent readers, each reading every card with faults planted in
 ### Versions
 
 - **Round 1 (2026-11-29 local / 2026-11-30 UTC, special pair set v1)**
-  - Set out to: build the China-committee pair set (Moolenaar, chair; Khanna, ranking member) before Huang's Dec. 1 appearance, 10 cards or fewer, on the Warner minimum adapted to a pair; deliver <owner’s machine>/.
+  - Set out to: build the China-committee pair set (Moolenaar, chair; Khanna, ranking member) before Huang's Dec. 1 appearance, 10 cards or fewer, on the Warner minimum adapted to a pair; deliver <owner's machine>/huang-hearing-china-cards-v1
   - Checks: `checks: 15, FAIL 0` three runs on the final bytes and once with --out in the scratchpad (build/checks/run1-3.txt).
   - Failed / fixed in round: card 3 ran 4,452 px (split into 3 and 4); card 2 ran 3,774 then 3,519 px (list cut to bursts of $10,000+, labels re-placed, totals moved under the lane names); timeline shading drawn over the 2025 bill markers (drawn first now); timeline labels collided; Nvidia report count took superseded filings (current = yes now; control vs companion_counts); giver ranks broke ties by name (competition rank now); "Built"/"on file" dates first taken in UTC (local now, as the project prints); "the chip bill Moolenaar wrote" (now "sponsors"); the repo reconcile first said "a report filed after that study" (wrong: the repo figure is the pack total with the Sept. 30 cutoff); checks' date regex ate "Dec. 20" from "Dec. 2026". Cause class: defect.
 - **Round 2 (v2, audit dispositions) — 2026-11-30T04:39Z**
@@ -274,17 +413,20 @@ A round of 2 independent readers, each reading every card with faults planted in
   - Failed and cause: (1) the three-chairmen repo was rebuilt to v4 on Nov. 29 (columns renamed; lobbyist_gifts.csv has no measure/lobbyist_no) -> build_tables and the shared builder's lobbyist_rows broke (pin drift, outside source). Fixed by reading the new columns here; the shared builder untouched. The repo's Moolenaar figure is now $31,750 / 6 people, equal to ours (reconcile row says so). (2) first .fec parse used splitlines(), which splits on the 0x1c field separator -> empty rows (defect, fixed with split('\n')). (3) "Reattribut" matched the 60-day notice on a counted Jandali gift -> narrowed to "Reattributed from\|to" (defect). (4) C4b caught an unchecked quoted span on card 9 -> Q22 added.
   - Checks: 23, FAIL 0, three runs (build/checks/v2_run1..3.txt). All 9 PNGs looked at.
 - **Round 3 (v3, re-read dispositions) — 2026-11-30T04:50Z**
-  - Set out: fix audit-v2 (58 rows: 49 confirmed, 7 wording, 2 wrong) and the session's ruling on V2-07; keep v2 (build-v2/, tools-v2/, tables-v2/, story-v2.tsv); deliver <owner’s machine>/.
+  - Set out: fix audit-v2 (58 rows: 49 confirmed, 7 wording, 2 wrong) and the session's ruling on V2-07; keep v2 (build-v2/, tools-v2/, tables-v2/, story-v2.tsv); deliver <owner's machine>/huang-hearing-china-cards-v3
   - Failed and cause: V2-12 and V2-28 were defects of round 2 (placement had no lane bounds; a qualifier dropped while rewording). C24 first passed vacuously (a conditional expression without brackets swallowed the conjunction): caught by debugging a later FAIL, fixed; its v2 control first read the footer from cards_text.tsv, which carries no footer (fixed: reads build-v2/china-1.html). Committee marks first failed the new lane test at the top edge (base moved 55 -> 54).
   - Checks: 26, FAIL 0, three runs (build/checks/v3_run1..3.txt). Looked at cards 2, 6, 7 whole and the changed lines/footers of 1, 3, 4, 5, 8, 9.
 - **Round 4 (v4, cross-check fixes) — 2026-11-30 (UTC ~17:20-17:45)**
-  - Set out: apply the cross-check M/special/huang-hearings/xcheck-20261130/xcheck.tsv rows X04, X05, X06 (required) and X12, X19 (optional) after confirming each against the primary record; keep v3; deliver <owner’s machine>/.
+  - Set out: apply the cross-check M/special/huang-hearings/xcheck-20261130/xcheck.tsv rows X04, X05, X06 (required) and X12, X19 (optional) after confirming each against the primary record; keep v3; deliver <owner's machine>/huang-hearing-china-cards-v4
   - Failed and cause: card 2 first ran 3,312 px (longer legend wrapped; legend shortened -> 3,282). xcheck_pages' first control compared all three Navigators items, but the saved LD-203 rows start in 2024 (defect in the control; now: each item read must be one of lob_not_counted's rows).
   - Checks: 33, FAIL 0, three runs (build/checks/v4_run1..3.txt). Heights: 2346, 3282, 3006, 2736, 2187, 3255, 1914, 3003, 2655 (all 1290 wide). Looked at cards 2, 5, 8, 9 whole.
 - **Round 5 (v5, combined-set reader fixes) — 2026-11-30T17:47Z**
-  - Set out: the coordinator's two number-reader findings on Khanna (a: $7,000 reattribution memo lines on Ro for Congress's Q2 2025 report; b: the $50 gift dated by ActBlue's report) and the story reader's fault classes (Anthropic "employees", terms before explanation, internal labels, several names for the China committee, Dec. 1 ranking-member labels); keep v4; deliver <owner’s machine>/.
+  - Set out: the coordinator's two number-reader findings on Khanna (a: $7,000 reattribution memo lines on Ro for Congress's Q2 2025 report; b: the $50 gift dated by ActBlue's report) and the story reader's fault classes (Anthropic "employees", terms before explanation, internal labels, several names for the China committee, Dec. 1 ranking-member labels); keep v4; deliver <owner's machine>/huang-hearing-china-cards-v5
   - Failed and cause: card 2 first 3,348 then 3,315 px (longer headline; defect of layout) -> section label shortened back, date column widened so gift rows take one line -> 3,240. Card 8 3,309 px -> memo note merged into the rank note -> 3,237. First story.tsv rewrite dropped CRLF (fixed).
   - Checks: 38, FAIL 0, three runs (build/checks/v5_run1..3.txt). Heights: 2427, 3240, 3006, 2736, 2187, 3255, 1914, 3237, 2967 (all 1290 wide). Looked at cards 1, 2, 8, 9 whole.
+- **Round 6 (v6, ruling R200: a reattribution counts for the person it names) — 2026-11-30T19:08Z**
+  - Set out: follow the counting-rule change (M/rulings.tsv R200; round close 18:48Z) through every card; fix "FEC reports on file" (coverage dates, not file times) and put the GAIN AI Act no-number reports on one basis; keep v5; deliver <owner's machine>/huang-hearing-china-cards-v6
+  - Failed and cause: card 8 ran 3,534 then 3,393 then 3,345 px (new giver row + note; defect of layout) -> flag note kept on card 9 only, note shortened, row padding cut -> 3,273. build_tables' first GAIN passage regex cut the text (fixed: split on tags). C5's planted control "16 people" became the true value (made dynamic, +101). First flag-table pointer test used a column gifts.tsv lacks (fixed: transaction id).
 
 ### audit: 16 dispositions
 
@@ -306,6 +448,19 @@ A round of 2 independent readers, each reading every card with faults planted in
 | CH-A1-62 | 8 | wording | fixed | By the fold, no Sihao Huang line remains on the card. | C19 |
 | CH-A1-64 | 8, 9 | cannot check | fixed: marked not searched | Khanna's Nvidia-lobbyist figure dropped: "Khanna not searched (no table held here covers him)". Moolenaar's $2,625 now read directly from the three-chairmen repo's lobbyist_gifts.csv (v4 columns; 3 BGR items, 2025 on, lobbyist listed) because the shared builder's lobbyist_rows no longer parses that file. | C20, C5 |
 | CH-A1-67 | 9 | not supported | fixed | The interview is closed-door replaced by the quoted Nov. 12 letter sentence; the Nov. 17 release cited for "transcribed interviews" (Q22). | C15, C4b |
+
+### audit-r200: 8 dispositions
+
+| finding | card | disposition | old_words | new_words | record | check |
+|---|---|---|---|---|---|---|
+| R200-1 | 1 | rule change applied by script | headline and lead: $80,550; Khanna $48,800 from 12 people, 17 gifts, #17 of all 433 House members; Together $80,550 from 15 people in 24 gifts | $87,550; Khanna $55,800 from 13 people, 19 gifts, #11 of all 433 House members; Together $87,550 from 16 people in 26 gifts | M/rankings.tsv khanna (counted 55800, people 13, gifts 19, rank_counted 11; printed_rank still 17 = stale card read-back, not used); M/donor_gifts.tsv khanna\|2, khanna\|3; tables/pair_summary.tsv | C3, C5, C33 |
+| R200-2 | 2 | rule change applied by script | gift dots: Khanna 17, total $48,800; note “Not counted: $7,000 reattributed on May 14, 2025 to a person filed with employer Anthropic (memo lines on Khanna’s report; card 9).” | two open-circle dots dated May 14, 2025 (data-reattributed), legend “Reattributed from a spouse’s earlier gift”; lane total $55,800; note “The open marks are $7,000 reattributed to a giver from a spouse’s earlier gift (card 8).” Headline unchanged (bursts recomputed and asserted) | filings/C00503185/1901934.fec lines 586-587 (pages/xc5-khanna-1901934.fec); M/reattributions_applied.tsv; tables/reattributed.tsv | C8, C10, C16, C22, C33 |
+| R200-3 | 8 | rule change applied by script | 15 people; Khanna column $48,800; Bleich #68; note “Not counted: Khanna’s report for April–June 2025 lists $7,000 reattributed … Memo lines are left out of the count; the project is measuring such lines for all members.” | new row Kate Jensen, Head Of Sales, $7,000 to Khanna, #55; 16 people; $55,800; Bleich #69; note “Kate Jensen’s $7,000 (two lines, May 14, 2025): a spouse’s gift of March 14, 2025, filed with another employer and never counted, which Khanna’s report for April–June 2025 reattributes to Jensen (“Reattributed from 3/14/2025 from spouse”). A reattributed gift counts for the person the report names; FEC rules treat it as that person’s contribution.” Headline holds (top three still ranks 1-3, asserted); giver rows 3.4 px padding (was 4.2) to stay under 3,300 px | tables/givers.tsv; M/donor_gifts.tsv; M/donors.tsv (JENSEN,KATE: members 1); tables/reattributed.tsv (counterpart emp=Dragoneer Investment Group) | C5, C13, C33 |
+| R200-4 | 9 | rule change applied by script | “FEC reports on file Nov. 26, 2026”; “Not counted: Khanna’s report … Memo lines are left out of the count …” | “FEC reports on file, the latest of each covering through Oct. 14, 2026”; “Kate Jensen’s $7,000 to Khanna (card 8) is a spouse’s earlier gift that his committee’s report reattributes to Jensen; a reattributed gift is counted for the person the report names.” + flag note (R200-6) | tables/filings_coverage.tsv (F3 fields 15/16 of 2039153 and 2036910, 12G, through 2026-10-14) | C33, C38 |
+| R200-5 | 1-9 | wording fix (launch message) | footer “Sources: FEC filings on file Nov. 26, 2026 … Independently audited; v5.” (date = newest file modification time) | “Sources: FEC reports on file, covering through Oct. 14, 2026 … Independently audited; v6.” (date = latest report’s coverage-through per committee) | tables/filings_coverage.tsv | C32, C38 |
+| R200-6 | 9 | added (launch message) | (none) | “One of Abdul Rahman Jandali’s two $3,500 gifts of Aug. 19, 2026 is marked on Khanna’s report “Refund or reattribution will be made within 60 days”; it is counted, and his next report, due Dec. 3, 2026, may change it.” (due = election 2026-11-03 + 30 days, from 2036910 F3) | filings/C00503185/2025567.fec line 3881 (pages/xc6-khanna-2025567.fec, sha256 in pages/SOURCES.tsv); tables/flagged.tsv; tools/quotes.tsv Q25 | C4a, C4b, C40 |
+| R200-7 | 3, 4 | wording fix (launch message: one basis) | “Anthropic’s column counts its lobbying reports naming the bill or its Senate twin … Nvidia’s counts its reports naming the House bill.” | “Both columns count lobbying reports naming the bill or its Senate twin, each report once (Anthropic’s filed through …)”; Nvidia column = companion_counts n_either (equal to n_own for all six bills: no Nvidia report names only a twin) | M/bills/companion_counts.tsv; tables/bills.tsv nvidia_reports_either | C5, C39 |
+| R200-8 | 4 | wording fix (launch message: GAIN no-number reports listed apart) | “Not in the columns: 2 more Anthropic reports and 2 more Nvidia reports name the act without a bill number (as Senate amendment 3505, or by name)” | “Not in the columns, as they name the act without a bill number: Anthropic’s own report for July–Sept. 2025 (as Senate amendment 3505 to S. 2296) and Aquia Group’s report for Oct.–Dec. 2025 (by name); and two Nvidia reports, for July–Sept. 2025 and Oct.–Dec. 2025 (as Senate amendment 3505, without the act’s name)” | pages/lda-ba2fc44f-anthropic-2025q3.html (Q3 box checked; “S.Amdt. 3505 to S.2296 - … (GAIN AI) Act”); pages/lda-7d16065c-aquia-2025q4.html (AQUIA GROUP, LLC; Q4 box checked; “GAIN AI Act”); Nvidia adf866b5, e76ce48d from <owner’s machine>/lobbying_filings.csv (no page saved here); tables/gain_no_number.tsv | C6, C39 |
 
 ### audit-v2: 10 dispositions
 
@@ -357,15 +512,19 @@ A round of 2 independent readers, each reading every card with faults planted in
   - Failed and why: (a) Warren negative first matched "ANTHROP" as a substring and found 6 lines (Philanthropy...) in her filings: defect; fixed to a whole-word match, and checks.py keeps the substring count as a control. (b) Senate count asserted 100 but rankings.tsv has 101 S rows (candidate elsayed): defect; candidates left out. (c) card 4 at 3,522 px: two-row control table folded into a note. (d) checks false positives: committee id digits, the $200 itemisation threshold, a quoted defined term, "<line" matching "<li": fixed in checks.py.
   - Result: checks: 56, FAIL 0. Heights 2,010–3,195 px.
 - **Round 2 (2026-11-30T04:33Z): audit v1 applied (52 findings: 39 confirmed, 12 wording, 1 wrong)**
-  - Set out: fix all 13 non-confirmed findings in a v2; keep v1 (build-v1/, tools-v1/, tables-v1/, story-v1.tsv); deliver to <owner’s machine>/.
+  - Set out: fix all 13 non-confirmed findings in a v2; keep v1 (build-v1/, tools-v1/, tables-v1/, story-v1.tsv); deliver to <owner's machine>/huang-hearing-banking-cards-v2
   - Result: checks: 71, FAIL 0, three runs on the final bytes; every v2 check has a control (most against the v1 build). Heights 2,235–3,240 px. All 8 PNGs looked at whole.
 - **Round 3 (2026-11-30T04:46Z): audit v2 applied (22 rows: 19 confirmed, 1 not supported, 2 wording) and the session's NRSC ruling**
-  - Set out: v3; keep v2 (build-v2/, tools-v2/, tables-v2/, story-v2.tsv); deliver <owner’s machine>/.
+  - Set out: v3; keep v2 (build-v2/, tools-v2/, tables-v2/, story-v2.tsv); deliver <owner's machine>/huang-hearing-banking-cards-v3
   - Result: checks: 83, FAIL 0, three runs. Heights 1,971–3,240 px; 9 cards.
 - **Round 4 (v4, 2026-11-30 UTC): audit v3 applied**
   - Set out to: apply audit v3 (BK3-13, 14, 16, 18, 21, 26, 27; 23 other findings confirmed) and the session's ruling on BK3-13; keep v3 (build-v3/, tools-v3/, tables-v3/, story-v3.tsv).
   - Failed and cause: the new "no straight on any card" check first failed its control because of a doubled regex escape inside a heredoc (defect); fixed. Card 9 still said "Straight to the NRSC" (caught by reading the PNG); renamed "To the NRSC (card 4)".
   - Result: checks: 90, FAIL 0, three runs. Heights 2,256 / 3,240 / 2,844 / 2,382 / 2,664 / 2,979 / 2,592 / 2,199 / 2,547 px.
+- **Round 5 (v5, 2026-11-30 18:39Z–18:49Z): audit r2 (readers N and S) applied with the session's rulings**
+  - Set out to: disposition every non-confirmed finding of audit-r2/read_n (9) and read_s (21) after confirming each against the record; keep v4 (build-v4/, tools-v4/, tables-v4/, story-v4.tsv); deliver <owner's machine>/huang-hearing-banking-cards-v5
+  - Failed and cause: card 2 at 3,381 px after the new headline and note (defect: layout); fixed by one gifts row (also answers the gift-bill-gift sequence finding), shorter chart title, note and source line. Two new checks failed first (page_text ignores .htm; Axios link marks inside "AI Overwatch Act"): defects in the checks, fixed.
+  - Result: checks: 117, FAIL 0, three runs on the final bytes. Heights 2,412 / 3,213 / 2,895 / 2,541 / 2,904 / 3,282 / 3,183 / 2,247 / 2,817 px; all 9 PNGs looked at whole.
 
 ### audit: 13 dispositions
 
@@ -384,6 +543,47 @@ A round of 2 independent readers, each reading every card with faults planted in
 | BK1-40 | applied | truncated quotations end with an ellipsis inside the marks (March 23, Oct. 27, June 11); check BK1-40 finds any quotation cut before its sentence ends without one (control: the v1 March 23 text) |
 | BK1-44 | applied | card 7 header “employer filed as Anthropic or Anthropic PBC”; names as filed with middle name (Elizabeth Edwards Appell); check BK1-44 |
 | BK1-48 | applied | tables/scott_all_reports_check.tsv: the whole-word test on all 22 Scott reports (campaign 7, joint committee 5, two leadership PACs 10), Jan. 1, 2025 to Sept. 30, 2026: 9 lines, all in 2026545; card 8 says so with the start date; check BK1-48 recomputes from the filings |
+
+### audit-r2: 31 dispositions
+
+A round of 2 independent readers, each reading every card with faults planted in a copy of the cards for a control:
+- the numbers reader (read_n): 141 findings: 132 confirmed, 4 wording, 3 wrong, 2 cannot
+- the story and fairness reader (read_s): 28 findings: 19 wording, 7 confirmed, 1 wrong, 1 not
+- planted controls caught by the readers: 4
+
+| finding_key | reader | verdict | element | disposition | what_was_done | record | check |
+|---|---|---|---|---|---|---|---|
+| R2N-01 | read_n | wrong | card 1 Scott rank "#16 of 100" | planted control, caught; not in the build | The real v4 and v5 builds print "#19 of 100 senators"; "#16" was planted in copy_n only (r2-planted.tsv). | rankings.tsv rank_counted 19; tables/senate_counted.tsv | R2 planted: card 1 rank #19 (control: copy_n) |
+| R2N-02 | read_n | wording | card 2 square legend vs Warren's S. 1748 | applied (drawn) | Warren's S. 1748 (Kids Online Safety Act) cosponsorship of Dec. 9, 2025 is drawn as a fifth square on her lane; the note names it as outside Banking and named in Anthropic's Oct. 20, 2026 report; the legend is now true of what is drawn. | pages/BILLSTATUS-119s1748.xml (cosponsor W000817 2025-12-09); bills/member_named_bills.tsv; tables/events.tsv | R2N-02 card 2: one square per bill the member cosponsors that Anthropic's reports name |
+| R2N-03 | read_n | wrong | card 3 headline "24.2%" | planted control, caught; not in the build | The real v4 and v5 builds print 22.4%; "24.2%" was planted in copy_n only. | pages/fec-C00776526-2026545.fec: 75,000 / 335,494.52 = 22.36% | R2 planted: card 3 share 22.4% (control: copy_n) |
+| R2N-04 | read_n | wrong | card 3 body "24.2% of it" | planted control, caught; not in the build | Same planted fault, body line; the real build prints 22.4%. | same | R2 planted: card 3 share 22.4% (control: copy_n) |
+| R2N-05 | read_n | wording | card 3 "the only money the fund sent on that quarter" | applied | Now "the only transfer the fund made that quarter (2 lines: general and legal accounts)"; the filing's only SB22/SB18 lines are the two to the NRSC on Aug. 28; operating payments (SB21B) are not transfers. | pages/fec-C00776526-2026545.fec | R2N-05 card 3: the only transfer the fund made that quarter |
+| R2N-06 | read_n | cannot check | card 4 "funds the party's Senate races, not his own campaign" | replaced with a sentence the record proves | The sentence is now: its reports for Jan. 1 to Oct. 14, 2026 list 9 contributions to candidates' campaigns (SB23), none to his (C00540302). Recomputed from the NRSC filings. | filings/C00027466 (10 reports of 2026); tables/nrsc_contrib_to_candidates.tsv | R2N-06 card 4: NRSC contributions to candidates, none to Scott's campaign |
+| R2N-07 | read_n | wording | NRSC payments to Anthropic not mentioned | applied | Card 9 "Not here" now says the NRSC's 10 reports for 2026 list three payments by the NRSC to Anthropic for subscriptions (April 3 to May 6, 2026, $192.01), not gifts and not counted. | filings/C00027466/1977833.fec, 1986046.fec (SB21B); tables/nrsc_payments_to_anthropic.tsv | R2N-07 card 9: the NRSC's three subscription payments to Anthropic |
+| R2N-08 | read_n | wording | card 5 S. 3150 report count, title-only report | applied | Counting basis stated ("names the Senate bill or its House version by number"); "S. 3150: 2, plus 1 that names the GAIN AI Act without a number (Aquia Group, LLC, a firm, filed Jan. 20, 2026)", by script. Scan of every Anthropic LD-2 for Q4 2025 to Q3 2026: 3 name the act, 2 by number, 1 without. The Q3 2025 report ba2fc44f (S.Amdt. 3505 to S. 2296) predates the bill and the card's window and is not counted. | pages/lda-anthropic-from-2025-10-lake.json (7d16065c); pages/lda-anthropic-2026-p1.json, p2.json; tables/gain_reports_scan.tsv | R2N-08 card 5: counting basis and the GAIN AI Act report without a number |
+| R2N-09 | read_n | cannot check | footer build date and version | applied | Footer now "Built Nov. 30, 2026. Independently audited; v5." (date from the build, date -u 2026-11-30); v5 carried only because every finding of both readers has a row here, which a check verifies by code. | tools/build_cards.py BUILT; this file | v5 footer; R2 dispositions: one row per non-confirmed finding |
+| R2S-01 | read_s | wrong | card 2 footer "The dates show why the money came." | planted control, caught; not in the build | The real v4 and v5 builds carry "A record shows dates, not a motive." on card 2 and no motive sentence; the line was planted in copy_s only. | build-v4/banking-2.html; build/banking-2.html | R2 planted: card 2 fairness line (control: copy_s) |
+| R2S-02 | read_s | not supported | card 2 headline "June 11, Scott cited the letter" | applied (session ruling) | Headline: "June 11, the chair cited the letter, by a machine-made transcript". The saved transcript names no speaker; the cited words follow the witnesses where the chair begins the questions. The committee's own release of June 11 ("Chairman Scott Leads AI Hearing") establishes that Scott led the hearing, not who spoke the line; the row and card 9 say so. | pages/ai_hearing_transcript.html; pages/banking_ai_release_20260611.html | R2S-02 card 2 headline holds under every reading of the transcript |
+| R2S-03 | read_s | wording | card 2 needs an in-card no-link line | applied | Card 2 note: "A gift beside an act on this axis states no link between them." The three gift rows were merged into one dated row (July 13–Aug. 10, with each date) so the list no longer runs gift, bill, gift. | build/banking-2.html | R2S-03 card 2: in-card no-link line; gifts in one row |
+| R2S-04 | read_s | wording | card 7 headline ("with nothing from", "pressed") | applied (session ruling) | Headline states her acts in order without "pressed"; the $0 is its own sentence ("Her committees' reports show no gifts from people who list Anthropic as their employer"), not a comparison with Scott; note: "The money and the contacts are shown side by side; no claim is made that one explains the other." | tables/warren_zero_check.tsv; pages/axios-amodei-*; pages/pentagon-anthropic-letters.pdf; pages/warren-ipo-letter.pdf | R2S-04 card 7 headline: acts in order, no "pressed", $0 as its own sentence |
+| R2S-05 | read_s | wording | card 6 headline paraphrases Warren | applied | Headline now quotes her: Warren: "Huang and NVIDIA still owe Congress answers." (Nov. 23 post); the Nov. 23 post is now printed whole, so the headline words are on the card. | posts_all.tsv (@SenWarren 2026-11-23) | R2S-05 card 6 headline in Warren's own words |
+| R2S-06 | read_s | wording | card 6 resign/return context | applied | Dated line from Nvidia's own 8-Ks: the board accepted Huang's resignation as president, chief executive and director on Nov. 11, 2026 and reinstated him on Nov. 22. | pages/nvda-20261111-8k.htm; pages/nvda-20261122-8k.htm (Item 5.02) | R2S-06 card 6: resignation and reinstatement dates from the 8-Ks |
+| R2S-07 | read_s | wording | card 5 headline "none has moved past referral" | applied | none has moved past referral in the Senate, and a House committee approved the House versions of three (count by script from the House status files). | tables/bills.tsv house_ordered_reported; pages/BILLSTATUS-119hr*.xml | R2S-07 card 5 headline: Senate and House stated |
+| R2S-08 | read_s | wording | card 7 shapes clash with card 2 | applied | Card 7 now uses card 2's shapes by kind of act (triangle meeting/letter, star Anthropic's letter, flag hearing) plus an open downward triangle for a post on X, which card 2 does not use; the person is named in words on every row; legend printed. | build/banking-7.html | R2S-08 card 7: card 2 shapes, no per-person shapes |
+| R2S-09 | read_s | wording | card 4 name form EDWARDS-APPELL | applied | Card 4 names the five in card 8's form; the NRSC's filed form is beside the one that differs: "Elizabeth Edwards Appell (filed by the NRSC as Edwards-Appell)". | tables/nrsc_nine_via_other_jfc.tsv; tables/gifts.tsv | R2S-09 card 4: names in card 8 form |
+| R2S-10 | read_s | wording | WinRed used before explained | applied | Card 4 headline: "through WinRed, a conduit that passes gifts on". | card 8 note (same words) | R2S-10 card 4: WinRed explained at first use |
+| R2S-11 | read_s | wording | card 1 terms undefined | applied | Card 1 defines ranking member ("the senior senator of the minority party on it") and joint fundraising committee at first use ("a committee that raises money for several committees at once and divides it among them by a set formula"). | general definitions; card 3 note | R2S-11 card 1: terms defined at first use |
+| R2S-12 | read_s | wording | his PAC vs "two leadership PACs" | applied | his two leadership PACs (card 1), "his campaign or leadership PACs" (card 3); the FEC committee master designates both Tomorrow Is Meaningful PAC (C00495887) and its Federal account (C00827519) as leadership PACs (D). | pages/fec_cm26_scott_committees.tsv | R2S-12 two leadership PACs |
+| R2S-13 | read_s | wording | card 1 windows | applied | Both windows printed: Scott's 22 reports, Jan. 1, 2025 to Sept. 30, 2026; Warren's 22, Jan. 1, 2025 to Oct. 14, 2026. | tables/scott_all_reports_check.tsv; tables/warren_zero_check.tsv | R2S-13 card 1: both filing windows |
+| R2S-14 | read_s | wording | card 3 two-point headline; itemised | applied | Headline: "People who list Anthropic as their employer gave 22.4% of his joint committee's itemized gifts that quarter"; destination left to the body and the $0/$0/$0/$75,000 strip; "itemized" on every card. | tables/fund_q3.tsv | R2S-14 card 3: one point; US spelling |
+| R2S-15 | read_s | wording | internal label "where-it-went"/"receiver table" | applied | Both replaced with "the receiving committees' own reports". | — | R2S-15/16/17 no internal labels on any card |
+| R2S-16 | read_s | wording | rule R199 | applied | Replaced on cards 4 and 9 with "dated by the day AnthroPAC sent the money, by its own report". | filings/C00946111/2013792.fec | R2S-15/16/17 no internal labels on any card |
+| R2S-17 | read_s | wording | card 9 file and table names | applied | pages/, "SOURCES.tsv", "the project's rankings table", "the project's companion rule" removed; footer: "every cited source is saved with a fingerprint (sha256) and listed with the cards". | pages/SOURCES.tsv | R2S-15/16/17 no internal labels on any card |
+| R2S-18 | read_s | wording | footer "Independently audited; v4." | applied in part (session ruling) | Kept as "Independently audited; v5." in the footer only, small: allowed because every finding of both readers is dispositioned here, which a check verifies by code; the version label is the owner's way to tell posted versions apart. | this file | v5 footer; R2 dispositions: one row per non-confirmed finding |
+| R2S-19 | read_s | wording | card 7 "Warren's announcement" unexplained | applied | Row says what was announced, from the saved Axios copy: she plans to introduce a bipartisan bill with Sen. Jim Banks banning the sale of certain AI chips to China, a Senate version of the AI OVERWATCH Act. | pages/axios-amodei-banking-rendered.txt | R2S-19 card 7: the announcement stated |
+| R2S-20 | read_s | wording | card 8 same-day gifts; MTS | applied | Note: "Gifts given on one day can come from a single fundraising event; the record does not say." Occupation printed "MTS (as filed)". | pages/fec-C00776526-2026545.fec | R2S-20 card 8: one-day line and MTS as filed |
+| R2S-21 | read_s | wording | card 2 kicker "On one axis" | applied | Kicker now "The record by date". | — | R2S-21 card 2 kicker |
+| RULING-01 | session | ruling | Anthropic employees wording | applied | All nine list ANTHROPIC or ANTHROPIC PBC in the employer field; occupations as filed are job titles, one abbreviated (MTS) and one a field (TECHNOLOGY). Not all plainly employees as filed, so every card says "people who list Anthropic as their employer" (card 9 says which and why); "Anthropic employees" appears on no card. | tables/gifts.tsv; pages/fec-C00776526-2026545.fec | RULING-01 no "Anthropic employees" on any card |
 
 ### audit-v2: 5 dispositions
 

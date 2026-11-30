@@ -95,6 +95,9 @@ An AI agent that wants to verify or extend this should start with [`AGENTS.md`](
 - **Bills and lobbying reports.** A bill is "theirs" when the bill record (govinfo) lists the member as sponsor or cosponsor. A
   lobbying report counts for a bill when it names the bill or its companion in the other chamber. Reports filed by Anthropic
   itself and by firms it hired are both counted and shown apart. Reports that name a bill without its number are stated apart.
+- **Reattributions.** When a committee reports that part of a gift is reattributed to another person (memo lines under the FEC's
+  rules), the part reattributed counts as the gift of the person it names if that line files Anthropic as employer, dated by the
+  reattribution, and the negative part is taken off the giver it came from. See [`CHANGES.md`](CHANGES.md).
 - **Posts.** Posts on X come from the project's collection ({{POSTS_WINDOW}}); a post is matched by its text; reposts are labelled.
 - **Quotations.** Every quotation is checked word for word against a saved page or post.
 
@@ -135,7 +138,9 @@ cross-checked against each other and against the published three-chairmen reposi
 
 {{XCHECK}}
 
-Every error found and how it was fixed, version by version: [`CHANGES.md`](CHANGES.md).
+A reader round that was still running when this copy was made (the sets' `audit-r3/` folders, whose copies hold planted faults and
+which have no dispositions yet) is not included. Every error found and how it was fixed, version by version, and the counting rule
+for reattributions applied on Nov. 30, 2026, with the lines it touches across Congress: [`CHANGES.md`](CHANGES.md).
 
 ## Layout
 

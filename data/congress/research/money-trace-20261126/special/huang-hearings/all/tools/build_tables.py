@@ -35,7 +35,9 @@ def norm(s):
 
 # ---------------------------------------------------------------- inputs
 INPUTS = [M / 'rankings.tsv', M / 'members.sqlite', M / 'bills' / 'companion_counts.tsv', M / 'bills' / 'companion_reports.tsv',
-          M / 'bills' / 'member_named_bills.tsv', POSTS] + [HH / p / 'tables' / 'pair_summary.tsv' for p in ('hfac', 'hpsci', 'china', 'banking')] + [HH / 'china' / 'tables' / 'bills.tsv', M / 'filings' / 'C00503185' / '1901934.fec', M / 'donor_gifts.tsv', HH / 'hfac' / 'tables' / 'where_ended.tsv', HH / 'banking' / 'tables' / 'nrsc_direct.tsv', HH / 'banking' / 'tables' / 'nrsc_nine_via_other_jfc.tsv', Path((_RCH + '/README.md')), M / 'filings' / 'C00503185' / '2036910.fec', M / 'filings' / 'C00027466' / '2014360.fec']
+          M / 'bills' / 'member_named_bills.tsv', POSTS] + [HH / p / 'tables' / 'pair_summary.tsv' for p in ('hfac', 'hpsci', 'china', 'banking')] + [HH / 'china' / 'tables' / 'bills.tsv', M / 'filings' / 'C00503185' / '1901934.fec', M / 'donor_gifts.tsv', HH / 'hfac' / 'tables' / 'where_ended.tsv', HH / 'banking' / 'tables' / 'nrsc_direct.tsv', HH / 'banking' / 'tables' / 'nrsc_nine_via_other_jfc.tsv', Path((_RCH + '/README.md')), M / 'filings' / 'C00503185' / '2036910.fec', M / 'filings' / 'C00027466' / '2014360.fec',
+          M / 'reattributions_applied.tsv', HH / 'hpsci' / 'pages' / 'lda-api-anthropic-2025.json', HH / 'banking' / 'pages' / 'lda-anthropic-from-2025-10-lake.json',
+          HH / 'banking' / 'tables' / 'gain_reports_scan.tsv']
 wr('inputs.tsv', ['path', 'sha256', 'bytes'], [(str(p), sha(p), p.stat().st_size) for p in INPUTS])
 
 # ---------------------------------------------------------------- pages: copy what the cards quote (no fetches)
@@ -74,8 +76,20 @@ house_zero = sum(1 for r in serving if r['chamber'] == 'H' and float(r['counted'
 con = sqlite3.connect(f'file:{M / "members.sqlite"}?mode=ro', uri=True)
 G = con.execute(f"select member_key, seq, date, usd, person, person_key, kind, committee, joint, source, occupation, filing_committee_id, filing_file, filing_line_no, filing_tran "
                 f"from gifts_card where member_key in ({','.join('?' * 8)}) order by date, member_key, seq", KEYS).fetchall()
+# R200 (v6): a reattribution counts for the person it names; M/reattributions_applied.tsv lists each applied line (the table repeats rows: deduplicated by filing and transaction)
+RA = {}
+for r in rd(M / 'reattributions_applied.tsv'):
+    if r['member'] in KEYS: RA[(r['file'], r['tran'])] = r
+RA_IN = {k: r for k, r in RA.items() if r['kind'] == 'reattributed_in'}
+assert all(r['kind'] in ('reattributed_in',) for r in RA.values()), RA          # no reattributed_out among the eight
 wr('gifts.tsv', ['member', 'seq', 'date', 'usd', 'person_as_filed', 'person_key', 'kind', 'committee', 'joint', 'source', 'occupation_as_filed',
-                 'filing_committee_id', 'filing_file', 'filing_line_no', 'filing_tran'], [[('' if v is None else v) for v in g] for g in G])
+                 'filing_committee_id', 'filing_file', 'filing_line_no', 'filing_tran', 'reattributed'],
+   [[('' if v is None else v) for v in g] + ['yes' if (str(g[12]), str(g[14])) in RA_IN else ''] for g in G])
+_got = [(str(g[12]), str(g[14])) for g in G if (str(g[12]), str(g[14])) in RA_IN]
+assert sorted(_got) == sorted(RA_IN) and len(_got) == len(set(_got)), (_got, RA_IN)   # each applied line counted exactly once
+wr('reattributions.tsv', ['member', 'filing', 'tran', 'date', 'usd', 'giver_as_filed', 'employer_as_filed', 'occupation_as_filed', 'election', 'memo_text', 'counterpart', 'source'],
+   [[r['member'], r['file'], r['tran'], r['date'], r['amount'], r['giver_as_filed'], r['employer_as_filed'], r['occupation_as_filed'], r['election'], r['memo_text'], r['counterpart'], r['source']]
+    for _, r in sorted(RA_IN.items())])
 mem = []
 for k in KEYS:
     code, short, hearing = CMTE[k]; r = rk[k]
@@ -193,6 +207,25 @@ for fam, h, s, plain, nov12 in FAM:
 wr('bills.tsv', ['family', 'house', 'senate', 'plain', 'in_nov12_list', 'anthropic_reports', 'in_house', 'outside', 'basis', 'reports_without_number', 'first_posted',
                  'uuids'] + [f'role_{k}' for k in KEYS], brows)
 wr('reports.tsv', ['uuid', 'registrant', 'registrant_class', 'posted', 'families'], sorted([r[:4] + ['; '.join(sorted(r[4]))] for r in rep_rows.values()], key=lambda x: (x[3], x[1])))
+# v6: the reports that name the GAIN AI Act without a bill number, listed apart on one basis with the sibling sets (china bills.tsv family_extra uuids);
+# registrant, year and period from the LDA listings saved by the Intelligence and Banking sets; the words as filed found on each saved LD-2 page
+LDA = {}
+for it in json.load(open(HH / 'banking' / 'pages' / 'lda-anthropic-from-2025-10-lake.json')) + json.load(open(HH / 'hpsci' / 'pages' / 'lda-api-anthropic-2025.json'))['results']:   # the Banking listing first (registrant as on the LD-2 page)
+    u = it.get('filing_uuid'); reg = it['registrant']['name'] if isinstance(it.get('registrant'), dict) else it.get('registrant')
+    LDA.setdefault(u, (reg, str(it['filing_year']), it['filing_period'], it['dt_posted'][:10]))
+GAIN_WORDS = {'ba2fc44f-6b7a-42c0-abc8-a833ef824d69': 'S.Amdt. 3505 to S.2296 - Guaranteeing Access and Innovation for National Artificial Intelligence (GAIN AI) Act',
+              '7d16065c-e4c6-465e-8b1b-1dc1e0bd3105': 'Export Controls GAIN AI Act'}
+PER = {'first_quarter': ('01-01', '03-31'), 'second_quarter': ('04-01', '06-30'), 'third_quarter': ('07-01', '09-30'), 'fourth_quarter': ('10-01', '12-31')}
+gn_rows = []
+for u in china_b['H.R. 5885']['family_extra_uuids_anthropic'].split():
+    reg, yr, per, posted_ = LDA[u]
+    name, tx = page(f'hpsci/pages/ld2-{u}.html'); ok = norm(GAIN_WORDS[u]) in tx
+    assert ok and u not in rep_rows, u
+    gn_rows.append([u, reg, 'in-house' if reg.upper().startswith('ANTHROPIC') else 'outside', yr, per, f'{yr}-{PER[per][0]}', f'{yr}-{PER[per][1]}', posted_,
+                    'Senate amendment 3505 to S. 2296, with the name' if '3505' in GAIN_WORDS[u] else 'by name, no number', name, GAIN_WORDS[u]])
+gn_rows.sort(key=lambda r: r[5])
+assert len(gn_rows) == int(china_b['H.R. 5885']['anthropic_family_extra']) == 2
+wr('gain_nonum.tsv', ['uuid', 'registrant', 'class', 'year', 'period', 'period_from', 'period_to', 'posted', 'how_named', 'page', 'words_as_filed'], gn_rows)
 
 # ---------------------------------------------------------------- quotations, contacts, landmarks: every passage found on its saved page
 def cut_after(tx, text):
@@ -369,14 +402,22 @@ for cid in cids:
             pk = (re.sub(r'[^A-Z]', '', q[7].upper()) + ',' + q[8].upper().split(' ')[0]) if q[7] else ''
             memo.append([cid, f.name, q[2], q[3], 'yes' if pk in gv else 'no', q[19][:4] + '-' + q[19][4:6] + '-' + q[19][6:], f'{float(q[20]):.2f}', q[17], q[23], q[24], q[43], hdr[11] if len(hdr) > 11 else '', hdr[15] if len(hdr) > 15 else '', hdr[16] if len(hdr) > 16 else ''])
 wr('memo_lines.tsv', ['committee_id', 'filing', 'tran_id', 'parent_tran', 'person_counted', 'date', 'usd', 'election', 'employer_as_filed', 'occupation_as_filed', 'memo_text', 'report', 'period_from', 'period_to'], memo)
-# memo lines of counted givers are redesignations or a joint committee's transfer of a counted gift; the rest are lines of people not counted
-kj = [m for m in memo if m[4] == 'no']
-assert len(kj) == 2 and all(m[0] == 'C00503185' and 'Reattributed' in m[10] for m in kj), kj     # reader N: Ro for Congress, filing 1901934
+# v6 (R200): every memo line of a person not counted would be a gap; the two reattribution lines (Ro for Congress, filing 1901934) are now counted
+assert not [m for m in memo if m[4] == 'no'], [m for m in memo if m[4] == 'no']
+kj = [m for m in memo if m[0] == 'C00503185' and 'Reattributed' in m[10]]
+assert len(kj) == 2 and sorted((m[1].replace('.fec', ''), m[2]) for m in kj) == sorted(RA_IN), (kj, RA_IN)
 kj = [m[:4] + m[5:] for m in kj]
 F['reattr_lines'] = len(kj); F['reattr_usd'] = sum(float(m[5]) for m in kj); F['reattr_date'] = kj[0][4]; F['reattr_half_usd'] = float(kj[0][5])
 F['reattr_from_date'] = '2025-03-14'; assert 'from 3/14/2025' in kj[0][9]
 F['reattr_period_from'] = kj[0][11][:4] + '-' + kj[0][11][4:6] + '-' + kj[0][11][6:]; F['reattr_period_to'] = kj[0][12][:4] + '-' + kj[0][12][4:6] + '-' + kj[0][12][6:]
 F['reattr_filing'] = kj[0][1].replace('.fec', '')
+ra0 = next(iter(RA_IN.values()))
+F['reattr_person_key'] = next(g[5] for g in G if (str(g[12]), str(g[14])) in RA_IN)
+F['reattr_counted_n'] = sum(1 for g in G if (str(g[12]), str(g[14])) in RA_IN); F['reattr_counted_usd'] = sum(g[3] for g in G if (str(g[12]), str(g[14])) in RA_IN)
+assert F['reattr_counted_usd'] == F['reattr_usd'] and F['reattr_counted_n'] == 2
+assert not ANTH.search(ra0['counterpart']) and 'spouse' in ra0['memo_text']        # the spouse's original line was filed with another employer
+F['reattr_person_members_n'] = sum(1 for k in KEYS if gv[F['reattr_person_key']].get(k, 0) > 0)
+# Jandali's Aug. 19, 2026 second line ("Refund or reattribution will be made within 60 days") stays counted until a report shows otherwise
 # a counted gift whose receiving committee itemised no line for it: dated by the conduit's (ActBlue's) report
 DG = {}
 for r in csv.DictReader(open(M / 'donor_gifts.tsv', newline='', encoding='utf-8'), delimiter='\t'):

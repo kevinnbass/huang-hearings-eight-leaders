@@ -39,7 +39,12 @@ and the browser build can move pixels, so PNGs are not compared byte for byte.
 One tool (the China set's `build_cards.py`) prints "FEC reports on file <date>" from the newest modification time of the filings
 its gifts sit in, read in local time. `build_all.py` gives each input in `data/` the modification time its original had
 (`original_mtime_utc` in the manifest) and runs the tools with `TZ=America/Chicago`, the time zone of the machine the sets were
-built on. The tools also run with `LC_ALL=C.UTF-8`, `python3 -I -B -X utf8`, and no network.
+built on. The tools also run with `LC_ALL=C.UTF-8`, `python3 -s -B -X utf8`, a minimal environment, and no network.
+
+Order: `build_all.py` runs every tool with `PYTHONHASHSEED=0` (so not with `-I`, which would ignore it), so that any order that
+depends on hashing is the same at every run. One set's check log (the Intelligence set's C38) prints {card: tables} in the order
+the file system lists the card files, which differs between file systems; in check logs such a {number: number} list is sorted by
+its first number before comparing (and in the committed logs).
 
 ## 5. The checks' verdict
 

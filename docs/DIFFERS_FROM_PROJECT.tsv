@@ -1,4 +1,6 @@
 set	file	how it differs from the project
+hfac	build/checks/checks_result.tsv	the project’s check log is older than its current build; this is the log of the run on these files
+hfac	build/checks/exit_control/checks_result.tsv	not in the project
 hfac	pages/SOURCES.tsv	records the sha256 of the excerpts, not of the whole pages
 hfac	pages/abab-hfac-valley-20260502.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hfac	pages/anthropic-publicfirst-20260721.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
@@ -16,9 +18,8 @@ hfac	pages/txt/fox-mast-20261109.html.txt	text copy of an excerpted page
 hfac	pages/txt/hudson-mast-20260625.html.txt	text copy of an excerpted page
 hfac	pages/txt/pfa-consensus-20260717.html.txt	text copy of an excerpted page
 hfac	pages/txt/rollcall-overwatch-20260121.html.txt	text copy of an excerpted page
-hpsci	tables/member_crawford.json	the owner’s scratch paths replaced by <scratch>
-hpsci	tables/member_himes.json	the owner’s scratch paths replaced by <scratch>
 hpsci	tables/quotes.tsv	records the sha256 of the excerpts, not of the whole pages
+hpsci	build/checks/checks.tsv	the project’s check log is older than its current build; this is the log of the run on these files
 hpsci	pages/SOURCES.tsv	records the sha256 of the excerpts, not of the whole pages
 hpsci	pages/anthropic-20251118-nvidia-partnership.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hpsci	pages/anthropic-20260721-public-first.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
@@ -45,7 +46,6 @@ banking	pages/anthropic_scott_letter_20260610.pdf	an excerpt of a news or organi
 banking	pages/axios-amodei-banking-rendered.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
 banking	pages/axios-amodei-meeting-rendered.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
 banking	pages/punchbowl_chips_wars_search_extract.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
-all	build/checks/checks_result.tsv	the project’s check log is older than its current build; this is the log of the run on these files
 all	pages/SOURCES.tsv	records the sha256 of the excerpts, not of the whole pages
 all	pages/banking--ai_hearing_transcript.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 all	pages/banking--anthropic_scott_letter_20260610.pdf	an excerpt of a news or organisation page (EXCERPTS.tsv)

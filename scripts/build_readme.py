@@ -48,6 +48,15 @@ def grid(s, per_row=4):
     return '<table>\n' + '\n'.join(rows) + '\n</table>'
 
 
+def rank_of(r):
+    """From the rank columns (rank, rank_of, rank_tied), not rank_text: the project's printed rank text was not refreshed by the
+    round that applied the reattribution rule (the cards print the rank column)."""
+    if float(r['counted_usd'] or 0) == 0 or not r['rank']:
+        return '–'
+    who = 'House members' if r['chamber'] == 'H' else 'senators'
+    return f"#{r['rank']}{' (tied)' if (r.get('rank_tied') or '').strip() not in ('', '0', 'no', 'False') else ''} of all {r['rank_of']} {who}"
+
+
 def card_text(s):
     return '\n'.join(r['text'] for r in rd(HH / s / 'build' / 'cards_text.tsv'))
 
@@ -80,7 +89,7 @@ def main():
              '|---|---|---|---|---|---|---|']
     for r in mem:
         lines.append(f"| {r['committee']} | {r['title_as_listed']} | {r['name']} ({r['party']}-{r['state']}) | {usd(r['counted_usd'])} | {r['people']} | "
-                     f"{r['rank_text'] or '–'} | {F.get('bills_' + r['key'], '–')} |")
+                     f"{rank_of(r)} | {F.get('bills_' + r['key'], '–')} |")
     vals['LEADERS'] = '\n'.join(lines)
     vals['TOTAL'] = usd(F['all_usd']); vals['N_GIFTS'] = F['gifts_n']; vals['N_PEOPLE'] = F['people_n']
     words = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight'}

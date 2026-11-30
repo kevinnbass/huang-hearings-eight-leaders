@@ -15,7 +15,7 @@ mast_pac_date	2026-07-07	anthropac.tsv
 meeks_usd	53000.0	sum gifts.tsv usd, member=meeks
 meeks_gifts	11	rows gifts.tsv member=meeks
 meeks_people	7	distinct person_key gifts.tsv member=meeks
-meeks_rank	12	ranks.tsv rank_counted
+meeks_rank	13	ranks.tsv rank_counted
 meeks_jfc_usd	25000.0	gifts to his joint fundraising committee
 meeks_first	2025-10-10	first gift date
 meeks_last	2026-06-29	last gift date
@@ -110,6 +110,10 @@ tv_aired_n	5	pfa_tv_mast.tsv invoices, spot lines
 tv_aired_usd	5725.0	invoices, gross
 tv_first_air	2026-08-23	earliest invoice airing
 tv_last_air	2026-08-30	latest invoice airing
+ad_zips_in	38	pfa_ad_zips_cd.tsv in_fl21=yes
+ad_zips_whole	27	pfa_ad_zips_cd.tsv wholly_fl21=yes
+pfa_stated_n	12	pfa_release_list.tsv stated_n (the release says 12)
+pfa_listed_n	11	pfa_release_list.tsv rows (names listed)
 repo_mast_usd	43000.0	reconcile_repo.tsv repository
 repo_mast_people	5	reconcile_repo.tsv
 swap_lines	4	lines in this set only

@@ -6,7 +6,7 @@
              --work DIR            where --check builds (default: a new temporary folder; it is left for inspection on failure)
              --no-png              in write mode, skip the PNG rendering
 
-The steps of each set are in scripts/steps.tsv; each runs as `python3 -I -B -X utf8 <tool>` from the set's folder, with no network,
+The steps of each set are in scripts/steps.tsv; each runs as `python3 -s -B -X utf8 <tool>` from the set's folder, with PYTHONHASHSEED=0 and a minimal environment, with no network,
 database or key. Exit 0 only when every rebuilt file equals the committed one (after the normalisation below) and every set's
 checks.py ends with FAIL 0.
 
@@ -59,6 +59,9 @@ def normalise(path, data_root, smap):
     except UnicodeDecodeError:
         return
     t2 = RP.to_project(t, str(data_root))
+    t2 = RP.scrub_local(t2)[0]          # the same rewrite of other local paths as the import (scripts/repo_paths.py)
+    if 'checks' in path.parts:          # a check log printing {card: count} in the order the file system lists the cards: sorted by card
+        t2 = re.sub(r'\{(\d+: \d+(?:, \d+: \d+)*)\}', lambda m: '{' + ', '.join(sorted(m.group(1).split(', '), key=lambda x: int(x.split(':')[0]))) + '}', t2)
     if any(s in t2 for s, *_ in smap):
         lines = t2.split('\n')
         for i, l in enumerate(lines):
@@ -125,7 +128,7 @@ def control_checks_rule():
 
 def run_set(s, sd, data_root, smap, log, check_mode, render):
     ok, res = True, ''
-    env = {'PATH': str(REPO / 'scripts' / 'shims') + os.pathsep + os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': os.environ.get('HOME', '/'), 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'TZ': TZ}
+    env = {'PATH': str(REPO / 'scripts' / 'shims') + os.pathsep + os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': os.environ.get('HOME', '/'), 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'TZ': TZ, 'PYTHONHASHSEED': '0'}
     for argv in steps()[s]:
         if 'checks.py' in argv[0]:
             if check_mode or not render:   # PNGs not re-rendered: mark the committed ones as current for the checks' "PNG newer than HTML" test
@@ -137,7 +140,7 @@ def run_set(s, sd, data_root, smap, log, check_mode, render):
                 if r.returncode != 0:
                     print(f'  {s}: PNG rendering FAILED'); return False, 'render failed'
         t0 = time.time()
-        p = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8'] + argv, cwd=sd, env=env, capture_output=True, text=True)
+        p = subprocess.run([sys.executable, '-s', '-B', '-X', 'utf8'] + argv, cwd=sd, env=env, capture_output=True, text=True)
         last = (p.stdout.strip().splitlines() or [''])[-1]
         log.write(f'$ {s}: python3 {" ".join(argv)}  -> exit {p.returncode} ({time.time() - t0:.1f}s)\n{p.stdout[-3000:]}{p.stderr[-3000:]}\n')
         if 'checks.py' in argv[0]:
@@ -211,9 +214,9 @@ def quote_control(s, sd, log):
                         kk = next(m for m in range(k + len(q) // 2, k + len(q)) if xt[m].isalpha())
                         x.write_text(xt[:kk] + ('e' if xt[kk].lower() == 'a' else 'a') + xt[kk + 1:], encoding='utf-8')
                 env = {'PATH': str(REPO / 'scripts' / 'shims') + os.pathsep + os.environ.get('PATH', ''), 'HOME': os.environ.get('HOME', '/'),
-                       'LC_ALL': 'C.UTF-8', 'TZ': TZ}
+                       'LC_ALL': 'C.UTF-8', 'TZ': TZ, 'PYTHONHASHSEED': '0'}
                 chk = next(a for a in steps()[s] if 'checks.py' in a[0])
-                p = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8'] + chk + (['--out', str(sd / 'build' / 'checks-control')] if s in ('hfac', 'all', 'china') else []),
+                p = subprocess.run([sys.executable, '-s', '-B', '-X', 'utf8'] + chk + (['--out', str(sd / 'build' / 'checks-control')] if s in ('hfac', 'all', 'china') else []),
                                    cwd=sd, env=env, capture_output=True, text=True)
                 last = (p.stdout.strip().splitlines() or [''])[-1]
                 log.write(f'$ control {s}: one letter of a quotation altered in {len(targets)} saved files: {q[:80]}\n{p.stdout[-2000:]}\n')

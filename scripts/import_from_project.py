@@ -43,6 +43,8 @@ def skip_set_file(rel):
         return True
     if rel in RELOCATE:
         return False
+    if parts[0] in IN_PROGRESS:
+        return True                   # a reader round still running (its copies hold planted faults, no dispositions yet): not included
     if len(parts) > 1 and parts[0].startswith('audit') and parts[1] == 'work':
         return True                   # auditors' scratch
     if len(parts) > 1 and parts[0].startswith('audit') and parts[1] in ('copy_n', 'copy_s'):
@@ -54,12 +56,36 @@ def skip_set_file(rel):
     return False
 
 
+IN_PROGRESS = ('audit-r3',)
 # a control file a check reads, moved under the audit folder it belongs to (its name says it holds planted faults); the check's path follows
 RELOCATE = {'audit-v4-planted.tsv': 'audit-v4/audit-v4-planted.tsv'}
-CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-planted.tsv'")]
-CONTROL_LABEL = ('CONTROL COPIES, NOT THE CARDS. The pages in this folder are a reader\'s copy of the combined set\'s cards with faults\n'
-                 'planted in them on purpose (listed in ../audit-v4-planted.tsv), to test that the reader catches them. The cards are in\n'
-                 'build/ and in cards/all/ at the repository root. tools/checks.py (C35) reads these copies as its control.\n')
+CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-planted.tsv'"),
+              ("HERE.parent / 'r2-planted.tsv'", "HERE.parent / 'audit-r2-controls' / 'r2-planted.tsv'")]
+# control tables at the top of the sets' folder that a check reads: imported into a labelled audit folder (the check's path follows)
+ROOT_CONTROLS = {'r2-planted.tsv': 'audit-r2-controls/r2-planted.tsv'}
+ROOT_CONTROL_LABEL = ('CONTROL TABLE, NOT CARD CONTENT. r2-planted.tsv lists the faults planted on purpose in the second-round readers\'\n'
+                      'copies of the cards (each set\'s audit-r2/copy_n and copy_s), so that a check can test that the readers caught them.\n')
+CONTROL_LABEL = ('CONTROL COPIES, NOT THE CARDS. The pages in this folder are an independent reader\'s copy of this set\'s cards with\n'
+                 'faults planted in them on purpose, to test that the reader catches them (the audit folder\'s dispositions.tsv says which\n'
+                 'were caught). The cards are in the set\'s build/ folder and in cards/<set>/ at the repository root. The set\'s\n'
+                 'tools/checks.py reads these copies as a control.\n')
+
+
+LOCAL_LOG = []
+
+
+def scrub_local_bytes(b, rel=''):
+    """Paths of the owner's machine that the rebuild does not need (a Downloads folder in a style comment, a rendering venv, other
+    projects) become <owner's machine>/<file name>; scripts/repo_paths.py scrub_local() is the one rule, which build_all.py also applies
+    to every rebuilt file, so the comparison knows about it."""
+    if Path(rel).suffix.lower() in ('.png', '.jpg', '.pdf', '.sqlite', '.fec', '.gif', '.zip'):
+        return b, 0
+    try:
+        t = b.decode('utf-8')
+    except UnicodeDecodeError:
+        return b, 0
+    t2, n = RP.scrub_local(t)
+    return (t2.encode('utf-8'), n) if n else (b, 0)
 
 
 def write_if_changed(dst, b):
@@ -164,6 +190,9 @@ def import_sets(project, excerpts):
                     b = RP.rewrite(t, depth_to_root=6).encode('utf-8')
                 rel = RELOCATE.get(rel, rel)
                 b = scrub_scratch(b)
+                b, nloc = scrub_local_bytes(b, rel)
+                if nloc:
+                    LOCAL_LOG.append((s, rel, nloc))
                 changed += write_if_changed(dst / rel, b)
                 want.add(rel)
                 if len(rel.split('/')) == 3 and rel.split('/')[1] in ('copy_n', 'copy_s') and rel.split('/')[0].startswith('audit'):
@@ -181,6 +210,13 @@ def import_sets(project, excerpts):
                 q = Path(dp) / d
                 if q.is_dir() and not any(q.iterdir()):
                     q.rmdir()
+    for name, rel in ROOT_CONTROLS.items():
+        src = hh / name
+        if src.exists():
+            dst = DATA / 'congress' / HHREL / rel
+            changed += write_if_changed(dst, src.read_bytes())
+            changed += write_if_changed(dst.parent / 'CONTROL_README.txt', ROOT_CONTROL_LABEL.encode())
+            rows.append(['(controls)', 'n/a', f'data/congress/{HHREL}/{rel}', sha(src.read_bytes()), src.stat().st_size, sha(src.read_bytes()), src.stat().st_size])
     return rows, changed
 
 
@@ -222,7 +258,7 @@ def fec_lines(b):
             keep.add(i)
             continue
         u = l.upper()
-        if 'ANTHROP' in u or 'NVIDIA' in u:
+        if 'ANTHROP' in u or 'NVIDIA' in u or r[0].strip('"') == 'SB23':      # SB23: a committee's contributions to candidates
             keep.add(i)
         if any(c in [x.strip('"') for x in r[2:]] for c in FEC_KEEP_IDS):     # field 1 is the filer's own id
             keep.add(i)
@@ -308,7 +344,7 @@ def vendor_inputs(project_ok=True):
         if mode == 'whole':
             b = ob
             if r['input'].endswith('.json') and 'member_' in r['input']:
-                b = scrub_scratch(b)
+                b = scrub_local_bytes(scrub_scratch(b), '.json')[0]
             write_if_changed(dst, b)
         elif mode == 'fec_lines':
             b, note = fec_lines(ob)
@@ -340,7 +376,7 @@ def vendor_inputs(project_ok=True):
             note = f'the version the {setname} set read' + (f' (commit {hit[:12]} of that repository; the file has changed since)' if hit else ' (the current file)')
             ob = b
         elif mode == 'scrub_scratch':
-            b = scrub_scratch(ob)
+            b = scrub_local_bytes(scrub_scratch(ob), str(src))[0]
             write_if_changed(dst, b)
         else:
             raise SystemExit(f'unknown mode {mode}')
@@ -540,7 +576,7 @@ def regenerate_and_compare(project):
                     continue
                 rel = p.relative_to(here).as_posix()
                 q = hh / s / rel
-                same = q.exists() and q.read_bytes() == p.read_bytes()
+                same = q.exists() and scrub_local_bytes(scrub_scratch(q.read_bytes()), rel)[0] == p.read_bytes()
                 if not same:
                     why = ('not in the project' if not q.exists() else
                            'text copy of an excerpted page' if rel.startswith('pages/txt/') else
@@ -601,6 +637,10 @@ def main():
         b = (REPO / g).read_bytes()
         man.append({'path': g, 'sha256': sha(b), 'bytes': len(b), 'mode': 'generated', 'how': 'written by scripts/import_from_project.py (see its header)',
                     'original_path': '', 'original_sha256': '', 'original_bytes': '', 'original_mtime_utc': '', 'read_utc': NOW, 'source': '', 'what': 'stand-in or extract'})
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter='\t', lineterminator='\n'); w.writerow(['set', 'file', 'local_paths_rewritten'])
+    w.writerows(sorted(LOCAL_LOG))
+    write_if_changed(REPO / 'docs' / 'LOCAL_PATHS_REWRITTEN.tsv', buf.getvalue().encode())
     write_manifest(man)
     regenerate_and_compare(a.project)
     nc = copy_cards()

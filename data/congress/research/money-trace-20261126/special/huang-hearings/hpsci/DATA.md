@@ -3,7 +3,7 @@
 Start here: `tables/pair_summary.tsv` (one row per member; read by the combined four-pair set). Run order, from this folder:
 `python3 -I tools/collect.py` (copies cited pages into pages/, writes pages/SOURCES.tsv with sha256) ->
 `python3 -I tools/build_tables.py` (tables/) -> `python3 -I tools/build_cards.py` (build/) ->
-`/home/kevin/.venvs/memes/bin/python <congress>/scripts/alt_member_dossier_x_capture.py build/jobs.json` (PNGs) ->
+`<owner's machine>/python <congress>/scripts/alt_member_dossier_x_capture.py build/jobs.json` (PNGs) ->
 `python3 -I -B tools/checks.py` (build/checks/checks.tsv; last line "checks: 15, FAIL 0").
 
 | table | one row is | built from |

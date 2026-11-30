@@ -67,7 +67,7 @@ def expected_numbers():
     for k in KEYS:
         gs = [g for g in G if g['member_key'] == k]
         add(TOT[k]); add(len(gs)); add(len({g['person_key'] for g in gs}))
-        add(int(RK[k]['printed_rank'])); add(float(max(float(g['usd']) for g in gs)))
+        add(int(RK[k]['rank_counted'])); add(float(max(float(g['usd']) for g in gs)))   # v6: the counted basis's own rank (printed_rank goes stale)
     add(433)
     add(round(sum(TOT.values()), 2)); add(len(G)); add(len({g['person_key'] for g in G}))
     clark = '2025-06-25'
@@ -111,6 +111,8 @@ def expected_numbers():
         if row:
             add(int(row['a_either'])); add(int(row['a_companion_only']))
         add(len({r['uuid'] for r in nvf if r['side'] == 'nvidia' and r['current'] == 'yes' and re.search(r'(^|;\s*)H\.R\.\s*' + c[2:] + r'(\s*;|$)', r['bills'])}))
+        if row:
+            add(int(row['n_either']))   # v6: the Nvidia column on the same basis as Anthropic's
     allrep = {r['uuid'] for r in arb if r['code'] in codes}
     add(len(allrep))
     fam = {r['key']: r for r in rd(P / 'repo-lobbying_family_reports.csv', ',')}
@@ -254,12 +256,15 @@ rec('C4b', 'every quoted span on a card is part of a checked quotation', not sba
 E = expected_numbers()
 nb = c_numbers(CARDS, E)
 planted = [dict(r) for r in CARDS]
+_np = len({g['person_key'] for g in G})
+_pair = f'${sum(TOT.values()):,.0f}'
+_pl = f'${sum(TOT.values()) + 10:,.0f}'
 for r in planted:
     if r['card'] == '1' and r['kind'] == 'body':
-        r['text'] = r['text'].replace('15 people', '16 people', 1).replace('$80,550', '$80,560', 1)
+        r['text'] = r['text'].replace(f'{_np} people', f'{_np + 101} people', 1).replace(_pair, _pl, 1)
 pb = c_numbers(planted, E)
 rec('C5', 'every number and count printed is recomputed from the inputs', not nb and len(pb) >= 2, nb or f'{sum(len(numbers_in(r["text"])) for r in CARDS)} numbers',
-    f'control: planted 16 people and $80,560 caught: {pb}')
+    f'control: planted {_np + 101} people and {_pl} caught: {pb}')
 
 # ------------------------------------------------------------------ C6 bills and the release
 rel = (P / 'chinaselect-20261112-second-request.txt').read_text()
@@ -275,6 +280,8 @@ for r in CARDS:
     for m in re.finditer(r'\b(H\.R\.|H\.Res\.|S\.) ?(\d+)', r['text']):
         printed.add(f'{m.group(1)} {m.group(2)}')
 companions = {r['companion'] for r in rd(T / 'bills.tsv') if r['companion']}
+# v6: the Senate vehicle a no-number GAIN AI Act report names (S. 2296, read from its saved LD-2 page's words in gain_no_number.tsv)
+companions |= {re.sub(r'S\.(\d)', r'S. \1', m) for r in rd(T / 'gain_no_number.tsv') for m in re.findall(r'S\.\s?\d+', r['passage'])}
 unk = sorted(b for b in printed if b not in allbills and b not in companions)
 rec('C6', 'four bills named in the Nov. 12 release; every bill number printed is in the bill tables', okrel and not unk and 'H.R. 99999' not in allbills, unk,
     'control: H.R. 99999 is not in the tables')
@@ -317,7 +324,7 @@ FAIR = 'A person’s gift is that person’s own money. A record shows a date, n
 rec('C9', 'fairness line on every card', all(FAIR in h for h in htmls) and FAIR + 'x' not in htmls[0], '', 'control: an altered line is absent')
 fig = h2.split('data-figure="timeline"')[1].split('</svg>')[0]
 used = set()
-for sh, pat in [('gift', r'<circle[^>]*data-gift'), ('tri_up', r'data-bill='), ('doc', r'data-report='), ('plus', r'data-landmark="L0[2-8]"'),
+for sh, pat in [('gift', r'<circle[^>]*data-gift'), ('circle_o', r'data-reattributed="yes"'), ('tri_up', r'data-bill='), ('doc', r'data-report='), ('plus', r'data-landmark="L0[2-8]"'),
                 ('tri_down', r'data-landmark="L01"'), ('pent', r'data-landmark="L10"'), ('span', r'data-posts=')]:
     if re.search(pat, fig):
         used.add(sh)
@@ -357,8 +364,9 @@ ctl = 'The interview is closed-door.'
 ctl_ok = not any(q in ctl for q in ('a closed-door, transcribed interview on December 1, 2026', 'a joint, closed-door briefing'))
 rec('C15', 'closed-door appears only inside a quotation of the chairmen’s letters (CH-A1-26, -67)', cd_ok and ctl_ok and 'Q21' in {q['id'] for q in QT}, f'{len(cd)} uses', 'control: an unquoted “The interview is closed-door.” fails')
 h2t = hl['2']
-rec('C16', 'card 2: no before/after-the-hearing framing; the not-counted reattribution stated (CH-A1-17)',
-    'testified' not in h2t and 'before: $' not in card_text(2) and 'Not counted' in card_text(2) and 'testified' in 'All but $300 came after it testified', h2t, 'control: the v1 headline wording fails')
+rec('C16', 'card 2: no before/after-the-hearing framing; the reattribution stated (CH-A1-17; v6: counted under R200, card 2 points to card 8)',
+    'testified' not in h2t and 'before: $' not in card_text(2) and 'reattributed to a giver from a spouse’s earlier gift (card 8)' in card_text(2)
+    and 'testified' in 'All but $300 came after it testified', h2t, 'control: the v1 headline wording fails')
 h6 = (B / 'china-6.html').read_text()
 i = h6.find('See you December 1')
 rec('C17', 'card 6: own words for both men in the headline; the repost labelled as a repost (CH-A1-52)',
@@ -427,7 +435,7 @@ rec('C24', 'v3 wording: card 1 “Nothing counted”; card 6 own-words box holds
     rep_line, 'control: the v2 text (“Nothing found”, “7 times”, “minority hearing”, Draft footer) fails')
 ctl_grp = 'cosponsors' in 'Khanna: $14,000 in 4 gifts | Khanna cosponsors the MATCH Act'
 t2 = card_text(2)
-memo_ok = 'memo lines on Khanna’s report' in t2   # v5 wording (was “a memo on Khanna’s report, not a gift”)
+memo_ok = 'that Khanna’s report for' in ' '.join(r['text'] for r in CARDS if r['card'] == '8') or 'which Khanna’s report for' in ' '.join(r['text'] for r in CARDS if r['card'] == '8')   # v6: card 8 names whose report
 ctl_memo = 'a memo on Khanna’s report, not a gift' not in 'Not counted: $7,000 reattributed to an Anthropic employee on May 14, 2025 (a memo, not a gift).'
 dsp = rd(HERE / 'audit-v3/dispositions.tsv') if (HERE / 'audit-v3/dispositions.tsv').exists() else []
 fnd = [r for r in rd(HERE / 'audit-v3/findings.tsv') if r['verdict'] != 'confirmed']
@@ -490,9 +498,9 @@ tr = (P / 'hearing-20250625-transcript-nvstore.txt').read_text()
 rec('C31', 'card 5: Jack Clark “a co-founder of Anthropic and then its head of policy”, as the transcript titles him (X19)',
     'co-founder and head of policy' in tr and 'a co-founder of Anthropic and then its head of policy' in t5 and 'then its head of policy' not in v3text(5),
     '', 'control: the v3 card 5 fails')
-rec('C32', 'footer “Independently audited; v5.” on every card; no earlier footer left',
-    all('Independently audited; v5.' in (B / f'china-{c}.html').read_text() for c in range(1, 10)) and 'Independently audited; v5.' not in (HERE / 'build-v4/china-1.html').read_text(),
-    '', 'control: the v4 footer fails')
+rec('C32', 'footer “Independently audited; v6.” on every card; no earlier footer left',
+    all('Independently audited; v6.' in (B / f'china-{c}.html').read_text() for c in range(1, 10)) and 'Independently audited; v6.' not in (HERE / 'build-v5/china-1.html').read_text(),
+    '', 'control: the v5 footer fails')
 
 # ------------------------------------------------------------------ v5: combined-set number reader and story reader (2026-11-30), each with the v4 build as control
 V4 = HERE / 'build-v4'
@@ -519,12 +527,34 @@ def memo_ok5(t):
             f'(${float(next(x[20] for x in mm if x[17][:1] == "P")):,.0f} primary, ${float(next(x[20] for x in mm if x[17][:1] == "G")):,.0f} general) '
             f'marked “{mm[0][43].lstrip("* ").strip()}”. Memo lines are left out of the count; the project is measuring such lines for all members.')
     return want in t
-k_people = len({g['person_key'] for g in G if g['member_key'] == 'khanna'})
-rec('C33', 'Khanna’s $7,000 reattribution memo lines (1901934 lines 586-587) disclosed as filed on card 8 (who gave) and card 9 (sources); not counted: Khanna stays $48,800 from 12 people; card 2 memo note says “a person filed with employer Anthropic” (v5 reader a)',
-    memo_ok5(t8) and memo_ok5(t9) and TOT['khanna'] == 48800.0 and k_people == 12 and '$48,800 from 12 people' in t1
-    and 'reattributed on May 14, 2025 to a person filed with employer Anthropic (memo lines on Khanna’s report' in t2 and 'Anthropic employee' not in t2
-    and not memo_ok5(v4text(8)) and not memo_ok5(v4text(9)),
-    f'{len(mm)} memo lines, ${m_sum:,.0f}, designations {sorted(x[17] for x in mm)}, memo code {[x[42] for x in mm]}', 'control: the v4 cards 8 and 9 fail')
+# v6 (ruling R200): C33 rewritten. The v5 form (memo lines NOT counted, Khanna fixed at $48,800 / 12) is now false by rule; its replacement:
+# the set's Khanna figures equal M/rankings.tsv; the two reattributed lines (read here from the copied filing, and listed in M/reattributions_applied.tsv)
+# are each drawn once on card 2 with their own marker and counted once in the dot sum; card 8 states what they are; no "Not counted" disclosure left.
+V5 = HERE / 'build-v5'
+def v5text(c):
+    return ' '.join(r['text'] for r in rd(V5 / 'cards_text.tsv') if r['card'] == str(c))
+def khanna_ok(t1_, h2_):
+    rk = RK['khanna']
+    want = f'${float(rk["counted"]):,.0f} from {rk["people"]} people who list Anthropic as their employer {rk["gifts"]} gifts'
+    return want in t1_ and f'#{rk["rank_counted"]} of all 433 House members' in t1_
+ra_m = [r for r in rd(M / 'reattributions_applied.tsv') if r['member'] == 'khanna' and r['kind'] == 'reattributed_in']
+ra_ids = {(x[2], f'{float(x[20]):.2f}') for x in mm}                     # (transaction, amount) from the filing itself
+ra_gift = {g['gift_id'] for g in G if g['filing_file'] == '1901934' and (g['filing_tran'], g['usd']) in ra_ids}
+def drawn_once(h):
+    d = re.findall(r'data-gift="([\w]+\|\d+)" data-usd="([\d.]+)"[^>]*?data-reattributed="yes"', h)
+    alld = re.findall(r'data-gift="([\w]+\|\d+)" data-usd="([\d.]+)"', h)
+    ks = sum(float(v) for gid, v in alld if gid.startswith('khanna|'))
+    return (sorted(gid for gid, _ in d) == sorted(ra_gift) and len(alld) == len({gid for gid, _ in alld}) and abs(ks - float(RK['khanna']['counted'])) < 0.005
+            and 'data-legend="circle_o"' in h and 'Reattributed from a spouse’s earlier gift' in h)
+note_ok = (f'Kate Jensen’s ${m_sum:,.0f} (two lines, {dl_(mm[0][19])}): a spouse’s gift of March 14, 2025, filed with another employer and never counted, which Khanna’s report for April–June 2025 reattributes to Jensen'
+           in t8 and 'A reattributed gift counts for the person the report names; FEC rules treat it as that person’s contribution.' in t8)
+v5h2 = (V5 / 'china-2.html').read_text()
+rec('C33', 'R200: Khanna’s figures equal M/rankings.tsv (counted, people, gifts, rank_counted) on card 1; the two reattributed lines of filing 1901934 drawn once each as their own marker with a legend entry and summed once; card 8 explains them; no “Not counted: $7,000” left',
+    m_ok and len(ra_m) == 2 and {(a['tran'], f"{float(a['amount']):.2f}") for a in ra_m} == ra_ids and len(ra_gift) == 2
+    and khanna_ok(t1, hl['2']) and drawn_once(h2) and note_ok and 'Not counted: $7,000' not in allv5 and 'Memo lines are left out' not in allv5
+    and not khanna_ok(v5text(1), '') and not drawn_once(v5h2) and 'Not counted: $7,000' in v5text(2),
+    f'rankings khanna {RK["khanna"]["counted"]} / {RK["khanna"]["people"]} people / {RK["khanna"]["gifts"]} gifts / #{RK["khanna"]["rank_counted"]}; reattributed gifts {sorted(ra_gift)}',
+    'control: the v5 build (#17, $48,800, no reattributed marks, “Not counted: $7,000”) fails')
 # (b) the one gift dated by the conduit's report: in the saved FEC schedule A page as ActBlue's line, on none of Ro for Congress's own reports
 import json
 api = json.load(open(P / 'xc5-fec-schedule-a-anthropic-p002.json'))['results']
@@ -560,6 +590,47 @@ dec1_lane = {r['lane'] for r in pl5 if r['ref'] == 'L09'}
 rec('C37', 'no internal labels on the cards (file names, rule ids, table names, “by the project’s ruling”); no Dec. 1 label ties the ranking member to the interview; the Dec. 1 mark sits on the committee lane',
     not LABEL.search(allv5) and not DEC1.search(allv5) and dec1_lane == {'committee'} and bool(LABEL.search(allv4)) and bool(DEC1.search('Dec. 1 · in the ranking member’s words')),
     f'Dec. 1 mark lanes {dec1_lane}; v4 label hit {LABEL.search(allv4).group(0) if LABEL.search(allv4) else None}', 'controls: the v4 text (“by the project’s ruling”) fails; a planted “Dec. 1 · in the ranking member’s words” fails')
+
+# ------------------------------------------------------------------ v6: coverage dates, GAIN basis, flagged line (each with the v5 build as control)
+# C38 "FEC reports on file" from each committee's latest report's own coverage-through date (F3 field 16), never file times
+cov_want = {}
+for cid in ('C00561530', 'C00503185'):
+    best = max(next(ln.split('\x1c') for ln in f.read_text(errors='replace').split('\n')[:3] if ln.startswith('F3'))[16] for f in (M / 'filings' / cid).glob('*.fec'))
+    cov_want[cid] = dl_(best)
+mt = max(__import__('datetime').datetime.fromtimestamp(f.stat().st_mtime).date() for cid in cov_want for f in (M / 'filings' / cid).glob('*.fec'))
+mt_txt = f'{MONS[mt.month - 1]} {mt.day}, {mt.year}'
+def cov_ok(t, foot):
+    d = sorted(set(cov_want.values()))
+    return (len(d) == 1 and f'reports on file, the latest of each covering through {d[0]}' in t and f'FEC reports on file, covering through {d[0]}' in foot)
+foot6 = (B / 'china-1.html').read_text()
+rec('C38', '“FEC reports on file” is each committee’s latest report’s coverage-through date as the report states it (card 9 and every footer), not a file time',
+    cov_ok(t9, foot6) and all(f'covering through {sorted(set(cov_want.values()))[0]}' in (B / f'china-{c}.html').read_text() for c in range(1, 10))
+    and f'on file {mt_txt}' not in allv5 and not cov_ok(v5text(9), (V5 / 'china-1.html').read_text()) and (mt_txt in v5text(9) or mt_txt != sorted(cov_want.values())[0]),
+    f'coverage {cov_want}; newest file time {mt_txt}', 'control: the v5 card 9 and footer (file-time date “Nov. 26, 2026”) fail')
+# C39 GAIN AI Act: both columns on one basis (number or other-chamber version); the two Anthropic-side reports without a number listed apart with periods
+gpages = {u: sorted(P.glob(f'lda-{u[:8]}*.html')) for u in ('ba2fc44f', '7d16065c')}
+qbox = {u: re.findall(r'(Q[1-4]) \(\d+/\d+ - \d+/\d+\)\s*<input type="checkbox" disabled checked>', re.sub(r'\s+', ' ', p[0].read_text(errors='replace'))) for u, p in gpages.items()}
+t4 = card_text(4)
+def gain_ok(t):
+    return ('Anthropic’s own report for July–Sept. 2025 (as Senate amendment 3505 to S. 2296) and Aquia Group’s report for Oct.–Dec. 2025 (by name)' in t
+            and 'Both columns count lobbying reports naming the bill or its Senate twin, each report once' in t and 'Nvidia’s counts its reports naming the House bill' not in t)
+okb = all(int(r['nvidia_reports_either']) == int(next(c for c in rd(M / 'bills/companion_counts.tsv') if c['bill'] == r['bill'] and c['member_key'] in KEYS)['n_either'])
+          for r in rd(T / 'bills.tsv') if any(c['bill'] == r['bill'] and c['member_key'] in KEYS for c in rd(M / 'bills/companion_counts.tsv')))
+rec('C39', 'GAIN AI Act: one basis for both columns; Anthropic’s July–Sept. 2025 report (S.Amdt. 3505 to S. 2296) and Aquia Group’s Oct.–Dec. 2025 report (by name) listed apart, periods read from the saved LD-2 quarter boxes',
+    qbox == {'ba2fc44f': ['Q3'], '7d16065c': ['Q4']} and 'S.Amdt. 3505 to S.2296' in gpages['ba2fc44f'][0].read_text(errors='replace')
+    and 'AQUIA GROUP' in gpages['7d16065c'][0].read_text(errors='replace') and gain_ok(t4) and okb and not gain_ok(v5text(4)),
+    f'quarter boxes {qbox}', 'control: the v5 card 4 (“2 more Anthropic reports ... as Senate amendment 3505, or by name”; Nvidia on the House number) fails')
+# C40 the counted line Khanna's committee flags for refund or reattribution: noted on card 9 with the next report's due date (election + 30 days)
+f6 = (P / 'xc6-khanna-2025567.fec').read_text(errors='replace').split('\n')
+fl = [ln.split('\x1c') for ln in f6 if ln.startswith('SA') and re.search(r'anthropic', ln, re.I) and 'Refund or reattribution' in ln]
+edate = next(ln.split('\x1c') for ln in (M / 'filings/C00503185/2036910.fec').read_text(errors='replace').split('\n')[:3] if ln.startswith('F3'))[13]
+due = __import__('datetime').date(int(edate[:4]), int(edate[4:6]), int(edate[6:8])) + __import__('datetime').timedelta(days=30)
+def flag_ok(t):
+    return (len(fl) == 1 and f'One of Abdul Rahman Jandali’s two ${float(fl[0][20]):,.0f} gifts of {dl_(fl[0][19])} is marked on Khanna’s report “Refund or reattribution will be made within 60 days”; '
+            f'it is counted, and his next report, due {MONS[due.month - 1]} {due.day}, {due.year}, may change it.') in t
+fl_counted = any(g['filing_file'] == '2025567' and g['filing_tran'] == fl[0][2] for g in G) if fl else False
+rec('C40', 'Khanna’s counted Aug. 19, 2026 line flagged “Refund or reattribution will be made within 60 days” stays counted and is noted on card 9 with the next report’s due date',
+    flag_ok(t9) and fl_counted and not flag_ok(v5text(9)), f'{len(fl)} flagged Anthropic line(s); due {due}', 'control: the v5 card 9 (no note) fails')
 
 # ------------------------------------------------------------------ C14 this script writes only to its own folder
 rec('C14', 'checks write only to their output folder', OUTD.is_relative_to(B) or '--out' in sys.argv, str(OUTD), 'control: path test')

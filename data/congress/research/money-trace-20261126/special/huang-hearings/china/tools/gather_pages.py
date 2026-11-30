@@ -6,7 +6,7 @@ import csv, hashlib, re, shutil, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 M = HERE.parents[2]
-NVP = Path('/mnt/data/projects/nvidia_huang/primary')
+NVP = Path('<owner's machine>/primary')
 LM, LK = M / 'lanes/mt6-moolenaar/pages', M / 'lanes/mt6-khanna/pages'
 CL = M / 'special/donor-lofgren-peter/pages'
 # (local name, source file, original address or what it is, what the set uses it for)

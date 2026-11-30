@@ -94,6 +94,12 @@ def compute():
     put('tv_aired_n', sum(int(r['spots']) for r in iv), 'pfa_tv_mast.tsv invoices, spot lines'); put('tv_aired_usd', sum(float(r['gross_usd']) for r in iv), 'invoices, gross')
     ad_days = sorted(x.split()[0] for r in iv for x in r['aired_station_time'].split('; '))
     put('tv_first_air', ad_days[0], 'earliest invoice airing'); put('tv_last_air', ad_days[-1], 'latest invoice airing')
+    # v6 (re-read of card 6): Google's zip codes against the Census district table; Public First Action's stated and listed count
+    zc = rd('pfa_ad_zips_cd.tsv'); assert len(zc) == F['ad_zips']
+    put('ad_zips_in', sum(1 for r in zc if r['in_fl21'] == 'yes'), 'pfa_ad_zips_cd.tsv in_fl21=yes'); put('ad_zips_whole', sum(1 for r in zc if r['wholly_fl21'] == 'yes'), 'pfa_ad_zips_cd.tsv wholly_fl21=yes')
+    pl = rd('pfa_release_list.tsv')
+    put('pfa_stated_n', int(pl[0]['stated_n']), 'pfa_release_list.tsv stated_n (the release says 12)'); put('pfa_listed_n', len(pl), 'pfa_release_list.tsv rows (names listed)')
+    assert any(r['name'] == 'Brian Mast' for r in pl)
     rc = rd('reconcile_repo.tsv')
     put('repo_mast_usd', float(rc[0]['usd']), 'reconcile_repo.tsv repository'); put('repo_mast_people', int(rc[0]['people_or_person']), 'reconcile_repo.tsv')
     only = [r for r in rc if r['basis'] == 'line in this set only']

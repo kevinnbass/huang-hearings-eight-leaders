@@ -85,8 +85,14 @@ extract written by the import (their headers say which); `data/congress/scripts/
 - FEC filings that the build reads only in part (mode `fec_lines` in `data/MANIFEST.tsv`: the NRSC's reports, AnthroPAC's and one more committee's): the lines read.
 - Two receipt tables of the China committee's leaders: the header and the lines naming Nvidia.
 - The owner's scratch paths are replaced by `<scratch>` in the posts collection and in the Intelligence set's member records.
-- PNGs of superseded card versions; the sets' agent prompts; auditors' scratch folders; the readers' copies of the cards with faults
-  planted in them, and every file whose name says it holds planted faults.
+- A reader round still in progress (`audit-r3/` folders): left out until it has dispositions.
+- Paths of the owner's machine that no rebuild needs (a Downloads folder in a style comment, a rendering venv, other projects):
+  rewritten to `<owner's machine>/<file name>` by the import, and by `build_all.py` in every rebuilt file (one rule,
+  `scripts/repo_paths.py` `scrub_local()`); `docs/LOCAL_PATHS_REWRITTEN.tsv` lists each file and how many.
+- PNGs of superseded card versions; the sets' agent prompts; auditors' scratch folders; every file whose name says it holds planted
+  faults, except the control files a set's checks read: the readers' fault-planted copies of the cards (`audit-v4/copy_n|copy_s`,
+  `audit-r2/copy_n|copy_s`, each with a `CONTROL_COPIES_README.txt`) and the tables of planted faults (`all/audit-v4/audit-v4-planted.tsv`,
+  `audit-r2-controls/r2-planted.tsv` with a `CONTROL_README.txt`), moved under audit folders, the checks' paths following.
 - News reports and organisations' pages (anything under copyright that is not an official record) are NOT kept whole. The list is
   `scripts/excerpt_pages.tsv`; for each, the set's `EXCERPTS.tsv` gives `url`, `read_utc`, `full_sha256`, `full_bytes`,
   `excerpt_sha256`, `excerpt_bytes`, `passages`. The file under the page's own name in `pages/` is a plain-text excerpt (it begins
@@ -115,7 +121,6 @@ Each set's `PREP.md` lists its own; in short:
   README version it read is vendored here (`data/huang-three-chairmen-ties/README.md`, mode `version_read_by` in the manifest: taken
   from that repository's history by the sha256 the set recorded), so nothing here depends on the live README. Reading the
   repository's own data table instead would need a change to the set's code, not only a path; it is left to the set's builder.
-- The counting change pending in the status line (Khanna's $7,000 reattribution) is not in this version.
 
 ## 7. Updating from the owner's project
 

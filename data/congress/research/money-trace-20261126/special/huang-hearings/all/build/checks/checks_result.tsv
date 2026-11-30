@@ -16,7 +16,7 @@ C14	no headline sets money beside a sequence word	PASS	0	caught
 C15	"no ""hearings"" anywhere (header, labels, text); Dec. 1 is an interview, Dec. 3 a hearing"	PASS	0	caught	
 C16	nothing written outside the output folder	PASS	0	caught	
 C17	cut quotations open or close with an ellipsis (headlines too)	PASS	0	caught	
-C18	"footer ""Independently audited; v5."" only with exactly one disposition per non-confirmed finding of both v4 reads (control: one row removed)"	PASS	0	caught	
+C18	"footer ""Independently audited; v6."" only with one disposition per non-confirmed finding of both v4 reads and every R200 element done with a check (control: one row removed / undone)"	PASS	0	caught	
 C19	every drawn timeline mark within 7 days of its date (control: the v2 placement)	PASS	0	caught	
 C20	Nov. 4/5 letter is the chairmen’s first joint letter; the April 16, 2025 letter stated (control: v3 build)	PASS	0	caught	
 C21	card 5 Crawford note short and plainly not counted (audit F07; control: v4 build)	PASS	0	caught	
@@ -25,7 +25,7 @@ C23	every printed rank equals M/rankings.tsv (cards 1 and 12)	PASS	0	caught
 C24	employer wording true for every counted giver (audit F04)	PASS	0	caught	
 C25	card 5 counts by the headline verbs; Scott by context, said so (audit F05, F06, N7)	PASS	0	caught	
 C27	reinstatement and return explained from Nvidia’s 8-Ks on cards 14, 15 (audit F09)	PASS	0	caught	
-C28	Khanna’s $7,000 memo-line reattribution disclosed on cards 7 and 16, unnamed, not counted (audit N4)	PASS	0	caught	
+C28	R200: the reattributed $7,000 counted for the person named, said on cards 7 and 16; the not-counted disclosures gone; Jandali note kept (control: v5)	PASS	0	caught	
 C29	the $50 gift dated by ActBlue’s report, said on cards 2 and 16 (audit N5, N6)	PASS	0	caught	
 C30	card 2: first year labelled, post counts beside the ticks, election flag clear of the Nov. 4 mark (audit F12; control: v4)	PASS	0	caught	
 C31	no internal labels on any card (audit F22; control: v4)	PASS	0	caught	
@@ -52,3 +52,6 @@ C33-F33	card 5: wording fix F33 (control: v4)	PASS	0	caught
 C34	scoped negatives N8, N9 measured, each with a control hit	PASS	0	caught	
 C35	the four planted faults absent, true text present (control: the audit copies)	PASS	0	caught	
 C36	statements shared with the sibling sets agree with their current versions (hfac v5 dec1_role, hpsci v5; control: v4 wording)	PASS	0	caught	
+C37	Khanna’s figures equal M/rankings.tsv on cards 1, 2, 7, 11, 12; the two reattributed lines drawn once as their own shape and summed once (control: v5 build)	PASS	0	caught	
+C38	one basis for the GAIN AI Act reports without a number, the same sentence on cards 4 and 16 (control: v5)	PASS	0	caught	
+C39	statements shared with Banking v5 and Intelligence v6 agree (June 11 attribution, Huang line, GAIN basis; control: v5)	PASS	0	caught	

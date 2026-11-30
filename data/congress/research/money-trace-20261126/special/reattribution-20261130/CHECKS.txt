@@ -1,0 +1,7 @@
+PASS  C1 Khanna control: 2 lines found, classes ['reattribution from (attributed to this person)', 'reattribution from (attributed to this person)']
+PASS  C2 NRSC JFC ATTRIB control: 28 NRSC lines, e.g. EHRLICH,JACOB JFC ATTRIB: PETE RICKETTS VICTORY FUND
+PASS  C3 second way: tables add 7000.00 remove 5000.00; raw parse add 7000.00 remove 5000.00 (15 negative Anthropic memo lines on member committees read in their filings)
+PASS  C4 by_member arithmetic and current ranks: 9 rows agree with rankings.tsv
+PASS  C5 lake cross-check: 11 lake rows, missing from memo_lines: []
+PASS  C6 planted faults caught: C4 sees a changed new_total: True; C3 sees a changed add: True
+0 FAIL

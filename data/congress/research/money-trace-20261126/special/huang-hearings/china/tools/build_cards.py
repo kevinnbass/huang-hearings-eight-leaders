@@ -1,6 +1,6 @@
 """Build the China-committee pair set (Moolenaar, chair; Khanna, ranking member) as HTML from tables/ only; numbers by script.
 Run: python3 -I tools/build_cards.py [--out DIR]   -> DIR/china-<n>.html, DIR/cards_text.tsv, DIR/timeline_marks.tsv, DIR/jobs.json
-PNG: /home/kevin/.venvs/memes/bin/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py DIR/jobs.json
+PNG: <owner's machine>/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py DIR/jobs.json
 Style: tools/card_style.css (copied from the project's card files). Marker shapes: scripts/dot_timeline.py shape()/icon(), imported read-only."""
 import pathlib as _rp; _RC = str(_rp.Path(__file__).resolve().parents[6]); _RNV = str(_rp.Path(__file__).resolve().parents[7] / 'nvidia'); _RCH = str(_rp.Path(__file__).resolve().parents[7] / 'huang-three-chairmen-ties')  # repository paths (scripts/repo_paths.py)
 import csv, datetime as dt, html, json, math, re, sys
@@ -55,7 +55,7 @@ EXTRA = """
 .bk .cnt{font-size:9.4px;color:#77736A;margin-top:2px;line-height:1.3}
 .colh{display:grid;grid-template-columns:1fr 54px 50px;gap:0 6px;font-size:8.2px;letter-spacing:0.7px;text-transform:uppercase;color:#77736A;font-weight:700;padding-bottom:5px;border-bottom:1px solid #E1DCD0;line-height:1.25}
 .colh span+span{text-align:right}
-.gt{display:grid;grid-template-columns:1fr 58px 58px 34px;gap:0 6px;align-items:baseline;font-size:11.2px;padding:4.2px 0;border-top:1px solid #EEEBE2;line-height:1.3}
+.gt{display:grid;grid-template-columns:1fr 58px 58px 34px;gap:0 6px;align-items:baseline;font-size:11.2px;padding:3.4px 0;border-top:1px solid #EEEBE2;line-height:1.3}
 .gt.hd{font-size:8.2px;letter-spacing:0.7px;text-transform:uppercase;color:#77736A;font-weight:700;border-top:0;padding-bottom:5px;border-bottom:1px solid #E1DCD0}
 .gt .r{text-align:right;font-weight:700}
 .gt .z{color:#B5B0A5;font-weight:400}
@@ -115,13 +115,28 @@ LM = tsv(HERE / 'tools/landmarks_manual.tsv')
 Q = {r['id']: r for r in tsv(HERE / 'tools/quotes.tsv')}
 STORY = {r['card']: r for r in tsv(HERE / 'story.tsv')}
 BUILT = dt.date.today().isoformat()   # local calendar day (America/Chicago), as the project's cards print it
-FILED = max(dt.datetime.fromtimestamp((M / g['filing_path'].replace('research/money-trace-20261126/', '')).stat().st_mtime).date()
-            for g in G if g['filing_path'].startswith('research/money-trace-20261126/filings/')).isoformat()
+# v6: "FEC reports on file" = each committee's latest report's coverage-through date, as the reports state it (tables/filings_coverage.tsv);
+# never the files' modification times (v1-v5 printed the newest file time, Nov. 26, 2026)
+COV = {r['member_key']: r for r in rd('filings_coverage.tsv')}
+RA = [r for r in rd('reattributed.tsv') if r['member_key']]       # v6 (R200): reattributed lines, counted for the person named
+RA_IDS = {r['gift_id'] for r in RA}
+FLAG = [r for r in rd('flagged.tsv') if r['member_key']]          # v6: counted lines the committee flags for refund or reattribution
+GNN = rd('gain_no_number.tsv')                                    # v6: reports naming the GAIN AI Act without a number
+
+
+def cov_text():
+    th = {k: COV[k]['coverage_through'] for k in KEYS}
+    if len(set(th.values())) == 1:
+        return f'the latest of each covering through {dlong(th["moolenaar"])}'
+    return 'the latest covering through ' + ' and '.join(f'{dlong(th[k])} ({SUR[k]})' for k in KEYS)
+
+
 TOT = {k: float(SUM[k]['counted_usd']) for k in KEYS}
 PAIR = sum(TOT.values())
 N = 9
-SOURCES_LINE = (f'Sources: FEC filings on file {dlong(FILED)}; Senate lobbying filings; the committees’ letters and releases; '
-                f'the hearing transcript; posts on X. Built {dlong(BUILT)}. Independently audited; v5.')
+_th = sorted({COV[k]['coverage_through'] for k in KEYS})
+SOURCES_LINE = (f'Sources: FEC reports on file, covering through {" and ".join(dlong(t) for t in _th)}; Senate lobbying filings; the committees’ letters and releases; '
+                f'the hearing transcript; posts on X. Built {dlong(BUILT)}. Independently audited; v6.')
 
 
 def q(i):
@@ -153,6 +168,8 @@ def card1():
                  f'<div class="n">{usd(TOT[k])}</div><div class="l">from {s["givers"]} <em>people who list Anthropic as their employer</em></div>'
                  f'<div class="s">{s["gifts"]} gifts, {dlong(s["first_date"])}–{dlong(s["last_date"])} · {esc(s["rank_text"])} in such gifts</div></div>')
     hl = STORY['1']['headline']
+    # v6: the headline's number is recomputed here and must equal story.tsv's
+    assert hl == f'{usd(PAIR)} from people who list Anthropic as their employer to the two leaders of the committee Jensen Huang faces on Dec. 1', hl
     body = (f'<div class="who"><div class="name" style="font-size:25px">{esc(hl)}</div>'
             f'<div class="role">House Select Committee on the CCP (the China committee)</div></div>'
             f'<div class="duo">{cols}</div>'
@@ -238,8 +255,11 @@ def card2():
         cands = [(X(g['date']), max(1.8, rmax * math.sqrt(float(g['usd']) / 7000)), g) for g in G if g['member_key'] == k]
         for x, y, r, g in place(cands, rows[f'{k}_g'], 11, taken, *GB[k]):
             v = float(g['usd'])
-            svg.append(shape('gift', x, y, r, ACC, CARD, False, f'data-gift="{g["gift_id"]}" data-usd="{v:.2f}" data-date="{g["date"]}"'))
-            MARKS.append({'kind': 'gift', 'lane': k, 'date': g['date'], 'usd': f'{v:.2f}', 'ref': g['gift_id']})
+            if g['gift_id'] in RA_IDS:   # v6 (R200): a reattributed gift, its own open marker, same area rule, counted once
+                svg.append(shape('circle_o', x, y, r, ACCD, CARD, False, f'data-gift="{g["gift_id"]}" data-usd="{v:.2f}" data-date="{g["date"]}" data-reattributed="yes"'))
+            else:
+                svg.append(shape('gift', x, y, r, ACC, CARD, False, f'data-gift="{g["gift_id"]}" data-usd="{v:.2f}" data-date="{g["date"]}"'))
+            MARKS.append({'kind': 'gift_reattributed' if g['gift_id'] in RA_IDS else 'gift', 'lane': k, 'date': g['date'], 'usd': f'{v:.2f}', 'ref': g['gift_id']})
             PLACED.append((x, y, r, 'gift', g['gift_id'], k))
         svg.append(f'<text x="2" y="{rows[f"{k}_g"] + 22:.1f}" font-size="9.2" font-weight="700" fill="{ACCD}">{usd(TOT[k])}</text>')
     # member actions and committee events: bills (tri_up), letters/statements/events (plus), ads (pent), hearing (tri_down)
@@ -293,6 +313,9 @@ def card2():
         when = dlong(a) if a == b else (f'{dshort(a)}–{dt.date.fromisoformat(b).day}, {b[:4]}' if a[:7] == b[:7] else f'{dshort(a)}–{dlong(b)}')
         return a, f'{SUR[k]}: {usd(sum(float(g["usd"]) for g in bu))}, {when}'
     bk, bm = top_burst('khanna'), top_burst('moolenaar')
+    # v6: the card 2 headline's two bursts are recomputed here and must stand in story.tsv's headline
+    assert f'{bk[1].split(": ")[1].split(", ")[0]} to Khanna on {bk[1].split(", ", 1)[1]}' in STORY['2']['headline'], (bk, STORY['2']['headline'])
+    assert f'{bm[1].split(": ")[1].split(", ")[0]} to Moolenaar on {bm[1].split(", ", 1)[1]}' in STORY['2']['headline'], (bm, STORY['2']['headline'])
     labs = [('L09', 'Huang’s interview, Dec. 1', 0, '2026-12-01', 'end'), ('BM', bm[1], 1, bm[0], 'end'),
             ('BK', bk[1], 2, bk[0], 'end')]   # rows ordered so no guide crosses another label
     for lid, text, row, d, anchor in labs:
@@ -303,7 +326,8 @@ def card2():
         svg.append(f'<line x1="{x:.1f}" y1="{ty + 3}" x2="{x:.1f}" y2="{rows["anth"] + 10}" stroke="{MUT2}" stroke-width="0.8" stroke-dasharray="2 2"/>')
     svg.append('</svg>')
     lg = ''.join(f'<span>{icon(sh, col, CARD, hol)} {esc(t)}</span>' for sh, col, hol, t in [
-        ('gift', ACC, False, 'A gift, area by dollars'), ('tri_up', NAVY, False, 'He sponsors or cosponsors a bill'),
+        ('gift', ACC, False, 'A gift, area by dollars')] + ([('circle_o', ACCD, False, 'Reattributed from a spouse’s earlier gift')] if RA else []) + [
+        ('tri_up', NAVY, False, 'He sponsors or cosponsors a bill'),
         ('plus', NAVY, False, 'Letter, statement or event'), ('span', NAVY, False, f'Posts naming Huang or Nvidia (Khanna: {SUM["khanna"]["posts_huang_nvidia_own"]} own, {SUM["khanna"]["posts_huang_nvidia_reposts"]} repost; Moolenaar: {SUM["moolenaar"]["posts_huang_nvidia_reposts"]} reposts)'),
         ('tri_down', INK, False, 'Hearing'), ('tri_down', INK, True, 'Dec. 1 interview (to come)'),
         ('pent', ACCD, False, 'Ad by Public First Action naming him'),
@@ -340,12 +364,10 @@ def card2():
         return ''.join(f'<div class="dl"><span class="dd">{esc(w)}</span>{icon(sh, col, CARD, hol)}<span>{esc(t)}</span></div>' for d, w, sh, col, hol, t in lst)
     dl = (f'<div class="sec" data-group="gifts">Gifts: $10,000 or more within a week</div>{rows_of(gifts_i)}'
           f'<div class="sec" data-group="acts" style="margin-top:12px">Bills and the Dec. 1 interview</div>{rows_of(acts_i)}')
-    ncl = rd('not_counted.tsv')
-    ncl = [r for r in ncl if r['member_key'] == 'khanna']
-    nc_usd = sum(float(r['usd']) for r in ncl)
-    # v5: wording true of the filing (a person filed with employer Anthropic), memo lines named as such
-    nc_note = (f' Not counted: {usd(nc_usd)} reattributed on {dlong(ncl[0]["date"])} to a person filed with employer Anthropic '
-               f'(memo lines on Khanna’s report; card 9).') if ncl else ''
+    # v6 (R200): the v5 "Not counted: $7,000 ..." note is gone (now false); the reattributed lines are dots and are explained on card 8
+    ncl = [r for r in rd('not_counted.tsv') if r['member_key'] == 'khanna']
+    assert not ncl, 'a reattribution line filed with Anthropic is not counted: the card wording assumes none'
+    nc_note = (f' The open marks are {usd(sum(float(r["usd"]) for r in RA))} reattributed to a giver from a spouse’s earlier gift (card 8).') if RA else ''
     hl = STORY['2']['headline']
     body = (f'<div class="box chart"><div class="sec in">Gifts, actions and reports, Jan. 2025 to Dec. 2026</div>{"".join(svg)}'
             f'<div class="lgd">{lg}</div></div>'
@@ -370,20 +392,32 @@ def bill_block(b):
                + (f'; {a_c} more name only its Senate twin, {b["companion"]}' if a_c else ''))
     fa, fn = int(b['anthropic_family_extra']), int(b['nvidia_family_extra'])
     if fa or fn:
-        cnt += (f'. Not in the columns: {fa} more Anthropic reports and {fn} more Nvidia reports name the act without a bill number '
-                '(as Senate amendment 3505, or by name)')
+        # v6: one basis for the columns (number or other-chamber version); the reports naming the act without a number listed apart, with periods
+        ga = [r for r in GNN if r['side'] == 'anthropic' and r['uuid'] in b['family_extra_uuids_anthropic'].split()]
+        gn = [r for r in GNN if r['side'] == 'nvidia' and r['uuid'] in b['family_extra_uuids_nvidia'].split()]
+        assert len(ga) == fa and len(gn) == fn
+
+        def who(r):
+            return 'Anthropic’s own report' if r['registrant'].lower() == 'anthropic' else f'{re.sub(r",? (LLC|INC\.?)$", "", r["registrant"], flags=re.I).title()}’s report'
+
+        def how(r):
+            return 'as Senate amendment 3505 to S. 2296' if r['how_named'].startswith('Senate amendment 3505 to') else ('by name' if r['how_named'] == 'by name' else r['how_named'])
+        parts = [f'{who(r)} for {r["period"]} ({how(r)})' for r in sorted(ga, key=lambda r: (r['year'], r['quarter']))]
+        cnt += (f'. Not in the columns, as they name the act without a bill number: {" and ".join(parts)}'
+                + (f'; and {num_word(fn)} Nvidia reports, for {" and ".join(r["period"] for r in sorted(gn, key=lambda r: (r["year"], r["quarter"])))} '
+                   '(as Senate amendment 3505, without the act’s name)' if gn else ''))
     tag = '<span class="tag">Named Nov. 12</span>' if b['in_nov12_release'] == 'yes' else ''
     return (f'<div class="bk"><div class="h"><span><span class="bn">{b["bill"]}</span> <span class="bt">{esc(b["short_title"])}</span>{tag}'
             f'<span class="of">{esc(b["official_title"])}</span></span>'
-            f'<span class="na{" z" if not a_e else ""}">{a_e}</span><span class="nn{" z" if not int(b["nvidia_reports_own"]) else ""}">{b["nvidia_reports_own"]}</span></div>'
+            f'<span class="na{" z" if not a_e else ""}">{a_e}</span><span class="nn{" z" if not int(b["nvidia_reports_either"]) else ""}">{b["nvidia_reports_either"]}</span></div>'
             f'<div class="roles">{" · ".join(roles)}</div>' + (f'<div class="cnt">{esc(cnt)}</div>' if cnt else '') + '</div>')
 
 
 def bills_note():
     last_q = max(f'{r["year"]} {r["quarter"]}' for r in REP)
     last_posted = max(r['posted'] for r in REP)
-    return (f'<div class="note">Anthropic’s column counts its lobbying reports naming the bill or its Senate twin, each report once '
-            f'(reports filed through {dlong(last_posted)}, for quarters through {last_q}). Nvidia’s counts its reports naming the House bill. '
+    return (f'<div class="note">Both columns count lobbying reports naming the bill or its Senate twin, each report once '
+            f'(Anthropic’s filed through {dlong(last_posted)}, for quarters through {last_q}). '
             f'A lobbying report names a bill, not a position or the office contacted.</div>')
 
 
@@ -481,6 +515,8 @@ def card8():
     rows = ''
     top = sorted(GV, key=lambda r: int(r['donor_rank_members_only']))[:3]
     topk = {r['person_key'] for r in top}
+    # v6: the headline ("the three largest givers ... all gave to these two") is recomputed: the givers here hold ranks 1, 2 and 3
+    assert sorted(int(r['donor_rank_members_only']) for r in top) == [1, 2, 3], [r['donor_rank_members_only'] for r in top]
     small = [r for r in GV if float(r['usd_pair']) < 300]      # v2 (audit CH-A1-61/62): gifts under $300 folded into one row
     for r in GV:
         if r in small:
@@ -509,7 +545,8 @@ def card8():
             f'<span style="text-align:right">To Khanna</span><span style="text-align:right">Rank</span></div>{rows}'
             f'<div class="note">Rank: among everyone who filed Anthropic as employer, by dollars to all serving members of Congress (ties share a rank). '
             f'▲ The top three; they gave these two {usd(s_top)}. {num_word(len(both)).capitalize()} people gave to both: '
-            + ', '.join(r['names_as_filed'].split(', ')[1] + ' ' + r['names_as_filed'].split(', ')[0] for r in both) + '. ' + esc(memo_line()) + '</div></div>'
+            + ', '.join(r['names_as_filed'].split(', ')[1] + ' ' + r['names_as_filed'].split(', ')[0] for r in both) + '. ' + esc(reattrib_line())
+            + '</div></div>'
             f'<div class="box"><div class="sec">Nvidia’s side</div>'
             f'<div class="note" style="margin-top:0">Gifts filed with Nvidia as employer: Moolenaar {usd(float(nv_m["nv_emp_usd"]))}; Khanna {usd(float(nv_k["nv_emp_usd"]))} '
             f'in itemised gifts from {nv_k["nv_emp_people"]} people. {nv_lob_line()}</div></div>')
@@ -554,9 +591,49 @@ def jfc_line():
     return '; '.join(parts) + (f'; {" and ".join(none)} {"has" if len(none) == 1 else "have"} none in the record.' if none else '.')
 
 
+def person(name_as_filed):
+    last, first = [x.strip() for x in name_as_filed.split(',', 1)]
+    return f'{first.title() if first.isupper() else first} {last.title() if last.isupper() else last}'
+
+
+def reattrib_line(short=False):
+    """v6 (ruling R200): the reattributed lines on Khanna's report, counted for the person the report names, as the filing lines state them."""
+    nc = [r for r in RA if r['member_key'] == 'khanna']
+    if not nc:
+        return ''
+    fec = HERE / 'pages/xc5-khanna-1901934.fec'
+    f3 = next(ln.split('\x1c') for ln in fec.read_text(errors='replace').split('\n') if ln.startswith('F3'))
+    a, b = (dt.date(int(v[:4]), int(v[4:6]), int(v[6:8])) for v in (f3[15], f3[16]))
+    period = f'{MON[a.month - 1]}–{MON[b.month - 1]} {b.year}' if a.year == b.year else f'{dlong(a.isoformat())} to {dlong(b.isoformat())}'
+    assert all(r['memo_code'] == 'X' for r in nc) and len({r['date'] for r in nc}) == 1 and len({r['memo_text'] for r in nc}) == 1
+    assert len({r['person_key'] for r in nc}) == 1 and all('emp=Anthropic' not in r['counterpart'] for r in nc)
+    who = person(next(g['name_as_filed'] for g in G if g['gift_id'] == nc[0]['gift_id']))
+    tot = usd(sum(float(r['usd']) for r in nc))
+    if short:
+        return (f'{who}’s {tot} to Khanna (card 8) is a spouse’s earlier gift that his committee’s report reattributes to {who.split()[-1]}; a reattributed gift is counted '
+                'for the person the report names.')
+    parts = ', '.join(f'{usd(float(r["usd"]))} {r["election"]}' for r in nc)
+    return (f'{who}’s {tot} ({num_word(len(nc))} lines, {dlong(nc[0]["date"])}): a spouse’s gift of {dlong(nc[0]["moved_from_date"])}, filed with another employer and never '
+            f'counted, which Khanna’s report for {period} reattributes to {who.split()[-1]} (“{nc[0]["memo_text"].lstrip("* ").strip()}”). A reattributed gift counts '
+            'for the person the report names; FEC rules treat it as that person’s contribution.')
+
+
+def flag_line():
+    """v6: a counted line the committee flags for refund or reattribution; the next report may change it."""
+    out = []
+    for r in FLAG:
+        who = person(r['name_as_filed'])
+        same = [g for g in G if g['person_key'] == r['person_key'] and g['member_key'] == r['member_key'] and g['date'] == r['date']]
+        lead = (f'One of {who}’s {num_word(len(same))} {usd(float(r["usd"]))} gifts of {dlong(r["date"])}' if len(same) > 1
+                else f'{who}’s {usd(float(r["usd"]))} gift of {dlong(r["date"])}')
+        out.append(f'{lead} is marked on {SUR[r["member_key"]]}’s report “{r["memo_text"]}”; it is counted, and his next report, due '
+                   f'{dlong(r["next_report_due"])}, may change it.')
+    return ' '.join(out)
+
+
 def memo_line():
-    """v5 (combined-set number reader): the reattribution memo lines on Khanna's report, as the filing lines state them; not counted
-    (the project's counted table leaves memo lines out; cards follow it)."""
+    """v5 (combined-set number reader): the reattribution memo lines on Khanna's report, as the filing lines state them; not counted.
+    v6 (R200): no longer printed (the lines are counted); kept for the v5 record. Returns '' while no such line is uncounted."""
     nc = [r for r in rd('not_counted.tsv') if r['member_key'] == 'khanna']
     if not nc:
         return ''
@@ -593,9 +670,9 @@ def card9():
     n_rs = sum(1 for r in lr if r['table'].endswith('lob_recipient_side.tsv'))
     assert not any(r['status'] == 'counted' for r in lr)
     src = [
-        ('The money', f'Gifts filed with Anthropic as the employer, from the committees’ own FEC reports on file {dlong(FILED)}, each gift counted once '
+        ('The money', f'Gifts filed with Anthropic as the employer, from the committees’ own FEC reports on file, {cov_text()}, each gift counted once '
                       f'and dated as the receiving committee reported it, {conduit_line()} Rank: among all 433 House members, on the same basis. '
-                      f'All of it went to their campaign committees. {jfc_line()} {memo_line()} '
+                      f'All of it went to their campaign committees. {jfc_line()} {reattrib_line(short=True)} {flag_line()} '
                       'Anthropic’s PAC: nothing found for either.'),
         ('Lobbyists', f'No gift counted from a lobbyist registered for Anthropic. Read and not counted: {n_ld} items on lobbyists’ own reports naming '
                       f'Moolenaar (2023–24, before their firm was named for Anthropic{ari_line()}) and {n_rs} lines on the committees’ reports that match a lobbyist’s '
@@ -634,7 +711,7 @@ def main():
         w = csv.DictWriter(f, ['kind', 'lane', 'date', 'usd', 'ref'], delimiter='\t'); w.writeheader(); w.writerows(MARKS)
     jobs = [{'html': str(OUT / f'china-{i}.html'), 'png': str(OUT / f'china-{i}.png'), 'width': 430, 'height': None, 'scale': 3} for i in range(1, N + 1)]
     (OUT / 'jobs.json').write_text(json.dumps(jobs, indent=1))
-    print('built', N, 'cards to', OUT, 'built', BUILT, 'filed', FILED)
+    print('built', N, 'cards to', OUT, 'built', BUILT, 'reports cover through', _th)
 
 
 if __name__ == '__main__':

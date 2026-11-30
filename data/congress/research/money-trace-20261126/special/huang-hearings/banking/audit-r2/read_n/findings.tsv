@@ -1,0 +1,142 @@
+key	card	element	card_value	source_value	source	verdict	note
+banking	1	title: Huang before Scott and Warren Dec. 3	Dec. 3	Thursday, December 3, 2026, 10:00 AM; witness Jensen Huang	pages/banking_huang_scheduled.html	confirmed	
+banking	1	Scott chair / Warren ranking member	chair; ranking member	Chairman Scott; Ranking Member Warren	pages/banking_huang_scheduled.html; scott_letters_20261112_p1.jpg letterhead	confirmed	
+banking	1	committee has jurisdiction over export controls	export controls	"Rule XXV para. 1(d)(1) assigns jurisdiction over ""export controls"""	pages/scott_letters_20261112_p1.jpg (Scott letter, fn 2)	confirmed	
+banking	1	Scott total	$75,000	75,000.00 (9 SA11AI lines, employer ANTHROPIC/ANTHROPIC PBC)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	1	Scott givers	9	9 distinct names	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	1	Scott gifts all to joint fundraising committee	9 gifts, all to JFC	9 lines all in C00776526; 0 in campaign C00540302 and PACs C00827519, C00495887 (22 reports scanned, whole word)	filings/C00540302, C00776526, C00827519, C00495887	confirmed	
+banking	1	Scott rank	#16 of 100 senators	"rank_counted 19 (""#19 of all 100 senators""); senate_counted.tsv: Budd 16, Lujan 17, Van Hollen 18, Scott 19"	money-trace-20261126/rankings.tsv; tables/senate_counted.tsv	wrong	"Fix: ""#19 of 100 senators"". 16 is not Scott's rank on the counted basis (16 is only his own_upto / less_largest basis rank)."
+banking	1	Warren total	$0	0 lines naming Anthropic (whole word or substring)	filings/C00500843 (7), C00916700 (4), C00912543 (11)	confirmed	
+banking	1	Warren reports count	22 reports her 3 committees filed	7+4+11=22; index.tsv shows no other F3 report in window (Q3 campaign read as amendment 2048590)	fec-efile-bulk/index.tsv	confirmed	
+banking	1	Warren window	Jan. 1, 2025 to Oct. 14, 2026	campaign Q1 2025..Q3 2026; PAC through 12G 2026-10-14	fec-efile-bulk/index.tsv	confirmed	
+banking	1	senators with none	one of 38	100 serving senators, 62 with counted>0, 38 with 0	tables/senate_counted.tsv; rankings.tsv	confirmed	
+banking	1	hearing time/title/open session	"Thursday Dec. 3, 2026, 10 a.m., open session, ""Protecting America's AI Advantage: Oversight of U.S. Export Controls."""	"same, ""OPEN SESSION, HYBRID FORMAT"""	pages/banking_huang_scheduled.html	confirmed	
+banking	1	witness title	Nvidia's president and chief executive (committee notice)	"""President and Chief Executive Officer, NVIDIA"""	pages/banking_huang_scheduled.html	confirmed	"Scott's Nov. 12 letter addresses Huang as ""Founder""; card correctly attributes title to the notice."
+banking	1	Lutnick asked Nov. 12 to appear Dec. 10	Nov. 12; Dec. 10	letter dated November 12, 2026 asks Lutnick to appear December 10, 2026	pages/scott_letters_20261112_p3.jpg	confirmed	
+banking	1	where $75,000 ended up	all to Tim Scott Victory Fund; none shown reaching campaign, PAC or party	where_it_went: own 0, party 0, other 0, in no report 75,000; NRSC memo lines for fund transfer name none of the nine	tables/where_it_went.tsv; filings/C00027466/2014360.fec	confirmed	
+banking	1	bills: 5 named; Warren 4, Scott 1	5; 4; 1	S4456,S1705,S4281,S3150 (Warren cosponsor), S5252 (Tim Scott cosponsor)	pages/BILLSTATUS-119s*.xml; bills/pages/lda-anthropic-2026-p1/p2.json + lake.lda_filings (Q4 2025)	confirmed	
+banking	2	"headline: June 10 letter to both leaders, ""distillation attacks"""	June 10	"letter dated June 10, 2026 to Chairman Scott and Ranking Member Warren; ""distillation attacks"" appears"	pages/anthropic_scott_letter_20260610.pdf	confirmed	
+banking	2	headline: June 11 Scott cited the letter	June 11	"ScribeHawk transcript (June 11, 2026): chair's first questions: ""we received a letter just recently today from Anthropic that Alibaba..."""	pages/ai_hearing_transcript.html	confirmed	speaker by context; card discloses this
+banking	2	headline: Aug. 5, one of four senators of both parties behind the bill	4; Aug. 5	sponsor Hagerty (R) + original cosponsors Kim (D), Tim Scott (R), Cortez Masto (D), all 2026-08-05	pages/BILLSTATUS-119s5252.xml	confirmed	
+banking	2	"quote: ""penalize PRC labs responsible for distillation attacks."""	word for word	"""...and penalize PRC labs responsible for distillation attacks."""	pages/anthropic_scott_letter_20260610.pdf	confirmed	
+banking	2	"quote: ""we received a letter just recently today from Anthropic …"""	word for word, cut with ellipsis	"""we received a letter just recently today from Anthropic that Alibaba executed..."""	pages/ai_hearing_transcript.html	confirmed	
+banking	2	July 13-17: 7 of 9 gifts, $59,500	7; $59,500	5x7/13 + 7/14 + 7/17, 7 x 8,500 = 59,500	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	2	Aug. 4 one gift $3,500	$3,500	KINGSLAND 2026-08-04 3,500	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	2	Aug. 10 one gift $12,000	$12,000	LOFGREN 2026-08-10 12,000	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	2	Aug. 5 BLADE introduced, to Banking	Aug. 5; Banking	introduced 2026-08-05, read twice and referred to Banking	pages/BILLSTATUS-119s5252.xml	confirmed	
+banking	2	Oct. 20 Anthropic's own report names BLADE Act	Oct. 20	"Anthropic in-house Q3 2026 LD-2 posted 2026-10-20 names ""S.5252 - BLADE Act"""	pages/lda_anthropic_2026q3.html; bills/pages/lda-anthropic-2026-p2.json	confirmed	
+banking	2	Nov. 12 Scott asks Huang (Dec. 3) and Lutnick (Dec. 10)	Nov. 12	both letters dated November 12, 2026: Huang Dec. 3, Lutnick Dec. 10	pages/scott_letters_20261112_p1.jpg, p3.jpg	confirmed	
+banking	2	BLADE full name and number	Blocking Large-scale Adversarial Distillation Efforts Act of 2026 (S. 5252)	short title as introduced, same	pages/BILLSTATUS-119s5252.xml	confirmed	
+banking	2	figure: 9 gift circles at dates	9 circles: 5 at July 13, 1 July 14, 1 July 17, 1 Aug. 4, 1 Aug. 10	x positions decode (Oct 1 2025 = 58, 0.7282 px/day) to 7/13 x5, 7/14, 7/17, 8/4, 8/10; radii ordered 3,500<8,500<12,000; sum 75,000	card svg vs fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	2	"figure label ""9 gifts, July 13–Aug. 10"""	9; July 13 to Aug. 10	first 2026-07-13, last 2026-08-10	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	2	"figure star ""June 10 letter"""	June 10	star x=241.5 decodes to 2026-06-10	card svg	confirmed	
+banking	2	figure Scott marks	June 11 arrow, Aug. 5 square, Nov. 12 triangle, Dec. 3 arrow	x decode: 242.2=June 11, square center 282.3=Aug. 5, 354.3=Nov. 12, 369.6=Dec. 3	card svg	confirmed	
+banking	2	figure Warren marks	squares Nov. 6 2025, Feb. 12, Apr. 30, May 18; triangles Feb. 10, Mar. 23, Oct. 27; arrow Dec. 3	decoded within 1 day of each source date (S3150, S1705, S4456, S4281 cosponsor dates; Axios Feb 10; letters Mar 23, Oct 27)	card svg; status files; letters	confirmed	
+banking	2	figure diamonds (lobbying reports)	Jan. 20; Apr. 19/20; Jul. 19/20; Oct. 18/20	10 reports posted 2026-01-20 (2), 04-19, 04-20, 07-19, 07-20 (2), 10-18, 10-20 (2); same-day reports overlap	bills/pages/lda-anthropic-2026-p1/p2.json + lake.lda_filings (Q4 2025)	confirmed	
+banking	2	"figure legend: square = ""cosponsors a bill Anthropic's reports name (or its House version)"""	4 Warren squares	Warren also cosponsors S.1748 KOSA (2025-12-09), named in Anthropic Q3 2026 report; not drawn	lanes/mt6-hydesmith/pages/BILLSTATUS-119s1748.xml	wording	"Legend reads as all such bills; either add the Dec. 9, 2025 KOSA square or say ""a Banking bill Anthropic's reports name""."
+banking	2	"axis ""Oct. 2025 to Dec. 2026"""	range	ticks Oct 2025..Oct 2026 plus Dec. 3 line	card svg	confirmed	
+banking	3	headline share	24.2%	75,000 / 335,494.52 = 22.36% (fund_q3 anthropic_share 0.223551; the card's own bar is drawn at width 22.36%)	fec 2026545 (pages/fec-C00776526-2026545.fec); tables/fund_q3.tsv	wrong	"Fix both the headline and the body to ""22.4%"". The printed 24.2% contradicts the source and the card's own bar."
+banking	3	body share	24.2% of it	22.36%	fec 2026545 (pages/fec-C00776526-2026545.fec)	wrong	same fix: 22.4%
+banking	3	itemised individual total	$335,494.52	F3X summary line 11(a)(i) 335,494.52; sum of 53 non-memo SA11AI lines 335,494.52	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	3	itemised gifts count	53 gifts	53 non-memo SA11AI lines (11 further memo lines are WinRed totals with no name)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	3	other people	38 other people	47 distinct names among 53 lines, minus the 9 = 38	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	3	9 employees $75,000 July 13 to Aug. 10	9; $75,000; July 13-Aug. 10	9 lines, 75,000, 2026-07-13..2026-08-10	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	3	period	July 1 to Sept. 30, 2026	coverage 20260701-20260930	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	3	transfer amount and date	$141,440 sent Aug. 28, 2026, 2 lines general and legal	SB22 2026-08-28 107,015 (general) + 34,425 (legal) = 141,440 to NRSC C00027466	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	3	"""the only money the fund sent on that quarter"""	only money sent on	only transfers (SB22) were these two; fund also paid $53,597.27 operating expenses (SB21B)	fec 2026545 (pages/fec-C00776526-2026545.fec)	wording	"Reads as ""only money the fund paid out"" to some readers; say ""the only transfer the fund made that quarter""."
+banking	3	NRSC: Scott chairs it in this Congress	chair	"""National Republican Senatorial Committee Chair Tim Scott (R-SC)"" for the 119th Congress"	pages/gop_leadership.html	confirmed	
+banking	3	NRSC memo lines for this transfer	9 other people in 13 memo lines; none of the nine	2014360: 8 SA12 + 5 SA17 memo lines (JFC ATTRIB: TIM SCOTT VICTORY FUND), names Dwyer, Powell, Ripley, Roszak, Samani, Scaramucci, Sethi, Zinn, Hegyi = 9; none of the nine	filings/C00027466/2014360.fec	confirmed	
+banking	3	nothing to his campaign that quarter	$0	no SB line to C00540302; only SB22 lines are to NRSC	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	3	cash at close	$236,724.57 on Sept. 30	cash on hand close 236,724.57	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	3	receiver boxes	$0 campaign/PAC; $0 party; $0 other; $75,000 in no report yet	where_it_went: 0/0/0/75,000; NRSC memo lines name none of the nine	tables/where_it_went.tsv; 2014360.fec	confirmed	
+banking	3	bar width	22.36%	22.36%	card html	confirmed	bar is right; printed number wrong (above)
+banking	4	row Feb. 5 Daniel Ziegler	$44,300 directly	as filed, NRSC date Feb. 5	NRSC 1955499 SA11A.29987864	confirmed	
+banking	4	row Feb. 17 Peter Lofgren	$18,300 directly	as filed, NRSC date Feb. 17	NRSC 1955499 SA11A.30048581	confirmed	
+banking	4	row Feb. 18 Peter Lofgren	$26,000 directly	as filed, NRSC date Feb. 18	NRSC 1955499 SA11A.30054998	confirmed	
+banking	4	row April 28 Todor Markov	$15,000 directly	as filed, NRSC date April 28	NRSC 1977833 SA11A.30404565	confirmed	
+banking	4	row Aug. 20 Todor Markov	$15,000 through WinRed	as filed, NRSC date Aug. 20	"NRSC 2014360 SA11A.30962818 ""EARMARKED FROM WINRED"""	confirmed	
+banking	4	row Aug. 6 AnthroPAC $15,000; NRSC receipt Aug. 26	Aug. 6; Aug. 26; $15,000	AnthroPAC 2013792 SB23 to NRSC 2026-08-06 15,000; NRSC 2014360 SA11C 2026-08-26 15,000	filings/C00946111/2013792.fec; C00027466/2014360.fec	confirmed	R199 sending-date rule applied
+banking	4	headline/total: 3 of the nine, $118,600	3; $118,600	Ziegler, Lofgren, Markov; 44,300+18,300+26,000+15,000+15,000 = 118,600; no other line by the nine in all 10 2026 NRSC reports, and none in the 12 2025 NRSC reports (control: the scan found the 5 lines)	NRSC filings C00027466 (filings/C00027466/*.fec)	confirmed	
+banking	4	NRSC report count	10 reports Jan. 1 to Oct. 14, 2026	M2..M10 + 12G 2026 = 10, no amendments in index	NRSC filings C00027466 (filings/C00027466/*.fec); index.tsv	confirmed	
+banking	4	NRSC role	funds the party's Senate races, not his own campaign	general description, no primary		cannot check	descriptive; Scott is not on the 2026 ballot
+banking	4	via other joint committees: five of the nine, names as filed	EDWARDS-APPELL, ELIZABETH; EHRLICH, JACOB; LIN, TAO; LOFGREN, PETER; ZIEGLER, DANIEL	same five names as filed	NRSC filings C00027466 (filings/C00027466/*.fec)	confirmed	
+banking	4	via other JFCs: lines	17 memo lines	17 (2000421: 2; 2008793: 2; 2032982: 10; 2038496: 3)	NRSC filings C00027466 (filings/C00027466/*.fec)	confirmed	
+banking	4	via other JFCs: committees	9 other joint committees	Pete Ricketts VF, Banks VF, Sullivan Victory, One Team Senate Majority, Team Husted, Cotton Majority, Thune Victory, Ted Budd Majority 2028, Winning for America Fund = 9	NRSC filings C00027466 (filings/C00027466/*.fec)	confirmed	
+banking	4	via other JFCs: dollars	$292,486.63	292,486.63 recomputed	NRSC filings C00027466 (filings/C00027466/*.fec)	confirmed	
+banking	4	none through Scott's fund	none	no memo line under the C00776526 transfers names any of the nine	NRSC filings C00027466 (filings/C00027466/*.fec)	confirmed	
+banking	4	14 more lines naming Anthropic as employer, other people	14	Bricken (1), Gupta (6), Denison (3), Merrill (1), Sellitto (1), Burns (1), Jones (1) = 14 lines in the 10 reports	NRSC filings C00027466 (filings/C00027466/*.fec)	confirmed	
+banking	4	undisclosed lines naming Anthropic in NRSC reports	not mentioned	"NRSC SB21B disbursements to payee ANTHROPIC: 2026-04-03 $128.41, 2026-04-30 $21.20 (1977833, ""HQ ACCOUNT-SUBSCRIPTION""), 2026-05-06 $42.40 (1986046, ""SUBSCRIPTION"")"	NRSC filings C00027466 (filings/C00027466/*.fec)	wording	"Not gifts and not material; optionally add a source-card line: ""The NRSC also reports three small subscription payments to Anthropic ($192.01), not counted."""
+banking	5	S. 4456 Warren role/date	cosponsor April 30, 2026	cosponsor April 30, 2026 (status file)	pages/BILLSTATUS-119s4456.xml	confirmed	
+banking	5	S. 4456 Anthropic reports	8 (3 own, 5 firm)	8 (3 own, 5 firm) recounted from LD-2 text (Senate or House number)	bills/pages/lda-anthropic-2026-p1/p2.json + lake.lda_filings (Q4 2025)	confirmed	
+banking	5	S. 4456 House version vote	H.R. 6875 approved 42-2 Jan. 21, 2026	H.R. 6875 approved 42-2 Jan. 21, 2026	pages/BILLSTATUS-119hr*.xml	confirmed	
+banking	5	S. 4456 Scott	—	Tim Scott not a cosponsor (Rick Scott is; not this member)	pages/BILLSTATUS-119s4456.xml	confirmed	
+banking	5	S. 1705 Warren role/date	cosponsor Feb. 12, 2026	cosponsor Feb. 12, 2026 (status file)	pages/BILLSTATUS-119s1705.xml	confirmed	
+banking	5	S. 1705 Anthropic reports	5 (2 own, 3 firm)	5 (2 own, 3 firm) recounted from LD-2 text (Senate or House number)	bills/pages/lda-anthropic-2026-p1/p2.json + lake.lda_filings (Q4 2025)	confirmed	
+banking	5	S. 1705 House version vote	H.R. 3447 approved 42-0 March 26, 2026	H.R. 3447 approved 42-0 March 26, 2026	pages/BILLSTATUS-119hr*.xml	confirmed	
+banking	5	S. 1705 Scott	—	Tim Scott not a cosponsor (Rick Scott is; not this member)	pages/BILLSTATUS-119s1705.xml	confirmed	
+banking	5	S. 4281 Warren role/date	cosponsor May 18, 2026	cosponsor May 18, 2026 (status file)	pages/BILLSTATUS-119s4281.xml	confirmed	
+banking	5	S. 4281 Anthropic reports	5 (2 own, 3 firm)	5 (2 own, 3 firm) recounted from LD-2 text (Senate or House number)	bills/pages/lda-anthropic-2026-p1/p2.json + lake.lda_filings (Q4 2025)	confirmed	
+banking	5	S. 4281 House version vote	H.R. 8170 approved 36-8 April 22, 2026	H.R. 8170 approved 36-8 April 22, 2026	pages/BILLSTATUS-119hr*.xml	confirmed	
+banking	5	S. 4281 Scott	—	Tim Scott not a cosponsor (Rick Scott is; not this member)	pages/BILLSTATUS-119s4281.xml	confirmed	
+banking	5	S. 4456/S. 1705/S. 4281/S. 3150/S. 5252 plain descriptions	5 descriptions	match official titles	pages/BILLSTATUS-119s*.xml	confirmed	
+banking	5	S. 3150 Warren role/date	cosponsor Nov. 6, 2025	original cosponsor 2025-11-06	pages/BILLSTATUS-119s3150.xml	confirmed	
+banking	5	S. 3150 reports	2 (1 own, 1 firm)	Fierce Q4 2025 names S.3150; Anthropic Q4 2025 names H.R.5885 (both posted 2026-01-20)	lake.lda_filings b0e6f976, f1f12efe	confirmed	see next row for a title-only mention
+banking	5	S. 3150 reports: title-only mention	2	"Aquia Group Q4 2025 LD-2 for Anthropic (7d16065c, posted 2026-01-20) lists ""Export Controls GAIN AI Act"" with no bill number"	lake.lda_filings 7d16065c	wording	"Under a reading of ""names the bill"" by title, count is 3 (1 own, 2 firm) and 11 reports. Either state that the rule counts bill numbers, or count it."
+banking	5	S. 3150 House version	no vote	H.R. 5885 only referred to Foreign Affairs	pages/BILLSTATUS-119hr5885.xml	confirmed	
+banking	5	S. 5252 Scott role	cosponsor Aug. 5, 2026	original cosponsor 2026-08-05	pages/BILLSTATUS-119s5252.xml	confirmed	
+banking	5	S. 5252 Warren	—	not a cosponsor	pages/BILLSTATUS-119s5252.xml	confirmed	
+banking	5	S. 5252 reports	1 (1 own, 0 firm)	only Anthropic Q3 2026 names S.5252	bills/pages/lda-anthropic-2026-p1/p2.json + lake.lda_filings (Q4 2025)	confirmed	
+banking	5	S. 5252 House version	none on file	no related bill in status file	pages/BILLSTATUS-119s5252.xml	confirmed	
+banking	5	none has moved past referral	no action since referral	each Senate status file: only Introduced + Read twice and referred to Banking	pages/BILLSTATUS-119s*.xml	confirmed	
+banking	5	10 reports filed Jan. 20 to Oct. 20, 2026	10; dates	10 distinct reports (Fierce Q4, Anthropic Q4, Aquia Q1, Anthropic Q1, Aquia Q2, Anthropic Q2, Fierce Q2, Aquia Q3, Anthropic Q3, Fierce Q3), posted 2026-01-20..2026-10-20; no 2025 Q1-Q3 Anthropic report names any of the 5 bills by number	bills/pages/lda-anthropic-2026-p1/p2.json + lake.lda_filings (Q4 2025)	confirmed	
+banking	5	House Foreign Affairs approved 3	3	H.R. 6875, 3447, 8170 ordered reported	pages/BILLSTATUS-119hr*.xml	confirmed	
+banking	5	S. 3374 SAFE Chips Act, Warren cosponsors, not named	not named; Warren cosponsor	"Warren cosponsor 2025-12-11; no Anthropic report names S.3374 or ""SAFE Chips"""	pages/BILLSTATUS-119s3374.xml; bills/pages/lda-anthropic-2026-p1/p2.json + lake.lda_filings (Q4 2025)	confirmed	
+banking	5	S. 3519 Remote Access Security Act; House version passed Jan. 12, 2026	not named; passed Jan. 12	H.R. 2683 passed House 2026-01-12; no Anthropic report names S.3519/H.R.2683	pages/BILLSTATUS-119s3519.xml, hr2683.xml; bills/pages/lda-anthropic-2026-p1/p2.json + lake.lda_filings (Q4 2025)	confirmed	
+banking	5	KOSA S. 1748: outside Banking, Warren cosponsors, named Oct. 20, 2026	S. 1748	"Commerce committee; Warren cosponsor 2025-12-09; Anthropic Q3 2026 report names ""S.1748 - Kids Online Safety Act"""	lanes/mt6-hydesmith/pages/BILLSTATUS-119s1748.xml; pages/lda_anthropic_2026q3.html	confirmed	
+banking	5	status files fetched Nov. 29, 2026	Nov. 29	Senate files fetched 2026-11-30T04:02Z = Nov. 29 America/Chicago; House files 2026-11-27	pages/SOURCES.tsv	confirmed	House files older (Nov. 27); card says Senate files
+banking	6	Warren 5 of 178	5 of 178	178 own posts (not reposts) Oct. 27-Nov. 26 on @SenWarren and @ewarren; 5 name Nvidia or Huang	posts-study-20261126/posts_all.tsv	confirmed	
+banking	6	Scott 2 of 79	2 of 79	79 own posts on @SenatorTimScott and @votetimscott; 2 name Nvidia or Huang	posts-study-20261126/posts_all.tsv	confirmed	
+banking	6	quote Scott Nov. 12	word for word	match (line breaks as spaces)	posts-study-20261126/posts_all.tsv status 2121031195165172192	confirmed	
+banking	6	quote Scott Nov. 19	word for word	match; trailing t.co link omitted	posts-study-20261126/posts_all.tsv status 2123534258413384189	confirmed	
+banking	6	quote Warren Oct. 29	word for word	"match (""targeted"" quote marks typographic)"	posts-study-20261126/posts_all.tsv status 2115818455920267636	confirmed	
+banking	6	quote Warren Nov. 12	word for word	match	posts-study-20261126/posts_all.tsv status 2120905584593760479	confirmed	
+banking	6	quote Warren Nov. 23 (cut with leading ellipsis)	word for word	match, last paragraph of post	posts-study-20261126/posts_all.tsv status 2124890812521549834	confirmed	
+banking	6	"headline Scott quote / Warren paraphrase ""lobby to kill"""	quote	"""The American people deserve answers."" and ""lobby to kill"" both in posts"	posts-study-20261126/posts_all.tsv	confirmed	
+banking	6	window	Oct. 27 to Nov. 26, 2026	posts dated 2026-10-27..2026-11-26	posts-study-20261126/posts_all.tsv	confirmed	
+banking	7	Feb. 10 Axios quote	"""Warren's announcement followed a meeting with Anthropic CEO Dario Amodei on Tuesday."""	word for word; Feb. 10, 2026 was a Tuesday	pages/axios-amodei-banking-rendered.txt	confirmed	
+banking	7	Feb. 10 Warren quote via Axios	"""We had a good conversation about the importance of keeping high-tech chips here in the U.S."""	"word for word; ""adding that they also spoke about AI safety"""	pages/axios-amodei-banking-rendered.txt	confirmed	
+banking	7	March 23 letter to defense secretary, quote	"""what appears to be retaliation by the Department of Defense …"""	letter March 23, 2026 to Secretary of Defense Hegseth, signed Elizabeth Warren; words match	pages/pentagon-anthropic-letters.pdf	confirmed	
+banking	7	"""supply chain risk"" label"	"""supply chain risk"""	phrase in letter	pages/pentagon-anthropic-letters.pdf	confirmed	
+banking	7	"June 10 Anthropic letter on Alibaba's ""distillation attack"""	June 10	"""Alibaba executed the largest known distillation attack on Anthropic"""	pages/anthropic_scott_letter_20260610.pdf	confirmed	
+banking	7	June 11 Scott cites letter	June 11	transcript	pages/ai_hearing_transcript.html	confirmed	
+banking	7	Oct. 27 IPO letter quote	"""I believe the risks presented by this technology demand greater scrutiny …"""	letter October 27, 2026 to Dario Amodei, signed Warren; words match	pages/warren-ipo-letter.pdf	confirmed	
+banking	7	Nov. 18 post quote	"""The SEC must protect investors and Congress must act quickly to put in place safeguards on advanced AI development."""	word for word, @SenWarren 2026-11-18	posts-study-20261126/posts_all.tsv status 2123161776615272625	confirmed	
+banking	7	headline: Warren with nothing from employees	$0	see card 1 Warren row	filings/C00500843, C00916700, C00912543	confirmed	
+banking	8	row Jacob Ehrlich	MTS; July 13; $8,500	as filed (occupation, date, amount)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	row Scott Johnston	Member of technical staff; July 13; $8,500	as filed (occupation, date, amount)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	row Tao Lin	Member of technical staff; July 13; $8,500	as filed (occupation, date, amount)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	row Todor Markov	Member of technical staff; July 13; $8,500	as filed (occupation, date, amount)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	row Daniel Ziegler	Machine learning researcher; July 13; $8,500	as filed (occupation, date, amount)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	row Brian Chen	Research engineer; July 14; $8,500	as filed (occupation, date, amount)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	row Elizabeth Edwards Appell	Member of operations staff; July 17; $8,500	as filed (occupation, date, amount)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	row Neerav Kingsland	Technology; Aug. 4; $3,500	as filed (occupation, date, amount)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	row Peter Lofgren	Member of technical staff; Aug. 10; $12,000	as filed (occupation, date, amount)	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	total All 9	$75,000	75,000.00	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	headline: $3,500 to $12,000 each; five on July 13	range; 5	min 3,500 max 12,000; 5 lines dated 2026-07-13	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	7 through WinRed, 2 directly	7; 2	"7 lines ""EARMARKED THROUGH WINRED"" with WinRed back-reference; Kingsland and Lofgren none"	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	bar widths	70.8% / 29.2% / 100%	8,500/12,000, 3,500/12,000	card html	confirmed	
+banking	8	employer filed as Anthropic or Anthropic PBC	both	Ziegler ANTHROPIC PBC, others ANTHROPIC	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	8	"name order ""Elizabeth Edwards Appell"""	first middle last	APPELL / ELIZABETH / EDWARDS (middle) in this report; NRSC files EDWARDS-APPELL	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	"consistent with card 4 ""as filed"" note"
+banking	9	Scott 22 reports, 4 committees, Jan. 1 2025 to Sept. 30 2026; 9 lines all in 2026545	22; 9	7+5+5+5 = 22; Anthropic lines only in 2026545 (9)	filings/C00540302, C00776526, C00827519, C00495887	confirmed	
+banking	9	Warren 22 reports, Jan. 1 2025 to Oct. 14 2026, none	22; 0	7+4+11 = 22; 0 lines	filings/C00500843, C00916700, C00912543	confirmed	
+banking	9	control: same test finds Scott's 9 lines	9	my scan finds 9 in 2026545	fec 2026545 (pages/fec-C00776526-2026545.fec)	confirmed	
+banking	9	AnthroPAC paid neither member's committees	none	AnthroPAC 7 reports: SB lines to Scott/Warren committees none (only to Rick Scott, Scott Franklin, NRSC)	filings/C00946111/*.fec	confirmed	
+banking	9	rank basis: 100 serving senators, 62 received some	100; 62	100 rows, 62 > 0	tables/senate_counted.tsv; rankings.tsv	confirmed	
+banking	9	NRSC: 10 reports; AnthroPAC report 2013792	10; 2013792	as above	NRSC filings C00027466 (filings/C00027466/*.fec)	confirmed	
+banking	9	hearing notice and Scott letters of Nov. 12 saved with a hash	saved	pages/SOURCES.tsv sha256 matches files checked (letter, fec, notice)	pages/SOURCES.tsv	confirmed	
+banking	9	ScribeHawk transcript, no speaker labels	ScribeHawk	page is ScribeHawk AI transcript, timestamps only	pages/ai_hearing_transcript.html	confirmed	
+banking	9	bill status fetched Nov. 29, 2026	Nov. 29	see card 5	pages/SOURCES.tsv	confirmed	
+banking	all	rule: Dec. 1 never called a hearing; Dec. 3 open hearing	"no Dec. 1 mention; Dec. 3 ""open session"""	notice: OPEN SESSION	pages/banking_huang_scheduled.html	confirmed	
+banking	all	rule: no street address	none printed	no address in visible text or svg	copy_n/*.html	confirmed	
+banking	all	rule: PAC gift dated by sending date; individual by receiving committee date	AnthroPAC Aug. 6; individuals by fund/NRSC dates	applied	as above	confirmed	
+banking	all	"footer ""Built Nov. 29, 2026 ... v4"""	v4	not checked against build log		cannot check	build metadata

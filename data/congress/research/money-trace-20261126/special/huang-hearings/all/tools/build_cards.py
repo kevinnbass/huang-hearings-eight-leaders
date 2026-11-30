@@ -1,6 +1,6 @@
 """Build the combined hearing set (all eight leaders; Huang before three House committees Dec. 1, Senate Banking Dec. 3) from tables/.
 Run: python3 -I tools/build_tables.py && python3 -I tools/build_cards.py
-     then /home/kevin/.venvs/memes/bin/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py build/jobs.json
+     then <owner's machine>/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py build/jobs.json
 Writes build/all-<n>.html, build/cards_text.tsv, build/card_numbers.tsv, build/dots.tsv, build/bars.tsv, build/jobs.json.
 Every number printed goes through fv() (facts.tsv), cell() (one table cell) or lit() (a literal with its reason) and is registered in card_numbers.tsv.
 Style: the project's card style (card_style.css copied from the hfac pair set); identity never by colour alone (shape, pattern and label)."""
@@ -98,7 +98,12 @@ def audit_v4_complete():
     except FileNotFoundError: return False
     ds = [x['finding'] for x in d if x['reader'] == 's']; dn = [int(x['reader_row']) for x in d if x['reader'] == 'n']
     return bool(s_) and bool(n_) and sorted(ds) == sorted(s_) and sorted(dn) == sorted(n_)
-def _audit_line(): return 'Independently audited; v5.' if audit_v4_complete() else 'Draft, not independently audited.'
+def r200_complete():
+    """v6: the R200 rule change applied by script, every changed element dispositioned (audit-r200/dispositions.tsv, each row done with a check)."""
+    try: d = list(csv.DictReader(open(HERE / 'audit-r200' / 'dispositions.tsv', newline=''), delimiter='\t'))
+    except FileNotFoundError: return False
+    return bool(d) and all(x['done'] == 'yes' and x['check'] for x in d)
+def _audit_line(): return 'Independently audited; v6.' if audit_v4_complete() and r200_complete() else 'Draft, not independently audited.'
 AUDIT_LINE = _audit_line()
 N = 16
 def qtext(qid):
@@ -129,6 +134,7 @@ def mark(kind, x, y, r, col, hollow=False):
         pts = ' '.join(f'{x + (r if k % 2 == 0 else r * 0.45) * math.cos(-math.pi / 2 + k * math.pi / 5):.1f},{y + (r if k % 2 == 0 else r * 0.45) * math.sin(-math.pi / 2 + k * math.pi / 5):.1f}' for k in range(10))
         return f'<polygon points="{pts}" fill="{fill}" stroke="{col}" stroke-width="0.6"/>'
     if kind == 'flag': return f'<path d="M{x:.1f},{y + r:.1f} L{x:.1f},{y - r:.1f} L{x - r * 1.3:.1f},{y - r * 0.5:.1f} L{x:.1f},{y:.1f}" fill="{col}" stroke="{col}" stroke-width="1"/>'
+    if kind == 'diamond': return f'<path d="M{x:.1f},{y - r:.1f} L{x + r:.1f},{y:.1f} L{x:.1f},{y + r:.1f} L{x - r:.1f},{y:.1f} Z" fill="#FFFFFF" stroke="{col}" stroke-width="1.4"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{max(r * 0.35, 0.8):.1f}" fill="{col}"/>'
     if kind == 'tick': return f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y - r:.1f}" y2="{y + r:.1f}" stroke="{col}" stroke-width="1.3"/>'
     raise ValueError(kind)
 def icon(kind, col, r=4.4, hollow=False): return f'<svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px">{mark(kind, 6.5, 6.5, r, col, hollow)}</svg>'
@@ -191,7 +197,7 @@ def card2():
     def plan(k, LH):
         placed, out = [], []
         for r in sorted([r for r in g if r['member'] == k], key=lambda r: -float(r['usd'])):
-            rad = 1.0 + 2.7 * math.sqrt(float(r['usd']) / 20000); x0 = X(r['date']); up, down = LH / 2 - 1.5 - rad, LH / 2 - 8 - rad
+            rad = (1.0 + 2.7 * math.sqrt(float(r['usd']) / 20000)) * (1.2533 if r['reattributed'] == 'yes' else 1); x0 = X(r['date']); up, down = LH / 2 - 1.5 - rad, LH / 2 - 8 - rad   # a diamond of half-diagonal 1.2533 r has the area of a dot of radius r (2 x 1.2533^2 = pi)
             cands = sorted(((dx * mxs / 6, dy * 0.9) for dx in range(-6, 7) for dy in range(-20, 21) if -up <= dy * 0.9 - 2 and dy * 0.9 - 2 <= down),
                            key=lambda c: (abs(c[0]) * 3 + abs(c[1]), c))
             for dx, dy in cands:
@@ -230,9 +236,11 @@ def card2():
         svg.append(f'<line x1="{Lm}" x2="{W - R}" y1="{yc + LH / 2:.1f}" y2="{yc + LH / 2:.1f}" stroke="#EEEBE2"/>')
         LH = LHS[k]
         for r, x, dy, rad in PLAN[k]:
-            yy = yc + dy; joint = r['joint'] == '1'
-            svg.append(f'<g data-member="{k}" data-usd="{r["usd"]}" data-seq="{r["seq"]}" data-date="{r["date"]}" data-x="{x:.2f}" data-axis="main">{mark("ring" if joint else "circle", x, yy, rad, ACC)}</g>')
-            DOTS.append((k, r['seq'], r['date'], r['usd'], 'ring' if joint else 'dot'))
+            yy = yc + dy; joint = r['joint'] == '1'; reat = r['reattributed'] == 'yes'
+            shp = 'reattr' if reat else ('ring' if joint else 'dot')
+            svg.append(f'<g data-member="{k}" data-usd="{r["usd"]}" data-seq="{r["seq"]}" data-date="{r["date"]}" data-x="{x:.2f}" data-axis="main"'
+                       + (f' data-reattr="{r["filing_file"]}:{r["filing_tran"]}"' if reat else '') + f'>{mark({"reattr": "diamond", "ring": "ring", "dot": "circle"}[shp], x, yy, rad, ACC)}</g>')
+            DOTS.append((k, r['seq'], r['date'], r['usd'], shp))
         for b in roles:
             if b['member'] == k and b['family'] in named:
                 svg.append(f'<g data-date="{b["date"]}" data-x="{X(b["date"]):.2f}" data-axis="main">' + mark('tri', X(b['date']), yc + LH / 2 - 5, 3.3, NAVY, hollow=b['role'] == 'cosponsor') + '</g>')
@@ -282,7 +290,7 @@ def card2():
     yB = yI + 8
     (OUT / 'axis.json').write_text(json.dumps({'main': [d0.isoformat(), d1.isoformat(), Lm, Lm + pw], 'detail': [D0.isoformat(), D1.isoformat(), WI0, WI1]}))
     fig = f'<svg width="{W}" height="{yB + 18}" viewBox="0 0 {W} {yB + 18}" font-family="Inter">{"".join(svg)}</svg>'
-    legend = (f'<div class="rgk"><span>{icon("circle", ACC)} gift, sized by dollars</span><span>{icon("ring", ACC)} gift to a joint fundraising committee</span>'
+    legend = (f'<div class="rgk"><span>{icon("circle", ACC)} gift, sized by dollars</span><span>{icon("ring", ACC)} gift to a joint fundraising committee</span><span>{icon("diamond", ACC, 3.6)} gift reattributed from a spouse’s earlier gift</span>'
               f'<span>{icon("tri", NAVY)} sponsors / {icon("tri", NAVY, hollow=True)} cosponsors a bill an Anthropic report names</span>'
               f'<span>{icon("tick", INK)} post on Huang or Nvidia (short grey: repost), with counts (own +reposts)</span>'
               f'<span>{icon("doc", ACCD)} Anthropic lobbying report naming one of their bills</span>'
@@ -331,6 +339,14 @@ def card3():
           f'<p class="note">A lobbying report names a bill. It does not say which office was contacted or what position was taken. Himes and Scott back none of the four.</p></div>')
     return pagehtml(3, 'The chip bills', head, table + qq), head
 
+def gain_apart():
+    """The one basis for reports naming the GAIN AI Act without a bill number (tables/gain_nonum.tsv), worded the same wherever it appears."""
+    g = rd('gain_nonum.tsv'); assert len(g) == int([b for b in rd('bills.tsv') if b['family'] == 'GAIN AI Act'][0]['reports_without_number']) == 2
+    a = [r for r in g if r['class'] == 'in-house'][0]; b = [r for r in g if r['class'] == 'outside'][0]
+    def per(r): return f'{MON[int(r["period_from"][5:7]) - 1]}–{MON[int(r["period_to"][5:7]) - 1]} {lit(r["year"], "gain_nonum.tsv year")}'
+    return (f'Counted by number only. Listed apart, not counted: {cell("bills.tsv", {"family": "GAIN AI Act"}, "reports_without_number", "word")} reports '
+            f'name the GAIN AI Act without a bill number: Anthropic’s own report for {per(a)}, which names it as Senate amendment {lit("3505", "S.Amdt. 3505, gain_nonum.tsv words_as_filed")} to S. 2296, '
+            f'and Aquia Group’s for {per(b)}, by name.')
 # 4 ------------------------------------------------------------------ every bill the reports name, by member
 SHORT = {'mast': 'Mast', 'meeks': 'Meeks', 'crawford': 'Craw-ford', 'himes': 'Himes', 'moolenaar': 'Moo-lenaar', 'khanna': 'Khan-na', 'scott': 'Scott', 'warren': 'War-ren'}
 def card4():
@@ -360,7 +376,7 @@ def card4():
              f'<div class="rgk" style="margin:6px 0 0"><span>{icon("circle", INK, 4)} sponsor</span><span>{icon("circle", INK, 4, hollow=True)} cosponsor</span>'
              f'<span>$k: dollars from {EMP}, nearest thousand</span></div>'
              f'<p class="note">Reports: lobbying reports filed for Anthropic, itself or a firm it hired, that name the bill or its version in the other chamber, through Oct. 20, 2026. '
-             f'Counted on that one basis; {cell("bills.tsv", {"family": "GAIN AI Act"}, "reports_without_number", "word")} more reports name the GAIN AI Act with no bill number and are not counted. '
+             f'{gain_apart()} '
              f'Also on file, named in no Anthropic report: the Remote Access Security Act (Moolenaar cosponsors) and the SAFE Chips Act (Warren cosponsors). '
              f'Plain words: the Ratepayer Protection Act concerns the costs of grid upgrades for large-load customers; the BLADE Act, introduced Aug. 5, 2026 by four senators of both parties, '
              f'concerns foreign adversaries extracting features of U.S. AI models.</p>'
@@ -386,7 +402,7 @@ def card5():
     body = (f'<div class="box"><ul class="feed">{items}</ul>'
             '<p class="note">Each line rests on a saved page (card 16). A meeting or a letter is a record of contact, not of what was said or agreed; '
             'Meeks’s Sept. 18 letter, to the administration, cites Anthropic’s researchers: a mention, not a contact, which the headline’s “spoken about” covers. '
-            f'Scott is counted only by context: the transcript of June 11 names no speaker. '
+            f'Scott is counted only by context: the machine-made transcript of June 11 names no speaker; the committee’s release says he led the hearing. '
             'Crawford: no record of contact with Anthropic is among the pages saved for the project’s cards on the four committees. (Not counted: a '
             f'{cell("records.tsv", {"rid": "R4"}, "date", "dlong")} Intelligence Committee witness who describes himself as an outside advisor to AI and cybersecurity companies, '
             'Anthropic among them; the committee lists him under Johns Hopkins.)</p></div>')
@@ -429,6 +445,7 @@ def single_rows(rows, member_col=True):
         out += (f'<tr><td style="text-align:left;font-weight:400">{giver_cell(r)}</td><td style="text-align:left;font-weight:400;font-size:9.6px">{who_}</td>'
                 f'<td class="n">{cell("givers.tsv", w, "usd" if member_col else "to_khanna", "usd")}</td></tr>')
     return out
+def reat_name(): return [r for r in rd('givers.tsv') if r['person_key'] == F['reattr_person_key']][0]['name']
 def card7():
     start(7)
     assert F['khanna_givers_n'] > F['max_givers_other']
@@ -443,11 +460,11 @@ def card7():
     table = (f'<div class="box"><table class="t fx"><tr><th>Giver · occupation · employer, as filed</th><th style="width:84px">Also gave to</th><th style="text-align:right;width:56px">To Khanna</th></tr>{rows}</table>'
              f'<p class="note">All to his campaign committee, Ro for Congress. Givers under {lit("$300", "fold threshold")} are folded into one line. Names, occupations and employers as filed. '
              f'Abdul Rahman Jandali’s $7,000 is two lines of {lit("$3,500", "each Jandali line, filing 2025567")} on Aug. 19, 2026; the second carries the memo “{qtext("J1")}”. It is counted as filed: no refund or '
-             f'reattribution of his is on file through Khanna’s pre-general report (Oct. 1 to {lit("14", "pre-general report period end, filing 2036910 header")}, 2026); Khanna’s post-general report is due Dec. 3.</p>'
-             f'<p class="note"><b>Not in the count.</b> Khanna’s report for {fv("reattr_period_from", "dlong")} to {fv("reattr_period_to", "dlong")} (FEC filing {fv("reattr_filing", "str")}) shows a '
-             f'{fv("reattr_usd", "usd")} gift of {fv("reattr_from_date", "dlong")} reattributed on {fv("reattr_date", "dlong")} from a spouse to a person filed with employer Anthropic '
-             f'({fv("reattr_half_usd", "usd")} for the primary, {fv("reattr_half_usd", "usd")} for the general), as memo lines. The project’s count leaves memo lines out, so that person is not among the '
-             f'{fv("khanna_givers_n", "word")} and the {fv("reattr_usd", "usd")} is not in the {fv("khanna_counted_usd", "usd")}; the project is measuring such lines for all members. '
+             f'reattribution of his is on file through Khanna’s pre-general report (Oct. 1 to {lit("14", "pre-general report period end, filing 2036910 header")}, 2026); his next report, public from Dec. {lit("3", "post-general report public from Dec. 3-4, 2026")}–{lit("4", "post-general report public from Dec. 3-4, 2026")}, 2026, may change it.</p>'
+             f'<p class="note"><b>A reattributed gift.</b> {esc(reat_name())}’s {fv("reattr_usd", "usd")} is two lines of {fv("reattr_half_usd", "usd")} (primary and general) dated {fv("reattr_date", "dlong")} on Khanna’s report for '
+             f'{fv("reattr_period_from", "dlong")} to {fv("reattr_period_to", "dlong")} (FEC filing {fv("reattr_filing", "str")}): her spouse’s gift of {fv("reattr_from_date", "dlong")}, filed with another employer, '
+             f'was reattributed to her, filed with employer Anthropic. A reattributed gift is counted for the person the committee’s report names (FEC rules treat it as that person’s contribution); '
+             f'the spouse’s original line is not counted. The two lines are the diamonds on card 2. '
              f'One {fv("conduit_usd", "usd")} gift is dated by ActBlue’s report, because the campaign did not itemise it.</p></div>')
     return pagehtml(7, 'Who gave · Khanna', head, table), head
 def card8():
@@ -596,7 +613,7 @@ def pcount(k):
     return f'{esc(MEM[k]["short"])} {lit(str(own), "posts_huang.tsv own count")} own, {lit(str(rep), "posts_huang.tsv repost count")} reposted'
 def nvidia_line():
     """What 'reinstatement' and 'return' refer to (audit F09), from Nvidia's own 8-K filings (records.tsv R7, R8)."""
-    return (f'<p class="note" style="margin-top:0"><b>Huang at Nvidia.</b> Nvidia’s filings: its board accepted his resignation as president, chief executive and director on '
+    return (f'<p class="note" style="margin-top:0"><b>Huang at Nvidia.</b> Nvidia’s Form {lit("8", "SEC form name 8-K")}-K filings: its board accepted his resignation as president, chief executive and director on '
             f'{cell("records.tsv", {"rid": "R7"}, "date", "dlong")}, and reinstated him on {cell("records.tsv", {"rid": "R8"}, "date", "dlong")}.</p>')
 def card12():
     start(12)
@@ -637,8 +654,8 @@ def card15():
     start(15); head = 'Sources and method'; part('body')
     s = [('Money', f'Gifts by {EMP} (on {fv("occ_only_lines", "word")} lines, all to Mast, his committee filed Anthropic in the occupation field), to each member’s campaign, leadership PAC and joint fundraising committee, net of refunds, in the FEC filings on file '
           f'Nov. 26, 2026, as the project counts them in its ranking of every member ({fv("gifts_n", "int")} gift lines). Each gift is dated as the receiving committee reported it, except one {fv("conduit_usd", "usd")} gift dated by ActBlue’s report, because the campaign did not itemise it; '
-          f'a PAC’s gift (card 10) by the day the PAC’s own report says it sent it (the project’s rule for dating a PAC’s gift). Memo lines are not counted: on Khanna’s report for {fv("reattr_period_from", "dlong")} to {fv("reattr_period_to", "dlong")}, '
-          f'a {fv("reattr_usd", "usd")} gift reattributed to a person filed with employer Anthropic appears as memo lines and is not in the count (card 7); the project is measuring such lines for all members. Anthropic’s PAC and lobbyists are not added to the totals. '
+          f'a PAC’s gift (card 10) by the day the PAC’s own report says it sent it (the project’s rule for dating a PAC’s gift). A reattributed gift counts for the person the committee’s report names (FEC rules treat it as that person’s contribution): on Khanna’s report for {fv("reattr_period_from", "dlong")} to {fv("reattr_period_to", "dlong")}, '
+          f'{fv("reattr_usd", "usd")} of a spouse’s earlier gift, reattributed on {fv("reattr_date", "dlong")} to a person filed with employer Anthropic, is counted for her (cards 2 and 7). Other memo lines are not counted. Anthropic’s PAC and lobbyists are not added to the totals. '
           f'Where it ended up: the same ranking, which follows each gift to the committees that received it. A separate draft study of the three chairs (fourth version, per its README) gives the same totals and the same numbers of people for Mast, Crawford and Moolenaar.'),
          ('The appearances', 'Dec. 1: the three chairs’ first joint letter, dated Nov. 4 and released Nov. 5, asked Huang for a closed-door briefing on Nov. 18; their second, of Nov. 12, '
           'asks for a “closed-door, transcribed interview” on Dec. 1, or a subpoena (card 2). Moolenaar had written to Huang before, on '
@@ -647,7 +664,7 @@ def card15():
           f'Nvidia’s Form {lit("8", "SEC form name 8-K")}-K filings for his resignation and reinstatement (cards 14 and 15).'),
          ('Party committee (card 10)', f'The NRSC’s FEC reports and AnthroPAC’s report, filing {lit("2013792", "FEC filing id, banking set v4")}, as read by the project’s Banking cards; the NRSC’s monthly report covering August 2026, filing {lit("2014360", "FEC filing id of the NRSC report holding SA11C.30984703")}, for the PAC’s name as filed; the Senate Republican leadership release of Nov. 13, 2024 for Scott’s chair.'),
          ('Bills', 'Bill records from govinfo.gov for sponsors and cosponsors. Lobbying reports filed for Anthropic, by itself or firms it hired, through the third quarter of 2026: '
-          'a report counts when it names the bill or its version in the other chamber (the project’s table of each bill’s versions); reports naming a bill without its number are stated apart.'),
+          'a report counts when it names the bill or its version in the other chamber (the project’s table of each bill’s versions). ' + gain_apart()),
          ('Words and contacts', 'Quotations and card 5’s contacts from saved pages (committee releases and letters, the House Majority Leader’s weekly recap, NPR, Fox News, MeriTalk, Axios, the hearing transcripts, the Stanford event page; for card 5’s note, Buchanan’s written statement and the Intelligence Committee’s witness listing, saved by the separate draft study and copied here with sha256) and '
           'from the posts on X in the project’s collection (Oct. 27 to Nov. 26, 2026), read by text match for Huang, Jensen or Nvidia; reposts are labelled; the collection’s stance tags are not used.'),
          ('Givers', f'Every counted giver is named as filed, with occupation and employer as filed (public record); one person is one name, joined across committees by the project’s record. Givers under ' + lit('$300', 'fold threshold') + ' are folded into one line. Lines filed with another employer are not counted and not shown.'),

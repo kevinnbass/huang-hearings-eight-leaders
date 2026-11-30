@@ -1,6 +1,6 @@
 """Build the hpsci pair card set (Crawford, chair; Himes, ranking member; House Intelligence) as HTML from tables/ only.
 Run: python3 -I tools/build_cards.py  -> build/hpsci-<n>.html, build/cards_text.tsv, build/facts.tsv, build/marks.tsv, build/jobs.json,
-tables/pair_summary.tsv. PNG capture: /home/kevin/.venvs/memes/bin/python <congress>/scripts/alt_member_dossier_x_capture.py build/jobs.json
+tables/pair_summary.tsv. PNG capture: <owner's machine>/python <congress>/scripts/alt_member_dossier_x_capture.py build/jobs.json
 Style: tools/card_style.css (the project card style, copied; the shared builder is not imported or edited)."""
 import csv, html, math, re, json
 from datetime import date, timedelta

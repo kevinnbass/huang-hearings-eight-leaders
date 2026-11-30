@@ -233,7 +233,7 @@ w('hearing_sources.tsv', ['what', 'date', 'source_file', 'source_url', 'quote_id
    ['confirmed after reinstatement', '2026-11-23', 'hpsci-20261123-reinstatement.html', 'https://intelligence.house.gov/2026/11/23/statement-on-jensen-huangs-reinstatement-at-nvidia/', 'D2', 'committee']])
 print('tables written:', len(list(T.glob('*.tsv'))))
 
-# ---------------- reconciliation with the published chairmen repository (/home/kevin/code/huang-three-chairmen-ties; read only)
+# ---------------- reconciliation with the published chairmen repository (<owner's machine>/huang-three-chairmen-ties; read only)
 REPO = Path('/home/kevin/code/huang-three-chairmen-ties/research')
 eg = [r for r in csv.DictReader(open(REPO / 'employee_gifts.csv', newline='')) if r['member'] == 'crawford' and r['side'] == 'anthropic']
 lg = [r for r in csv.DictReader(open(REPO / 'lobbyist_gifts.csv', newline='')) if r.get('member') == 'crawford' or 'crawford' in ','.join(r.values())[:40]]

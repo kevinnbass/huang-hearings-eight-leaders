@@ -5,7 +5,7 @@
 - Changed: new folder special/huang-hearings/all: tools/build_tables.py (7a69de92), build_cards.py (0b403856), checks.py (cbe74737),
   numfmt.py and card_style.css (copied from hfac), spec_quotes/events/landmarks.tsv; 18 tables; 25 pages copied with sha256 (no fetches);
   story.tsv, cards_dropped.tsv, DATA.md, PREP.md, audit/SUBAGENT_PROMPT.txt (not launched). 13 cards (cards_text.tsv 150d5f57) to
-  /home/kevin/Downloads/huang-hearings-all-cards-v1/.
+  <owner's machine>/huang-hearings-all-cards-v1
 - Checks: "checks: 16, FAIL 0" three runs on the final bytes (build/checks/run1-3.txt), each with a planted control caught.
 - Failed and fixed in round (defect): table overflow sideways on cards 3, 4 (fixed widths); timeline dots spilled across lanes (bounded
   beeswarm); card 2 at 3,396 px and card 3 at 3,381 px (shorter key and headline; role column); rank-strip labels overlapped (leader lines);
@@ -24,7 +24,7 @@
   `cut`; hfac_where_ended.tsv copied; giver facts), build_cards.py (3145263a: card 6 named; new card 7 Khanna's 12 givers, card 8 the other 13
   single givers, under-$300 folded; card 9 "Traced further"; ellipses on cut quotations; Dec. 1 callout reworded; 15 cards), checks.py
   (45ab5c8e: C11 now every counted giver of $300+ named and folded ones unnamed; C17 cut quotations), spec_events.tsv (ellipses; machine
-  transcript label), story.tsv (15 rows). cards_text.tsv 89bc0863. PNGs all-1..15 redelivered to /home/kevin/Downloads/huang-hearings-all-cards-v1/.
+  transcript label), story.tsv (15 rows). cards_text.tsv 89bc0863. PNGs all-1..15 redelivered to <owner's machine>/huang-hearings-all-cards-v1
 - Checks: "checks: 17, FAIL 0" three runs (build/checks/allrun1-3.txt), each with a planted control caught.
 - Failed in round and fixed (defect): number words stopped at ten (twelve, thirteen); "$300" literal unregistered; C3 did not strip the
   ellipsis; C17 first flagged fragments set inside sentences and the hearing title (now only standalone quotations, any sentence-ending
@@ -33,7 +33,7 @@
 
 ## Round 3 (v2, 2026-11-30T05:04Z): audit v1 applied (96 rows: 83 confirmed, 11 wording, 1 wrong, 1 cannot check)
 - Set out to: dispose of the 13 non-confirmed findings, add Banking v4's NRSC finding, re-read the pair sets' final versions; keep v1 (build-v1/, tools-v1/,
-  tables-v1/, story-v1.tsv, cards_dropped-v1.tsv); deliver /home/kevin/Downloads/huang-hearings-all-cards-v2/.
+  tables-v1/, story-v1.tsv, cards_dropped-v1.tsv); deliver <owner's machine>/huang-hearings-all-cards-v2
 - Changed: build_tables.py 384081f8 (cut_before; NRSC tables; repo v4 check; Jandali facts from filings 2025567/2036910; rank_tied), build_cards.py f7f9eecb
   (header and card 1 kicker "Huang before Congress"; card 1 headline and callout on who takes part; card 2 detail strip and one mark per report; new card 10
   NRSC; card 7 Jandali note; ellipses at both ends; card 13 and 15 headlines; "(tied)"; card 5 and 14 notes; page numbers by position; footer from
@@ -55,7 +55,7 @@
 - Footer "Independently audited; v3."; audit-v2/dispositions.tsv, 10 rows = 10 non-confirmed findings.
 - Pair sets measured read-only (tables/pair_shift.tsv): hfac v3 0.09 days, hpsci v3 7.19 (Crawford's second Oct. 5 joint gift, +4 px), china v3 0.01, banking v4 0 (from code). Shared dot-timeline function not used.
 - Failed on the way: first cap overflowed card 2 (3345 px); tighter stacking step fixed it (3270). "August report" typed from memory; filing header says M9, Aug. 1–31: fixed to "monthly report covering August 2026".
-- Result: 16 cards, checks 19, FAIL 0 on three runs (2026-11-30T05:20:01Z–05:20:04Z); cards_text sha 6f88a9e9, build_cards f18c1cc2; delivered ~/Downloads/huang-hearings-all-cards-v3/.
+- Result: 16 cards, checks 19, FAIL 0 on three runs (2026-11-30T05:20:01Z–05:20:04Z); cards_text sha 6f88a9e9, build_cards f18c1cc2; delivered <owner's machine>/huang-hearings-all-cards-v3
 - Next round first: read audit of v3 if any; hpsci's 7.19-day shift is the pair builder's to decide.
 
 ## Round 5 (v4), 2026-11-30T17:25Z: cross-check xcheck-20261130 applied
@@ -77,7 +77,7 @@
 - checks.py 405899be: C13 build date, C18 v4 footer, new C20 (first joint letter; control v3), C21 (Buchanan note; control v3), C22 (X04/X05 absent; records
   passages on pages), C23 (ranks). "checks: 23, FAIL 0" three runs (build/checks/v4run1-3.txt).
 - Heights: card 2 3270 (label fits one line), 5 3000, 14 2751, 16 2766; others unchanged; all 1290 wide. cards_text fa012f20; only cards 2, 5, 14, 16 changed
-  besides the footer. audit-xcheck/dispositions.tsv 10 rows. Delivered /home/kevin/Downloads/huang-hearings-all-cards-v4/ (16 PNGs).
+  besides the footer. audit-xcheck/dispositions.tsv 10 rows. Delivered <owner's machine>/huang-hearings-all-cards-v4 (16 PNGs).
 - Failed on the way (defect): first rebuild ran build_tables before the landmark edit, so card 2 kept the old label; caught by eye, rebuilt.
 - Next round first: the changes are wording fixes from the cross-check; a fresh independent read of cards 2, 5, 14, 16 is not yet done.
 
@@ -107,6 +107,34 @@
   to "faces"); card 10 giver column 60 px from the base CSS rule th+th (width:auto); "8-K" unregistered digit; landmarks/venues needed a build_tables rerun.
 - Footer "Independently audited; v5." rests on audit-v4/dispositions.tsv (C18). The v5 wording itself (new headlines 1, 2, 5-7, 10-14; card 5 Scott row;
   the reattribution and ActBlue notes; card 2 post counts) awaits the next independent read.
-- Delivered /home/kevin/Downloads/huang-hearings-all-cards-v5/ (16 PNGs).
+- Delivered <owner's machine>/huang-hearings-all-cards-v5 (16 PNGs).
 - Next round must check first: a fresh read of the v5 wording; Khanna's post-general report (Dec. 3) for Jandali; the project's memo-line measure for all
   members (may change Khanna's count by the $7,000).
+
+## Round 7 (v6), 2026-11-30T19:06Z: ruling R200 (a reattribution counts for the person it names) and sibling wording
+- Aim: follow R200 after the round close of 18:48Z (rankings.tsv, card_totals, donor_gifts, members.sqlite current; member_db.py not run); align repeated
+  statements with Banking v5 and Intelligence v6. v5 kept: build-v5/, tools-v5/, tables-v5/ (SOURCES-pages-v5.tsv), story-v5.tsv, cards_dropped-v5.tsv.
+- Records read first: filing 1901934 lines 584-587 (Christian Jensen $7,000 Mar. 14, 2025, Dragoneer; -7,000 May 14 "Reattributed ... to spouse"; Kate Jensen,
+  Anthropic, Head Of Sales, 2 x $3,500 P2026/G2026, May 14, 2025, memo "* Reattributed from 3/14/2025 from spouse"); LD-2 ba2fc44f (Anthropic, 2025 Q3:
+  "S.Amdt. 3505 to S.2296 - ... (GAIN AI) Act") and 7d16065c (Aquia Group, LLC, 2025 Q4: "GAIN AI Act"); Banking release of June 11, 2026 ("Chairman Scott
+  Leads AI Hearing"). Eight leaders verified against rankings.tsv: only Khanna (48,800 -> 55,800; 12 -> 13 people; 17 -> 19 gifts; #17 -> #11) and Meeks'
+  rank (#12 -> #13) move. Kate Jensen gave to none of the others: givers 29 -> 30, gift lines 65 -> 67, total 340,050 -> 347,050.
+- Changed: build_tables.py 9effc8f2 (gifts.tsv `reattributed` from M/reattributions_applied.tsv, deduplicated: that table repeats each row twice; new
+  reattributions.tsv, gain_nonum.tsv; memo-line assertions now require the two lines counted; spec_records R9; inputs), build_cards.py 4c3f4ffa (card 2
+  diamonds of equal area for the two May 14, 2025 lines + legend; card 4/16 one GAIN AI Act sentence; card 5 June 11 in Banking v5 wording; card 7 Kate Jensen
+  named, reattribution note, Jandali "next report, public from Dec. 3-4, 2026, may change it"; cards 14/15 "Nvidia's Form 8-K filings"; card 16 money rule;
+  footer v6), spec_events E06 (+release), checks.py d0284b0f (C28 rewritten; C37 Khanna = rankings and reattributed lines drawn/summed once; C38 GAIN basis;
+  C39 sibling wording; C7 reattr shape; C18 v6 gate; C35 card-6 true share recomputed; C36 accepts hpsci v6 wording; F27/F28 computed). story.tsv 1,2,4,6,7,9.
+- Headlines recomputed: 1 ($347,050), 2 (67 gifts), 6 (30 givers, 38.8%), 7 (thirteen; nine), 9 ($347,050). Card 12 headline holds (Mast 10, Khanna 11, Meeks 13,
+  Crawford 23: four of six in the top 25). Card 7 holds under the old reading too (12 > Scott's 9).
+- Checks: "checks: 56, FAIL 0" three runs 2026-11-30T19:06Z (build/checks/v6run1-3.txt); every control caught (C37's control = the v5 build).
+- Heights: 3267 3270 2856 2931 3288 2718 3153 2541 2460 2553 2274 2580 2955 2907 2823 3225 (1290 wide); every changed card looked at whole.
+- Dispositions: audit-r200/dispositions.tsv, 26 rows, one per changed element.
+- Footer "Independently audited; v6.": this round's changes are a rule change (R200) applied by script plus the listed wording (GAIN basis, June 11,
+  Form 8-K, reattribution and Jandali notes); they await the next independent read.
+- Failed on the way (defect): build_tables run before the E06 edit (card 5 stale; same as round 6, rerun); diamonds overlapped at the plan's circle radius
+  (diamond now half-diagonal r, planned at 1.2533 r = equal area); a comment pasted mid-line cut a statement (NameError, fixed).
+- Not reconciled: tables/pair_compare.tsv shows Khanna (china) and Meeks' rank (hfac) DIFFERENT because china v6 and hfac v6 are being rebuilt in parallel;
+  rankings.tsv printed_rank_text for Khanna still reads "#17" (his own card's printed rank; not printed here, C23 compares like with like).
+- Next round must check first: re-run build_tables.py so pair_compare reads china v6 and hfac v6 (expect same); a fresh read of the v6 wording; Khanna's
+  post-general report (public Dec. 3-4) for the Jandali line.

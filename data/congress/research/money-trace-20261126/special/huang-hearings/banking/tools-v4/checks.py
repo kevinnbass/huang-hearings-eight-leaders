@@ -1,0 +1,403 @@
+"""Checks for the Banking pair hearing cards. Recomputes every printed number, count and label it can from the tables and the saved pages,
+not from the builder's own log; checks quotations word for word; sizes; card count; no addresses, emails or phones; rows per card.
+Each check runs a planted control that must fail. Writes only to build/checks/ (this folder). Last line: "checks: N, FAIL k".
+Run: python3 -I tools/checks.py"""
+import csv, html, re, struct, subprocess, sys
+from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+B, T, P = HERE / 'build', HERE / 'tables', HERE / 'pages'
+OUTD = B / 'checks'
+OUTD.mkdir(exist_ok=True)
+POSTS = Path('/mnt/data/projects/anthropic/congress/research/posts-study-20261126/posts_all.tsv')
+csv.field_size_limit(10 ** 9)
+RES = []
+
+
+def rd(p):
+    return list(csv.DictReader(open(p, newline='', encoding='utf-8'), delimiter='\t'))
+
+
+def check(name, ok, detail='', control_ok=None):
+    """control_ok: result of the same test on planted bad input; it must be False (the test must be able to fail)."""
+    status = 'PASS' if ok and control_ok is not True else 'FAIL'
+    if control_ok is True:
+        detail += ' | CONTROL DID NOT FAIL'
+    RES.append({'check': name, 'status': status, 'detail': detail[:900], 'control': '' if control_ok is None else ('failed as it must' if control_ok is False else 'PASSED (bad)')})
+
+
+cards = rd(B / 'cards_text.tsv')
+# v3: cards carry a stable key; checks written for the v1/v2 order address cards by that order (OLD), the new NRSC card by its key
+BYKEY = {c['key']: c for c in cards}
+POS = {c['key']: int(c['card']) for c in cards}
+OLD = {1: 'lead', 2: 'timeline', 3: 'money', 4: 'bills', 5: 'posts', 6: 'contact', 7: 'givers', 8: 'method'}
+TXT = {n: BYKEY[k]['text'] for n, k in OLD.items()}
+TXT_ALL = {int(c['card']): c['text'] for c in cards}
+CARDS_OLD = [BYKEY[OLD[n]] for n in range(1, 9)]
+FX = {r['key']: r['value'] for r in rd(T / 'facts.tsv')}
+
+# ------------------------------------------------ 1. count and sizes (PNG header)
+def png_size(p):
+    b = Path(p).read_bytes()[:24]
+    return struct.unpack('>II', b[16:24])
+
+
+pngs = sorted(B.glob('banking-*.png'), key=lambda p: int(p.stem.split('-')[1]))
+check('card count within 10', 0 < len(pngs) <= 10 and len(pngs) == len(cards), f'{len(pngs)} PNG, {len(cards)} text', control_ok=(11 <= 10))
+for p in pngs:
+    w, h = png_size(p)
+    check(f'{p.name} 1290 wide, height within 3300', w == 1290 and 1000 <= h <= 3300, f'{w}x{h}', control_ok=(3301 <= 3300))
+
+# ------------------------------------------------ 2. independent recomputation of the key figures
+gifts = rd(T / 'gifts.tsv')
+fec = (P / 'fec-C00776526-2026545.fec').read_text(encoding='latin-1').split('\n')
+sa = [l.split('\x1c') for l in fec if l.startswith('SA11AI')]
+ind = [r for r in sa if len(r) == 25]
+anth = [r for r in ind if re.search(r'\bANTHROPIC\b', r[23], re.I)]
+tot = sum(Decimal(r[20]) for r in anth)
+allind = sum(Decimal(r[20]) for r in ind)
+share = (tot / allind * 100).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+check('Scott $75,000 from 9 lines in the filing', tot == Decimal('75000') and len(anth) == 9 and len(gifts) == 9, f'{tot} {len(anth)}')
+# control: the old substring rule over-counts in Warren's filings (philanthropy), so the whole-word rule matters
+w_sub = 0
+for f in sorted(Path('/mnt/data/projects/anthropic/congress/research/money-trace-20261126/filings/C00500843').glob('*.fec')):
+    w_sub += sum(1 for l in f.read_text(encoding='latin-1').split('\n') if l.startswith('SA') and 'ANTHROP' in l.upper())
+zc = rd(T / 'warren_zero_check.tsv')
+check('Warren $0: whole-word test finds 0 in her filings and 9 in the control', sum(int(z['lines_naming_anthropic_anywhere']) for z in zc if z['role'] == 'test') == 0
+      and [z for z in zc if z['role'] != 'test'][0]['lines_naming_anthropic_anywhere'] == '9', f'{len(zc) - 1} filings', control_ok=(w_sub == 0))
+check('22.4% share printed (cards 3)', f'{share}%' in TXT[3] and str(share) == '22.4', f'{share}', control_ok=('22.5%' in TXT[3]))
+sb = [l.split('\x1c') for l in fec if l.startswith('SB22') or l.startswith('SB18')]
+nrsc = sum(Decimal(r[20]) for r in sb if r[6] == 'NRSC')
+check('all it sent on went to the NRSC ($141,440, Aug. 28)', nrsc == Decimal('141440') and all(r[6] == 'NRSC' for r in sb) and '$141,440' in TXT[3] and 'Aug. 28, 2026' in TXT[3],
+      f'{nrsc} {len(sb)}', control_ok=any(r[6] != 'NRSC' for r in sb + [['', '', '', '', '', '', 'TIM SCOTT FOR AMERICA']]) is False)
+ww = rd(T / 'where_it_went.tsv')[0]
+check('receiver table: $0 own, $0 party, $75,000 in no report yet', ww['own_committees'] == '0.00' and ww['party_committees_at_least'] == '0.00' and ww['in_no_report_yet'] == '75000.00')
+# BLADE between the gifts
+import xml.etree.ElementTree as ET
+bl = ET.parse(P / 'BILLSTATUS-119s5252.xml').getroot().find('bill')
+sd = {c.findtext('bioguideId'): c.findtext('sponsorshipDate') for c in bl.findall('cosponsors/item')}['S001184']
+gd = sorted(g['date'] for g in gifts)
+bef, aft = max(d for d in gd if d < sd), min(d for d in gd if d > sd)
+check('card 2 thread: BLADE Aug. 5 and the gifts of Aug. 4 and Aug. 10 as dates', (bef, sd, aft) == ('2026-08-04', '2026-08-05', '2026-08-10')
+      and all(x in TXT[2] for x in ('Aug. 4 One gift, $3,500', 'Aug. 5 Hagerty', 'Aug. 10 One gift, $12,000')), f'{bef} {sd} {aft}', control_ok=('Aug. 3 One gift' in TXT[2]))
+# bills 5 / 4 / 1 / none moved
+bills = rd(T / 'bills.tsv')
+named = [b for b in bills if int(b['reports_either']) > 0]
+acts = {}
+for b in bills:
+    x = ET.parse(P / f"BILLSTATUS-119{b['code']}.xml").getroot().find('bill')
+    acts[b['code']] = [a.findtext('text') for a in x.findall('actions/item') if not (a.findtext('text') or '').startswith(('Read twice and referred', 'Introduced in Senate'))]
+check('card 4 headline: 5 named, Warren 4, Scott 1, none moved past referral', len(named) == 5 and sum(1 for b in named if b['warren_role']) == 4
+      and sum(1 for b in named if b['scott_role']) == 1 and all(not acts[b['code']] for b in named) and 'name 5 bills' in CARDS_OLD[3]['headline'],
+      '', control_ok=('name 6 bills' in CARDS_OLD[3]['headline']))
+arb = rd(T / 'anthropic_reports.tsv')
+# v2 (BK1-31): companion rule, recomputed from the project's companion_reports.tsv and anthropic_report_bills.tsv, not from bills.tsv
+CRP = Path('/mnt/data/projects/anthropic/congress/research/money-trace-20261126/bills')
+cr = [r for r in rd(CRP / 'companion_reports.tsv') if r['side'] == 'anthropic']
+arb0 = rd(CRP / 'anthropic_report_bills.tsv')
+H4 = (B / f"banking-{POS['bills']}.html").read_text(encoding='utf-8')
+allu = {}
+for b in named:
+    us = {r['uuid']: r['registrant_class'].endswith('in-house') for r in cr if r['bill'] == b['bill']}
+    for r in arb0:
+        if r['code'] == b['code']:
+            us.setdefault(r['uuid'], r['in_house'] == '1')
+    allu.update({u: b['bill'] for u in us})
+    n, ih = len(us), sum(us.values())
+    row = re.search(re.escape(b['bill']) + r'</span>.*?</tr>', H4, re.S)
+    rowtxt = re.sub(r'<[^>]+>', ' ', row.group(0)) if row else ''
+    check(f"card 4 row {b['bill']}: {n} reports, {ih} own, {n - ih} firm (companion rule)", f" {n} " in f" {re.sub(r'\s+', ' ', rowtxt)} " and f"{ih} own, {n - ih} firm" in rowtxt,
+          rowtxt[-60:], control_ok=(b['bill'] == 'S. 4456' and '2 own' in rowtxt) or None)
+check('card 4: S. 4456 counts 8 under the companion rule (v1 printed 2)', 'S. 4456' in TXT[4] and re.search(r'S\. 4456.*?</tr>', H4, re.S) and '>8<' in re.search(r'S\. 4456.*?</tr>', H4, re.S).group(0),
+      control_ok=('>2<' in re.search(r'S\. 4456.*?</tr>', H4, re.S).group(0)))
+check(f'card 4: {len(allu)} distinct reports and the companion rule stated', f'{len(allu)} reports in all' in TXT[4] and 'or its House version' in TXT[4], control_ok=('6 reports in all' in TXT[4]))
+# senate figures
+check('rank #19 of 100; 38 senators with none', '#19 of 100 senators' in TXT[1] and 'one of 38 senators with none' in TXT[1] and FX['senate_without'] == '38' and FX['scott_rank'] == '19',
+      control_ok=('one of 39 senators' in TXT[1]))
+# givers card: every row against the filing
+for r in anth:
+    nm = ' '.join(x.title() for x in (r[8], r[9], r[7]) if x)   # v2 (BK1-44): first, middle, last as filed
+    amt = f'${Decimal(r[20]):,.0f}'
+    check(f'card 7 row {nm} {amt}', nm in TXT[7] and amt in TXT[7])
+check('card 7 headline: $3,500 to $12,000; five on July 13', sum(1 for r in anth if r[19] == '20260713') == 5 and min(Decimal(r[20]) for r in anth) == 3500
+      and max(Decimal(r[20]) for r in anth) == 12000 and 'five gave on July 13' in CARDS_OLD[6]['headline'], control_ok=('six gave on July 13' in CARDS_OLD[6]['headline']))
+# posts counts
+pc = {r['key']: r for r in rd(T / 'post_counts.tsv')}
+own = {'S001184': [0, 0], 'W000817': [0, 0]}
+for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t'):
+    if r['bioguide'] in own and r['is_repost'] == 'no':
+        own[r['bioguide']][0] += 1
+        own[r['bioguide']][1] += bool(re.search(r'nvidia|\bhuang\b|\bjensen\b', r['text'] or '', re.I))
+check('card 5 counts: Warren 5 of 178, Scott 2 of 79', f"{own['W000817'][1]} of {own['W000817'][0]}" in TXT[5] and f"{own['S001184'][1]} of {own['S001184'][0]}" in TXT[5],
+      str(own), control_ok=(f"{own['W000817'][1] + 1} of {own['W000817'][0]}" in TXT[5]))
+
+# ------------------------------------------------ 3. every number token on the cards is accounted for
+LOG = rd(B / 'numbers.tsv')
+logged = {r['printed'] for r in LOG if r['printed']}
+RULE_NUMBERS = {'$200'}   # the FEC itemisation threshold (card 8), a rule, not a data figure
+ALLOW = re.compile(r'^(19|20)\d\d$|^\d{1,2}$|^\d{3,4}$|^\d{1,2}–\d{1,2}$|^C00\d+$|^\d{7}$')   # years, days, bill numbers, votes, ids, filing number
+def unaccounted(text):
+    bad = []
+    text = re.sub(r'\bC00\d+', ' ', text)   # committee ids
+    for m in re.finditer(r'\$\d[\d,]*\d(?:\.\d\d)?|\$\d|\d[\d,]*\d(?:\.\d+)?%?|\d%?', text):
+        tok = m.group(0)
+        if tok in logged or tok in RULE_NUMBERS or ALLOW.match(tok.replace(',', '')):
+            continue
+        bad.append(tok)
+    return bad
+allbad = {i: unaccounted(t) for i, t in TXT_ALL.items()}
+check('every money figure and share on the cards is logged with its source', not any(allbad.values()), str({k: v for k, v in allbad.items() if v}),
+      control_ok=(not unaccounted(TXT[3] + ' $99,999')))
+# logged values recomputed against facts / tables where the source names a fact
+mism = []
+for r in LOG:
+    m = re.match(r'facts (\w+)', r['source'])
+    if m and m.group(1) in FX and str(FX[m.group(1)]) != r['value']:
+        mism.append(r)
+check('logged numbers equal facts.tsv', not mism, str(mism[:3]))
+
+# ------------------------------------------------ 4. quotations word for word
+def norm(s):
+    s = html.unescape(s).replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"').replace('​', '')
+    s = re.sub(r'\[\d+:\d+\]\s*', '', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def page_text(p):
+    if p.suffix == '.pdf':
+        t = subprocess.run(['pdftotext', '-layout', str(p), '-'], capture_output=True, text=True).stdout
+    elif p.suffix in ('.html', '.txt', '.xml'):
+        t = p.read_text(encoding='utf-8', errors='replace')
+        t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', t, flags=re.S)
+        t = re.sub(r'<[^>]+>', ' ', t)
+    else:
+        return ''
+    return norm(t)
+
+
+CORPUS = [page_text(p) for p in P.iterdir() if p.suffix in ('.pdf', '.html', '.txt', '.xml')]
+for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t'):
+    if r['bioguide'] in ('S001184', 'W000817'):
+        CORPUS.append(norm(r['text'] or ''))
+BIG = '\n'.join(CORPUS)
+
+
+def quote_ok(q):
+    q = norm(q).strip('…').strip()
+    if q in BIG:
+        return True
+    q2 = q.replace("'", '"')   # inner single marks were double in the source
+    return q2 in BIG or norm(q.replace("'", '"')) in BIG
+
+
+quotes = []
+for i, t in TXT_ALL.items():
+    for m in re.finditer(r'“([^”]{12,})”', t):
+        quotes.append((i, m.group(1)))
+TERMS = {'House version'}   # quotation marks around a defined term, not a quotation
+bad = [(i, q[:80]) for i, q in quotes if q not in TERMS and not quote_ok(q)]
+# hearing-title quotation carries a trailing full stop inside the marks by house style: strip one trailing period and retry
+bad = [(i, q) for i, q in bad if not quote_ok(q.rstrip('.'))]
+check(f'quotations word for word ({len(quotes)})', not bad, str(bad), control_ok=quote_ok('The American people deserve no answers.'))
+
+# ------------------------------------------------ 5. no address, email or phone on any card
+ADDR = re.compile(r'\b\d{2,5} [A-Z][a-z]+ (St|Street|Ave|Avenue|Dr|Drive|Court|Ct|Rd|Road|Blvd|Way|Lane|Ln)\b|[\w.]+@[\w.]+\.\w+|\(\d{3}\) ?\d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b|\bSte\b|\bPMB\b')
+hits = {i: ADDR.findall(t) for i, t in TXT_ALL.items() if ADDR.search(t)}
+check('no street address, email or phone', not hits, str(hits), control_ok=not ADDR.search('1912 Easton Dr, Burlingame'))
+
+# ------------------------------------------------ 6. rows per card, fairness line, footer
+for i in TXT_ALL:
+    h = (B / f'banking-{i}.html').read_text(encoding='utf-8')
+    rows = max(len(re.findall(r'<tr', h)) - 1, len(re.findall(r'class="gv"', h)), len(re.findall(r'<li[\s>]', h)))
+    check(f'card {i}: at most 14 rows in a list or table', rows <= 14, f'{rows}', control_ok=(15 <= 14))
+    check(f'card {i}: fairness line and Built date', 'A record shows dates, not a motive.' in TXT_ALL[i] and 'Built Nov. 29, 2026' in TXT_ALL[i])
+# identity not by colour alone: the timeline uses distinct shapes and a text legend
+h2 = (B / 'banking-2.html').read_text(encoding='utf-8')
+shapes = sum(1 for k in ('<circle', '<rect', 'Z" fill', '<polygon') if k in h2)
+check('card 2: distinct shapes with a text legend', shapes >= 4 and 'lobbying report for Anthropic names their bill' in TXT[2], f'{shapes} shape kinds')
+# no limits sentence of the kind the brief forbids
+check('no "this card cannot show" sentences', not any(re.search(r'cannot show|does not show', t, re.I) for t in TXT_ALL.values()))
+# pair summary for the combined set
+ps = rd(T / 'pair_summary.tsv')
+need = {'key', 'name', 'party', 'state', 'committee', 'post', 'counted_usd', 'rank', 'givers', 'gifts', 'first_date', 'last_date', 'largest_gift', 'posts_huang', 'posts_nvidia',
+        'posts_chips', 'banking_bills_named_sponsored', 'banking_bills_named_cosponsored'}
+check('pair_summary.tsv has both members and the columns', len(ps) == 2 and need <= set(ps[0].keys()), str(need - set(ps[0].keys())))
+
+# ------------------------------------------------ v2: one check per audit finding, each with a control
+V1 = {int(r['card']): r for r in rd(HERE / 'build-v1/cards_text.tsv')}
+HL = {n: BYKEY[k]['headline'] for n, k in OLD.items()}
+# BK1-05: period of Warren's reports printed
+zc_from, zc_to = min(z['covers_from'] for z in zc if z['role'] == 'test'), max(z['covers_to'] for z in zc if z['role'] == 'test')
+check('BK1-05 card 1 prints the period of Warren’s 22 reports', (zc_from, zc_to) == ('2025-01-01', '2026-10-14') and 'Jan. 1, 2025 to Oct. 14, 2026' in TXT[1],
+      control_ok=('Jan. 1, 2025 to Oct. 14, 2026' in V1[1]['text']))
+# BK1-12: card 2 headline does not bracket the bill between gifts; the four original sponsors of both parties are named
+bo = ET.parse(P / 'BILLSTATUS-119s5252.xml').getroot().find('bill')
+orig = [bo.find('sponsors/item').findtext('lastName')] + [c_.findtext('lastName') for c_ in bo.findall('cosponsors/item') if c_.findtext('sponsorshipDate') == bo.findtext('introducedDate')]
+def bracket(h):
+    return bool(re.search(r'between (his )?gifts|gifts of Aug', h, re.I))
+check('BK1-12 card 2 headline: no gifts-bracket framing; four senators of both parties', not bracket(HL[2]) and 'four senators of both parties' in HL[2]
+      and len(orig) == 4 and all(n in TXT[2] for n in orig), str(orig), control_ok=not bracket(V1[2]['headline']))
+check('BK1-12 card 2: 7 of the 9 gifts in July stated; the fairness line in the card body', '7 of the 9 gifts' in TXT[2] and TXT[2].count('A record shows dates, not a motive') == 1,
+      control_ok=('7 of the 9 gifts' in V1[2]['text']))
+# BK1-13: full title as filed
+check('BK1-13 BLADE full title with “of 2026”', 'Blocking Large-scale Adversarial Distillation Efforts Act of 2026' in TXT[2], control_ok=('Efforts Act of 2026' in V1[2]['text']))
+# BK1-15: machine transcript, speaker by context
+check('BK1-15 June 11 words labelled as a machine transcript, speaker by context', 'machine transcript' in TXT[2] and 'speaker by context' in TXT[2] and 'machine-made' in TXT[8],
+      control_ok=('machine' in V1[2]['text']))
+# BK1-20: every dated row in card 2 carries the chart's own shape; June 11 drawn as a flag; Warren's Feb. 10 mark not hidden
+H2 = (B / f"banking-{POS['timeline']}.html").read_text(encoding='utf-8')
+tl = re.search(r'<div class="tl">(.*?)</div>', H2, re.S).group(1)
+nrows, nicons = tl.count('<span class="d">'), tl.count('<span class="i"><svg')
+flags_in_chart = None
+CH = H2[H2.index('<svg width="390"'):]
+CH = CH[:CH.index('</svg>')]
+tri = [(float(a), float(b)) for a, b in re.findall(r'<path d="M([\d.]+),([\d.]+) L[\d.]+,[\d.]+ L[\d.]+,[\d.]+ Z" fill="#6F7B62"', CH)]
+sq = [(float(a), float(b)) for a, b in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)"', CH)]
+overlap = [t for t in tri for q in sq if abs(t[0] - (q[0] + 4.4)) < 9 and abs(t[1] - q[1]) < 9]
+flags_in_chart = CH.count('stroke-width="1.4"/>')
+check('BK1-20 card 2: a chart shape on every dated row; June 11 a flag; no triangle hidden under a square', nrows == nicons and nrows >= 8 and flags_in_chart >= 3 and not overlap,
+      f'{nrows} rows, {nicons} icons, {flags_in_chart} flags, overlap {overlap}', control_ok=(lambda h: (lambda ch: not [t for t in [(float(a), float(b)) for a, b in re.findall(r'<path d="M([\d.]+),([\d.]+) L[\d.]+,[\d.]+ L[\d.]+,[\d.]+ Z" fill="#6F7B62"', ch)]
+            for q in [(float(a), float(b)) for a, b in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)"', ch)] if abs(t[0] - (q[0] + 4.4)) < 9 and abs(t[1] - q[1]) < 9]
+            and ch.count('stroke-width="1.4"/>') >= 3)(h[h.index('<svg width="390"'):].split('</svg>')[0]))((HERE / 'build-v1/banking-2.html').read_text(encoding='utf-8')))
+# BK1-26: the NRSC's memo lines for the Aug. 28 transfer, recomputed from its own report; none of the nine
+NF = Path('/mnt/data/projects/anthropic/congress/research/money-trace-20261126/filings/C00027466/2014360.fec')
+nrl = [l.split('\x1c') for l in NF.read_text(encoding='latin-1').split('\n') if l[:4] in ('SA12', 'SA17')]
+par = {r[2] for r in nrl if len(r) > 25 and r[25] == 'C00776526' and r[19] == '20260828'}
+kids = [r for r in nrl if r[3] in par]
+nine_sn = {r[7].upper() for r in anth}
+named9 = [r for r in kids if r[7].strip('"').upper() in nine_sn]
+names_n = len({(r[7], r[8]) for r in kids})
+check('BK1-26 card 3: NRSC memo lines name none of the nine, said plainly; headline no longer says the money went to the NRSC',
+      len(par) == 2 and len(kids) == 13 and not named9 and f'{names_n} other people in {len(kids)} memo lines' in TXT[3] and 'None of the nine Anthropic employees is among them' in TXT[3]
+      and 'party committee he chairs' not in HL[3], f'{len(kids)} lines, {names_n} people', control_ok=('party committee he chairs' not in V1[3]['headline']))
+# BK1-35: Scott's own words, not "owes"
+check('BK1-35 card 5 headline quotes Scott’s words; no “Both say Huang owes”', 'The American people deserve answers.' in HL[5] and 'Both say Huang owes' not in HL[5],
+      control_ok=('Both say Huang owes' not in V1[5]['headline']))
+# BK1-38: Axios verbatim sentence; topics attributed to Warren
+ax = norm((P / 'axios-amodei-meeting-rendered.txt').read_text(encoding='utf-8'))
+check('BK1-38 card 6: Axios sentence verbatim', "Warren's announcement followed a meeting with Anthropic CEO Dario Amodei on Tuesday." in ax
+      and 'Axios reports they discussed' not in TXT[6], control_ok=('Axios reports they discussed' not in V1[6]['text']))
+# BK1-39: Punchbowl line dropped
+check('BK1-39 no Punchbowl line on any card', not any('Punchbowl' in t for t in TXT_ALL.values()), control_ok=not any('Punchbowl' in t for t in (r['text'] for r in V1.values())))
+# BK1-40: a quotation cut before its sentence ends carries an ellipsis
+def cut_without_ellipsis(q):
+    qq = norm(q)
+    if qq.endswith('…') or qq.endswith('.') or qq.endswith('?') or qq.endswith('!'):
+        return False
+    i = BIG.find(qq)
+    if i < 0:
+        i = BIG.find(qq.replace("'", '"'))
+    if i < 0:
+        return False
+    nxt = BIG[i + len(qq): i + len(qq) + 2].strip()
+    return bool(nxt) and nxt[0] not in '.?!"\''
+TERMS2 = {'House version', 'lobby to kill', 'distillation attack', 'distillation attacks', 'supply chain risk', 'The American people deserve answers.'}
+cuts = [(i, q[:60]) for i, q in quotes if q not in TERMS2 and len(q) > 30 and cut_without_ellipsis(q)]
+check('BK1-40 truncated quotations end with an ellipsis', not cuts, str(cuts), control_ok=not cut_without_ellipsis('what appears to be retaliation by the Department of Defense'))
+# BK1-44: employer as filed, names as filed
+check('BK1-44 card 7: “Anthropic or Anthropic PBC”; middle name as filed', 'employer filed as Anthropic or Anthropic PBC' in TXT[7] and 'Elizabeth Edwards Appell' in TXT[7]
+      and any(r[23] == 'ANTHROPIC PBC' for r in anth), control_ok=('Edwards' in V1[7]['text']))
+# BK1-48: the test on all of Scott's reports, recomputed here
+sr = rd(T / 'scott_all_reports_check.tsv')
+hits = 0
+for r_ in sr:
+    f_ = Path(f"/mnt/data/projects/anthropic/congress/research/money-trace-20261126/filings/{r_['committee_id']}/{r_['file']}.fec")
+    hits += sum(1 for l in f_.read_text(encoding='latin-1').split('\n') if l.startswith('SA') and re.search(r'\bANTHROPIC\b', l, re.I))
+check('BK1-48 Scott: 22 reports, 9 lines all in one report; card 8 says so with the start date', len(sr) == 22 and hits == 9 and 'all 22 reports of his campaign' in TXT[8] and 'Jan. 1, 2025' in TXT[8],
+      f'{hits} hits', control_ok=('all 22 reports of his campaign' in V1[8]['text']))
+
+# ------------------------------------------------ v3: audit v2 and the session's ruling, each with a control
+V2 = {r['key'] if 'key' in r else None: r for r in rd(HERE / 'build-v2/cards_text.tsv')}
+V2 = {int(r['card']): r for r in rd(HERE / 'build-v2/cards_text.tsv')}
+axf = norm((P / 'axios-amodei-banking-rendered.txt').read_text(encoding='utf-8'))
+wq = 'We had a good conversation about the importance of keeping high-tech chips here in the U.S.'
+check('BK2-13 card contact: no unsupported topics sentence; Warren’s quoted words and “also spoke about AI safety” in the saved Axios copy',
+      'Warren told reporters they discussed' not in TXT[6] and wq in axf and 'adding that they also spoke about AI safety' in axf and wq in norm(TXT[6]),
+      control_ok=('Warren told reporters they discussed' not in V2[6]['text']))
+check('BK2-19 card 2: the fairness line once', TXT[2].count('A record shows dates, not a motive') == 1, control_ok=(V2[2]['text'].count('A record shows dates, not a motive') == 1))
+check('BK2-20 card method: sources saved in pages/ or referenced in place', 'saved in pages/ or referenced in place' in TXT[8], control_ok=('referenced in place' in V2[8]['text']))
+check('v4 footer: “Independently audited; v4.” on every card', all('Independently audited; v4.' in t for t in TXT_ALL.values()), control_ok=all('Independently audited; v4.' in t for t in V2.values()))
+# the NRSC lines, recomputed from the NRSC's and AnthroPAC's own filings (not from tables/)
+FD = Path('/mnt/data/projects/anthropic/congress/research/money-trace-20261126/filings')
+nine_keys = {(r[7].upper(), r[8].upper()) for r in anth}
+direct = []
+for f_ in sorted((FD / 'C00027466').glob('*.fec')):
+    for l in f_.read_text(encoding='latin-1').split('\n'):
+        if l.startswith('SA11AI') or l.startswith('SA11C'):
+            q = [x.strip('"') for x in l.split('\x1c')]
+            if q[19] < '20260101':
+                continue
+            if q[0] == 'SA11C' and len(q) > 25 and q[25] == 'C00946111':
+                direct.append(('PAC', q[19], Decimal(q[20])))
+            elif q[0] == 'SA11AI' and (q[7].upper(), q[8].upper()) in nine_keys and re.search(r'\bANTHROPIC\b', q[23], re.I):
+                direct.append((q[8].title() + ' ' + q[7].title(), q[19], Decimal(q[20]), Decimal(q[21])))
+apsb = [l.split('\x1c') for f_ in (FD / 'C00946111').glob('*.fec') for l in f_.read_text(encoding='latin-1').split('\n') if l.startswith('SB') and 'C00027466' in l]
+TN = BYKEY['nrsc']['text']
+mk = [d for d in direct if d[0] == 'Todor Markov']
+check('NRSC: Markov $15,000 on Aug. 20 and $15,000 on April 28 ($30,000 aggregate as filed), AnthroPAC $15,000 received Aug. 26',
+      sorted((d[1], d[2]) for d in mk) == [('20260428', Decimal('15000')), ('20260820', Decimal('15000'))] and max(d[3] for d in mk) == Decimal('30000')
+      and [(d[1], d[2]) for d in direct if d[0] == 'PAC'] == [('20260826', Decimal('15000'))], str(direct))
+check('NRSC: AnthroPAC dated by its own sending date, Aug. 6 (R199), receipt Aug. 26 beside it', len(apsb) == 1 and apsb[0][19] == '20260806'
+      and 'Aug. 6 AnthroPAC' in TN and 'receipt Aug. 26' in TN, control_ok=('Aug. 26 AnthroPAC' in TN))
+tot9 = sum(d[2] for d in direct if d[0] != 'PAC')
+check(f'NRSC card: the nine’s direct total ${tot9:,.0f} from 3 people, every line printed', tot9 == Decimal('118600') and len({d[0] for d in direct if d[0] != 'PAC'}) == 3
+      and f'${tot9:,.0f}' in TN and all(f'${d[2]:,.0f}' in TN for d in direct), control_ok=('$118,601' in TN))
+hn = BYKEY['nrsc']['headline']
+check('NRSC card cannot be read as the $75,000: “Separately” in the headline, “Separate from the $75,000” kicker, “None of it is part of the $75,000”; money headline unchanged',
+      hn.startswith('Separately') and 'Separate from the $75,000' in TN and 'None of it is part of the $75,000' in TN and 'no report yet shows where their $75,000 went' in HL[3]
+      and POS['nrsc'] == POS['money'] + 1, hn, control_ok=('Separately' in 'Three of the nine gave $118,600 to the NRSC'))
+ag = rd(T / 'nrsc_direct_agreement.tsv')
+check('NRSC lines agree with donor_other_federal.tsv and network/anthropac_gifts.tsv (both directions)', len(ag) == 6 and all(a['agree'] == 'yes' for a in ag),
+      control_ok=all(a['agree'] == 'yes' for a in ag + [{'agree': 'NO (missing from ours)'}]))
+
+# ------------------------------------------------ v4: audit v3, each with a control against the v3 build
+V3K = {r['key']: r for r in rd(HERE / 'build-v3/cards_text.tsv')}
+TN4 = BYKEY['nrsc']['text']
+# BK3-14: no "straight"/"themselves"; each line labelled as filed (directly / through WinRed), recomputed from the NRSC lines
+lab_ok = True
+for f_ in sorted((FD / 'C00027466').glob('*.fec')):
+    for l in f_.read_text(encoding='latin-1').split('\n'):
+        if l.startswith('SA11AI'):
+            q = [x.strip('"') for x in l.split('\x1c')]
+            if q[19] >= '20260101' and (q[7].upper(), q[8].upper()) in nine_keys and re.search(r'\bANTHROPIC\b', q[23], re.I):
+                how = 'through WinRed' if 'WINRED' in l.upper() else 'directly'
+                d_ = date_fmt = f"{['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'][int(q[19][4:6]) - 1]} {int(q[19][6:])}"
+                lab_ok &= f'{d_} {q[8].title()} {q[7].title()} one of the nine; {how}' in TN4
+def straight(t):
+    return bool(re.search(r'\bstraight\b|\bthemselves\b', t))
+check('BK3-14 card 4: no “straight”/“themselves”; each line as filed (directly or through WinRed)', not straight(TN4) and lab_ok, control_ok=not straight(V3K['nrsc']['text']))
+check('BK3-16 card 4 says what the NRSC is and that it funds the party’s races, not his campaign',
+      'the Senate Republicans’ campaign committee, which Scott chairs' in TN4 and 'not his own campaign' in TN4, control_ok=('not his own campaign' in V3K['nrsc']['text']))
+# BK3-13: the nine's gifts passed on by other joint committees, recomputed from the NRSC filings
+via = []
+for f_ in sorted((FD / 'C00027466').glob('*.fec')):
+    recs_ = [[x.strip('"') for x in l.split('\x1c')] for l in f_.read_text(encoding='latin-1').split('\n') if l[:4] in ('SA12', 'SA17')]
+    pid = {r_[2]: r_ for r_ in recs_}
+    for q in recs_:
+        if q[3] and re.search(r'\bANTHROPIC\b', q[23] if len(q) > 23 else '', re.I) and q[19] >= '20250101':
+            fn, sn = q[8].upper(), q[7].upper()
+            if any(fn == k[1] and (k[0] in re.split(r'[- ]', sn) or k[0] == sn) for k in nine_keys) and 'JFC ATTRIB' in ' '.join(q):
+                via.append((sn, fn, Decimal(q[20]), pid.get(q[3], [''] * 26)[25] if len(pid.get(q[3], [])) > 25 else ''))
+vusd = sum(v[2] for v in via)
+check(f'BK3-13 card 4: {len(via)} memo lines, {len({v[:2] for v in via})} of the nine, ${vusd:,.2f}, none from Scott’s fund',
+      len(via) == 17 and len({v[:2] for v in via}) == 5 and f'${vusd:,.2f}' in TN4 and 'five of the nine' in TN4 and '17 memo lines' in TN4 and not any(v[3] == 'C00776526' for v in via),
+      control_ok=('17 memo lines' in V3K['nrsc']['text']))
+check('BK3-18 card 3 no longer cites AnthroPAC’s report', '2013792' not in BYKEY['money']['text'], control_ok=('2013792' not in V3K['money']['text']))
+check('BK3-21 card 7: Warren added AI safety, Axios reports (source: “adding that they also spoke about AI safety”)',
+      'Warren added that they also spoke about AI safety, Axios reports' in TXT[6] and 'adding that they also spoke about AI safety' in axf and 'Axios adds' not in TXT[6],
+      control_ok=('Axios adds' not in V3K['contact']['text']))
+check('BK3-14 no “straight” on any card', not any(re.search(r'\bstraight\b', t, re.I) for t in TXT_ALL.values()), control_ok=not any(re.search(r'\bstraight\b', r['text'], re.I) for r in V3K.values()))
+check('BK3-27 card 9 describes card 4’s sources (all 10 NRSC reports, AnthroPAC 2013792, R199)',
+      'all 10 NRSC reports' in TXT[8] and '2013792' in TXT[8] and 'R199' in TXT[8], control_ok=('all 10 NRSC reports' in V3K['method']['text']))
+
+# ------------------------------------------------ write
+with open(OUTD / 'checks_result.tsv', 'w', newline='', encoding='utf-8') as f:
+    w = csv.DictWriter(f, fieldnames=['check', 'status', 'detail', 'control'], delimiter='\t', lineterminator='\n')
+    w.writeheader()
+    w.writerows(RES)
+fails = [r for r in RES if r['status'] != 'PASS']
+for r in fails:
+    print('FAIL', r['check'], r['detail'], r['control'])
+print(f'checks: {len(RES)}, FAIL {len(fails)}')
+sys.exit(1 if fails else 0)

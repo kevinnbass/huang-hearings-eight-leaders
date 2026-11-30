@@ -1,7 +1,7 @@
 # Audit v3: House China Select Committee pair set (Moolenaar, Khanna)
 
 Auditor: independent (did not build v1–v3 or audit earlier versions). Written 2026-11-30T04:53Z.
-Cards: /home/kevin/Downloads/huang-hearing-china-cards-v3/ (china-1..9.png, cards_text.tsv); byte-equal to build/ (cmp; cards_text.tsv sha256 6d5a3e298c61...).
+Cards: <owner's machine>/huang-hearing-china-cards-v3 (china-1..9.png, cards_text.tsv); byte-equal to build/ (cmp; cards_text.tsv sha256 6d5a3e298c61...).
 
 ## Scope
 - Every audit-v2 finding not confirmed (V2-12, -13, -14, -22, -27, -28, -31) and the V2-07 ruling, checked on the v3 cards against the saved sources.

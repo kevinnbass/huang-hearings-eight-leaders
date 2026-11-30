@@ -1,0 +1,37 @@
+check	status	what	detail
+C1	PASS	every printed dollar figure is recomputed from the tables	46 dollar figures; not derivable: []
+C2	PASS	every percentage is recomputed (81% window, 47% Lofgren)	printed [47, 81]; recomputed [47, 81]
+C3	PASS	counts, ranks and day spans recomputed and found in the card text	17 count phrases; missing: []
+C4	PASS	table cells (cards 2, 3) and bar labels (card 1) equal the tables	card 2 cells 6, card 3 cells 9, card 1 bars 12
+C5	PASS	every quotation of 25+ characters on a card is a quotation in quotes.tsv	quotations on cards checked against quotes.tsv; not found: []
+C6	PASS	every quotation in quotes.tsv is word for word in its saved page or post	25 quotations re-read from their sources; not found: []
+C7	PASS	no street address, email or phone on any card	street address, email or phone patterns: []
+C8	PASS	at most 10 cards, each 1290 px wide and at most 3300 px tall	7 cards; sizes [(1290, 3213), (1290, 2733), (1290, 3276), (1290, 3252), (1290, 2991), (1290, 2505), (1290, 2367)]
+C9	PASS	story.tsv headlines equal the built headlines, one row a card	7 story rows
+C10	PASS	"every card carries ""A record shows dates, not a motive"""	cards without the line: []
+C11	PASS	"bill roles, plain words and ""none of Himes’s bills"" against the bill files"	himes named bills 0; crawford 4; roles in status files True; not on H.R. 2683 True; plain words rest on source phrases True
+C12	PASS	Dec. 1 and its form as the letters and releases state them	D1 (Nov. 17 release), D2 (Nov. 23), D4 (Nov. 12 letter)
+C13	PASS	the dot timeline draws every counted gift once; dots sum to the total	11 gift dots, $74,500
+C14	PASS	printed totals and ranks equal rankings.tsv (pair_summary.tsv)	pair_summary vs rankings.tsv
+C15	PASS	every saved source matches its recorded sha256	72 sources re-hashed; mismatched []
+C16	PASS	A21: card 4 headline on timing only; letter cites news, Himes did not sign; Election Day on the card	headline: 81% of the $74,500 arrived from July 14 to Oct. 5, 2026; the...; letter signers Mast/Moolenaar/Crawford, not Himes: True
+C17	PASS	A29/A30: no street or address word on any card; the not-counted giver is not named	address words: []; not-counted names printed: []
+C17b	PASS	A30 control 2: a printed not-counted name fails	address words: []; not-counted names printed: []
+C18	PASS	A10: card 2 headline states three of the chairmen’s four	chairmen 4, both 3
+C19	PASS	A11: Heck’s title attributed to the agenda, other title noted	attribution line and note
+C20	PASS	A22: the May 12 label sits at its mark	label end vs mark: ('264.2', '271.2')
+C21	PASS	A23 (R199): AnthroPAC squares on the day the PAC reported sending; legend says so	2 squares at the PAC-reported dates ['2026-07-07', '2026-09-25']
+C22	PASS	A14: each limit line at most once per card	repeated: []
+C23	PASS	A33: card 7 states the repository’s other lines (Ballard, Tiber Creek, ARI)	reconciliation rows not stated: []
+C24	PASS	V16: the letter quoted with its subject; no period inside a cut quotation	cut quotations closed with a period: []
+C25	PASS	"V21: card 7 says ""every cited page"" (SOURCES.tsv lists cited pages)"	card 7 sources line
+C26	PASS	V25: the Bills clause on card 7 has its verbs	Bills clause has its verbs
+C27	PASS	"every card carries ""Independently audited; v5."" (control: the v4 build)"	footer version line on every card
+C28	PASS	every drawn mark on card 4 within 7 days of its date	46 drawn marks; max shift 0.00 days; over 7: []
+C29	PASS	card 3 headline cannot be read as reports naming all four bills	headline wording; reports naming all four: 0
+C30	PASS	card 3 states the reports naming the GAIN AI Act without a number; 10 vs 12 reconciled	unnumbered: Anthropic 2, Nvidia 2; nvidia read 12 = this set 10 + 2
+C31	PASS	X02: the Nov. 4 letter is the three chairmen’s first joint letter (Moolenaar and Krishnamoorthi wrote April 16, 2025), dated and drawn at Nov. 4	"earlier letter on file True; Nov. 4 date True; cards with unqualified ""first letter"": []; row True; label True; April 16 line True; mark at Nov. 4 True"
+C32	PASS	X15: a quotation cut before its sentence ends carries an ellipsis (L2 on card 4)	7 sentence-start quotations matched to their pages; cut without an ellipsis: []
+C33	PASS	X00b: card 3 states the wider count (10 + 2 = 12) beside the 10	10 by number + 2 without a number = 12; nvidia read 12
+C34	PASS	X09: card 3 dates the committee’s voice-vote approval of H.R. 9624 (July 20) from its bill status	voice vote ['2026-07-20']; reported ['2026-11-18']
+C35	PASS	card 3 re-read (audit-xcheck R-80): the census is filings (LD-2 reports and LD-1 registrations), not all reports	census 80 = 69 LD-2 + 11 LD-1; cards calling all 80 reports: []

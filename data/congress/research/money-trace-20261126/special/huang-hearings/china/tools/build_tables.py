@@ -74,7 +74,20 @@ def main():
     ok = True
     # --- members, posts, money, rank
     yam = posts_from_yaml()
-    rk = {r['key']: r for r in rd(M / 'rankings.tsv') if r['key'] in KEYS}
+    rk_all = rd(M / 'rankings.tsv')
+    rk = {r['key']: r for r in rk_all if r['key'] in KEYS}
+    # v6 (R200): the rank is the counted basis's own rank (rank_counted). printed_rank is what the project's member cards printed when
+    # last built (read back from them), and goes stale after a counting-rule change (Khanna: printed #17, counted #11). Tie text recomputed.
+    house = [r for r in rk_all if r['chamber'] == 'H' and not r['is_candidate']]
+    for k in KEYS:
+        mine = float(rk[k]['counted'])
+        r_c = 1 + sum(1 for r in house if float(r['counted']) > mine + 0.005)
+        tied = sum(1 for r in house if abs(float(r['counted']) - mine) < 0.005) > 1
+        if r_c != int(rk[k]['rank_counted']):
+            print('FAIL rank_counted recomputed', k, r_c, rk[k]['rank_counted']); ok = False
+        rk[k] = dict(rk[k], rank_v6=str(r_c), rank_text_v6=f'#{r_c}{" (tied)" if tied else ""} of all {len(house)} House members')
+        if rk[k]['printed_rank'] == rk[k]['rank_counted'] and rk[k]['printed_rank_text'] != rk[k]['rank_text_v6']:
+            print('FAIL rank text differs from the printed one where the rank agrees', k); ok = False
     G = gifts()
     wr('gifts.tsv', G)
     donors = {r['person_key']: r for r in rd(M / 'donors.tsv')}
@@ -120,7 +133,7 @@ def main():
         comm = sorted({g['committee'] for g in gs})
         summ[k] = {'key': k, 'bioguide': BIO[k], 'name': NAME[k], 'party': 'R' if party == 'majority' else 'D', 'state': 'MI' if k == 'moolenaar' else 'CA',
                    'committee': COMMITTEE, 'committee_code': CODE, 'post': title, 'counted_usd': f'{tot:.2f}',
-                   'rank': rk[k]['printed_rank'], 'rank_text': rk[k]['printed_rank_text'], 'givers': len({g['person_key'] for g in gs}),
+                   'rank': rk[k]['rank_v6'], 'rank_text': rk[k]['rank_text_v6'], 'givers': len({g['person_key'] for g in gs}),
                    'gifts': len(gs), 'first_date': min(g['date'] for g in gs), 'last_date': max(g['date'] for g in gs),
                    'largest_gift_usd': f"{float(big['usd']):.2f}", 'own_upto_usd': rk[k]['own_upto'], 'placement': rk[k]['placement'],
                    'committees_receiving': ' | '.join(comm), 'anthropac_usd': '0.00', 'anthropic_lobbyists_usd': '0.00'}
@@ -199,6 +212,46 @@ def main():
                 print('FAIL GAIN extras'); ok = False
             b['anthropic_family_extra'], b['nvidia_family_extra'] = len(ua), len(un)
             b['family_extra_uuids_anthropic'], b['family_extra_uuids_nvidia'] = ' '.join(ua), ' '.join(un)
+            # v6: one basis for the columns (a report naming the bill's number or its other-chamber version, each report once); the reports
+            # naming the act WITHOUT a number are listed apart, each read from its saved LD-2 page (Anthropic side) or the nvidia project's
+            # filings table (Nvidia side; no page saved here): registrant, client, year, the quarter box checked, the words naming the act
+            gnn = []
+            QP = {'Q1': ('Jan.', 'March'), 'Q2': ('April', 'June'), 'Q3': ('July', 'Sept.'), 'Q4': ('Oct.', 'Dec.')}
+            for u in ua:
+                pg = sorted(P.glob(f'lda-{u[:8]}*.html'))
+                if len(pg) != 1:
+                    print('FAIL no saved LD-2 page for', u); ok = False; continue
+                raw = pg[0].read_text(errors='replace')
+                txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', raw)).replace('​', '')
+                reg = re.search(r'Self Employed Individual (.+?) 2\. Address', txt).group(1).strip()
+                cli = re.search(r'instrumentality (.+?) 6\. House ID', txt).group(1).strip()
+                yr = re.search(r'8\. Year (\d{4})', txt).group(1)
+                qs = re.findall(r'(Q[1-4]) \(\d+/\d+ - \d+/\d+\)\s*<input type="checkbox" disabled( checked)?>', re.sub(r'\s+', ' ', raw))
+                qc = [q for q, c in qs if c]
+                if len(qs) != 4 or len(qc) != 1:
+                    print('FAIL quarter box', u, qs); ok = False; continue
+                segs = [re.sub(r'\s+', ' ', s).replace('​', '').strip() for s in re.split(r'<br>|<[^>]+>', raw)]
+                gs_ = sorted({s.split(';')[0].strip() for s in segs if re.search(r'\bGAIN\b', s)})
+                passage = gs_[0] if len(gs_) == 1 else ''
+                how = 'Senate amendment 3505 to S. 2296' if 'S.Amdt. 3505' in passage else ('by name' if re.fullmatch(r'GAIN AI Act', passage) else '')
+                if not how:
+                    print('FAIL how named', u, passage); ok = False
+                gnn.append({'side': 'anthropic', 'uuid': u, 'registrant': reg, 'client': cli, 'year': yr, 'quarter': qc[0],
+                            'period': f'{QP[qc[0]][0]}–{QP[qc[0]][1]} {yr}', 'how_named': how, 'passage': passage, 'source': f'pages/{pg[0].name}'})
+            nvr = {r['uuid']: r for r in nv_f}
+            for u in un:
+                r = nvr[u]
+                gnn.append({'side': 'nvidia', 'uuid': u, 'registrant': r['registrant'], 'client': r['client'], 'year': r['year'], 'quarter': r['quarter'],
+                            'period': f'{QP[r["quarter"]][0]}–{QP[r["quarter"]][1]} {r["year"]}',
+                            'how_named': 'Senate amendment 3505, without the act’s name' if 'Senate amendment 3505, without the name' in r['chip_measures'] else r['chip_measures'],
+                            'passage': r['chip_measures'], 'source': (_RNV + '/research/lobbying_filings.csv (no page saved here)')})
+            wr('gain_no_number.tsv', gnn)
+    # v6: the Nvidia column on the same basis as Anthropic's (own number or other-chamber version, each report once): from companion_counts
+    for b in brows:
+        c = next((cc[(k, b['bill'])] for k in KEYS if (k, b['bill']) in cc), None)
+        b['nvidia_reports_either'] = int(c['n_either']) if c else b['nvidia_reports_own']
+        if c and int(c['n_own']) + int(c['n_companion_only']) != int(c['n_either']):
+            print('FAIL nvidia either', b['bill']); ok = False
     wr('bills.tsv', brows)
     # reconcile with the published three-chairmen repo (different basis and filings date): never mixed, stated here
     nvn = {r['key']: r for r in rd(P / 'repo-nv13_numbers.csv', ',')}
@@ -213,8 +266,9 @@ def main():
     if abs(cnt_m - repo_m) > 0.005:
         print('NOTE repo figure differs from counted'); 
     wr('repo_reconcile.tsv', rec)
-    # v2 (audit CH-A1-17): lines filed with Anthropic as employer that are NOT counted: reattribution memo lines (ruling audit-a5-27, khanna
-    # card 4: "reattribution memos are not gifts"), read from the committees' own .fec files of the pair
+    # v2 (audit CH-A1-17): reattribution memo lines filed with Anthropic as employer, read from the committees' own .fec files of the pair.
+    # v6 (ruling R200, 2026-11-30): a reattribution counts for the person it names; each such line is now looked up among the counted lines
+    # (donor_gifts.tsv: same filing and line) and written to reattributed.tsv when counted, not_counted.tsv only when not.
     nc = []
     for k, cid in [('moolenaar', 'C00561530'), ('khanna', 'C00503185')]:
         for f in sorted((M / 'filings' / cid).glob('*.fec')):
@@ -229,9 +283,67 @@ def main():
                                # v5 (combined-set number reader): the election designation and memo flag as filed, and the date of the gift moved
                                'election': {'P': 'primary', 'G': 'general'}.get(x[17][:1], x[17]), 'election_as_filed': x[17], 'memo_code': x[42],
                                'moved_from_date': (lambda m: f'{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}' if m else '')(re.search(r'(\d{1,2})/(\d{1,2})/(\d{4})', next((v for v in x if 'Reattributed' in v), ''))),
-                               'why': 'reattribution memo line: not a gift (ruling audit-a5-27, khanna card 4, audit_dispositions.tsv)'})
-    wr('not_counted.tsv', nc if nc else [{'member_key': '', 'file': '', 'line_no': '', 'last': '', 'first': '', 'date': '', 'usd': '', 'employer': '', 'occupation': '', 'memo_text': '',
-                                          'election': '', 'election_as_filed': '', 'memo_code': '', 'moved_from_date': '', 'why': ''}])
+                               'why': ''})
+    by_line = {(g['filing_file'], str(g['filing_line_no'])): g for g in G}
+    ra = [r for r in rd(M / 'reattributions_applied.tsv') if r['member'] in KEYS]
+    reat, ncl = [], []
+    for r in nc:
+        g = by_line.get((Path(r['file']).stem, str(r['line_no'])))
+        if g and abs(float(g['usd']) - float(r['usd'])) < 0.005 and g['date'] == r['date']:
+            r = dict(r, why='reattributed to this person: counted as her gift (ruling R200)', gift_id=g['gift_id'], person_key=g['person_key'],
+                     counterpart=next((a['counterpart'] for a in ra if a['file'] == Path(r['file']).stem and a['source'].endswith(f":{r['line_no']}")), ''))
+            reat.append(r)
+        else:
+            ncl.append(dict(r, why='reattribution memo line filed with Anthropic as employer, not among the counted lines'))
+    # control: the project's table of applied reattributions lists exactly these counted lines (member, filing, line, amount)
+    want = sorted((a['member'], a['file'], a['source'].rsplit(':', 1)[1], f"{float(a['amount']):.2f}") for a in ra if a['kind'] == 'reattributed_in')
+    have = sorted((r['member_key'], Path(r['file']).stem, str(r['line_no']), f"{float(r['usd']):.2f}") for r in reat)
+    if want != have or any(a['kind'] == 'reattributed_out' for a in ra):
+        print('FAIL reattributed lines differ from reattributions_applied.tsv', want, have); ok = False
+    if not all(r['counterpart'] for r in reat):
+        print('FAIL reattributed line without its counterpart'); ok = False
+    NCOLS = ['member_key', 'file', 'line_no', 'last', 'first', 'date', 'usd', 'employer', 'occupation', 'memo_text', 'election', 'election_as_filed', 'memo_code',
+             'moved_from_date', 'why']
+    wr('reattributed.tsv', reat if reat else [dict.fromkeys(NCOLS + ['gift_id', 'person_key', 'counterpart'], '')], NCOLS + ['gift_id', 'person_key', 'counterpart'])
+    wr('not_counted.tsv', ncl if ncl else [dict.fromkeys(NCOLS, '')], NCOLS)
+    # v6: what "FEC reports on file" means: per committee, its latest report's coverage-through date as the report itself states it
+    # (F3 header fields: 11 report code, 12 election code, 13 election date, 15 coverage from, 16 coverage through, 22 date signed);
+    # never the files' modification times
+    cov = []
+    for k, cid in [('moolenaar', 'C00561530'), ('khanna', 'C00503185')]:
+        reps_ = []
+        for f in sorted((M / 'filings' / cid).glob('*.fec')):
+            f3 = next((ln.split('\x1c') for ln in f.read_text(errors='replace').split('\n')[:3] if ln.startswith('F3')), None)
+            if not f3 or f3[1] != cid or not re.fullmatch(r'\d{8}', f3[16]):
+                print('FAIL no F3 coverage', f); ok = False; continue
+            reps_.append((f3[16], f3[15], f3[11], f3[13], f.stem, f3[0]))
+        thr, frm, code, edate, stem, form = max(reps_)
+        iso = lambda v: f'{v[:4]}-{v[4:6]}-{v[6:8]}' if v else ''  # noqa: E731
+        nxt = ''
+        if code == '12G' and edate:   # the next report after a pre-general report is the post-general, due 30 days after the election
+            nxt = (dt.date.fromisoformat(iso(edate)) + dt.timedelta(days=30)).isoformat()
+        cov.append({'member_key': k, 'committee_id': cid, 'reports_on_file': len(reps_), 'latest_file': stem, 'latest_form': form, 'report_code': code,
+                    'coverage_from': iso(frm), 'coverage_through': iso(thr), 'election_date': iso(edate), 'next_report_due': nxt,
+                    'counted_lines_from_these_files': sum(1 for g in G if g['member_key'] == k and g['filing_path'].startswith(f'research/money-trace-20261126/filings/{cid}/'))})
+        if max(g['date'] for g in G if g['member_key'] == k) > iso(thr):
+            print('FAIL a counted gift is dated after the coverage end', k); ok = False
+    wr('filings_coverage.tsv', cov)
+    # v6: counted lines the committee itself flags for refund or reattribution (memo text as filed); they stay counted until a report shows the change
+    fl = []
+    for g in G:
+        if not g['filing_path'].startswith('research/money-trace-20261126/filings/') or not g['filing_line_no']:
+            continue
+        ln = (M / g['filing_path'].replace('research/money-trace-20261126/', '')).read_text(errors='replace').split('\n')[int(g['filing_line_no']) - 1]
+        x = ln.split('\x1c')
+        if not x[0].startswith('SA') or x[2] != g['filing_tran'] or f"{float(x[20]):.2f}" != g['usd']:
+            print('FAIL counted line pointer', g['gift_id']); ok = False; continue
+        m_ = re.search(r'Refund or reattribution[^\x1c]*', ln)
+        if m_:
+            c_ = next(c for c in cov if c['member_key'] == g['member_key'])
+            fl.append({'member_key': g['member_key'], 'gift_id': g['gift_id'], 'person_key': g['person_key'], 'name_as_filed': g['name_as_filed'], 'date': g['date'],
+                       'usd': g['usd'], 'election_as_filed': x[17], 'file': g['filing_file'], 'line_no': g['filing_line_no'], 'memo_text': m_.group(0).strip(),
+                       'next_report_due': c_['next_report_due'], 'status': 'counted'})
+    wr('flagged.tsv', fl if fl else [dict.fromkeys(['member_key', 'gift_id', 'person_key', 'name_as_filed', 'date', 'usd', 'election_as_filed', 'file', 'line_no', 'memo_text', 'next_report_due', 'status'], '')])
     # baseline (audit CH-A1-17, CH-A1-56): share of all Anthropic-employee dollars to serving members dated after June 25, 2025
     allg = [r for r in rd(M / 'donor_gifts.tsv') if not r['is_candidate']]
     tot_all = sum(float(r['usd']) for r in allg)

@@ -4491,7 +4491,7 @@
     "bioguide": "H001047",
     "member": "James A. Himes",
     "collection_id": "C106",
-    "source_file": "/home/kevin/code/memes/ai-machine/06-ai-money-per-member/research/ai_money_transactions.csv",
+    "source_file": "<owner's machine>/ai_money_transactions.csv",
     "source_row": "IND26:4122320251299609071",
     "kind": "campaign gift",
     "date": "2025-08-28",

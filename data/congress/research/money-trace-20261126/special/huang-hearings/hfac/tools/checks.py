@@ -17,7 +17,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]; T = HERE / 'tables'; B = HERE / 'build'; PG = HERE / 'pages'
 sys.path.insert(0, str(HERE / 'tools'))
-ap = argparse.ArgumentParser(); ap.add_argument('--out', default=str(B / 'checks')); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--out', default=str(B / 'checks')); ap.add_argument('--plant-fail', action='store_true'); A = ap.parse_args()
 OUT = Path(A.out).resolve(); OUT.mkdir(parents=True, exist_ok=True)
 csv.field_size_limit(10 ** 9)
 POSTS = HERE.parents[4] / 'research' / 'posts-study-20261126' / 'posts_all.tsv'
@@ -107,8 +107,9 @@ def c3(planted):
     if planted: texts = texts + ['“Huang agreed to testify in public on Dec. 1”']
     for t in texts:
         for q in quotes_of(t):
-            qq = norm(q.replace('[W]e', 'we')).rstrip('.,')
-            if qq not in CORPUS: p.append(q[:60])
+            for piece in q.split('…'):   # v6: a cut quotation is checked piece by piece around its ellipses
+                qq = norm(piece.replace('[W]e', 'we')).strip().rstrip('.,').strip()
+                if qq and qq not in CORPUS: p.append(q[:60])
     return p
 check('C3', 'quotations word for word in saved pages or posts', c3, lambda: True)
 
@@ -260,7 +261,7 @@ def c20(planted):
     if planted: wm = wm[:1] + [dict(wm[1], usd='53000.00')] + wm[2:]
     g = rd(T / 'gifts.tsv'); mw = sum(float(x['usd']) for x in g if x['member'] == 'mast' and '2026-04-29' <= x['date'] <= '2026-05-11')
     if max(wm, key=lambda r: float(r['usd']))['member'] != 'mast' or abs(float(wm[0]['usd']) - mw) > .01: p.append('Mast not the largest in the window')
-    want = f"Of the {len(wm)} members with Anthropic-employee gifts dated April 29 to May 11, 2026, Mast’s ${mw:,.0f} is the most; next, {wm[1]['name']}, ${float(wm[1]['usd']):,.0f}."
+    want = f"Of the {len(wm)} members with gifts dated April 29 to May 11, 2026 from people who list Anthropic as employer, Mast’s ${mw:,.0f} is the most; next, {wm[1]['name']}, ${float(wm[1]['usd']):,.0f}."
     if want not in TX['2']: p.append('window sentence differs from window_members.tsv')
     return p
 check('C20', 'card 2: Mast largest of the window members, by script (V24)', c20, lambda: True)
@@ -282,10 +283,10 @@ def c23(planted):
     fd = rd(T / 'anthropac_first_day.tsv'); cz = rd(T / 'anthropac_dates_census.tsv')[0]
     if planted: fd = fd[:-1]
     words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
-    want = (f"{FMT2['dlong'](cz['first_date'])} is the first date AnthroPAC reported sending any gift; it reported {words[len(fd)]} that day, to "
+    want = (f"{FMT2['dlong'](cz['first_date'])} is the first date Anthropic’s PAC reported sending any gift; it reported {words[len(fd)]} that day, to "
             + ', '.join(r['name'] for r in fd) + '.')
     p = [] if want in TX['3'] else ['first-date line differs from anthropac_first_day.tsv (V25)']
-    if 'Independently audited; v5.' not in TX['3']: p.append('footer')
+    if 'Independently audited; v6.' not in TX['3']: p.append('footer')
     return p
 check('C23', 'card 3: AnthroPAC first sending date and its batch, by script (V25); v3 footer', c23, lambda: True)
 
@@ -342,8 +343,9 @@ def c26(planted):
     for f in sorted(PG.glob('fcc-*-invoice-*.txt')):
         raw = f.read_text(errors='replace'); n = sum(1 for l in raw.splitlines() if 'PFA26FL21TV01H' in l)
         g = re.search(r'Gross Total \$?([\d,]+\.\d\d)', re.sub(r'\s+', ' ', raw)); iv.append((n, float(g.group(1).replace(',', ''))))
-    want = (f'{sum(a for a, _ in od)} TV spots ordered (${sum(b for _, b in od):,.0f}), {sum(a for a, _ in iv)} aired (${sum(b for _, b in iv):,.0f}), Aug. 23–30')
-    p = [] if want in t6 else [('card 6 TV line', want)]
+    want = (f'{sum(a for a, _ in od)} TV spots ordered (${sum(b for _, b in od):,.0f} gross); invoices show {sum(a for a, _ in iv)} aired (${sum(b for _, b in iv):,.0f}), Aug. 23–30')
+    want4 = (f'{sum(a for a, _ in od)} TV spots ordered (${sum(b for _, b in od):,.0f}), {sum(a for a, _ in iv)} aired (${sum(b for _, b in iv):,.0f}), Aug. 23–30')   # the v5 wording (control: the v4 build lacks both)
+    p = [] if (want in t6 or (planted and want4 in t6)) else [('card 6 TV line', want)]
     if (len(od), len(iv)) != (5, 4): p.append(('station files', len(od), len(iv)))
     src = {r['file']: r['sha256'] for r in rd(PG / 'SOURCES.tsv')}
     import hashlib
@@ -351,6 +353,125 @@ def c26(planted):
         if src.get(f.name) != hashlib.sha256(f.read_bytes()).hexdigest(): p.append(('sha256', f.name))
     return p
 check('C26', 'card 6: Public First Action TV spots equal the stations\' files, re-read here (X20; control: v4 build); new pages in SOURCES.tsv with sha256', c26, lambda: True)
+
+
+# ---- v6 checks (round R200: Meeks's rank; checks' exit status; card 6 re-read; plain words). Controls: the v5 build (build-v5/, story-v5.tsv, tables-v5/) or planted data.
+MM = HERE.parents[2]
+V5 = HERE / 'build-v5'
+def cards_of(planted): return {c['card']: c for c in rd((V5 if planted else B) / 'cards_text.tsv')}
+def c27(planted):
+    rk = {r['key']: r for r in rd(MM / 'rankings.tsv')}; cs = cards_of(planted); p = []
+    st = rd(HERE / ('story-v5.tsv' if planted else 'story.tsv')); ps = {r['key']: r for r in rd((HERE / 'tables-v5' if planted else T) / 'pair_summary.tsv')}
+    for m, nm in (('mast', 'Mast'), ('meeks', 'Meeks')):
+        want = rk[m]['rank_counted']
+        if ps[m]['rank_counted'] != want or not ps[m]['rank_text'].startswith(f'#{want} '): p.append(('pair_summary', m, ps[m]['rank_counted'], want))
+    t1 = cs['1']['text']
+    got = re.findall(r'#(\d+)(?: \(tied\))? of all \d+ House members', t1)
+    if got != [rk['mast']['rank_counted'], rk['meeks']['rank_counted']]: p.append(('card 1 ranks', got))
+    for c in cs.values():
+        for n in re.findall(r'#(\d+)\b', unq(c['text'])):
+            if n not in (rk['mast']['rank_counted'], rk['meeks']['rank_counted']): p.append(('stray rank', c['card'], n))
+    m = re.search(r'#(\d+) and #(\d+) of 433', st[0]['the_one_point'])
+    if not m or [m.group(1), m.group(2)] != [rk['mast']['rank_counted'], rk['meeks']['rank_counted']]: p.append('story.tsv ranks')
+    return p
+check('C27', 'every printed rank (cards, story.tsv, pair_summary.tsv) equals M/rankings.tsv rank_counted (R200: Meeks #13; control: the v5 build prints #12)', c27, lambda: True)
+def c28(planted):
+    ra = rd(MM / 'reattributions_applied.tsv'); p = []
+    trans = {r['tran'] for r in ra}
+    d = rd(B / 'dots.tsv'); g = rd(T / 'gifts.tsv')
+    if planted: d = d + [{'member': 'meeks', 'date': '2025-05-14', 'usd': '3500.00', 'filing_tran': '13148552', 'shape': 'dot'}]
+    p += [('reattributed line drawn in this set', x['filing_tran']) for x in d if x['filing_tran'] in trans or x['filing_tran'].split('.')[-1] in trans]
+    p += [('reattributed line counted in this set', x['filing_tran']) for x in g if x['filing_tran'].split('.')[-1] in trans]
+    p += [('reattribution names a member of this set', r['member']) for r in ra if r['member'] in ('mast', 'meeks')]
+    rk = {r['key']: r for r in rd(MM / 'rankings.tsv')}
+    for m in ('mast', 'meeks'):
+        s_ = sum(float(x['usd']) for x in d if x['member'] == m)
+        if abs(s_ - float(rk[m]['counted'])) > .01 or len({x['person_key'] for x in g if x['member'] == m}) != int(rk[m]['people']): p.append(('totals differ from rankings.tsv', m, s_))
+    if not any(r['member'] == 'khanna' and r['kind'] == 'reattributed_in' for r in ra): p.append('R200 table lacks the Khanna lines (the check would be blind)')
+    return p
+check('C28', 'R200: no reattributed line belongs to this set (none drawn or counted; dots sum to rankings.tsv; control: a Khanna reattributed line planted as a dot)', c28, lambda: True)
+def c29(planted):
+    cs = cards_of(planted); p = []
+    allt = {k: unq(c['text']) for k, c in cs.items()}
+    for k, t in allt.items():
+        for m in re.finditer(r'Anthropic(?:’s)? employees?|Anthropic-employee|Anthropic employee’s', t): p.append(('employee wording', k, m.group(0)))
+        for m in re.finditer(r'\.tsv\b|\.csv\b|\.py\b|\bR\d{3}\b|repository|nvidia project|\bv[1-5]\b|bills/|three-chairmen', t): p.append(('internal label', k, m.group(0)))
+        if 'China Select Committee' in t or 'China and Intelligence committees' in t: p.append(('China committee name', k))
+    order = [allt[str(i)] for i in range(1, len(allt) + 1)]
+    for term, defn in (('ranking member', 'Ranking member: the minority party’s senior member on a committee'),
+                       ('leadership PAC', 'Leadership PAC: a member’s own political committee, apart from his campaign'),
+                       ('joint fundraising committee', 'joint fundraising committee (it splits gifts among committees)')):
+        first = next((i for i, t in enumerate(order) if term.lower() in t.lower()), None)
+        if first is None or defn not in order[first]: p.append(('term not defined at first use', term, first))
+    full = 'House Select Committee on the CCP (the China committee)'
+    if full not in allt['1'] or sum(t.count('Select Committee on the CCP') for t in order) != 1: p.append('China committee: one full mention on card 1, then "the China committee"')
+    sw = 'his campaign committee filed'
+    if not (sw in allt['7'] and 'occupation field' in allt['7'] and sw in allt['8']): p.append('the four occupation-field lines not stated on cards 7 and 8')
+    return p
+check('C29', 'plain words: "people who list Anthropic as their employer"; terms defined at first use; no internal labels; one name for the China committee; occupation-field lines on cards 7 and 8 (control: the v5 build)', c29, lambda: True)
+def c30(planted):
+    texts = [c['text'] for c in cards] + [c['headline'] for c in cards]
+    if planted: texts = texts + ['“Chairman Mast hosted a full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei”']
+    p = []
+    for t in texts:
+        for q in re.findall(r'“([^”]+)”', t):
+            q0 = q.strip()
+            if len(q0.split()) < 4: continue
+            pieces = [x.strip() for x in q0.split('…') if x.strip()]
+            if not pieces: continue
+            head, tail = norm(pieces[0]).rstrip('.,'), norm(pieces[-1]).rstrip('.,')
+            i = CORPUS.find(head); j = CORPUS.find(tail)
+            if i < 0 or j < 0: continue   # C3 reports quotations not found
+            pre = CORPUS[:i].rstrip(); rest = CORPUS[j + len(tail):].lstrip()
+            whole_post = [norm(v) for v in PT.values()]
+            cut_start = bool(pre) and not (pre[-1] in '.?!"\'|:>/–-' or pre.endswith('. . .')) and not any(v.startswith(head) for v in whole_post)
+            cut_end = bool(rest) and (rest[0].isalnum() or rest[0] in ';-' or (rest[0] == ',' and rest[1:2] != '"'))
+            woven = q0[0].islower()   # a fragment set in the card's own sentence (the sibling sets' rule)
+            if cut_start and not woven and not q0.startswith('…'): p.append(('start', q0[:50]))
+            if cut_end and not woven and not q0.rstrip('.,').endswith('…'): p.append(('end', q0[:50]))
+            if woven and q0.startswith('…') is False and cut_end and t.find('“' + q) > 0 and t[t.find('“' + q) - 2:t.find('“' + q)].strip() in (':',): p.append(('fragment after a colon, cut', q0[:50]))
+    return p
+check('C30', 'cut quotations carry an ellipsis where cut (headlines too; woven lowercase fragments excepted, not after a colon)', c30, lambda: True)
+def c31(planted):
+    cs = cards_of(planted); p = []
+    k1 = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (PG / 'nvda-20261111-8k.htm').read_text(errors='replace'))))
+    k2 = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (PG / 'nvda-20261122-8k.htm').read_text(errors='replace'))))
+    if not re.search(r'On November 11, 2026, the Board of Directors, or the Board, of NVIDIA Corporation accepted the resignation of Jen-Hsun Huang', k1): p.append('8-K Nov. 11 text')
+    if not re.search(r'On November 22, 2026, the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang', k2): p.append('8-K Nov. 22 text')
+    refs = ('Ranking Member and Chairman', 'have confirmed they will appear', 'should not replace a public hearing')   # quotations from the Nov. 23 and Nov. 24 statements, both about the reinstatement
+    for k, c in cs.items():
+        if k == '8': continue
+        if any(r in c['text'] for r in refs):
+            if not re.search(r'accepted Huang’s resignation as [^;]*on Nov\. 11, 2026, and reinstated him on Nov\. 22', c['text']): p.append(('no dated resignation line', k))
+    return p
+check('C31', 'a dated resignation (Nov. 11) and reinstatement (Nov. 22) line from the 8-Ks on every card quoting the Nov. 23 or Nov. 24 statements (control: the v5 build)', c31, lambda: True)
+def c32(planted):
+    t6 = cards_of(planted)['6']['text']; p = []
+    # independent read: the Google entry's zip codes against the Census district table (FL-21 = GEOID 1221), and the release's stated and listed counts
+    a = [r for r in csv.DictReader(open(PG / 'repo-google-political-ads-pfa-20260916.csv', newline='', encoding='utf-8')) if '33403,Florida' in r['Geo_Targeting_Included']][0]
+    zips = set(re.findall(r'(\d{5}),Florida', a['Geo_Targeting_Included'])); cd = {}
+    for r in csv.DictReader(open(PG / 'census-tab20_cd11920_zcta520_natl.txt', newline='', encoding='utf-8-sig'), delimiter='|'):
+        if r['GEOID_ZCTA5_20'] in zips and int(r['AREALAND_PART'] or 0) > 0: cd.setdefault(r['GEOID_ZCTA5_20'], set()).add(r['GEOID_CD119_20'])
+    inn = sum(1 for z in zips if '1221' in cd.get(z, ())); whole = sum(1 for z in zips if cd.get(z) == {'1221'})
+    if f'aimed at {len(zips)} zip codes, each wholly or partly in his district ({whole} wholly)' not in t6 or inn != len(zips): p.append(('zip codes', len(zips), inn, whole))
+    pt = re.sub(r'\s+', ' ', (PG / 'txt' / 'pfa-consensus-20260717.html.txt').read_text(errors='replace'))
+    seg = pt[pt.index('Over the next month'):pt.index('“The loudest voices')]
+    n_list = len(re.findall(r'Rep\. [^,]+, [A-Z]{2}-\d\d', seg)); n_stated = re.search(r'records of (\d+) Republican', seg).group(1)
+    if f'the records of {n_stated} Republicans (it lists {n_list}, Mast among them)' not in t6: p.append(('release count', n_stated, n_list))
+    if 'Anthropic announced $20 million for the group on Feb. 12, 2026' not in t6: p.append('Anthropic gifts as announced')
+    if 'invoices show' not in t6: p.append('aired = invoiced')
+    return p
+check('C32', 'card 6 ads row as re-read: zip codes in his district by the Census table, the release\'s 12 and its 11 names, gifts as announced, aired as invoiced (control: the v5 build)', c32, lambda: True)
+if A.plant_fail:
+    check('CP', 'planted FAIL (exit-status control run)', lambda planted: ['planted'], lambda: True)
+else:
+    import subprocess
+    def c33(planted):
+        r = subprocess.run([sys.executable, '-I', str(Path(__file__).resolve()), '--plant-fail', '--out', str(OUT / 'exit_control')], capture_output=True, text=True)
+        rc = 0 if planted else r.returncode
+        last = (r.stdout.strip().splitlines() or [''])[-1]
+        return [] if (rc != 0 and re.search(r'FAIL [1-9]', last)) else [('a run with a FAIL exited', rc, last)]
+    check('C33', 'checks.py exits non-zero when any check FAILs (control: a run with one planted FAIL, read with its exit status)', c33, lambda: True)
 
 # C11 writes
 def c11(planted):
@@ -363,3 +484,4 @@ with open(OUT / 'checks_result.tsv', 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['check', 'what', 'result', 'problems', 'control', 'detail']); w.writerows(RES)
 for r in RES: print('\t'.join(map(str, r)))
 print(f'checks: {len(RES)}, FAIL {sum(1 for r in RES if r[2] != "PASS")}')
+sys.exit(1 if any(r[2] != 'PASS' for r in RES) else 0)   # v6: a FAIL is a non-zero exit (C33 is its control)

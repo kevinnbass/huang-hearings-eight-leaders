@@ -16,7 +16,7 @@ card	part	printed	kind	ref	fmt
 1	body	July 7, 2026	fact	mast_pac_date	dlong
 1	body	$38,500	fact	meeks_to_campaign	usd
 1	body	$14,500	fact	meeks_to_lpac	usd
-1	body	12	cell	ranks.tsv :: member=meeks :: rank_counted	int
+1	body	13	cell	ranks.tsv :: member=meeks :: rank_counted	int
 1	body	$53,000	fact	meeks_usd	usd
 1	body	7	fact	meeks_people	int
 1	body	11	fact	meeks_gifts	int
@@ -178,7 +178,7 @@ card	part	printed	kind	ref	fmt
 5	body	Nov. 24, 2026	date	quotes.tsv :: row 5 :: date	dlong
 5	body	Jan. 21, 2026	date	quotes.tsv :: row 6 :: date	dlong
 5	body	July 28, 2025	date	quotes.tsv :: row 7 :: date	dlong
-5	body	Oct. 27, 2026	fact	posts_first	dlong
+5	body	Oct. 27	fact	posts_first	dshort
 5	body	Nov. 26, 2026	fact	posts_last	dlong
 5	body	2	fact	mast_posts_huang	int
 5	body	3	fact	meeks_posts_huang	int
@@ -190,10 +190,12 @@ card	part	printed	kind	ref	fmt
 6	body	May 4, 2026	date	landmarks.tsv :: n=6 :: date	dlong
 6	body	June 25, 2026	date	quotes.tsv :: row 8 :: date	dlong
 6	body	July 17, 2026	date	landmarks.tsv :: n=7 :: date	dlong
-6	body	12	literal	page:pfa-consensus-20260717.html	
+6	body	12	fact	pfa_stated_n	int
+6	body	11	fact	pfa_listed_n	int
 6	body	$20 million	literal	page:anthropic-publicfirst-20260721.html	
 6	body	$20 million	literal	page:anthropic-publicfirst-20260721.html	
 6	body	38	fact	ad_zips	int
+6	body	27	fact	ad_zips_whole	int
 6	body	Aug. 19	fact	ad_start	dshort
 6	body	Sept. 2, 2026	fact	ad_end	dlong
 6	body	$20,000	fact	ad_min	usd
@@ -224,12 +226,14 @@ card	part	printed	kind	ref	fmt
 7	body	$8,000	cell	givers.tsv :: person_key=LEE,RAPHAEL :: to_meeks	usd
 7	body	$7,000	cell	givers.tsv :: person_key=DENISON,CARSON :: to_mast	usd
 7	body	$7,000	cell	givers.tsv :: person_key=JONES,ANDREW :: to_mast	usd
+7	body	four	fact	swap_lines	word
+7	body	$14,000	fact	swap_usd	usd
 7	body	6	fact	ziegler_leaders	int
 7	body	7	literal	page number	
 7	body	8	literal	page count	
 8	body	433	fact	house_n	int
 8	body	$3,000	fact	mast_to_party	usd
-8	body	4	fact	swap_lines	int
+8	body	four	fact	swap_lines	word
 8	body	$14,000	fact	swap_usd	usd
 8	body	8	literal	page number	
 8	body	8	literal	page count	

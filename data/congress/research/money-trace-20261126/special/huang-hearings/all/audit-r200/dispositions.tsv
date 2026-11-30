@@ -1,0 +1,27 @@
+row	card	element	old	new	record	check	done
+D01	1	headline	$340,050	$347,050 (facts all_usd)	R200; M/rankings.tsv; tables/members.tsv	C1 C2 C6	yes
+D02	1	Khanna cell	$48,800 · #17 of 433 · 12 people	$55,800 · #11 of 433 · 13 people	M/rankings.tsv khanna (counted, rank_counted, people)	C23 C37	yes
+D03	1	Meeks cell	#12 of 433	#13 of 433 (dollars unchanged)	M/rankings.tsv meeks rank_counted	C23	yes
+D04	1	body bullet	65 gifts from 29 people	67 gifts from 30 people	tables/gifts.tsv; givers.tsv	C2	yes
+D05	2	headline	65 gifts in 20 months	67 gifts in 20 months	tables/gifts.tsv	C6 C7	yes
+D06	2	Khanna lane	$48,800; 17 dots	$55,800; 19 marks: two diamonds dated May 14, 2025 for the reattributed lines (filing 1901934 trans 13148552, 13148553), drawn once each	tables/gifts.tsv reattributed; tables/reattributions.tsv; M/reattributions_applied.tsv	C7 C19 C37	yes
+D07	2	legend	(none)	diamond: gift reattributed from a spouse’s earlier gift	R200	C37	yes
+D08	4	money row	Khanna $49k	Khanna $56k	facts khanna_counted_usd	C2	yes
+D09	4	GAIN AI note	two more reports name the GAIN AI Act with no bill number and are not counted	Counted by number only. Listed apart, not counted: two reports ... Anthropic’s own report for July–Sept. 2025 (Senate amendment 3505 to S. 2296) and Aquia Group’s for Oct.–Dec. 2025, by name	tables/gain_nonum.tsv (LD-2 pages ba2fc44f, 7d16065c from the Intelligence set; periods from the LDA listings); china bills.tsv family_extra	C38 C39	yes
+D10	5	June 11 row and note	the first questioner cites the letter ... by context it is Scott, the chair	the chair cites the letter, by a machine-made transcript (no speaker named; the committee says Scott led the hearing ...); note adds the committee release	records.tsv R9 (banking_ai_release_20260611.html: “Chairman Scott Leads AI Hearing”, June 11, 2026); Banking v5 card 2/7 wording	C25 C39	yes
+D11	6	headline	Eight of the 29 givers ... $134,500 of the $340,050 ..., 39.6%	Eight of the 30 givers ... $134,500 of the $347,050 ..., 38.8%	tables/givers.tsv; facts top3_share	C33-F27 C35	yes
+D12	6	others row	21 others, $117,550	22 others, $124,550	tables/givers.tsv members_n=1	C2	yes
+D13	7	headline	twelve ... eight of them	thirteen ... nine of them	facts khanna_givers_n, khanna_only_n	C33-F28 C37	yes
+D14	7	table	12 givers; All to Khanna $48,800	Kate Jensen, Head Of Sales · Anthropic, $7,000 added (named as filed); All to Khanna $55,800	M/donor_gifts.tsv (2 lines, filing 1901934 lines 586-587)	C11 C37	yes
+D15	7	reattribution note	Not in the count ... not among the twelve ... not in the $48,800	A reattributed gift: two lines of $3,500 dated May 14, 2025; spouse’s gift of March 14, 2025 filed with another employer; counted for the person the report names (FEC rules treat it as that person’s contribution); diamonds on card 2	R200; filing 1901934 lines 584-587 (read)	C28	yes
+D16	7	Jandali note	Khanna’s post-general report is due Dec. 3	his next report, public from Dec. 3–4, 2026, may change it (line stays counted)	filing 2025567 (memo “Refund or reattribution will be made within 60 days”); brief	C28	yes
+D17	9	headline and bars	$340,050; Khanna bar $48,800; own campaign $175,050	$347,050; $55,800; $182,050	tables/where.tsv (rankings.tsv receiver basis)	C6 C8	yes
+D18	11	Khanna bar; ranking members total	$48,800; $130,800	$55,800; $137,800	facts khanna_counted_usd, ranking_usd	C8 C37	yes
+D19	12	rank labels and list	Meeks #12, Khanna #17	Khanna #11, Meeks #13; headline kept: four of the six House leaders in the top 25 (Mast 10, Khanna 11, Meeks 13, Crawford 23)	M/rankings.tsv	C23 C37	yes
+D20	14	Huang at Nvidia line	Nvidia’s filings: its board ...	Nvidia’s Form 8-K filings: its board ... (Banking v5 wording)	records.tsv R7 R8	C27 C39	yes
+D21	15	Huang at Nvidia line	Nvidia’s filings: its board ...	Nvidia’s Form 8-K filings: its board ...	records.tsv R7 R8	C27 C39	yes
+D22	16	Money	Memo lines are not counted ... is not in the count (card 7); the project is measuring such lines	A reattributed gift counts for the person the committee’s report names ...: $7,000 ... is counted for her (cards 2 and 7). Other memo lines are not counted.	R200	C28	yes
+D23	16	Money gift lines	65 gift lines	67 gift lines	tables/gifts.tsv	C2	yes
+D24	16	Bills	reports naming a bill without its number are stated apart	the same GAIN AI Act sentence as card 4	tables/gain_nonum.tsv	C38	yes
+D25	all	footer	Independently audited; v5.	Independently audited; v6. (rule change applied by script plus the listed wording; awaiting the next read)	audit-v4/dispositions.tsv and this file	C18	yes
+D26	checks	C35 true text for card 6	39.6% (audit-v4-planted.tsv original)	recomputed from facts top3_share (38.8%); planted 36.9% still checked absent	tables/facts.tsv	C35	yes

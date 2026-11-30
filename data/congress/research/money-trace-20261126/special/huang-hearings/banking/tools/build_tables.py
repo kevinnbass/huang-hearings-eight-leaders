@@ -468,6 +468,11 @@ ev('2026-10-27', 'warren', 'letter_out', 'Warren writes to Anthropic’s CEO abo
 for b in billrows:
     if b['warren_role'] and b['anthropic_reports']:
         ev(b['warren_date'], 'warren', 'bill', f"Warren cosponsors {b['bill']} ({b['short_title'].replace(' of 2025', '')})", b['status_file'], '')
+# v5 (audit r2, number reader 5): every bill the member cosponsors that Anthropic's reports name, inside Banking or not, so the card-2 square legend is true of what is drawn
+_banking = {b['code'] for b in billrows}
+for r in mnb:
+    if r['code'] not in _banking and int(r['reports']) > 0 and r['role'] in ('cosponsor', 'sponsor'):
+        ev(r['role_date'], r['key'], 'bill', f"{r['key'].title()} cosponsors {r['bill']} ({r['title']}); outside Banking", f"pages/BILLSTATUS-119{r['code']}.xml", '')
 byfile = {}
 for r in erows:      # v2: companion rule
     byfile.setdefault(r['filed'], set()).add(r['bill'])
@@ -542,6 +547,84 @@ for key, bg, name, party, state, post in (('scott', SCOTT, 'Tim Scott', 'R', 'S.
                'givers_direct_to_that_party_cmte_usd': facts['nrsc_direct_nine_usd'][0] if key == 'scott' else '',
                'anthropac_to_that_party_cmte_usd': facts['nrsc_anthropac_usd'][0] if key == 'scott' else ''})
 wt('pair_summary.tsv', ps, list(ps[0].keys()))
+
+# ---------------------------------------------------------------- 11. v5 (audit r2): records behind the v5 wording, each from a saved page
+# (a) Scott's committees and their FEC designations (D = leadership PAC), from the FEC committee master saved in pages/
+cm = rd(P / 'fec_cm26_scott_committees.tsv')
+own_ids = {r['committee_id'] for r in srows}
+assert {r['cmte_id'] for r in cm} == own_ids, (own_ids, cm)
+fact('scott_committees', len(own_ids), 'tables/scott_all_reports_check.tsv distinct committee_id')
+fact('scott_leadership_pacs', sum(1 for r in cm if r['cmte_dsgn'] == 'D'), 'pages/fec_cm26_scott_committees.tsv cmte_dsgn = D')
+fact('warren_committees_n', len(WARREN_CMTES), 'WARREN_CMTES')
+# (b) NRSC payments to Anthropic (subscriptions), 2026 reports: not gifts
+pay = []
+for f, rr, cf, ct in nr_files:
+    for r in rr:
+        q = [x.strip('"') for x in r]
+        if q[0].startswith('SB') and len(q) > 20 and ANTH_RX.search(q[6]) and q[19] >= '20260101':
+            pay.append({'date': f'{q[19][:4]}-{q[19][4:6]}-{q[19][6:]}', 'usd': q[20], 'payee': q[6], 'purpose': next((x for x in q[21:40] if 'SUBSCRIPTION' in x.upper()), ''),
+                        'line': q[0], 'nrsc_file': f.stem, 'tran_id': q[2]})
+pay.sort(key=lambda x: x['date'])
+wt('nrsc_payments_to_anthropic.tsv', pay, ['date', 'usd', 'payee', 'purpose', 'line', 'nrsc_file', 'tran_id'])
+fact('nrsc_pay_anthropic_n', len(pay), 'tables/nrsc_payments_to_anthropic.tsv')
+fact('nrsc_pay_first', pay[0]['date'], 'tables/nrsc_payments_to_anthropic.tsv')
+fact('nrsc_pay_last', pay[-1]['date'], 'tables/nrsc_payments_to_anthropic.tsv')
+fact('nrsc_pay_anthropic_usd', f"{sum(Decimal(x['usd']) for x in pay):.2f}", 'tables/nrsc_payments_to_anthropic.tsv')
+# (c) NRSC contributions to candidates' campaigns (SB23) in its 2026 reports; none to his campaign (C00540302)
+sb23 = []
+for f, rr, cf, ct in nr_files:
+    for r in rr:
+        q = [x.strip('"') for x in r]
+        if q[0] == 'SB23' and len(q) > 24 and q[19] >= '20260101':
+            sb23.append({'date': q[19], 'usd': q[20], 'recipient': q[6], 'recipient_id': q[24], 'nrsc_file': f.stem, 'tran_id': q[2]})
+wt('nrsc_contrib_to_candidates.tsv', sb23, ['date', 'usd', 'recipient', 'recipient_id', 'nrsc_file', 'tran_id'])
+fact('nrsc_sb23_n', len(sb23), 'tables/nrsc_contrib_to_candidates.tsv')
+fact('nrsc_sb23_to_scott', sum(1 for x in sb23 if x['recipient_id'] == 'C00540302'), 'tables/nrsc_contrib_to_candidates.tsv recipient C00540302')
+# (d) reports that name the GAIN AI Act without a bill number, Q4 2025 to Q3 2026 (S. 3150 introduced Nov. 6, 2025)
+lda = []
+for pth in ('lda-anthropic-2026-p1.json', 'lda-anthropic-2026-p2.json'):
+    for x in json.loads((P / pth).read_text(encoding='utf-8'))['results']:
+        lda.append((x['filing_uuid'], x['registrant']['name'], x['filing_year'], x['filing_period'], x['dt_posted'][:10],
+                    ' '.join(a.get('description') or '' for a in x['lobbying_activities']), pth))
+for x in json.loads((P / 'lda-anthropic-from-2025-10-lake.json').read_text(encoding='utf-8')):
+    lda.append((x['filing_uuid'], x['registrant'], str(x['filing_year']), x['filing_period'], x['dt_posted'][:10], ' '.join(d or '' for d in (x['descriptions'] or [])),
+                'lda-anthropic-from-2025-10-lake.json'))
+QN = {'first_quarter': 1, 'second_quarter': 2, 'third_quarter': 3, 'fourth_quarter': 4}
+gain = []
+for u, reg, y, per, posted, t, pth in lda:
+    yq = (int(y), QN.get(per, 0))
+    if not ((2025, 4) <= yq <= (2026, 3)) or not re.search(r'\bGAIN\b|Guaranteeing Access and Innovation', t, re.I):
+        continue
+    gain.append({'uuid': u, 'registrant': reg, 'in_house': '1' if reg.upper().startswith('ANTHROPIC') else '0', 'year': y, 'period': per, 'posted': posted,
+                 'names_number': 'yes' if re.search(r'S\.?\s*3150|H\.?\s*R\.?\s*5885', t) else 'no',
+                 'names_amendment': 'yes' if re.search(r'3505', t) else 'no', 'source': f'pages/{pth}'})
+wt('gain_reports_scan.tsv', gain, ['uuid', 'registrant', 'in_house', 'year', 'period', 'posted', 'names_number', 'names_amendment', 'source'])
+numbered = {r['uuid'] for r in erows if r['code'] == 's3150'}
+assert {g['uuid'] for g in gain if g['names_number'] == 'yes'} <= numbered, 'scan control: every numbered GAIN report it sees is in the counted set'
+nonum = [g for g in gain if g['names_number'] == 'no' and g['uuid'] not in numbered]
+fact('s3150_no_number_n', len(nonum), 'tables/gain_reports_scan.tsv names_number = no (Q4 2025 to Q3 2026)')
+fact('s3150_no_number_registrant', '; '.join(g['registrant'] for g in nonum), 'tables/gain_reports_scan.tsv')
+fact('s3150_no_number_posted', '; '.join(g['posted'] for g in nonum), 'tables/gain_reports_scan.tsv')
+fact('gain_scan_numbered_seen', sum(1 for g in gain if g['names_number'] == 'yes'), 'tables/gain_reports_scan.tsv (control: the scan sees numbered reports)')
+# (e) Warren's KOSA cosponsorship (outside Banking; named in Anthropic's Oct. 20, 2026 report), from the status file
+kx = ET.parse(P / 'BILLSTATUS-119s1748.xml').getroot().find('bill')
+kd = {c_.findtext('bioguideId'): c_.findtext('sponsorshipDate') for c_ in kx.findall('cosponsors/item')}.get(WARREN, '')
+assert kd == [r['role_date'] for r in mnb if r['code'] == 's1748'][0], kd
+fact('kosa_warren_date', kd, 'pages/BILLSTATUS-119s1748.xml cosponsors W000817')
+# (f) Huang's resignation and reinstatement, from Nvidia's own 8-K filings
+for k, pth, rx in (('huang_resigned', 'nvda-20261111-8k.htm', r'On (\w+ \d+, \d{4}), the Board of Directors, or the Board, of NVIDIA Corporation accepted the resignation of Jen-Hsun Huang'),
+                   ('huang_reinstated', 'nvda-20261122-8k.htm', r'On (\w+ \d+, \d{4}), the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang')):
+    m_ = re.search(rx, text_of(P / pth))
+    assert m_, k
+    from datetime import datetime as _dt
+    fact(k, _dt.strptime(m_.group(1), '%B %d, %Y').date().isoformat(), f'pages/{pth} Item 5.02')
+# (g) the committee's own release: Scott led the June 11 hearing (the transcript names no speaker)
+rel = text_of(P / 'banking_ai_release_20260611.html')
+assert 'Chairman Scott Leads AI Hearing' in rel and 'June 11, 2026' in rel
+fact('june11_led_by', 'Scott', 'pages/banking_ai_release_20260611.html: “Chairman Scott Leads AI Hearing”, June 11, 2026')
+# (h) how the nine filed: employer and occupation (all employer Anthropic or Anthropic PBC; occupations as filed)
+fact('nine_employer_forms', '; '.join(sorted({g['employer_as_filed'] for g in gifts})), 'tables/gifts.tsv employer_as_filed')
+fact('nine_occupations', '; '.join(sorted({g['occupation_as_filed'] for g in gifts})), 'tables/gifts.tsv occupation_as_filed')
 
 # ---------------------------------------------------------------- facts
 wt('facts.tsv', [{'key': k, 'value': v, 'source': s} for k, (v, s) in facts.items()], ['key', 'value', 'source'])

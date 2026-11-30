@@ -1,6 +1,6 @@
 """Build the China-committee pair set (Moolenaar, chair; Khanna, ranking member) as HTML from tables/ only; numbers by script.
 Run: python3 -I tools/build_cards.py [--out DIR]   -> DIR/china-<n>.html, DIR/cards_text.tsv, DIR/timeline_marks.tsv, DIR/jobs.json
-PNG: /home/kevin/.venvs/memes/bin/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py DIR/jobs.json
+PNG: <owner's machine>/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py DIR/jobs.json
 Style: tools/card_style.css (copied from the project's card files). Marker shapes: scripts/dot_timeline.py shape()/icon(), imported read-only."""
 import csv, datetime as dt, html, json, math, re, sys
 from pathlib import Path

@@ -54,3 +54,21 @@ One entry per round: what it set out to do, what changed, what failed and why, w
 - Earlier local commits held whole news pages; the history was replaced by a fresh one before anything was pushed.
 - Result: `--check` green: five sets same as committed, checks FAIL 0, five quotation controls caught.
 - Next round must check first: the pending Khanna counting change; the other sets' reader round; post-general reports (Dec. 3).
+
+## Round 3 (2026-11-30): v6 sets (Banking v5) and the reattribution rule
+
+- Set out to: re-import all five sets after the round close that applied the reattribution rule (R200); leave out the reader round
+  in progress (`audit-r3/`, and `r3-planted.tsv`); rewrite local paths the rebuild does not need; regenerate the documents.
+- Changed: import (in-progress rounds left out; control tables at the sets' root moved under `audit-r2-controls/` with a label, the
+  check's path following; `scrub_local()` in `scripts/repo_paths.py`, applied by the import and by build_all to every rebuilt file,
+  listed in `docs/LOCAL_PATHS_REWRITTEN.tsv`; the NRSC subset keeps SB23 lines); build_all (tools run with PYTHONHASHSEED=0 and
+  `-s` instead of `-I`; a {card: count} list in check logs sorted); README ranks from the rank columns; CHANGES with the rule.
+- Tracer: 137 new inputs (bill status files of many members, `bills/member_bill_roles.tsv` at 32 MB, FEC filings), all whole.
+- Failed on the way, and why (defect each): the Banking set now counts the NRSC's SB23 lines, which the line subset had dropped
+  (card 4 printed 0 instead of 9; the import refused it as a card change); the China set now reads Moolenaar's committee filings by
+  line number (those filings are kept whole now); a Banking check reads `r2-planted.tsv` at the sets' root; the Intelligence set's
+  check log listed cards in file-system order, which differs between the repository and the scratch copy.
+- Found in the project and not changed: `rankings.tsv` column printed_rank_text was not refreshed by the round close (Khanna #17,
+  Meeks #12 where rank_counted is 11 and 13); the combined set copies it into `tables/members.tsv` rank_text. The cards print the
+  rank column and are right; the README now uses the rank column too.
+- Result: `--check` green; card pages and card text equal the project's (after the path rewrite).

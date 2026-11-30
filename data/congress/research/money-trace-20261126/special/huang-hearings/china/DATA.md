@@ -3,7 +3,7 @@
 Folder: research/money-trace-20261126/special/huang-hearings/china. Built 2026-11-29 (local), round 1.
 Run in order: `python3 -I tools/gather_pages.py` (copies saved pages, sha256 in pages/SOURCES.tsv), `python3 -I tools/nvidia_compare.py`
 (on main), `python3 -I tools/build_tables.py`, `python3 -I tools/build_cards.py`, capture
-(`/home/kevin/.venvs/memes/bin/python scripts/alt_member_dossier_x_capture.py build/jobs.json`), `python3 -I tools/checks.py` (last line `checks: 15, FAIL 0`).
+(`<owner's machine>/python scripts/alt_member_dossier_x_capture.py build/jobs.json`), `python3 -I tools/checks.py` (last line `checks: 15, FAIL 0`).
 
 | Table | One row is | From |
 |---|---|---|

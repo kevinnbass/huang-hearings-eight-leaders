@@ -94,3 +94,22 @@ blade_gift_before	2026-08-04	tables/gifts.tsv
 blade_gift_after	2026-08-10	tables/gifts.tsv
 blade_inhouse_filed	2026-10-20	tables/anthropic_reports.tsv
 letter_to_last_gift_days	61	last gift date minus 2026-06-10
+scott_committees	4	tables/scott_all_reports_check.tsv distinct committee_id
+scott_leadership_pacs	2	pages/fec_cm26_scott_committees.tsv cmte_dsgn = D
+warren_committees_n	3	WARREN_CMTES
+nrsc_pay_anthropic_n	3	tables/nrsc_payments_to_anthropic.tsv
+nrsc_pay_first	2026-04-03	tables/nrsc_payments_to_anthropic.tsv
+nrsc_pay_last	2026-05-06	tables/nrsc_payments_to_anthropic.tsv
+nrsc_pay_anthropic_usd	192.01	tables/nrsc_payments_to_anthropic.tsv
+nrsc_sb23_n	9	tables/nrsc_contrib_to_candidates.tsv
+nrsc_sb23_to_scott	0	tables/nrsc_contrib_to_candidates.tsv recipient C00540302
+s3150_no_number_n	1	tables/gain_reports_scan.tsv names_number = no (Q4 2025 to Q3 2026)
+s3150_no_number_registrant	AQUIA GROUP, LLC	tables/gain_reports_scan.tsv
+s3150_no_number_posted	2026-01-20	tables/gain_reports_scan.tsv
+gain_scan_numbered_seen	2	tables/gain_reports_scan.tsv (control: the scan sees numbered reports)
+kosa_warren_date	2025-12-09	pages/BILLSTATUS-119s1748.xml cosponsors W000817
+huang_resigned	2026-11-11	pages/nvda-20261111-8k.htm Item 5.02
+huang_reinstated	2026-11-22	pages/nvda-20261122-8k.htm Item 5.02
+june11_led_by	Scott	pages/banking_ai_release_20260611.html: “Chairman Scott Leads AI Hearing”, June 11, 2026
+nine_employer_forms	ANTHROPIC; ANTHROPIC PBC	tables/gifts.tsv employer_as_filed
+nine_occupations	MACHINE LEARNING RESEARCHER; MEMBER OF OPERATIONS STAFF; MEMBER OF TECHNICAL STAFF; MTS; RESEARCH ENGINEER; TECHNOLOGY	tables/gifts.tsv occupation_as_filed

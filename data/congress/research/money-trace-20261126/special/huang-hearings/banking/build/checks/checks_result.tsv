@@ -1,14 +1,14 @@
 check	status	detail	control
 card count within 10	PASS	9 PNG, 9 text	failed as it must
-banking-1.png 1290 wide, height within 3300	PASS	1290x2256	failed as it must
-banking-2.png 1290 wide, height within 3300	PASS	1290x3240	failed as it must
-banking-3.png 1290 wide, height within 3300	PASS	1290x2844	failed as it must
-banking-4.png 1290 wide, height within 3300	PASS	1290x2382	failed as it must
-banking-5.png 1290 wide, height within 3300	PASS	1290x2664	failed as it must
-banking-6.png 1290 wide, height within 3300	PASS	1290x2979	failed as it must
-banking-7.png 1290 wide, height within 3300	PASS	1290x2592	failed as it must
-banking-8.png 1290 wide, height within 3300	PASS	1290x2199	failed as it must
-banking-9.png 1290 wide, height within 3300	PASS	1290x2547	failed as it must
+banking-1.png 1290 wide, height within 3300	PASS	1290x2412	failed as it must
+banking-2.png 1290 wide, height within 3300	PASS	1290x3213	failed as it must
+banking-3.png 1290 wide, height within 3300	PASS	1290x2895	failed as it must
+banking-4.png 1290 wide, height within 3300	PASS	1290x2541	failed as it must
+banking-5.png 1290 wide, height within 3300	PASS	1290x2904	failed as it must
+banking-6.png 1290 wide, height within 3300	PASS	1290x3282	failed as it must
+banking-7.png 1290 wide, height within 3300	PASS	1290x3183	failed as it must
+banking-8.png 1290 wide, height within 3300	PASS	1290x2247	failed as it must
+banking-9.png 1290 wide, height within 3300	PASS	1290x2817	failed as it must
 Scott $75,000 from 9 lines in the filing	PASS	75000.00 9	
 Warren $0: whole-word test finds 0 in her filings and 9 in the control	PASS	22 filings	failed as it must
 22.4% share printed (cards 3)	PASS	22.4	failed as it must
@@ -37,7 +37,7 @@ card 7 headline: $3,500 to $12,000; five on July 13	PASS		failed as it must
 card 5 counts: Warren 5 of 178, Scott 2 of 79	PASS	{'S001184': [79, 2], 'W000817': [178, 5]}	failed as it must
 every money figure and share on the cards is logged with its source	PASS	{}	failed as it must
 logged numbers equal facts.tsv	PASS	[]	
-quotations word for word (19)	PASS	[]	failed as it must
+quotations word for word (20)	PASS	[]	failed as it must
 no street address, email or phone	PASS	{}	failed as it must
 card 1: at most 14 rows in a list or table	PASS	3	failed as it must
 card 1: fairness line and Built date	PASS		
@@ -51,7 +51,7 @@ card 5: at most 14 rows in a list or table	PASS	5	failed as it must
 card 5: fairness line and Built date	PASS		
 card 6: at most 14 rows in a list or table	PASS	0	failed as it must
 card 6: fairness line and Built date	PASS		
-card 7: at most 14 rows in a list or table	PASS	6	failed as it must
+card 7: at most 14 rows in a list or table	PASS	0	failed as it must
 card 7: fairness line and Built date	PASS		
 card 8: at most 14 rows in a list or table	PASS	9	failed as it must
 card 8: fairness line and Built date	PASS		
@@ -65,7 +65,7 @@ BK1-12 card 2 headline: no gifts-bracket framing; four senators of both parties	
 BK1-12 card 2: 7 of the 9 gifts in July stated; the fairness line in the card body	PASS		failed as it must
 BK1-13 BLADE full title with “of 2026”	PASS		failed as it must
 BK1-15 June 11 words labelled as a machine transcript, speaker by context	PASS		failed as it must
-BK1-20 card 2: a chart shape on every dated row; June 11 a flag; no triangle hidden under a square	PASS	8 rows, 8 icons, 3 flags, overlap []	failed as it must
+BK1-20 card 2: a chart shape on every dated row; June 11 a flag; no triangle hidden under a square	PASS	6 rows, 6 icons, 3 flags, overlap []	failed as it must
 BK1-26 card 3: NRSC memo lines name none of the nine, said plainly; headline no longer says the money went to the NRSC	PASS	13 lines, 9 people	failed as it must
 BK1-35 card 5 headline quotes Scott’s words; no “Both say Huang owes”	PASS		failed as it must
 BK1-38 card 6: Axios sentence verbatim	PASS		failed as it must
@@ -75,12 +75,12 @@ BK1-44 card 7: “Anthropic or Anthropic PBC”; middle name as filed	PASS		fail
 BK1-48 Scott: 22 reports, 9 lines all in one report; card 8 says so with the start date	PASS	9 hits	failed as it must
 BK2-13 card contact: no unsupported topics sentence; Warren’s quoted words and “also spoke about AI safety” in the saved Axios copy	PASS		failed as it must
 BK2-19 card 2: the fairness line once	PASS		failed as it must
-BK2-20 card method: sources saved in pages/ or referenced in place	PASS		failed as it must
-v4 footer: “Independently audited; v4.” on every card	PASS		failed as it must
+BK2-20 card method: every cited source saved with its sha256 (v5: in plain words)	PASS		failed as it must
+v5 footer: “Independently audited; v5.” on every card	PASS		failed as it must
 NRSC: Markov $15,000 on Aug. 20 and $15,000 on April 28 ($30,000 aggregate as filed), AnthroPAC $15,000 received Aug. 26	PASS	[('Peter Lofgren', '20260217', Decimal('18300.00'), Decimal('44300.00')), ('Peter Lofgren', '20260218', Decimal('26000.00'), Decimal('44300.00')), ('Daniel Ziegler', '20260205', Decimal('44300.00'), Decimal('44300.00')), ('Todor Markov', '20260428', Decimal('15000.00'), Decimal('15000.00')), ('Todor Markov', '20260820', Decimal('15000.00'), Decimal('30000.00')), ('PAC', '20260826', Decimal('15000.00'))]	
 NRSC: AnthroPAC dated by its own sending date, Aug. 6 (R199), receipt Aug. 26 beside it	PASS		failed as it must
 NRSC card: the nine’s direct total $118,600 from 3 people, every line printed	PASS		failed as it must
-NRSC card cannot be read as the $75,000: “Separately” in the headline, “Separate from the $75,000” kicker, “None of it is part of the $75,000”; money headline unchanged	PASS	Separately, three of the nine gave the NRSC, which Scott chairs, $118,600 directly or through WinRed, and Anthropic’s PAC gave it $15,000	failed as it must
+NRSC card cannot be read as the $75,000: “Separately” in the headline, “Separate from the $75,000” kicker, “None of it is part of the $75,000”; money headline unchanged	PASS	Separately, three of the nine gave the NRSC, which Scott chairs, $118,600 directly or through WinRed, a conduit that passes gifts on, and Anthropic’s PAC gave it $15,000	failed as it must
 NRSC lines agree with donor_other_federal.tsv and network/anthropac_gifts.tsv (both directions)	PASS		failed as it must
 BK3-14 card 4: no “straight”/“themselves”; each line as filed (directly or through WinRed)	PASS		failed as it must
 BK3-16 card 4 says what the NRSC is and that it funds the party’s races, not his campaign	PASS		failed as it must
@@ -89,3 +89,30 @@ BK3-18 card 3 no longer cites AnthroPAC’s report	PASS		failed as it must
 BK3-21 card 7: Warren added AI safety, Axios reports (source: “adding that they also spoke about AI safety”)	PASS		failed as it must
 BK3-14 no “straight” on any card	PASS		failed as it must
 BK3-27 card 9 describes card 4’s sources (all 10 NRSC reports, AnthroPAC 2013792, R199)	PASS		failed as it must
+R2 planted: card 1 rank #19 (control: copy_n)	PASS		failed as it must
+R2 planted: card 3 share 22.4% (control: copy_n)	PASS		failed as it must
+R2 planted: card 2 fairness line (control: copy_s)	PASS		failed as it must
+R2N-02 card 2: one square per bill the member cosponsors that Anthropic’s reports name	PASS	warren 5	failed as it must
+R2N-05 card 3: the only transfer the fund made that quarter	PASS		failed as it must
+R2N-06 card 4: NRSC contributions to candidates, none to Scott’s campaign	PASS	9	failed as it must
+R2N-07 card 9: the NRSC’s three subscription payments to Anthropic	PASS		failed as it must
+R2N-08 card 5: counting basis and the GAIN AI Act report without a number	PASS	S. 3150: 2, plus 1 that names the GAIN AI Act without a number	failed as it must
+R2S-02 card 2 headline holds under every reading of the transcript	PASS		failed as it must
+R2S-03 card 2: in-card no-link line; gifts in one row	PASS		failed as it must
+R2S-04 card 7 headline: acts in order, no “pressed”, $0 as its own sentence	PASS	Warren met Anthropic’s chief executive, wrote to the Pentagon about its label on Anthropic, then wrote to Anthropic about its planned IPO. Her committees’ reports show no gifts from people who list Anthropic as their employer	failed as it must
+R2S-05 card 6 headline in Warren’s own words	PASS		failed as it must
+R2S-06 card 6: resignation and reinstatement dates from the 8-Ks	PASS	on Nov. 11, 2026, and reinstated him on Nov. 22	failed as it must
+R2S-07 card 5 headline: Senate and House stated	PASS		failed as it must
+R2S-08 card 7: card 2 shapes, no per-person shapes	PASS		failed as it must
+R2S-09 card 4: names in card 8 form	PASS		failed as it must
+R2S-10 card 4: WinRed explained at first use	PASS		failed as it must
+R2S-11 card 1: terms defined at first use	PASS		failed as it must
+R2S-12 two leadership PACs	PASS		failed as it must
+R2S-13 card 1: both filing windows	PASS		failed as it must
+R2S-14 card 3: one point; US spelling	PASS		failed as it must
+R2S-15/16/17 no internal labels on any card	PASS	[]	failed as it must
+R2S-19 card 7: the announcement stated	PASS		failed as it must
+R2S-20 card 8: one-day line and MTS as filed	PASS		failed as it must
+R2S-21 card 2 kicker	PASS		failed as it must
+RULING-01 no “Anthropic employees” on any card	PASS		failed as it must
+R2 dispositions: one row per non-confirmed finding of both readers	PASS	31 rows	failed as it must

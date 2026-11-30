@@ -45,7 +45,29 @@ def main():
          'Each set was built, audited element by element, corrected, and audited again. Below, for each set: every version (from the set\'s',
          'own log of rounds: what the round set out to do, what failed on the way and why, the checks\' result), then every audit finding that',
          'was not a plain confirmation, with its disposition (from the audit\'s `dispositions.tsv`; the full findings, confirmations included,',
-         'are in the set\'s `audit*/findings.tsv`). Paths on the owner\'s machine are shortened to the file name.', '']
+         'are in the set\'s `audit*/findings.tsv`). Paths on the owner\'s machine are shortened to the file name. A reader round still in '
+         'progress when this copy was made (its folders `audit-r3/`) is not included.', '']
+    MT = REPO / 'data/congress/research/money-trace-20261126'
+    rp = MT / 'rulings.tsv'
+    if rp.exists():
+        r200 = next((r for r in csv.DictReader(open(rp, encoding='utf-8', newline=''), delimiter='\t') if r['id'] == 'R200'), None)
+        bm = list(csv.DictReader(open(MT / 'special/reattribution-20261130/by_member.tsv', encoding='utf-8', newline=''), delimiter='\t'))
+        if r200:
+            usd = lambda x: f'${float(x):,.0f}'
+            L += ['## A counting rule applied to every set: reattributions (Nov. 30, 2026)', '',
+                  f'**The rule** (the project\'s ruling R200, {r200["date_utc"][:10]}): {clean(r200["rule"])}', '',
+                  'A reattribution is the committee\'s report, under the FEC\'s rules (11 CFR 110.1(k) and 104.8(d)(3)), that part of a gift '
+                  'is now the gift of another person: memo lines give the original line, a negative part and the new contributor.', '',
+                  'The lines it touches across Congress, and what moved (the project\'s measure over every serving member; its checks: '
+                  '`data/congress/research/money-trace-20261126/special/reattribution-20261130/CHECKS.txt`):', '',
+                  '| Member | Counted before | Added | Removed | Counted now | House rank before | House rank now | FEC lines (filing:transaction) |',
+                  '|---|---|---|---|---|---|---|---|']
+            for r in bm:
+                L.append(f'| {r["name"]} | {usd(r["counted_now"])} | {usd(r["add_usd"]) if float(r["add_usd"]) else "–"} | '
+                         f'{usd(r["remove_usd"]) if float(r["remove_usd"]) else "–"} | {usd(r["new_total"])} | {r["rank_counted_now"]} | {r["new_rank"]} | {r["lines"]} |')
+            nlines = sum(len([x for x in r['lines'].split(';') if ':' in x]) for r in bm)
+            L += ['', f'{nlines} FEC lines in all; the other rows only move in rank. In these sets: Khanna\'s total, the combined set\'s total and '
+                  'people, Khanna\'s and Meeks\'s ranks. Each set\'s dispositions for it are in its `audit-r200/` folder (below).', '']
     for s, title in SETS:
         L += [f'## {title}', '', '### Versions', '']
         for head, items in rounds(s):

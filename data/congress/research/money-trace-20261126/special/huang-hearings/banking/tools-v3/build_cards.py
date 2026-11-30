@@ -1,6 +1,6 @@
 """Banking pair hearing cards (Tim Scott, chair; Elizabeth Warren, ranking member): HTML from tables/ only; every number by script.
 Run: python3 -I tools/build_cards.py   -> build/banking-<n>.html, build/cards_text.tsv, build/numbers.tsv, build/jobs.json
-PNG capture (rendering venv): /home/kevin/.venvs/memes/bin/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py build/jobs.json
+PNG capture (rendering venv): <owner's machine>/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py build/jobs.json
 Style: tools/card_style.css (copied; the shared builder is neither imported nor edited)."""
 import csv, html, json, math, re
 from datetime import date

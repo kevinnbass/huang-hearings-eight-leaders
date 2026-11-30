@@ -2,6 +2,8 @@ card	printed	value	source
 1	$75,000	75000.00	facts scott_usd
 1	9	9	facts scott_givers
 1	9	9	facts scott_gifts
+1	22	22	facts scott_reports
+1	4	4	facts scott_committees
 1	19	19	facts scott_rank
 1	100	100	facts senate_n
 1	$0	0.00	facts warren_usd
@@ -24,7 +26,6 @@ card	printed	value	source
 3	$75,000	75000.00	fund anthropic_usd
 3	$335,494.52	335494.52	fund itemised_individual_usd
 3	53	53	fund lines
-3	9	9	facts scott_givers
 3	22.4%	0.223551	fund anthropic_share
 3	38	38	facts fund_other_givers
 3	$141,440	141440.00	fund_transfers nrsc
@@ -37,7 +38,6 @@ card	printed	value	source
 3	$0	0.00	ww party
 3	$0	0.00	ww other
 3	$75,000	75000.00	ww in_no_report_yet
-3	$75,000	75000.00	facts scott_usd (headline)
 3	22.4%	0.223551	fund anthropic_share (headline)
 4	$44,300	44300.00	nrsc_direct SA11A.29987864
 4	$18,300	18300.00	nrsc_direct SA11A.30048581
@@ -45,6 +45,7 @@ card	printed	value	source
 4	$15,000	15000.00	nrsc_direct SA11A.30404565
 4	$15,000	15000.00	nrsc_direct SA11C.30984703
 4	$15,000	15000.00	nrsc_direct SA11A.30962818
+4	9	9	facts nrsc_sb23_n
 4	3	3	facts nrsc_direct_nine_people
 4	$118,600	118600.00	facts nrsc_direct_nine_usd
 4	$15,000	15000.00	facts nrsc_anthropac_usd
@@ -69,8 +70,11 @@ card	printed	value	source
 5	1	1	bills either s5252
 5	1	1	bills in_house_either s5252
 5	0	0	bills outside_either s5252
+5	2	2	bills either s3150
+5	1	1	facts s3150_no_number_n
 5	10	10	facts reports_either_distinct
 5	3	3	facts bills_named_house_moved
+5	three	3	facts bills_named_house_moved (headline, word)
 5	5	5	bills named (headline)
 5	4	4	facts bills_named_warren (headline)
 5	1	1	facts bills_named_scott (headline)
@@ -94,3 +98,4 @@ card	printed	value	source
 8	$3,500	3500.00	facts scott_smallest (headline)
 8	$12,000	12000.00	facts scott_largest (headline)
 8	five	5	facts scott_jul13_n (headline, word)
+9	$192.01	192.01	facts nrsc_pay_anthropic_usd

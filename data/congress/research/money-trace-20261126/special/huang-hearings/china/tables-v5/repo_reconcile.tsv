@@ -1,0 +1,2 @@
+member_key	repo_version	repo_figure_usd	repo_people	repo_source	counted_usd	counted_people	difference_usd	earlier_repo_figure	reason
+moolenaar	v4 (commit 56d2478, rebuilt 2026-11-29)	31750.00	6	huang-three-chairmen-ties research/nv13_numbers.csv emp:anthropic:moolenaar, emp_people:anthropic:moolenaar	31750.00	6	0.00	28000.00 from 4 people (repo before v4; the pack total with the Sept. 30, 2026 cutoff)	v4 counts the same 7 lines as this set

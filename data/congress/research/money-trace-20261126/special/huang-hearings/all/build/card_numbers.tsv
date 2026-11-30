@@ -1,14 +1,14 @@
 card	part	printed	kind	ref	fmt
 1	head	Seven	fact	with_money_n	Word
 1	head	eight	fact	leaders_n	word
-1	head	$340,050	fact	all_usd	usd
+1	head	$347,050	fact	all_usd	usd
 1	head	2025	fact	first_year	str
 1	body	10	cell	members.tsv :: key=mast :: rank	int
 1	body	433	cell	members.tsv :: key=mast :: rank_of	int
 1	body	7	fact	mast_people	int
 1	body	R	literal	party	
 1	body	$57,000	fact	mast_counted_usd	usd
-1	body	12	cell	members.tsv :: key=meeks :: rank	int
+1	body	13	cell	members.tsv :: key=meeks :: rank	int
 1	body	433	cell	members.tsv :: key=meeks :: rank_of	int
 1	body	7	fact	meeks_people	int
 1	body	D	literal	party	
@@ -28,11 +28,11 @@ card	part	printed	kind	ref	fmt
 1	body	6	fact	moolenaar_people	int
 1	body	R	literal	party	
 1	body	$31,750	fact	moolenaar_counted_usd	usd
-1	body	17	cell	members.tsv :: key=khanna :: rank	int
+1	body	11	cell	members.tsv :: key=khanna :: rank	int
 1	body	433	cell	members.tsv :: key=khanna :: rank_of	int
-1	body	12	fact	khanna_people	int
+1	body	13	fact	khanna_people	int
 1	body	D	literal	party	
-1	body	$48,800	fact	khanna_counted_usd	usd
+1	body	$55,800	fact	khanna_counted_usd	usd
 1	body	19	cell	members.tsv :: key=scott :: rank	int
 1	body	100	cell	members.tsv :: key=scott :: rank_of	int
 1	body	9	fact	scott_people	int
@@ -41,14 +41,14 @@ card	part	printed	kind	ref	fmt
 1	body	38	fact	senate_zero	int
 1	body	D	literal	party	
 1	body	$0	fact	warren_counted_usd	usd
-1	body	65	fact	gifts_n	int
-1	body	29	fact	people_n	int
+1	body	67	fact	gifts_n	int
+1	body	30	fact	people_n	int
 1	body	seven	fact	bills_n	word
 1	body	seven	fact	bills_members_n	word
 1	body	four	fact	occ_only_lines	word
 1	body	1	literal	page number	
 1	body	16	literal	page count	
-2	head	65	fact	gifts_n	int
+2	head	67	fact	gifts_n	int
 2	head	20	fact	months_span	int
 2	body	2025	literal	axis year, first labelled tick	
 2	body	2026	literal	axis year	
@@ -65,7 +65,7 @@ card	part	printed	kind	ref	fmt
 2	body	1	literal	posts_huang.tsv repost count	
 2	body	$31,750	fact	moolenaar_counted_usd	usd
 2	body	7	literal	posts_huang.tsv repost count	
-2	body	$48,800	fact	khanna_counted_usd	usd
+2	body	$55,800	fact	khanna_counted_usd	usd
 2	body	4	literal	posts_huang.tsv own count	
 2	body	1	literal	posts_huang.tsv repost count	
 2	body	$75,000	fact	scott_counted_usd	usd
@@ -131,10 +131,13 @@ card	part	printed	kind	ref	fmt
 4	body	$46k	fact	crawford_counted_usd	klab
 4	body	$29k	fact	himes_counted_usd	klab
 4	body	$32k	fact	moolenaar_counted_usd	klab
-4	body	$49k	fact	khanna_counted_usd	klab
+4	body	$56k	fact	khanna_counted_usd	klab
 4	body	$75k	fact	scott_counted_usd	klab
 4	body	$0	fact	warren_counted_usd	usd
 4	body	two	cell	bills.tsv :: family=GAIN AI Act :: reports_without_number	word
+4	body	2025	literal	gain_nonum.tsv year	
+4	body	3505	literal	S.Amdt. 3505, gain_nonum.tsv words_as_filed	
+4	body	2025	literal	gain_nonum.tsv year	
 4	body	4	literal	page number	
 4	body	16	literal	page count	
 5	head	six	fact	acts_firm_n	word
@@ -164,10 +167,10 @@ card	part	printed	kind	ref	fmt
 5	body	5	literal	page number	
 5	body	16	literal	page count	
 6	head	Eight	fact	multi_givers_n	Word
-6	head	29	fact	people_n	int
+6	head	30	fact	people_n	int
 6	head	$134,500	fact	top3_usd	usd
-6	head	$340,050	fact	all_usd	usd
-6	head	39.6%	fact	top3_share	pct
+6	head	$347,050	fact	all_usd	usd
+6	head	38.8%	fact	top3_share	pct
 6	body	Anthropic / Anthropic PBC	cell	givers.tsv :: person_key=LOFGREN,PETER :: employers_as_filed	str
 6	body	Software Engineer / Member of Technical Staff	cell	givers.tsv :: person_key=LOFGREN,PETER :: occupations_as_filed	str
 6	body	$68,000	cell	givers.tsv :: person_key=LOFGREN,PETER :: usd	usd
@@ -192,12 +195,12 @@ card	part	printed	kind	ref	fmt
 6	body	ANTHROPIC / Anthropic PBC	cell	givers.tsv :: person_key=BRICKEN,TRENTON :: employers_as_filed	str
 6	body	RESEARCHER	cell	givers.tsv :: person_key=BRICKEN,TRENTON :: occupations_as_filed	str
 6	body	$14,000	cell	givers.tsv :: person_key=BRICKEN,TRENTON :: usd	usd
-6	body	21	fact	singles_n	int
-6	body	$117,550	literal	sum of givers.tsv usd where members_n=1	
+6	body	22	fact	singles_n	int
+6	body	$124,550	literal	sum of givers.tsv usd where members_n=1	
 6	body	6	literal	page number	
 6	body	16	literal	page count	
-7	head	twelve	fact	khanna_givers_n	word
-7	head	eight	fact	khanna_only_n	word
+7	head	thirteen	fact	khanna_givers_n	word
+7	head	nine	fact	khanna_only_n	word
 7	body	Anthropic / Anthropic PBC	cell	givers.tsv :: person_key=LOFGREN,PETER :: employers_as_filed	str
 7	body	Software Engineer / Member of Technical Staff	cell	givers.tsv :: person_key=LOFGREN,PETER :: occupations_as_filed	str
 7	body	$7,000	cell	givers.tsv :: person_key=LOFGREN,PETER :: to_khanna	usd
@@ -213,6 +216,9 @@ card	part	printed	kind	ref	fmt
 7	body	Anthropic	cell	givers.tsv :: person_key=JANDALI,ABDUL :: employers_as_filed	str
 7	body	GTM	cell	givers.tsv :: person_key=JANDALI,ABDUL :: occupations_as_filed	str
 7	body	$7,000	cell	givers.tsv :: person_key=JANDALI,ABDUL :: to_khanna	usd
+7	body	Anthropic	cell	givers.tsv :: person_key=JENSEN,KATE :: employers_as_filed	str
+7	body	Head Of Sales	cell	givers.tsv :: person_key=JENSEN,KATE :: occupations_as_filed	str
+7	body	$7,000	cell	givers.tsv :: person_key=JENSEN,KATE :: to_khanna	usd
 7	body	Anthropic	cell	givers.tsv :: person_key=THOMAS,DRAKE :: employers_as_filed	str
 7	body	Member Of Technical Staff	cell	givers.tsv :: person_key=THOMAS,DRAKE :: occupations_as_filed	str
 7	body	$7,000	cell	givers.tsv :: person_key=THOMAS,DRAKE :: to_khanna	usd
@@ -231,21 +237,19 @@ card	part	printed	kind	ref	fmt
 7	body	2	literal	givers to Khanna under $300 (folded)	
 7	body	$300	literal	fold threshold	
 7	body	$300	literal	sum of to_khanna under $300	
-7	body	$48,800	fact	khanna_counted_usd	usd
+7	body	$55,800	fact	khanna_counted_usd	usd
 7	body	$300	literal	fold threshold	
 7	body	$3,500	literal	each Jandali line, filing 2025567	
 7	body	14	literal	pre-general report period end, filing 2036910 header	
+7	body	3	literal	post-general report public from Dec. 3-4, 2026	
+7	body	4	literal	post-general report public from Dec. 3-4, 2026	
+7	body	$7,000	fact	reattr_usd	usd
+7	body	$3,500	fact	reattr_half_usd	usd
+7	body	May 14, 2025	fact	reattr_date	dlong
 7	body	April 1, 2025	fact	reattr_period_from	dlong
 7	body	June 30, 2025	fact	reattr_period_to	dlong
 7	body	1901934	fact	reattr_filing	str
-7	body	$7,000	fact	reattr_usd	usd
 7	body	March 14, 2025	fact	reattr_from_date	dlong
-7	body	May 14, 2025	fact	reattr_date	dlong
-7	body	$3,500	fact	reattr_half_usd	usd
-7	body	$3,500	fact	reattr_half_usd	usd
-7	body	twelve	fact	khanna_givers_n	word
-7	body	$7,000	fact	reattr_usd	usd
-7	body	$48,800	fact	khanna_counted_usd	usd
 7	body	$50	fact	conduit_usd	usd
 7	body	7	literal	page number	
 7	body	16	literal	page count	
@@ -295,16 +299,16 @@ card	part	printed	kind	ref	fmt
 8	body	8	literal	page number	
 8	body	16	literal	page count	
 9	head	$110,000	fact	where_in_no_report	usd
-9	head	$340,050	fact	all_usd	usd
+9	head	$347,050	fact	all_usd	usd
 9	body	$57,000	fact	mast_counted_usd	usd
 9	body	$53,000	fact	meeks_counted_usd	usd
 9	body	$45,500	fact	crawford_counted_usd	usd
 9	body	$29,000	fact	himes_counted_usd	usd
 9	body	$31,750	fact	moolenaar_counted_usd	usd
-9	body	$48,800	fact	khanna_counted_usd	usd
+9	body	$55,800	fact	khanna_counted_usd	usd
 9	body	$75,000	fact	scott_counted_usd	usd
 9	body	$0	fact	warren_counted_usd	usd
-9	body	$175,050	fact	where_own_campaign	usd
+9	body	$182,050	fact	where_own_campaign	usd
 9	body	$15,000	fact	where_own_lpac	usd
 9	body	$37,000	fact	where_own_share_unplaced	usd
 9	body	$3,000	fact	where_party_doc	usd
@@ -353,13 +357,13 @@ card	part	printed	kind	ref	fmt
 11	body	R	literal	party	
 11	body	$31,750	fact	moolenaar_counted_usd	usd
 11	body	D	literal	party	
-11	body	$48,800	fact	khanna_counted_usd	usd
+11	body	$55,800	fact	khanna_counted_usd	usd
 11	body	R	literal	party	
 11	body	$75,000	fact	scott_counted_usd	usd
 11	body	D	literal	party	
 11	body	$0	fact	warren_counted_usd	usd
 11	body	$209,250	fact	chairs_usd	usd
-11	body	$130,800	fact	ranking_usd	usd
+11	body	$137,800	fact	ranking_usd	usd
 11	body	11	literal	page number	
 11	body	16	literal	page count	
 12	head	433	fact	house_n	int
@@ -368,18 +372,18 @@ card	part	printed	kind	ref	fmt
 12	head	six	fact	house_leaders_n	word
 12	head	25	literal	threshold of facts key house_top25_n (rank <= 25)	
 12	body	10	cell	chamber_counted.tsv :: key=mast :: rank	int
-12	body	12	cell	chamber_counted.tsv :: key=meeks :: rank	int
-12	body	17	cell	chamber_counted.tsv :: key=khanna :: rank	int
+12	body	11	cell	chamber_counted.tsv :: key=khanna :: rank	int
+12	body	13	cell	chamber_counted.tsv :: key=meeks :: rank	int
 12	body	23	cell	chamber_counted.tsv :: key=crawford :: rank	int
 12	body	51	cell	chamber_counted.tsv :: key=moolenaar :: rank	int
 12	body	63	cell	chamber_counted.tsv :: key=himes :: rank	int
 12	body	19	cell	chamber_counted.tsv :: key=scott :: rank	int
 12	body	10	cell	members.tsv :: key=mast :: rank	int
 12	body	433	cell	members.tsv :: key=mast :: rank_of	int
-12	body	12	cell	members.tsv :: key=meeks :: rank	int
-12	body	433	cell	members.tsv :: key=meeks :: rank_of	int
-12	body	17	cell	members.tsv :: key=khanna :: rank	int
+12	body	11	cell	members.tsv :: key=khanna :: rank	int
 12	body	433	cell	members.tsv :: key=khanna :: rank_of	int
+12	body	13	cell	members.tsv :: key=meeks :: rank	int
+12	body	433	cell	members.tsv :: key=meeks :: rank_of	int
 12	body	23	cell	members.tsv :: key=crawford :: rank	int
 12	body	433	cell	members.tsv :: key=crawford :: rank_of	int
 12	body	51	cell	members.tsv :: key=moolenaar :: rank	int
@@ -409,6 +413,7 @@ card	part	printed	kind	ref	fmt
 13	body	7	literal	posts_huang.tsv repost count	
 13	body	13	literal	page number	
 13	body	16	literal	page count	
+14	body	8	literal	SEC form name 8-K	
 14	body	Nov. 11, 2026	cell	records.tsv :: rid=R7 :: date	dlong
 14	body	Nov. 22, 2026	cell	records.tsv :: rid=R8 :: date	dlong
 14	body	Nov. 24, 2026	cell	quotes.tsv :: qid=RM1 :: date	dlong
@@ -425,6 +430,7 @@ card	part	printed	kind	ref	fmt
 14	body	1	literal	posts_huang.tsv repost count	
 14	body	14	literal	page number	
 14	body	16	literal	page count	
+15	body	8	literal	SEC form name 8-K	
 15	body	Nov. 11, 2026	cell	records.tsv :: rid=R7 :: date	dlong
 15	body	Nov. 22, 2026	cell	records.tsv :: rid=R8 :: date	dlong
 15	body	Nov. 12, 2026	cell	quotes.tsv :: qid=SB1 :: date	dlong
@@ -439,15 +445,20 @@ card	part	printed	kind	ref	fmt
 15	body	15	literal	page number	
 15	body	16	literal	page count	
 16	body	four	fact	occ_only_lines	word
-16	body	65	fact	gifts_n	int
+16	body	67	fact	gifts_n	int
 16	body	$50	fact	conduit_usd	usd
 16	body	April 1, 2025	fact	reattr_period_from	dlong
 16	body	June 30, 2025	fact	reattr_period_to	dlong
 16	body	$7,000	fact	reattr_usd	usd
+16	body	May 14, 2025	fact	reattr_date	dlong
 16	body	April 16, 2025	cell	records.tsv :: rid=R3 :: date	dlong
 16	body	8	literal	SEC form name 8-K	
 16	body	2013792	literal	FEC filing id, banking set v4	
 16	body	2014360	literal	FEC filing id of the NRSC report holding SA11C.30984703	
+16	body	two	cell	bills.tsv :: family=GAIN AI Act :: reports_without_number	word
+16	body	2025	literal	gain_nonum.tsv year	
+16	body	3505	literal	S.Amdt. 3505, gain_nonum.tsv words_as_filed	
+16	body	2025	literal	gain_nonum.tsv year	
 16	body	$300	literal	fold threshold	
 16	body	16	literal	page number	
 16	body	16	literal	page count	

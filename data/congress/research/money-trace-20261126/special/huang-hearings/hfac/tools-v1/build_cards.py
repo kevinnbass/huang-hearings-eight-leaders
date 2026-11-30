@@ -1,6 +1,6 @@
 """Build the hfac pair's card set (Mast and Meeks, House Foreign Affairs; Huang's Dec. 1 interview) from tables/ and facts.
 Run: python3 -I tools/build_tables.py && python3 -I tools/landmarks.py && python3 -I tools/facts.py && python3 -I tools/build_cards.py
-     then /home/kevin/.venvs/memes/bin/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py build/jobs.json
+     then <owner's machine>/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py build/jobs.json
 Writes build/hfac-<n>.html, build/cards_text.tsv, build/card_numbers.tsv, build/bar_labels.tsv, build/dots.tsv, build/jobs.json.
 Every number printed goes through fv() (facts), cell() (one table cell) or lit() (a literal with its reason) and is registered in card_numbers.tsv;
 dates through fd() (a table cell). Style copied from special/becerra/tools (card_style.css, the project's card style); identity never by colour alone."""

@@ -1,9 +1,9 @@
-member	bill	role	date	original	subject	subject_phrase	named_own	named_companion	status_source
-himes	H.R. 2152	cosponsor	2025-03-14	True	AI	AI PLAN Act	no	no	research/money-trace-20261126/lanes/mt6-waters/pages/BILLSTATUS-119hr2152.xml
-himes	H.R. 3514	cosponsor	2025-06-17	False	AI (summary mention)	n requests, and the impact of decisions that are made using artificial intelligence on patient access.	no	no	research/money-trace-20261126/lanes/mt6-omar/pages/BILLSTATUS-119hr3514.xml
-crawford	H.R. 3447	cosponsor	2025-05-15	True	AI; chip exports	UNANIMOUS: Bipartisan Huizenga Legislation to Curb AI Chip Smuggling Passes Committee [names: H.R. 3447] [sponsor: huizenga]	yes	yes	research/money-trace-20261126/bills/BILLSTATUS-119hr3447.xml
-crawford	H.R. 5885	cosponsor	2025-11-18	False	AI; chip exports	GAIN AI Act of 2025	yes	yes	research/money-trace-20261126/bills/BILLSTATUS-119hr5885.xml
-crawford	H.R. 6875	cosponsor	2025-12-18	True	AI; chip exports	AI OVERWATCH Act	yes	no	research/money-trace-20261126/bills/BILLSTATUS-119hr6875.xml
-crawford	H.R. 8170	cosponsor	2026-04-21	False	chip exports	To provide for export restrictions on certain semiconductor manufacturing equipment and components therefor, and for other purposes.	yes	no	research/money-trace-20261126/bills/BILLSTATUS-119hr8170.xml
-crawford	H.R. 8283	cosponsor	2026-04-21	False	AI	Deterring American AI Model Theft Act of 2026	no	no	research/money-trace-20261126/lanes/mt6-johnson-sd/pages/BILLSTATUS-119hr8283.xml
-crawford	H.R. 9363	cosponsor	2026-07-14	False	AI	AI Security and Innovation Act	no	no	research/money-trace-20261126/lanes/mt6-kennedy-ny/pages/BILLSTATUS-119hr9363.xml
+member	bill	role	date	original	subject	subject_phrase	named_own	named_companion	status_source	short_title
+himes	H.R. 2152	cosponsor	2025-03-14	True	AI	AI PLAN Act	no	no	research/money-trace-20261126/lanes/mt6-waters/pages/BILLSTATUS-119hr2152.xml	AI PLAN Act
+himes	H.R. 3514	cosponsor	2025-06-17	False	AI (summary mention)	n requests, and the impact of decisions that are made using artificial intelligence on patient access.	no	no	research/money-trace-20261126/lanes/mt6-omar/pages/BILLSTATUS-119hr3514.xml	Improving Seniors’ Timely Access to Care Act of 2025
+crawford	H.R. 3447	cosponsor	2025-05-15	True	AI; chip exports	UNANIMOUS: Bipartisan Huizenga Legislation to Curb AI Chip Smuggling Passes Committee [names: H.R. 3447] [sponsor: huizenga]	yes	yes	research/money-trace-20261126/bills/BILLSTATUS-119hr3447.xml	Chip Security Act
+crawford	H.R. 5885	cosponsor	2025-11-18	False	AI; chip exports	GAIN AI Act of 2025	yes	yes	research/money-trace-20261126/bills/BILLSTATUS-119hr5885.xml	GAIN AI Act of 2025
+crawford	H.R. 6875	cosponsor	2025-12-18	True	AI; chip exports	AI OVERWATCH Act	yes	no	research/money-trace-20261126/bills/BILLSTATUS-119hr6875.xml	AI OVERWATCH Act
+crawford	H.R. 8170	cosponsor	2026-04-21	False	chip exports	To provide for export restrictions on certain semiconductor manufacturing equipment and components therefor, and for other purposes.	yes	no	research/money-trace-20261126/bills/BILLSTATUS-119hr8170.xml	MATCH Act
+crawford	H.R. 8283	cosponsor	2026-04-21	False	AI	Deterring American AI Model Theft Act of 2026	no	no	research/money-trace-20261126/lanes/mt6-johnson-sd/pages/BILLSTATUS-119hr8283.xml	Deterring American AI Model Theft Act of 2026
+crawford	H.R. 9363	cosponsor	2026-07-14	False	AI	AI Security and Innovation Act	no	no	research/money-trace-20261126/lanes/mt6-kennedy-ny/pages/BILLSTATUS-119hr9363.xml	AI Security and Innovation Act

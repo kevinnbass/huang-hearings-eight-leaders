@@ -56,6 +56,14 @@ ZIPROWS = [('BILLSTATUS-119hr9624.xml', B/'lobbying/raw/billstatus/bulk/BILLSTAT
 for n in ['1705', '3150', '4456', '4281', '4615']:   # v5 (card 3 re-read): the Senate companions' bill status
     ZIPROWS.append((f'BILLSTATUS-119s{n}.xml', B/'lobbying/raw/billstatus/bulk/BILLSTATUS-119-s.zip', f'BILLSTATUS-119s{n}.xml',
                     f'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s{n}.xml', 'Senate bill status (companion check, card 3 re-read)'))
+# v6 (audit-r2): the LD-203 reports behind the two lobbyists' gifts to Crawford (chairmen repository raw file, its MANIFEST gives the API query),
+# H.R. 3514's status file (short title), and Himes for Congress's Q3 2025 report (FEC 1920779, the Bills redesignation memo lines)
+ROWS.append(('ld203-items-three.jsonl', B/'money/raw/lda/ld203_items_three.jsonl', 'https://lda.gov/api/v1/contributions/?contribution_honoree=<Mast|Moolenaar|Crawford>&filing_year=<2024..2026>',
+             'LD-203 reports naming the three chairmen as honorees (Andy Keiser, Navigators Global, 8aa234bf; Jasmine Zaki, Ballard Partners, e86ac139)'))
+ROWS.append(('BILLSTATUS-119hr3514.xml', M/'lanes/mt6-omar/pages/BILLSTATUS-119hr3514.xml', 'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3514.xml',
+             'H.R. 3514 bill status: short title (Himes cosponsor)'))
+ZIPROWS.append(('fec-1920779.fec', M/'fec-efile-bulk/20251015.zip', '1920779.fec', 'https://docquery.fec.gov/dcdev/posted/1920779.fec',
+                'Himes for Congress, July-Sept. 2025 report: the Steven Bills lines (a $7,000 gift and its redesignation memo lines)'))
 out = []
 for pid, src, url, use in ROWS:
     dst = P / pid

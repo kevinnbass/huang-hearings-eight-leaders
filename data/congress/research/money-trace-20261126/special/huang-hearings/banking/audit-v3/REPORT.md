@@ -1,7 +1,7 @@
 # Audit v3: Senate Banking hearing cards (Scott, Warren)
 
 Auditor: independent subagent (did not build v1-v3 or audit them). Read 2026-11-30 (UTC), no web, no agents.
-Cards: /home/kevin/Downloads/huang-hearing-banking-cards-v3/banking-1..9.png (sha256 identical to build/), build/cards_text.tsv.
+Cards: <owner's machine>/banking-1..9.png (sha256 identical to build/), build/cards_text.tsv.
 
 ## Method
 - SOURCES.tsv: 110 of 110 sha256 recomputed and matching; control (one byte added) fails the match.

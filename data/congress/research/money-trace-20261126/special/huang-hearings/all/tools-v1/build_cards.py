@@ -1,6 +1,6 @@
 """Build the combined hearing set (all eight leaders; Huang before three House committees Dec. 1, Senate Banking Dec. 3) from tables/.
 Run: python3 -I tools/build_tables.py && python3 -I tools/build_cards.py
-     then /home/kevin/.venvs/memes/bin/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py build/jobs.json
+     then <owner's machine>/python /mnt/data/projects/anthropic/congress/scripts/alt_member_dossier_x_capture.py build/jobs.json
 Writes build/all-<n>.html, build/cards_text.tsv, build/card_numbers.tsv, build/dots.tsv, build/bars.tsv, build/jobs.json.
 Every number printed goes through fv() (facts.tsv), cell() (one table cell) or lit() (a literal with its reason) and is registered in card_numbers.tsv.
 Style: the project's card style (card_style.css copied from the hfac pair set); identity never by colour alone (shape, pattern and label)."""

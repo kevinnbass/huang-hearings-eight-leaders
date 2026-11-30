@@ -29,3 +29,7 @@ Built 2026-11-29 by tools/build_tables.py, tools/landmarks.py, tools/facts.py (a
 
 Date rule (ruling R199, Kevin, 2026-11-30): PAC gifts are dated the day the PAC reported sending them; individuals' gifts the day the committee reported receiving them.
 Superseded (A089): reconcile_repo.tsv and pages/repo-employee_gifts.csv record the three-chairmen repository's earlier version ($43,000 / 5); its v4 (56d2478) gives $57,000 / 7.
+| ranks.tsv (v6) | + rank_text_counted: "#<rank_counted> of all 433 House members" ("(tied)" when shared); the cards print rank_counted, never printed_rank_text (R200) | M/rankings.tsv |
+| pfa_ad_zips_cd.tsv (v6) | one zip code of the Google entry: the 119th-Congress districts it touches, FL-21 land share, in / wholly in FL-21 | pages/census-tab20_cd11920_zcta520_natl.txt |
+| pfa_release_list.tsv (v6) | one name listed in Public First Action's July 17 release, with the count the release states (12; it lists 11) | pages/txt/pfa-consensus-20260717.html.txt |
+| audit-r200/findings.tsv, dispositions.tsv (v6) | card 6 ads row re-read element by element; one disposition per changed element | |

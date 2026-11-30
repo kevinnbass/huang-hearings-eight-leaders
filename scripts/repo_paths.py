@@ -82,3 +82,20 @@ def to_project(text, data_root, sets_root=None):
     for a, b in pairs:
         text = text.replace(a, b)
     return text
+
+
+# Paths of the owner's machine that no rebuild needs. The three roots above are kept (tables record what they read there, and
+# to_project() maps the repository's data/ back to them); every other path on the machine becomes <owner's machine>/<file name>.
+LOCAL_RX = re.compile(r'(?:/home/kevin(?!/nvidia(?=[/\s"\'<>|]|$))(?!/code/huang-three-chairmen-ties(?=[/\s"\'<>|]|$))|~(?=/(?:Downloads|\.venvs|code|repos|nvidia)\b)|'
+                      r'/mnt/data/projects/(?!anthropic/congress(?=[/\s"\'<>|]|$))|/mnt/(?:work|vault|staging|lanes|fast)(?=/))[^\s"\'<>|`,;)\]]*')
+
+
+def scrub_local(text):
+    n = 0
+
+    def rep(m):
+        nonlocal n
+        n += 1
+        name = m.group(0).rstrip('/.').split('/')[-1]
+        return "<owner's machine>/" + name
+    return LOCAL_RX.sub(rep, text), n

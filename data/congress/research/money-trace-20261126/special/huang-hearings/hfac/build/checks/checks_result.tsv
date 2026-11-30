@@ -24,4 +24,11 @@ C23	card 3: AnthroPAC first sending date and its batch, by script (V25); v3 foot
 C24	card 4 counts equal the companion-rule counts (control: v3 printed H.R. 3447 as 3)	PASS	0	caught	
 C25	the two joint letters apart: Nov. 4 (released Nov. 5) briefing Nov. 18; Nov. 12 interview or subpoena (X01; control: v4 build)	PASS	0	caught	
 C26	card 6: Public First Action TV spots equal the stations' files, re-read here (X20; control: v4 build); new pages in SOURCES.tsv with sha256	PASS	0	caught	
+C27	every printed rank (cards, story.tsv, pair_summary.tsv) equals M/rankings.tsv rank_counted (R200: Meeks #13; control: the v5 build prints #12)	PASS	0	caught	
+C28	R200: no reattributed line belongs to this set (none drawn or counted; dots sum to rankings.tsv; control: a Khanna reattributed line planted as a dot)	PASS	0	caught	
+C29	"plain words: ""people who list Anthropic as their employer""; terms defined at first use; no internal labels; one name for the China committee; occupation-field lines on cards 7 and 8 (control: the v5 build)"	PASS	0	caught	
+C30	cut quotations carry an ellipsis where cut (headlines too; woven lowercase fragments excepted, not after a colon)	PASS	0	caught	
+C31	a dated resignation (Nov. 11) and reinstatement (Nov. 22) line from the 8-Ks on every card quoting the Nov. 23 or Nov. 24 statements (control: the v5 build)	PASS	0	caught	
+C32	card 6 ads row as re-read: zip codes in his district by the Census table, the release's 12 and its 11 names, gifts as announced, aired as invoiced (control: the v5 build)	PASS	0	caught	
+C33	checks.py exits non-zero when any check FAILs (control: a run with one planted FAIL, read with its exit status)	PASS	0	caught	
 C11	nothing written outside the output folder	PASS	0	caught	
