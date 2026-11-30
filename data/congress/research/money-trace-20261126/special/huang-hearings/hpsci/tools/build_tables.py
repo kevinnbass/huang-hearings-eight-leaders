@@ -501,3 +501,96 @@ TERMS = [('Megaspeed', 'Megaspeed International, a Singapore-based company forme
          ('Himes May 12 occasion', 'Rep. Jim Himes, D-Conn., ranking member of the House Intelligence Committee, said at the same event', 'meritalk-20260512-himes.html')]
 w('terms.tsv', ['term', 'phrase', 'page', 'found'], [[a, b, c, 'yes' if norm(b) in norm(page_text(P / c)) else 'no'] for a, b, c in TERMS])
 print('v7 tables written')
+# ------------------------------------------------------------------ v8 (Nvidia's side; AnthroPAC's same-day counts from its own reports)
+# (a) gifts from people who list Nvidia as their employer: rows copied from the Nvidia-side measurement (pages/nvidia-side-*.tsv, sha256 in SOURCES.tsv),
+#     with the on-filing confirmation of this round (tables/nvidia_confirm.tsv, tools/nvidia_confirm.py)
+NVB = {r['member']: r for r in rd(P / 'nvidia-side-by_member.tsv')}
+NVC = rd(P / 'nvidia-side-committees_read.tsv')
+NVG = rd(P / 'nvidia-side-gifts_nvidia.tsv')
+CTL = {r['member']: r for r in rd(P / 'nvidia-side-control_anthropic.tsv')}
+CONF = rd(T / 'nvidia_confirm.tsv')
+nvs = []
+for k in ('crawford', 'himes'):
+    b = NVB[k]; cs = [c for c in NVC if c['member'] == k]
+    counted = [g for g in NVG if g['member'] == k and g['kind'].startswith('counted')]
+    own_mine = [c for c in CONF if c['member'] == k]
+    ours = sum(float(r['usd']) for r in rd(T / 'gifts.tsv') if r['member'] == k)
+    assert abs(float(CTL[k]['recomputed_usd']) - ours) < 0.005, 'the measurement’s Anthropic control differs from this set'
+    nvs.append([k, b['nvidia_counted_usd'], b['nvidia_people'], b['nvidia_gifts'], len(counted), b['nvidia_from_committee_reports_usd'], b['nvidia_conduit_only_usd'],
+                b['nvidia_notice_only_usd'], b['nvidia_2020_2024_usd'], b['nvpac_usd'], b['trade_pacs_listing_nvidia_usd'], b['anthropic_counted_usd'], f'{ours:.2f}',
+                '; '.join(f"{c['committee']} ({c['kind']}, {c['reports']} reports, {c['covers_from']}..{c['covers_to']})" for c in cs), max(c['covers_to'] for c in cs),
+                len(own_mine), sum(int(c['nvidia_lines']) for c in own_mine), sum(int(c['anthropic_lines']) for c in own_mine),
+                'pages/nvidia-side-by_member.tsv; nvidia-side-gifts_nvidia.tsv; nvidia-side-committees_read.tsv; tables/nvidia_confirm.tsv'])
+cdt = next(c for c in CONF if c['member'] == 'CONDUIT')
+w('nvidia_side.tsv', ['member', 'nvidia_usd', 'nvidia_people', 'nvidia_gifts', 'counted_lines_in_gifts_nvidia', 'from_committee_reports_usd', 'conduit_only_usd', 'notice_only_usd',
+                      'nvidia_2020_2024_usd', 'nvpac_usd', 'trade_pacs_listing_nvidia_usd', 'anthropic_usd_measurement', 'anthropic_usd_this_set', 'committees_read', 'reports_through',
+                      'filings_read_this_round', 'nvidia_lines_on_filings', 'anthropic_lines_on_filings_control', 'source'],
+  nvs + [['CONDUIT', '', '', '', '', '', '', '', '', '', '', '', '', cdt['committee'], '', '', cdt['nvidia_lines'], cdt['anthropic_lines'], 'tables/nvidia_confirm.tsv (the measurement’s raw scan of ActBlue and WinRed)']])
+# (b) Nvidia's PAC: its Form 1 and its one report (pages/nvpac-*.fec): registration date, coverage, gifts to candidates or committees (lines 23/24/22) vs other spending
+def fec_lines(p):
+    return [l.split('\x1c') for l in (P / p).read_text(encoding='latin-1').split('\n') if l.strip()]
+f1 = next(x for x in fec_lines('nvpac-2009877.fec') if x[0].startswith('F1'))
+assert f1[40] == 'NVIDIA Corporation' and re.fullmatch(r'20\d{6}', f1[14])
+f3 = next(x for x in fec_lines('nvpac-2022059.fec') if x[0].startswith('F3X'))
+sb = [x for x in fec_lines('nvpac-2022059.fec') if x[0].startswith('SB')]
+gifts_out = [x for x in sb if x[0][:4] in ('SB22', 'SB23', 'SB24')]
+w('nvpac.tsv', ['committee_id', 'name', 'connected_organization', 'form1_date', 'report_cov_from', 'report_cov_through', 'schedule_b_lines', 'gift_lines_22_23_24', 'gift_usd', 'other_lines', 'source'],
+  [[f1[1], f1[3], f1[40], f1[14], f3[13], f3[14], len(sb), len(gifts_out), f'{sum(float(x[next(i for i, v in enumerate(x) if re.fullmatch(r"20\d{6}", v)) + 1]) for x in gifts_out):.2f}',
+    ';'.join(sorted({x[0] for x in sb})),
+    'pages/nvpac-2009877.fec (Form 1); pages/nvpac-2022059.fec (Q3 2026 report)']])
+# (c) trade groups whose members include Nvidia: their PACs' gifts to the two (the measurement's own reading of their reports)
+PG_ = rd(P / 'nvidia-side-pac_gifts.tsv'); PR_ = rd(P / 'nvidia-side-pac_reports_read.tsv')
+w('trade_pacs.tsv', ['pac_id', 'pac', 'reports_read', 'gifts_to_crawford', 'gifts_to_himes', 'gifts_to_others_of_the_eight', 'source'],
+  [[pid, nm, sum(1 for r in PR_ if r['pac_id'] == pid), sum(1 for g in PG_ if g['pac_id'] == pid and g['member'] == 'crawford'),
+    sum(1 for g in PG_ if g['pac_id'] == pid and g['member'] == 'himes'), sum(1 for g in PG_ if g['pac_id'] == pid and g['member'] not in ('crawford', 'himes')),
+    'pages/nvidia-side-pac_reports_read.tsv; nvidia-side-pac_gifts.tsv'] for pid, nm in sorted({(r['pac_id'], r['pac']) for r in PR_}) if 'NVPAC' not in nm])
+# (d) Anthropic's PAC on July 7 and Sept. 25, 2026, from its own reports (Schedule B, line by line), each recipient committee mapped to its member:
+#     a candidate committee by the candidate id the PAC's line gives, a leadership PAC by its sponsor (FEC committee record, pages/fec-api-committee-*.json, and Form 1),
+#     member ids from roster-serving.csv (fec_candidate_ids). Replaces the v7 count from research/hard_money.csv, which holds duplicate rows (80 rows for July 7's 8 gifts).
+ros = {}
+with open(P / 'roster-serving.csv', newline='') as f:
+    next(f)
+    for r in csv.DictReader(f):
+        for c in re.split(r'[;,\s]+', r['fec_candidate_ids']):
+            if c:
+                ros[c] = (r['member_bioguide'], r['member_name'])
+spons = {}
+for fj in sorted(P.glob('fec-api-committee-*.json')):
+    d = json.loads(fj.read_text())['results'][0]
+    spons[d['committee_id']] = (d.get('designation_full') or '', (d.get('sponsor_candidate_ids') or [''])[0])
+apl = []
+for fn, day in (('anthropac-2007147.fec', '20260707'), ('anthropac-2031402.fec', '20260925')):
+    for x in fec_lines(fn):
+        if not x[0].startswith('SB') or day not in x:
+            continue
+        i = x.index(day); ent = x[5]; cid = x[24]   # FEC 8.5 SB: 24 beneficiary committee id, 26 beneficiary candidate id
+        cand = x[26] if ent == 'CCM' else ''
+        if ent == 'CCM':
+            route, mid = 'campaign committee', cand
+        elif spons.get(cid, ('', ''))[1]:
+            route, mid = 'leadership PAC', spons[cid][1]
+        else:
+            route, mid = ('party committee' if ent == 'PTY' else 'other committee (' + (spons.get(cid, ('PAC', ''))[0] or ent) + ', no sponsoring member)'), ''
+        bg, nm = ros.get(mid, ('', ''))
+        apl.append([f'{day[:4]}-{day[4:6]}-{day[6:]}', fn.split('-')[1].split('.')[0], x[2], x[6], cid, ent, f'{float(x[i + 1]):.2f}', route, mid, bg, nm])
+w('anthropac_days.tsv', ['pac_date', 'fec_file', 'tran', 'recipient_as_filed', 'recipient_committee_id', 'entity', 'usd', 'route', 'candidate_or_sponsor_id', 'member_bioguide', 'member_name'], apl)
+# summary per day, and the v7 count from hard_money.csv beside it (duplicates shown)
+with open(HMF, newline='') as f:
+    next(f)
+    hmall = [r for r in csv.DictReader(f) if r['payer_id'] == 'C00946111']
+sd = []
+for o in om:
+    if not o['channel'].startswith('AnthroPAC'):
+        continue
+    d_ = [r for r in apl if r[0] == o['date']]
+    mem = {r[9] for r in d_ if r[9]}
+    assert all(r[9] for r in d_ if r[8]), 'a candidate or sponsor id is not in the serving roster'
+    assert KEYS[o['member']] in mem
+    hm_d = [r for r in hmall if r['date'] == o['date']]
+    sd.append([o['member'], o['date'], o['recipient_date'], len(d_), len(mem), sum(1 for r in d_ if r[9]), sum(1 for r in d_ if r[7] == 'campaign committee'),
+               sum(1 for r in d_ if r[7] == 'leadership PAC'), sum(1 for r in d_ if not r[9]), '; '.join(r[3] for r in d_ if not r[9]),
+               len(hm_d), len({r['member_bioguide'] for r in hm_d if r['member_bioguide']}), f'tables/anthropac_days.tsv (pages/anthropac-{d_[0][1]}.fec)'])
+w('anthropac_days_summary.tsv', ['member', 'pac_date', 'recipient_date', 'gifts_that_day', 'members_that_day', 'gifts_to_members', 'to_campaign_committees', 'to_leadership_pacs',
+                                 'gifts_to_other_committees', 'other_committees', 'hard_money_rows_that_day', 'hard_money_distinct_members', 'source'], sd)
+print('v8 tables written')
+

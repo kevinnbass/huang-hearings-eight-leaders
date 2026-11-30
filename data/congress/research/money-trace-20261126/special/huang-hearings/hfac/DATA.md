@@ -39,3 +39,10 @@ Superseded (A089): reconcile_repo.tsv and pages/repo-employee_gifts.csv record t
 | nvidia_gifts_check.tsv (v7) | Schedule A lines naming Nvidia (and, as control, Anthropic) in the six committees' filings on file | M/filings/<committee>/*.fec |
 | nvidia_bill_reports.tsv (v7) | Nvidia's lobbying reports naming each bill or its Senate companion (in-house, outside, companion only) | the nvidia session's reports_naming_bills.tsv (sha256 in nvidia_session_input.tsv) |
 | audit-r3/dispositions.tsv, card6_reverify.tsv (v7) | one disposition per non-confirmed r3 finding and planted control; every card 6 number re-read from its primary file | |
+| nvidia_side.tsv (v8) | member: Nvidia-employer gifts by the Anthropic rule (N by_member.tsv), N's Anthropic control against this set's totals, committees and reports read | nvidia-side-20261130/tables (sha256 in pages/SOURCES.tsv) |
+| nvidia_side_rows.tsv (v8) | N's gifts_nvidia.tsv rows for Mast and Meeks (summary rows: reports read, nothing counted) | nvidia-side-20261130/tables/gifts_nvidia.tsv |
+| conduit_reports.tsv (v8) | ActBlue's and WinRed's report versions in force (latest file per coverage), Jan. 2025 to Oct. 14, 2026 | M/fec-efile-bulk/index.tsv |
+| trade_pac_gifts.tsv (v8) | one gift from a trade group's PAC to Mast or Meeks: the PAC's own SB23 line re-read in pages/fec-<pac>pac-<file>.fec (= archive copy), the campaign's SA11C receipt | N pac_gifts.tsv; pages/ |
+| trade_groups.tsv (v8) | SIA, ITI, TechNet, NVPAC: reports read, lines seen, gifts to each member, member list (Nvidia/Anthropic listed) | N pac_reports_read.tsv; pages/<group>-members.txt |
+| nvpac.tsv (v8) | Nvidia's PAC: Form 1 date, its one report's coverage, Schedule B lines by kind | pages/fec-nvpac-2009877.fec, fec-nvpac-2022059.fec |
+| letter_image_read.tsv (v8) | each quoted phrase of the Nov. 12 letter, read against the scan's image | pages/hfac-letter-huang-20261112.pdf |

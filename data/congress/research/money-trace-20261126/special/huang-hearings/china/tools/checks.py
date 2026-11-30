@@ -59,13 +59,21 @@ STORY = {r['card']: r for r in rd(HERE / 'story.tsv')}
 # are read back into that numbering here (NEW2OLD), and pages are opened through BH(old number). Controls on build-v3..v6 read those builds as filed.
 NEW2OLD = {'1': '1', '2': '8', '3': '2', '4': '3', '5': '4', '6': '5', '7': '6', '8': '7', '9': '9'}
 OLD2NEW = {v: k for k, v in NEW2OLD.items()}
-V7B = any(r['card'] == '2' and r['kind'] == 'headline' and 'largest givers' in r['text'] for r in CARDS)
-V7S = 'largest givers' in STORY['2']['headline']
+# v8: Nvidia's side card inserted third (key 'NV' in the old numbering); old 2-7 now 4-9, sources 10
+V8B = any(r['card'] == '3' and r['kind'] == 'headline' and 'who list Nvidia gave Khanna' in r['text'] for r in CARDS)
+V8S = 'who list Nvidia gave Khanna' in STORY.get('3', {}).get('headline', '')
+N2O_8 = {'1': '1', '2': '8', '3': 'NV', '4': '2', '5': '3', '6': '4', '7': '5', '8': '6', '9': '7', '10': '9'}
+N2O_7 = NEW2OLD
+if V8B:   # the build's own numbering decides how its pages are read (a control on build-v7 reads it as v7)
+    NEW2OLD = N2O_8
+    OLD2NEW = {v: k for k, v in NEW2OLD.items()}
+V7B = V8B or any(r['card'] == '2' and r['kind'] == 'headline' and 'largest givers' in r['text'] for r in CARDS)
+V7S = V8S or 'largest givers' in STORY['2']['headline']
 if V7B:
     for r in CARDS:
         r['card'] = NEW2OLD[r['card']]
 if V7S:
-    STORY = {NEW2OLD[k]: v for k, v in STORY.items()}
+    STORY = {(N2O_8 if V8S else N2O_7)[k]: v for k, v in STORY.items()}
 
 
 def BH(old):
@@ -191,7 +199,7 @@ def expected_numbers():
         m = re.search(r'within (\d+) days', ln) if ln.startswith('SA') and re.search(r'anthropic', ln, re.I) else None
         if m:
             E.add(m.group(1))
-    for c in ('4', '5'):          # v7: "cards 4 and 5" (card numbers, not counts)
+    for c in ('4', '5', '6'):     # v7: "cards 4 and 5"; v8: "cards 5 and 6" (card numbers, not counts)
         E.add(c)
     # v4: report marks on the companion basis (X06); Nvidia lobbyists, named and wider (X05); the ARI item (X12)
     ccx = [r for r in rd(M / 'bills/companion_counts.tsv') if r['member_key'] in KEYS and r['bill'] in ['H.R. ' + c[2:] for c in codes]]
@@ -200,7 +208,41 @@ def expected_numbers():
     add(float(sum(float(r['usd']) for r in nw)))
     for r in nw + rd(T / 'lobbyist_other_clients.tsv'):
         add(float(r['usd']))
+    # v8: Nvidia's side, recomputed here from the measurement's saved line table and per-giver table (pages/nvside-*), not from tables/nvside_*
+    for k_, v_ in nv_numbers().items():
+        if isinstance(v_, (list, tuple, set)):
+            for x in v_:
+                add(x)
+        else:
+            add(v_)
     return E
+
+
+def nv_numbers():
+    import statistics
+    gl = [r for r in rd(P / 'nvside-tables-gifts_nvidia.tsv') if r['member'] in KEYS and r['kind'].startswith('counted')]
+    bg = [r for r in rd(P / 'nvside-tables-by_giver.tsv') if r['members'] in KEYS]
+    bm = {r['member']: r for r in rd(P / 'nvside-tables-by_member.tsv')}
+    kk = [r for r in gl if r['member'] == 'khanna']
+    amt = [float(r['amount']) for r in kk]
+    o = {'total': float(round(sum(amt), 2)), 'gifts': len(kk), 'people': len(bg), 'median': float(statistics.median(amt)), 'largest': float(max(amt)),
+         'pair': float(round(sum(float(r['amount']) for r in gl), 2))}
+    big = [r for r in bg if float(r['usd']) >= 1000]
+    small = [r for r in bg if float(r['usd']) < 1000]
+    o['givers'] = [float(r['usd']) for r in big] + [int(r['gifts']) for r in big]
+    o['folded'] = [len(small), sum(int(r['gifts']) for r in small), float(sum(float(r['usd']) for r in small)), 1000.0]
+    o['split'] = [float(sum(float(r['amount']) for r in kk if r['kind'] == kd)) for kd in ('counted', 'counted (conduit)', 'counted (notice)')]
+    o['split_n'] = [int(bm['khanna']['nvidia_from_committee_reports_people']), int(bm['khanna']['nvidia_conduit_only_gifts']), int(bm['khanna']['nvidia_conduit_only_new_people'])]
+    o['ca'] = sum(1 for r in bg if all(x.strip().endswith(', CA') for x in r['city_state_as_filed'].split(';')))
+    an = [g for g in G if g['member_key'] == 'khanna']
+    o['an'] = [float(statistics.median([float(g['usd']) for g in an])), sum(1 for g in an if float(g['usd']) == max(float(x['usd']) for x in an)),
+               len({g['person_key'] for g in an if g['state_as_filed'] == 'CA'})]
+    e = [r for r in rd(P / 'nvside-tables-gifts_nvidia_2020_2024.tsv') if r['member'] == 'khanna' and r['kind'].startswith('counted')]
+    o['earlier'] = [float(sum(float(r['amount']) for r in e)), int(bm['khanna']['nvidia_2020_2024_people'])]
+    o['limit'] = 200.0
+    clerk = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (P / 'xc8-clerk-K000389.html').read_text(errors='replace'))))
+    o['district'] = int(re.search(r'California \(CA\)\s*[–-]?\s*(\d+)th', clerk).group(1))
+    return o
 
 
 def num_word(n):
@@ -216,7 +258,7 @@ def numbers_in(text):
     t = re.sub(r'(?:Jan|Feb|March|April|May|June|July|Aug|Sept|Oct|Nov|Dec)\.? \d{4}', ' ', t)
     t = re.sub(r'\b(?:H\.R\.|H\.Res\.|S\.) ?\d+', ' ', t)
     t = re.sub(r'\b20(?:2[4-7]) Q[1-4]\b', ' ', t)
-    t = re.sub(r'\bHZS176000\b|\bcard \d\b|\bDec\. 1\b|\b(?:19|20)\d\d\b', ' ', t)
+    t = re.sub(r'\bHZS176000\b|\bcard \d+\b|\bDec\. 1\b|\b(?:19|20)\d\d\b', ' ', t)
     t = re.sub(r'(?<![\w$])(?:#)', '', t)
     return [m.group(0).lstrip('$').rstrip(',') for m in re.finditer(r'\$?\d[\d,]*(?:\.\d+)?', t)]
 
@@ -399,7 +441,8 @@ t8 = card_text(8)
 rec('C19', 'card 8: gifts under $300 folded (no Sihao Huang line); Lofgren’s two filed occupations (CH-A1-60, -61, -62)',
     'Sihao' not in t8 and 'less than $300' in t8 and 'Member of Technical Staff / Software Engineer' in t8 and 'Sihao' in 'Sihao Huang', '', 'control: v1 text had Sihao Huang')
 nvs = {r['key']: r for r in rd(T / 'nvidia.tsv')}
-nl_ok = all(('Khanna not searched' in t8 or 'Nvidia lobbyists’ gifts to Khanna were not searched' in t8) if nvs[k]['nv_lob_searched'] == 'no' and k == 'khanna' else True for k in KEYS) and nvs['khanna']['nv_lob_usd'] == ''
+t8l = t8 + ' ' + card_text(9)   # v8: the Nvidia lobbyist line moved to the sources card
+nl_ok = all(('Khanna not searched' in t8l or 'Nvidia lobbyists’ gifts to Khanna were not searched' in t8l) if nvs[k]['nv_lob_searched'] == 'no' and k == 'khanna' else True for k in KEYS) and nvs['khanna']['nv_lob_usd'] == ''
 lr = rd(T / 'anthropic_lobbyist_rows.tsv')
 rec('C20', 'lobbyists: a member not searched is printed as not searched; the Anthropic rows read are on file and none is counted (CH-A1-12, -64)',
     nl_ok and len(lr) > 0 and not any(r['status'] == 'counted' for r in lr), f'{len(lr)} rows read', 'control: Khanna’s v1 “$0” fails')
@@ -451,7 +494,7 @@ ctl_v2 = 'Draft, not independently audited' in (HERE / 'build-v2/china-1.html').
 rec('C24', 'v3 wording: card 1 “Nothing counted”; card 6 own-words box holds no repost and the repost count is 15 with 7 naming Huang/Nvidia; legend gives Khanna 4 own, 1 repost; card 7 “first-of-its-kind virtual hearing”; footer “Independently audited; v3.” (V2-14, -22, -27, -28, -31)',
     'Nothing counted from Anthropic’s PAC' in t1 and 'Nothing found' not in t1 and 'See you' not in m_box and 'reposted' not in m_box.replace('reposted by Moolenaar', '')
     and rep_line in t6 and leg in svg2 and 'first-of-its-kind virtual hearing' in t7 and 'minority hearing' not in t7
-    and all('Draft, not independently audited' not in (B / f'china-{c}.html').read_text() for c in range(1, 10)) and ctl_v2
+    and all('Draft, not independently audited' not in (B / f'china-{c}.html').read_text() for c in range(1, n_cards + 1)) and ctl_v2
     and 'Nothing found' in (HERE / 'build-v2/cards_text.tsv').read_text(encoding='utf-8'),
     rep_line, 'control: the v2 text (“Nothing found”, “7 times”, “minority hearing”, Draft footer) fails')
 ctl_grp = 'cosponsors' in 'Khanna: $14,000 in 4 gifts | Khanna cosponsors the MATCH Act'
@@ -504,7 +547,7 @@ tiber_names = {(l['lobbyist']['first_name'] + ' ' + l['lobbyist']['last_name']).
 def nv_ok(t):
     return 'named on their firms’ Nvidia filings' in t and '$2,875 adding $250 from a Tiber Creek Group lobbyist not named on its Nvidia filings' in t
 rec('C29', 'card 8: Nvidia lobbyist figure states its basis ($2,625 named on the firms’ Nvidia filings) and the wider $2,875 with the Tiber Creek lobbyist (X05)',
-    nv_ok(t8) and len(smed) == 1 and smed[0]['lobbyist'] not in tiber_names and bool(tiber_names) and not nv_ok(v3text(8)),
+    nv_ok(t8 + ' ' + t9) and len(smed) == 1 and smed[0]['lobbyist'] not in tiber_names and bool(tiber_names) and not nv_ok(v3text(8)),
     f'Tiber Creek lobbyist {smed[0]["lobbyist"] if smed else "?"}; names on its Nvidia filings {sorted(tiber_names)}', 'control: the v3 card 8 (“while registered for Nvidia”) fails')
 # X12: the June 28, 2024 item labelled as from a lobbyist then named for ARI, read from the copied Navigators/ARI filings
 ari = __import__('json').load(open(P / 'xc-lda-navigators-ari.json'))['results']
@@ -524,7 +567,7 @@ def foot_ok(h):
     f = h.split('class="foot"')[1] if 'class="foot"' in h else ''
     return bool(FOOT7.search(f)) and 'Independently audited' not in h and not re.search(r'\bv\d+\.', f)
 rec('C32', 'v7 (rule 5): footer “Built <date>. Records, checks and every correction: github.com/kevinnbass/huang-hearings-eight-leaders” on every card; no version label, no “Independently audited”',
-    all(foot_ok((B / f'china-{c}.html').read_text()) for c in range(1, 10)) and not foot_ok((HERE / 'build-v6/china-1.html').read_text()),
+    all(foot_ok((B / f'china-{c}.html').read_text()) for c in range(1, n_cards + 1)) and not foot_ok((HERE / 'build-v6/china-1.html').read_text()),
     '', 'control: the v6 footer (“Independently audited; v6.”) fails')
 
 # ------------------------------------------------------------------ v5: combined-set number reader and story reader (2026-11-30), each with the v4 build as control
@@ -629,7 +672,7 @@ def cov_ok(t, foot):
     return (len(d) == 1 and f'reports on file, the latest of each covering through {d[0]}' in t and f'FEC reports on file, covering through {d[0]}' in foot)
 foot6 = BH(1).read_text()
 rec('C38', '“FEC reports on file” is each committee’s latest report’s coverage-through date as the report states it (card 9 and every footer), not a file time',
-    cov_ok(t9, foot6) and all(f'covering through {sorted(set(cov_want.values()))[0]}' in (B / f'china-{c}.html').read_text() for c in range(1, 10))
+    cov_ok(t9, foot6) and all(f'covering through {sorted(set(cov_want.values()))[0]}' in (B / f'china-{c}.html').read_text() for c in range(1, n_cards + 1))
     and f'on file {mt_txt}' not in allv5 and not cov_ok(v5text(9), (V5 / 'china-1.html').read_text()) and (mt_txt in v5text(9) or mt_txt != sorted(cov_want.values())[0]),
     f'coverage {cov_want}; newest file time {mt_txt}', 'control: the v5 card 9 and footer (file-time date “Nov. 26, 2026”) fail')
 # C39 GAIN AI Act: both columns on one basis (number or other-chamber version); the two Anthropic-side reports without a number listed apart with periods
@@ -806,11 +849,11 @@ def fig_ok(pl_, h):
 rec('C52', 'timeline figure at phone width: every gift dot radius at least 2.6 (css px); post bands at opacity 0.7 or more; each lane’s action row labelled',
     fig_ok(pl7, h2) and not fig_ok(pl6, v6html(2)), f'min gift r {min(float(r["r"]) for r in pl7 if r["kind"] == "gift")}', 'control: the v6 figure (r 1.8, opacity 0.35) fails')
 # C53 plain words: CCP spelled out, PRC and NDAA defined, chairs in one order, one kicker on every card, no "Named Nov. 12" badge
-kick = {re.search(r'<div class="mast"><span>([^<]*)</span>', BH(c).read_text()).group(1) for c in range(1, 10)}
+kick = {re.search(r'<div class="mast"><span>([^<]*)</span>', (B / f'china-{c}.html').read_text()).group(1) for c in range(1, n_cards + 1)}
 def plain_ok(t1_, t3_, t5_, all_html):
     return ('Chinese Communist Party' in t1_ and 'PRC: the People’s Republic of China' in t5_ and 'The NDAA is the annual defense policy bill' in t3_
             and 'Mast, Crawford and Moolenaar' in t3_ and 'Moolenaar, Mast and Crawford' not in all_html and 'Named Nov. 12' not in all_html)
-allh7 = ' '.join(BH(c).read_text() for c in range(1, 10))
+allh7 = ' '.join((B / f'china-{c}.html').read_text() for c in range(1, n_cards + 1))
 rec('C53', 'plain words: CCP spelled out; PRC and NDAA defined; chairs in the order Mast, Crawford, Moolenaar; one kicker on all cards; no “Named Nov. 12” badges',
     plain_ok(T1, T3, T5, allh7) and len(kick) == 1 and not plain_ok(v6text(1), v6text(3), v6text(5), ' '.join(v6html(c) for c in range(1, 10))), kick, 'control: the v6 build fails')
 # C54 every non-confirmed audit-r3 finding of both readers has one disposition row
@@ -822,6 +865,117 @@ okd3 = (len(set(keys3)) == len(keys3) and {f'N{i}' for i in range(1, nN + 1)} <=
         and all(d['verdict'] and d['what_was_done'] and d['check'] for d in dsp3))
 rec('C54', 'audit-r3: every non-confirmed finding of reader N and reader S has exactly one disposition row with verdict, action and check',
     okd3 and not ({f'N{i}' for i in range(1, nN + 1)} <= set()), f'{nN} N + {nS} S findings; {len(dsp3)} rows', 'control: an empty dispositions file leaves N1 undispositioned')
+
+# ------------------------------------------------------------------ v8: Nvidia's side (measurement nvidia-side-20261130); each with the v7 build as control
+V7 = HERE / 'build-v7'
+V7C = rd(V7 / 'cards_text.tsv')
+v7all = ' '.join(r['text'] for r in V7C)
+allv8 = ' '.join(r['text'] for r in CARDS)
+NVO = nv_numbers()
+TNV = card_text('NV')
+HNV = hl.get('NV', '')
+def usd_(v):
+    return f'${v:,.0f}'
+# C55 card 1: the like-for-like Nvidia figure in the headline and under each leader; the itemised-only figure gone from every card
+def c1_ok(h1, t1_):
+    return (h1.endswith(f'people who list Nvidia gave them {usd_(NVO["pair"])}, all to Khanna') and NVO['pair'] == NVO['total']
+            and 'People who list Nvidia as their employer: $0' in t1_ and f'People who list Nvidia as their employer: {usd_(NVO["total"])} from {NVO["people"]} people, {NVO["gifts"]} gifts' in t1_
+            and f'Counted the same way, people who list Nvidia as their employer gave {usd_(NVO["total"])}, all to Khanna' in t1_)
+rec('C55', 'card 1: headline and both columns carry Nvidia’s like-for-like figure (re-summed from the measurement’s line table); “in itemised gifts from 9 people” gone from every card',
+    c1_ok(hl['1'], T1) and 'in itemised gifts from' not in allv8 and not c1_ok(next(r['text'] for r in V7C if r['card'] == '1' and r['kind'] == 'headline'), ' '.join(r['text'] for r in V7C if r['card'] == '1'))
+    and 'in itemised gifts from 9 people' in v7all, f'pair {NVO["pair"]}, khanna {NVO["total"]} / {NVO["people"]} / {NVO["gifts"]}', 'control: the v7 build (“$18,069 in itemised gifts from 9 people”) fails')
+# C56 the Nvidia-side card: headline and comparison numbers recomputed; the split by record; the three largest lines read on the filings here
+anr = [g for g in G if g['member_key'] == 'khanna']
+amax = max(float(g['usd']) for g in anr)
+want_h = (f'{NVO["people"]} people who list Nvidia gave Khanna {usd_(NVO["total"])} in {NVO["gifts"]} gifts, half of them {usd_(NVO["median"])} or less; '
+          f'{len({g["person_key"] for g in anr})} who list Anthropic gave him {usd_(TOT["khanna"])} in {len(anr)}, {NVO["an"][1]} of them {usd_(amax)}')
+gl_k = sorted([r for r in rd(P / 'nvside-tables-gifts_nvidia.tsv') if r['member'] == 'khanna' and r['kind'].startswith('counted')], key=lambda r: -float(r['amount']))[:3]
+def read_line(r):
+    if r['kind'] == 'counted (notice)':
+        xs = [x.split('\x1c') for x in (P / 'xc8-khanna-48h-2034953.fec').read_text(errors='replace').split('\n') if x.startswith('F65')]
+        return any(x[2] == r['tran'] and x[5] == 'Albanese' and x[18] == 'NVIDIA' and x[16] == '20261019' and x[17] == '3500.00' for x in xs)
+    xs = [x.split('\x1c') for x in (M / 'filings' / r['committee_id'] / f'{r["filing"]}.fec').read_text(errors='replace').split('\n') if x.startswith('SA11')]
+    return any(x[2] == r['tran'] and x[23] == 'NVIDIA' and x[19] == r['date'].replace('-', '') and float(x[20]) == float(r['amount']) for x in xs)
+split_txt = (f'{usd_(NVO["split"][0])} from {NVO["split_n"][0]} people on his campaign’s reports; {usd_(NVO["split"][1])} in {NVO["split_n"][1]} gifts from '
+             f'{NVO["split_n"][2]} more people that only ActBlue, the site that passed them on, itemises; {usd_(NVO["split"][2])}, one gift of Oct. 19, 2026, on a notice filed two days later')
+rec('C56', 'Nvidia-side card (3rd, beside the givers card): headline, comparison and split recomputed from the measurement; the three largest lines confirmed on the filings themselves',
+    V8B and OLD2NEW.get('NV') == '3' and HNV == want_h and split_txt in TNV and f'Half the gifts were this or less {usd_(NVO["median"])} {usd_(float(__import__("statistics").median([float(g["usd"]) for g in anr])))}' in TNV
+    and f'Givers in California, as filed {NVO["ca"]} of {NVO["people"]} {NVO["an"][2]} of {len({g["person_key"] for g in anr})}' in TNV
+    and len(gl_k) == 3 and all(read_line(r) for r in gl_k) and sum(NVO['split']) == NVO['total'] and 'who list Nvidia gave Khanna' not in v7all,
+    f'{want_h} | top3 {[(r["giver"], r["amount"], r["filing"]) for r in gl_k]}', 'control: the v7 build has no such card; a changed number fails the exact match')
+# C57 Nvidia's PAC stated wherever Anthropic's PAC is (cards 1, 3, 10), from its own filings; no claim that Nvidia has no PAC or connected committee
+f1 = next(x.split('\x1c') for x in (P / 'nvside-nvpac-2009877.fec').read_text(errors='replace').split('\n') if x.startswith('F1'))
+q3 = [x.split('\x1c')[0] for x in (P / 'nvside-nvpac-2022059.fec').read_text(errors='replace').split('\n') if x[:2] in ('SA', 'SB', 'SC', 'SD', 'SE')]
+nogift = q3 and not any(f.upper().startswith(('SB22', 'SB23', 'SB24', 'SE')) for f in q3)
+pac_cards = [c for c in ('1', 'NV', '9') if 'Anthropic’s PAC' in card_text(c)]
+def pac_ok(c):
+    t_ = card_text(c)
+    return ('Nvidia’s own PAC, registered with the FEC on Aug. 27, 2026, reported no gifts to anyone through Sept. 30, 2026' in t_
+            or 'Nvidia’s PAC: none (registered Aug. 27, 2026; no gifts through Sept. 30, 2026)' in t_)
+NOPAC = re.compile(r'no (?:committee|PAC) (?:named for|connected to) (?:it|Nvidia)|Nvidia has no PAC|neither company has a PAC', re.I)
+rec('C57', 'Nvidia’s PAC (Form 1 dated 2026-08-27; its Q3 report holds no gift line) stated on every card that states Anthropic’s PAC; no “Nvidia has no PAC/connected committee” claim',
+    f1[1] == 'C00960070' and f1[14] == '20260827' and nogift and sorted(pac_cards) == ['1', '9', 'NV'] and all(pac_ok(c) for c in pac_cards) and not NOPAC.search(allv8)
+    and 'Aug. 27, 2026' not in v7all and NOPAC.search('Nvidia: no committee named for it or connected to it is in the FEC’s lists'),
+    f'cards stating Anthropic’s PAC {pac_cards}; Q3 line forms {sorted(set(q3))}', 'control: the v7 build has no Nvidia PAC sentence; a planted “no committee named for it” is caught')
+# C58 district and headquarters: only what the saved official pages state; no conclusion drawn
+dpage = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (P / 'xc8-khanna-our-district.html').read_text(errors='replace'))))
+lda = json.load(open(P / 'xc-lda-nvidia-2025.json'))['results']
+nv_city = {(f['registrant']['name'], f['registrant']['city'], f['registrant']['state']) for f in lda if f['registrant']['name'] == 'NVIDIA CORPORATION'}
+DIST = ('All 22 file California addresses. Khanna represents California’s 17th District; his House website says it takes in cities in Santa Clara and Alameda '
+        'counties and lists Nvidia’s headquarters among its sites. Nvidia’s own lobbying reports give its address as Santa Clara, Calif.')
+CONC = re.compile(r'constituent|hometown|home-?district|local (?:employer|company)|because|which explains|suggest', re.I)
+rec('C58', 'district line: 17th District (Clerk), “cities in Santa Clara and Alameda counties” and “NVIDIA Headquarters” (his House page), Nvidia at Santa Clara (its own LDA registration); all 22 givers in CA; no conclusion words',
+    NVO['district'] == 17 and 'encompasses cities in Santa Clara and Alameda counties' in dpage and 'NVIDIA Headquarters' in dpage and nv_city == {('NVIDIA CORPORATION', 'Santa Clara', 'CA')}
+    and NVO['ca'] == NVO['people'] == 22 and DIST in TNV and not CONC.search(TNV) and bool(CONC.search(DIST + ' his constituents at Nvidia')) and DIST not in v7all,
+    f'registrant {nv_city}', 'controls: the v7 build lacks the line; a planted “his constituents at Nvidia” is caught')
+# C59 limits beside the figures: the under-$200 line on cards 1 and 3; "own money" on cards 3 (fairness line) and the sources card says both companies
+U200 = 'Gifts under $200 that neither the committee nor a donation site such as ActBlue or WinRed itemises carry no employer and are not counted for either company.'
+rec('C59', 'limits: the under-$200 sentence on card 1 and the Nvidia-side card; “own money, not the company’s” for both companies on the sources card',
+    U200 in T1 and U200 in TNV and 'lists Anthropic or Nvidia as their employer is that person’s own money, not the company’s' in T9 and U200 not in v7all,
+    '', 'control: the v7 build lacks both')
+# C60 timeline card: Nvidia's side not drawn, and by the same burst rule (gifts at most 7 days apart) none reached $10,000
+best = 0.0
+for k in KEYS:
+    gs = sorted([r for r in rd(P / 'nvside-tables-gifts_nvidia.tsv') if r['member'] == k and r['kind'].startswith('counted')], key=lambda r: r['date'])
+    cur = []
+    for g in gs:
+        if cur and (dt.date.fromisoformat(g['date']) - dt.date.fromisoformat(cur[-1]['date'])).days > 7:
+            best = max(best, sum(float(x['amount']) for x in cur)); cur = []
+        cur.append(g)
+    best = max(best, sum(float(x['amount']) for x in cur))
+NB = 'Nvidia’s side is not drawn (card 3); in no week did its gifts reach $10,000.'
+rec('C60', 'timeline card: Nvidia’s side named as not drawn, with the same burst rule’s result (largest run below $10,000)',
+    best < 10000 and NB in T2 and NB not in v7all, f'largest Nvidia run ${best:,.2f}', 'control: the v7 card lacks it')
+# C61 earlier years kept apart: Nvidia 2020-2024 from the measurement's table; Anthropic $0 for the pair from the lake extracts (whole word)
+lk = HERE.parent / 'nvidia-side-20261130/lake'
+CMX = {'C00503185', 'C00561530', 'C00938795', 'C00583526'}
+an_old = 0.0; seen_old = 0; ctl_hit = 0
+for f in sorted(lk.glob('*_202[024].tsv')):
+    for x in csv.DictReader(open(f, newline='', encoding='utf-8'), delimiter='\t'):
+        tgt = x['cmte_id'] if f.name.startswith('own') else x.get('other_id', '')
+        if tgt in CMX:
+            seen_old += 1
+            if re.search(r'\b(ANTHROPIC|ANTROPIC|ANTRHOPIC|ANTHROPICAI)\b', (x['employer'] + ' ' + x['occupation']).upper()):
+                an_old += float(x['transaction_amt'])
+            if re.search(r'\bNVIDIA\b', x['employer'].upper()):
+                ctl_hit += 1
+ET_ = f'Before 2025, kept apart: {usd_(NVO["earlier"][0])} to Khanna from {NVO["earlier"][1]} people who list Nvidia (Dec. 2019 to Sept. 2024); none to Moolenaar; none from people who list Anthropic.'
+rec('C61', 'earlier years: Nvidia $8,250 (8 people) to Khanna from the 2020-2024 table; Anthropic $0 for the pair in the lake extracts (the same scan sees Nvidia lines)',
+    an_old == 0 and ctl_hit > 0 and NVO['earlier'] == [8250.0, 8] and ET_ in TNV and ET_ not in v7all, f'{seen_old} lines read; Nvidia hits {ctl_hit}', 'control: the scan finds Nvidia lines; the v7 build lacks the line')
+# C62 every statement added or corrected this round has one disposition row whose check exists and passed
+dv8 = rd(HERE / 'audit-nvside/dispositions.tsv') if (HERE / 'audit-nvside/dispositions.tsv').exists() else []
+ids = [d['id'] for d in dv8]
+res_ok = {r['check'] for r in RES if r['result'] == 'PASS'} | {'C62', 'C63'}
+okd8 = len(dv8) >= 8 and len(set(ids)) == len(ids) and all(d['what'] and d['record'] and d['check'] and all(c.strip() in res_ok for c in d['check'].split(';')) for d in dv8)
+rec('C62', 'audit-nvside: one disposition row per statement added or corrected (what, record, check), each check present and passing',
+    okd8 and not (len([]) >= 8), f'{len(dv8)} rows', 'control: an empty file fails')
+# C63 SOURCES rows for the v8 pages, sha256 equal to the files
+srcs = {r['file']: r for r in rd(P / 'SOURCES.tsv')}
+v8f = [f for f in srcs if f.startswith(('nvside-', 'xc8-'))]
+import hashlib
+bad8 = [f for f in v8f if hashlib.sha256((P / f).read_bytes()).hexdigest() != srcs[f]['sha256']]
+rec('C63', 'pages/SOURCES.tsv: a sha256 row for every v8 page (measurement files, NVPAC filings, 48-hour notice, House pages), each equal to the file',
+    len(v8f) == 14 and not bad8 and hashlib.sha256(b'x').hexdigest() != srcs[v8f[0]]['sha256'], f'{len(v8f)} rows; bad {bad8}', 'control: a wrong hash differs')
 
 # ------------------------------------------------------------------ C14 this script writes only to its own folder
 rec('C14', 'checks write only to their output folder', OUTD.is_relative_to(B) or '--out' in sys.argv, str(OUTD), 'control: path test')

@@ -1,0 +1,8 @@
+member_key	table	status	date	amount_usd	lobbyist	registrant	why
+moolenaar	lobbyists/lob_not_counted.tsv	read, not counted	2023-06-22	750.00	ANDY KEISER	NAVIGATORS GLOBAL LLC (FORMERLY DC NAVIGATORS, LLC)	not named for Anthropic in that quarter (first named 2026 Q1; last 2026 Q3)
+moolenaar	lobbyists/lob_not_counted.tsv	read, not counted	2023-06-30	500.00	CHRISTOPHER C COX	NAVIGATORS GLOBAL LLC (FORMERLY DC NAVIGATORS, LLC)	not named for Anthropic in that quarter (first named 2026 Q1; last 2026 Q3)
+moolenaar	lobbyists/lob_not_counted.tsv	read, not counted	2024-06-28	500.00	ANDY KEISER	NAVIGATORS GLOBAL LLC (FORMERLY DC NAVIGATORS, LLC)	not named for Anthropic in that quarter (first named 2026 Q1; last 2026 Q3)
+khanna	lobbyists/lob_recipient_side.tsv	read, not counted	2026-10-13	15.00	JAMES WILLIAMS	FIERCE GOVERNMENT RELATIONS	name only: employer and occupation as filed fit neither the registrant nor lobbying
+moolenaar	lobbyists/lob_recipient_side.tsv	read, not counted	2025-03-24	1000.00	BRIAN PETERS	ANTHROPIC	name only: employer and occupation as filed fit neither the registrant nor lobbying
+moolenaar	lobbyists/lob_recipient_side.tsv	read, not counted	2025-06-18	1000.00	JAMES WILLIAMS	FIERCE GOVERNMENT RELATIONS	name only: employer and occupation as filed fit neither the registrant nor lobbying
+moolenaar	lobbyists/lob_recipient_side.tsv	read, not counted	2026-01-29	500.00	BRIAN PETERS	ANTHROPIC	name only: employer and occupation as filed fit neither the registrant nor lobbying

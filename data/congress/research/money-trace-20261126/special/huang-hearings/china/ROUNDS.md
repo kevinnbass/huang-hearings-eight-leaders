@@ -121,3 +121,29 @@
 - Heights: 2529, 3261, 3288, 2949, 2835, 2259, 3225, 1614, 3054 (all 1290 wide). Looked at every PNG whole.
 - Next round checks first: a fresh read of cards 2 (givers, moved), 3 (PFA note, list without bill rows), 4-5 headlines (Nvidia clauses), 7 (headline as spoken);
   Khanna's post-general report (due Dec. 3) for the flagged line; whether the sibling sets use the same footer and employer phrase.
+
+## Round 8 (v8, Nvidia's side counted the same way) — 2026-11-30T20:19Z
+- Set out: state Nvidia's side wherever the set states Anthropic's, from the measurement ../nvidia-side-20261130 (Anthropic control exact); correct card 2's
+  "$18,069 in itemised gifts from 9 people" (true, not like for like); Nvidia's PAC beside Anthropic's; Khanna's district only as official pages state it; keep v7;
+  deliver <owner's machine>/huang-hearing-china-cards-v8
+- Kept v7: build-v7/, tools-v7/, tables-v7/, story-v7.tsv, cards_dropped-v7.tsv, pages/SOURCES-pages-v7.tsv (copies; nothing removed).
+- Confirmed on the filings: the three largest Nvidia lines to Khanna (Albanese $3,500, 48-hour notice 2034953 tran 15055923, read from fec-efile-bulk/20261021.zip;
+  Jahshan $3,500, 2016366 line 2090; Byrne $2,500, 1978561 line 260). NVPAC Form 1 dated 2026-08-27; its Q3 report has only SA and SB21b lines (no gift).
+  District: Clerk "California (CA) – 17th"; khanna.house.gov/about/our-district "encompasses cities in Santa Clara and Alameda counties", lists "NVIDIA Headquarters";
+  Nvidia's own LDA registrant address Santa Clara, CA (pages/xc-lda-nvidia-2025.json). The set said nothing about his district before.
+- New: tools/v8_pages.py (14 pages + SOURCES rows: measurement files, NVPAC filings, the notice, two House pages fetched 2026-11-30); tools/nvside_tables.py
+  (tables/nvside_gifts.tsv, nvside_givers.tsv, nvside_summary.tsv, every total asserted equal to by_member.tsv, top-3 re-read on filings); tools/story_v8.py.
+- Changed: build_cards.py (POS with 'nvside' = 3, N = 10; card 1 headline + Nvidia line under each leader + NVPAC + under-$200 limit; card 2 Nvidia box like for like;
+  new card_nv(); timeline note; sources: method line, NVPAC, Nvidia lobbyists' line moved here from card 2, "Anthropic or Nvidia" own money); checks.py (v8 build/story
+  numbering read separately; card 10 numbers; C20/C29 read the sources card; C5 adds Nvidia numbers from pages/nvside-*; new C55-C63).
+  Hashes: build_cards.py 1f2c4646d05e; checks.py 2dec6c8cbb8d; nvside_tables.py 326b1bc0b4d4; story_v8.py 9143f22dd2b6; v8_pages.py b57fb2ee4004;
+  build/cards_text.tsv 692ee821ba36; story.tsv 4562b48910b7.
+- Headline changes: card 1 adds "; people who list Nvidia gave them $22,760, all to Khanna"; new card 3. Others renumbered (old 3-9 -> 4-10), words unchanged.
+- Failed and cause (defect of layout): card 3 first 4,323 px, then 3,660, 3,369, 3,315 -> givers folded under $1,000, first/last rows into the note, one box, section
+  title into the table header, lobbyist line to card 10 -> 3,291. Card 4 3,381 -> 3,288; card 10 3,366 -> 3,234 (repeat of the under-$200 line dropped there).
+  nvside_tables first read the notice's and NVPAC's fields at wrong indices (asserts caught both). Control run first crashed: story and build mapped together (fixed).
+- Control: checks.py --build build-v7 -> FAIL 9 (C3, C55-C62). Final: checks 64, FAIL 0, three runs (build/checks/v8_run1..3.txt).
+- Heights: 3201, 3168, 3291, 3288, 2949, 2835, 2259, 3225, 1614, 3234 (all 1290 wide). Looked at every PNG whole.
+- Dispositions: audit-nvside/dispositions.tsv (17 rows, NV1-NV17).
+- Next round checks first: Khanna's and NVPAC's post-general reports (due Dec. 3) and ActBlue/WinRed after Oct. 14 (the measurement's own next step, then
+  nvside_tables.py); Nvidia lobbyists' gifts to Khanna still not searched; a fresh read of cards 1, 2, 3, 4, 10.

@@ -33,3 +33,13 @@ Build outputs: build/cards_text.tsv, card_numbers.tsv (every printed number with
 | conduit_dated.tsv | a counted gift the receiving committee never itemised (dated by ActBlue's report) | gifts.tsv; M/filings |
 | contact_acts.tsv | event x member: act under card 5's verbs (met, questioned, wrote to/about, spoke about) or recipient; basis record/context | tools/spec_events.tsv acts |
 | negatives.tsv | the measured scoped negatives N8, N9 with controls | tools/negatives.py over the four pair folders' pages |
+
+## v8 tables (Nvidia's side, 2026-11-30)
+- nvidia_gifts.tsv: counted lines from people who list Nvidia as employer, copied from N (nvidia-side-20261130/tables/gifts_nvidia.tsv) with filing pointers.
+- nvidia_by_member.tsv: per leader, Nvidia dollars, people, gifts, parts (committee reports, conduit-only, notice-only), 2020-2024 apart, Anthropic beside.
+- nvidia_confirmed.tsv: the four largest Nvidia lines read on the filings (pages M--*.fec, efile--2034953.fec).
+- trade_pac_gifts.tsv, trade_group_members.tsv: SIA/ITI PAC gifts to Mast and Meeks, confirmed on efile pages; member lists (repo sources/trade-groups).
+- nvidia_bill_reports.tsv, nvidia_gain_nonum.tsv: Nvidia's lobbying reports naming the set's bills (same rule), with the pair sets' counts.
+- khanna_place.tsv: CA-17 counties (Census file), Nvidia HQ address (8-K).
+- nrsc_nvidia.tsv: NRSC lines with employer Nvidia (banking table), overlap with Scott's Nvidia givers.
+- pair_compare_nvidia.tsv: the pair sets' printed Nvidia figures beside this set's.

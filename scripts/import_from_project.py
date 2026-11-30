@@ -11,7 +11,7 @@ time, never a folder tree). Writes:
   IMPORT_MANIFEST.tsv      one row per imported set file: set, version, path, sha256, bytes
   cards/<set>/NN.png, NN.html   the current cards, numbered as built
 The set tools are copied with their absolute paths rewritten (scripts/repo_paths.py) so that they run from this repository."""
-import argparse, csv, datetime as dt, hashlib, io, json, os, re, shutil, sqlite3, sys
+import argparse, zipfile, csv, datetime as dt, hashlib, io, json, os, re, shutil, sqlite3, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,7 +22,7 @@ REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / 'data'
 HHREL = 'research/money-trace-20261126/special/huang-hearings'
 SETS = ['hfac', 'hpsci', 'china', 'banking', 'all']
-SIBLINGS = ['common', 'xcheck-20261130']
+SIBLINGS = ['common', 'xcheck-20261130', 'nvidia-side-20261130']
 NOW = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 ROOTS = {'C': ('/mnt/data/projects/anthropic/congress', DATA / 'congress'),
          'NV': ('/home/kevin/nvidia', DATA / 'nvidia'),
@@ -56,12 +56,16 @@ def skip_set_file(rel):
     return False
 
 
-IN_PROGRESS = ()                      # reader rounds still running (none now: audit-r3 closed with its dispositions)
+IN_PROGRESS = ('audit-r4',)            # reader rounds still running: their copies hold planted faults and they have no dispositions yet
 # a control file a check reads, moved under the audit folder it belongs to (its name says it holds planted faults); the check's path follows
 RELOCATE = {'audit-v4-planted.tsv': 'audit-v4/audit-v4-planted.tsv'}
 CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-planted.tsv'"),
               ("HERE.parent / 'r2-planted.tsv'", "HERE.parent / 'audit-r2-controls' / 'r2-planted.tsv'"),
-              ("HERE.parent / 'r3-planted.tsv'", "HERE.parent / 'audit-r3-controls' / 'r3-planted.tsv'")]
+              ("HERE.parent / 'r3-planted.tsv'", "HERE.parent / 'audit-r3-controls' / 'r3-planted.tsv'"),
+              # SOURCES.tsv rows that named a file by its absolute project path name the repository's copy relative to the set
+              # (localize_sources): the check that looks for the absolute path also accepts the relative row it became
+              ("srcs7 = lambda pth: {r['file'] for r in rd(pth)}",
+               "srcs7 = lambda pth: {v for r in rd(pth) for v in (r['file'], __import__('os').path.normpath(str(HERE / r['file'])))}")]
 # control tables at the top of the sets' folder that a check reads: imported into a labelled audit folder (the check's path follows)
 ROOT_CONTROLS = {'r2-planted.tsv': 'audit-r2-controls/r2-planted.tsv', 'r3-planted.tsv': 'audit-r3-controls/r3-planted.tsv'}
 ROOT_CONTROL_LABEL = ('CONTROL TABLE, NOT CARD CONTENT. The table in this folder lists the faults planted on purpose in a reader round\'s\n'
@@ -173,6 +177,8 @@ def import_sets(project, excerpts):
                 rel = p.relative_to(src).as_posix()
                 if skip_set_file(rel):
                     continue
+                if s == 'nvidia-side-20261130' and rel.startswith('work/') and rel != 'work/SHA256SUMS.txt':
+                    continue                  # the measurement's intermediate files (a pickle of its run, logs): not needed, hashes kept
                 if rel.startswith('pages/txt/') and rel[len('pages/txt/'):-4] in ex_files:
                     old_txt = dst / rel          # the text copy of an excerpted page: never the project's (whole) one; the build
                     if old_txt.exists():         # writes it again, from the current excerpt (one set writes it only when absent)
@@ -358,7 +364,7 @@ def vendor_inputs(project_ok=True):
         if r.get('dest'):
             dst = orig_path(r['dest'])[1]
         mode = r['mode']
-        ob = src.read_bytes() if mode != 'sqlite_subset' else None
+        ob = src.read_bytes() if not mode.startswith(('sqlite_subset', 'zip_members')) else None
         note = ''
         if mode == 'whole':
             b = ob
@@ -394,12 +400,23 @@ def vendor_inputs(project_ok=True):
             write_if_changed(dst, b)
             note = f'the version the {setname} set read' + (f' (commit {hit[:12]} of that repository; the file has changed since)' if hit else ' (the current file)')
             ob = b
+        elif mode.startswith('zip_members:'):
+            # a daily FEC e-filing archive (gigabytes): only the filings the build extracts, each byte for byte under its own name
+            want = mode.split(':', 1)[1].split(',')
+            buf = io.BytesIO()
+            with zipfile.ZipFile(src) as zi, zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as zo:
+                for m in want:
+                    info = zi.getinfo(m)
+                    zo.writestr(zipfile.ZipInfo(m, date_time=info.date_time), zi.read(m), compress_type=zipfile.ZIP_DEFLATED)
+            b = buf.getvalue()
+            write_if_changed(dst, b)
+            note = f'{len(want)} of {len(zipfile.ZipFile(src).namelist())} filings: ' + ', '.join(want)
         elif mode == 'scrub_scratch':
             b = scrub_local_bytes(scrub_scratch(ob), str(src))[0]
             write_if_changed(dst, b)
         else:
             raise SystemExit(f'unknown mode {mode}')
-        if mode.startswith('sqlite_subset:'):
+        if mode.startswith(('sqlite_subset:', 'zip_members:')):
             h = hashlib.sha256()
             with open(src, 'rb') as fh:
                 for chunk in iter(lambda: fh.read(1 << 22), b''):
@@ -683,6 +700,14 @@ def main():
     a = ap.parse_args()
     excerpts = make_excerpts(a.project)
     rows, ch = import_sets(a.project, excerpts)
+    buf = io.StringIO()                  # reader rounds running in the project now (left out): the README's status line names them
+    w = csv.writer(buf, delimiter='\t', lineterminator='\n'); w.writerow(['set', 'folder', 'readers_done'])
+    for s in SETS:
+        for f in IN_PROGRESS:
+            d = Path(a.project) / HHREL / s / f
+            if d.is_dir():
+                w.writerow([s, f, sum(1 for x in d.iterdir() if x.is_dir() and (x / 'DONE').exists())])
+    write_if_changed(REPO / 'docs' / 'IN_PROGRESS.tsv', buf.getvalue().encode())
     for s in SETS:
         er = [v[1] for (ss, f), v in sorted(excerpts.items()) if ss == s]
         buf = io.StringIO()

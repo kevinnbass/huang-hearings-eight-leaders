@@ -25,14 +25,12 @@ card	part	printed	kind	ref	fmt
 1	body	433	fact	house_n	int
 1	body	$2,500	fact	meeks_pac	usd
 1	body	June 29, 2026	fact	meeks_pac_date	dlong
-1	body	13	fact	pair_people	int
-1	body	21	fact	pair_gifts	int
-1	body	one	fact	both_people	word
-1	body	three	fact	approved_named_n	word
-1	body	three	fact	nv_approved_named_n	word
-1	body	two	fact	both_approved_named_n	word
+1	body	Oct. 14, 2026	fact	conduit_through	dlong
+1	body	Aug. 27	fact	nvpac_form1	dshort
+1	body	Sept. 30	fact	nvpac_through	dshort
 1	body	four	fact	swap_lines	word
 1	body	$14,000	fact	swap_usd	usd
+1	body	$200	literal	FEC itemizing threshold (a giver’s total for the cycle)	
 1	body	1	literal	page number	
 1	body	8	literal	page count	
 2	head	$52,000	fact	mast_win_usd	usd
@@ -172,6 +170,13 @@ card	part	printed	kind	ref	fmt
 4	body	13	fact	pac_jun29_n	int
 4	body	seven	fact	pac_jun29_members	word
 4	body	six	fact	pac_jun29_other	word
+4	body	Aug. 27, 2026	fact	nvpac_form1	dlong
+4	body	Sept. 30	fact	nvpac_through	dshort
+4	body	$3,500	fact	sia_mast_usd	usd
+4	body	two	fact	sia_mast_n	word
+4	body	$2,500	fact	sia_meeks_usd	usd
+4	body	May 7, 2026	fact	sia_meeks_date	dlong
+4	body	$1,000	fact	iti_mast_usd	usd
 4	body	4	literal	page number	
 4	body	8	literal	page count	
 5	head	three	fact	approved_named_n	word
@@ -235,6 +240,8 @@ card	part	printed	kind	ref	fmt
 7	body	Nov. 26, 2026	fact	posts_last	dlong
 7	body	2	fact	mast_posts_huang	int
 7	body	3	fact	meeks_posts_huang	int
+7	body	July 28, 2025	fact	meeks_letter_date	dlong
+7	body	Oct. 6, 2025	fact	pair_first	dlong
 7	body	7	literal	page number	
 7	body	8	literal	page count	
 8	body	433	fact	house_n	int
@@ -243,6 +250,12 @@ card	part	printed	kind	ref	fmt
 8	body	four	fact	swap_lines	word
 8	body	$14,000	fact	swap_usd	usd
 8	body	six	fact	six_committees_n	word
+8	body	48	literal	48-hour notices (FEC Form 6)	
+8	body	Oct. 14, 2026	fact	conduit_through	dlong
+8	body	Sept. 30	fact	nvpac_through	dshort
+8	body	2009877	literal	FEC file number, nvpac.tsv	
+8	body	2022059	literal	FEC file number, nvpac.tsv	
+8	body	Nov. 14, 2026	fact	lists_saved	dlong
 8	body	12	fact	pfa_stated_n	int
 8	body	11	fact	pfa_listed_n	int
 8	body	$20 million	literal	page:anthropic-publicfirst-20260721.html	

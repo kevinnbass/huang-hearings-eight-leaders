@@ -105,3 +105,21 @@
 - Cards: <owner's machine>/huang-hearing-hfac-cards-v7 (cards_text.tsv fb256328d96f...).
 - Failed in round and fixed: all cards over 3,300 px after the footer and new lines (footer's sources sentence dropped, notes cut); FEC parse returned 0 rows (splitlines on \x1c); C30 fragment after a colon (Reuters wording). Cause class: defect.
 - Next round must check first: a fresh read of v7 (new headlines 1, 2, 5, 6; the Nvidia rows on cards 1, 5, 6; the card 4 PAC-day note); card 1 sits at exactly 3,300 px; card 7 still says Meeks's July 2025 letter "came before anyone ... gave" (an act-before-gift line kept as exculpatory; needs the reader's eye under rule 1).
+
+## Round 8 (2026-11-30, hearing set v8: Nvidia's side)
+- Set out to: state Nvidia's side from the nvidia-side measurement (N = special/huang-hearings/nvidia-side-20261130) where the set states Anthropic's; Nvidia's PAC and the trade groups' PACs;
+  card 8's "independent audit" wording; card 7's act-before-gift sentence (rule 1).
+- Records read: N's READ_SUMMARY, CHECKS (0 FAIL), by_member, control_anthropic (reproduces $57,000 / $53,000), committees_read, gifts_nvidia, pac_gifts, pac_reports_read; the PACs' own filings
+  SIA 1925030, 1976467, 1983907 (Meeks $2,500, May 7, 2026: SB23.4666; the repository copy is byte-identical to N's archive copy), ITI 1942128; the campaigns' receipts (Mast 1932456, 2004593;
+  Meeks 1986530, SA11C May 20, 2026); NVPAC Form 1 2009877 (Aug. 27, 2026) and Q3 2022059 (15 SB21b expense lines, no gift line; no later NVPAC filing in the index through Nov. 29);
+  the three member lists (saved Nov. 14, 2026); the conduits' report versions (through Oct. 14, 2026); the Nov. 12 letter's scan, page 1 rendered and read whole.
+- Nvidia-employer lines for Mast and Meeks: none, so the "three largest" confirmed on filings are the trade-group PAC lines (all four).
+- Changed: tools/nvidia_side.py (new; tables nvidia_side, nvidia_side_rows, conduit_reports, trade_pac_gifts, trade_groups, nvpac, letter_image_read; pages/ + 12 copies and 8 N files cited, sha256 in SOURCES.tsv),
+  facts.py (v8 facts), build_cards.py (cards 1, 4, 7, 8; g3 row spacing), checks.py (C45-C50; C22's card 8 string moved to the Money paragraph), story.tsv (card 1 point, proofs). v7 kept: build-v7/, tools-v7/, tables-v7/, story-v7.tsv.
+- Headlines unchanged (card 1's "no gift in their filings lists Nvidia" holds after the conduits). Dispositions: audit-nvside/dispositions.tsv (NV01-NV11).
+- Cuts for height: card 1 Ziegler and lobbying bullets (cards 3, 5 carry them); card 4 joint-committee names, row spacing; card 8 Givers paragraph and footer repeats.
+- Not on the timeline: the trade-group PAC gifts (a new marker kind and legend row on a 3,294 px card; body only, as the brief allows).
+- Checks: checks: 49, FAIL 0, exit 0, three runs on the final files (build/checks/checks_v8_run1-3.txt). build/checks/try_v8 is a pre-final run (C22 FAIL on the moved string), kept.
+- Heights: 3282, 3294, 2994, 3276, 3279, 3261, 3261, 3291 (cards 2, 3, 5, 6 pixel-identical to v7). Cards: <owner's machine>/huang-hearing-hfac-cards-v8 (cards_text.tsv 6865cc7e1dcd...).
+- Failed in round and fixed: cards 1, 4, 7, 8 over 3,300 px after the additions (cuts above); NVPAC fields read at the wrong index (fixed, asserted). Cause class: defect.
+- Next round must check first: a fresh read of cards 1, 4, 7, 8; N's next round (post-general reports due Dec. 3; NVPAC's next report) via the sha256 rows in SOURCES.tsv (C50 fails if N's files change).

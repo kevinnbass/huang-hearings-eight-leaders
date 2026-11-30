@@ -1,0 +1,250 @@
+"""Build every table of the hpsci pair set (Crawford, chair; Himes, ranking member; House Intelligence) from the project's records.
+Run from the pair folder: python3 -I tools/build_tables.py
+Reads (never writes): members.sqlite through scripts/member_db.py --member (read only), rankings.tsv, bills/*.tsv,
+research/posts-study-20261126/posts_all.tsv, lanes/mt6-crawford/pages/ld2-*.html (the LD-2 census), pages/ of this folder.
+Writes only tables/ of this folder. Every number on a card is computed here or in build_cards.py from these tables."""
+import csv, json, re, html, hashlib, subprocess, sys, glob, collections
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+M = HERE.parents[2]                      # research/money-trace-20261126
+ROOT = M.parents[1]                      # congress
+T = HERE / 'tables'
+P = HERE / 'pages'
+T.mkdir(exist_ok=True)
+csv.field_size_limit(10 ** 9)
+KEYS = {'crawford': 'C001087', 'himes': 'H001047'}
+POST = {'crawford': 'Chairman', 'himes': 'Ranking Member'}
+
+
+def w(name, header, rows):
+    with open(T / name, 'w', newline='') as f:
+        x = csv.writer(f, delimiter='\t', lineterminator='\n')
+        x.writerow(header)
+        x.writerows(rows)
+
+
+def rd(path):
+    return list(csv.DictReader(open(path, newline='', encoding='utf-8'), delimiter='\t'))
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def page_text(p):
+    p = Path(p)
+    if p.suffix == '.pdf':
+        return subprocess.run(['pdftotext', '-layout', str(p), '-'], capture_output=True, text=True).stdout
+    t = p.read_bytes().decode('utf-8', 'replace')
+    if p.suffix in ('.html', '.htm', '.xml'):
+        t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', t, flags=re.S)
+        t = re.sub(r'<[^>]+>', ' ', t)
+    return html.unescape(t)
+
+
+def norm(s):
+    s = s.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"').replace(' ', ' ')
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+# ---------------- members' records (read only)
+REC = {}
+for k in KEYS:
+    out = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts/member_db.py'), '--member', k], capture_output=True, text=True, cwd=ROOT)
+    if out.returncode != 0:
+        raise SystemExit(f'member_db.py --member {k} failed: {out.stderr[:300]}')
+    (T / f'member_{k}.json').write_text(out.stdout)
+    REC[k] = json.loads(out.stdout)
+
+RANK = {r['key']: r for r in rd(M / 'rankings.tsv')}
+
+# ---------------- gifts (counted basis of rankings.tsv: employees' gifts on the card)
+gifts = []
+for k in KEYS:
+    for g in REC[k]['money']['gifts_on_card']:
+        kind = g['kind']
+        dest = {'campaign committee': 'campaign', 'joint fundraising committee': 'joint', 'leadership PAC': 'leadership'}[kind]
+        gifts.append([k, g['seq'], g['date'], f"{g['usd']:.2f}", g['person'], g['occupation'], dest, g['committee'], g['filing_committee_id'],
+                      g['filing_file'], g['filing_tran'], g['source']])
+gifts.sort(key=lambda r: (r[2], r[0], int(r[1])))
+w('gifts.tsv', ['member', 'seq', 'date', 'usd', 'giver_as_filed', 'occupation_as_filed', 'to', 'committee', 'committee_id', 'fec_file', 'fec_tran', 'record_source'], gifts)
+for k in KEYS:
+    s = sum(float(r[3]) for r in gifts if r[0] == k)
+    if abs(s - float(RANK[k]['counted'])) > 0.005:
+        raise SystemExit(f'{k}: gifts sum {s} != rankings counted {RANK[k]["counted"]}')
+
+# employer as filed, per gift line (the FEC line itself)
+emp = {}
+for k in KEYS:
+    for g in REC[k]['money']['gifts_in_filings']:
+        emp[(g['file'], g['tran'])] = g['employer']
+w('gifts_employer_as_filed.tsv', ['member', 'date', 'usd', 'giver', 'employer_as_filed', 'fec_file', 'fec_tran'],
+  [[r[0], r[2], r[3], r[4], emp.get((r[9], r[10]), ''), r[9], r[10]] for r in gifts])
+
+# other money (not in the counted totals)
+other = []
+for k in KEYS:
+    for a in REC[k]['money']['anthropac_in_pack']:
+        other.append([k, 'AnthroPAC (Anthropic’s PAC)', a['date'], f"{a['usd']:.2f}", a['recipient'], a['row_id']])
+    for l in REC[k]['money']['lobbyist_gifts_on_card']:
+        other.append([k, f"lobbyist named for Anthropic ({l['firm']})", l['date'], f"{l['usd']:.2f}", 'leadership PAC' , f"LD-203 person {l['who']}"])
+for k in KEYS:
+    for r in (REC[k].get('leads_with_verdicts') or {}).get('outside_rows', []):
+        if r['kind'] == 'LD-203 FECA':
+            for o in other:
+                if o[0] == k and o[1].startswith('lobbyist') and o[2] == r['date']:
+                    o[4] = r['recipient']
+                    o.append(r['giver'].title())
+                    o.append(r['address_of_the_very_page'])
+w('other_money.tsv', ['member', 'channel', 'date', 'usd', 'recipient', 'record', 'person', 'source'], other)
+
+# filed with another employer: not counted (both directions, A6)
+nc = []
+for k in KEYS:
+    for r in (REC[k].get('not_counted_with_reasons') or {}).get('gk_other_employer_all', []):
+        nc.append([k, r['giver'], r['date'], r['amount'], r['employer_on_this_line'], r['committee_id'], r['anthropic_lines_elsewhere'], r['committees_elsewhere'], r['counted_on_cards']])
+w('not_counted.tsv', ['member', 'giver', 'date', 'usd', 'employer_on_this_line', 'committee_id', 'anthropic_lines_elsewhere', 'committees_elsewhere', 'why_not_counted'], nc)
+
+# joint committee: what it reported passing on (Crawford)
+jfc = []
+for k in KEYS:
+    for r in REC[k].get('jfc_share') or []:
+        jfc.append([k, r['jfc'], f"{r['given']:.2f}", f"{r['reported_to_own_committees']:.2f}", f"{r['reached']:.2f}"])
+w('jfc.tsv', ['member', 'jfc_id', 'employees_gave', 'reported_to_own_committees', 'reached'], jfc)
+
+# ---------------- ranks and the committee
+w('ranks.tsv', ['member', 'bioguide', 'counted', 'own_doc', 'own_upto', 'direct', 'joint', 'own_campaign', 'own_lpac', 'in_no_report', 'people', 'gifts', 'largest_gift',
+                'rank_counted', 'printed_rank_text', 'placement'],
+  [[k, RANK[k]['bioguide'], RANK[k]['counted'], RANK[k]['own_doc'], RANK[k]['own_upto'], RANK[k]['direct'], RANK[k]['joint'], RANK[k]['own_campaign'], RANK[k]['own_lpac'],
+    RANK[k]['in_no_report'], RANK[k]['people'], RANK[k]['gifts'], RANK[k]['largest_gift'], RANK[k]['rank_counted'], RANK[k]['printed_rank_text'], RANK[k]['placement']] for k in KEYS])
+
+yml = html.unescape(re.sub(r'<[^>]+>', '', (P / 'cl-committee-membership-current.html').read_text(errors='replace')))
+i = yml.find('\nHLIG:')
+blk = yml[i + 1:]
+blk = blk[:re.search(r'\n[A-Z]{4}[0-9]*:', blk[5:]).start() + 5]
+BYB = {r['bioguide']: r for r in RANK.values()}
+com = []
+for m in re.finditer(r'- name: (.*)\n((?:  .*\n?)+)', blk):
+    body = m.group(2)
+    b = re.search(r'bioguide: (\w+)', body).group(1)
+    title = (re.search(r'title: (.*)', body) or [None, ''])[1]
+    party = re.search(r'party: (\w+)', body).group(1)
+    r = BYB.get(b)
+    com.append([b, m.group(1), party, title, (r or {}).get('key', ''), (r or {}).get('counted', ''), (r or {}).get('rank_counted', ''),
+                'voting member (in the 433)' if r else 'not in the 433 voting members (delegate)'])
+w('committee_members.tsv', ['bioguide', 'name_as_listed', 'side', 'title', 'key', 'counted', 'house_rank', 'basis'], com)
+
+house = [float(r['counted'] or 0) for r in RANK.values() if r['chamber'] == 'H' and not r['is_candidate']]   # members only (a candidate set is excluded)
+w('house_counted.tsv', ['n_house', 'n_with_any', 'max'], [[len(house), sum(1 for v in house if v > 0), f'{max(house):.2f}']])
+
+# ---------------- bills
+CC = {(r['member_key'], r['bill']): r for r in rd(M / 'bills/companion_counts.tsv')}
+NB = {(r['key'], r['bill']): r for r in rd(M / 'bills/member_named_bills.tsv')}
+ARB = rd(M / 'bills/anthropic_report_bills.tsv')
+REP = {}
+for r in ARB:
+    REP.setdefault(r['uuid'], {'registrant': r['registrant'], 'in_house': r['in_house'], 'year': r['year'], 'quarter': r['quarter'], 'posted': r['posted'], 'bills': set()})
+    REP[r['uuid']]['bills'].add(r['bill'])
+PLAIN = {   # plain words: each paired with the source phrase it rests on (checked against the BILLSTATUS file in checks.py)
+    'H.R. 3447': ('location checks built into advanced chips before export', 'location verification before the product is exported'),
+    'H.R. 5885': ('U.S. buyers first in line before AI chips are licensed to countries of concern', 'certify that United States persons have priority in acquiring those chips'),
+    'H.R. 6875': ('a license to export certain advanced chips', 'require a license for the export, reexport, or in-country transfer of certain integrated circuits'),
+    'H.R. 8170': ('export limits on chipmaking equipment', 'export restrictions on certain semiconductor manufacturing equipment'),
+}
+bills, rep_rows = [], {}
+for (k, b), c in sorted(CC.items(), key=lambda x: NB.get((x[0][0], x[0][1]), {}).get('role_date', '')):
+    if k not in KEYS:
+        continue
+    nb = NB[(k, b)]
+    uu = c['a_uuids_own'].split() + c['a_uuids_companion_only'].split()
+    for u in uu:
+        rep_rows.setdefault(u, set()).add(b)
+    bills.append([k, b, nb['code'], c['family'], nb['title'], c['role'], nb['role_date'], nb['original'], nb['introduced'], c['companion'],
+                  c['a_own'], c['a_companion_only'], c['a_either'], c['a_either_in_house'], c['a_either_outside'], c['a_quarters_either'],
+                  c['n_either'], ' '.join(uu), PLAIN[b][0], PLAIN[b][1]])
+w('bills.tsv', ['member', 'bill', 'code', 'family', 'title', 'role', 'role_date', 'original_cosponsor', 'introduced', 'companion', 'anthropic_reports_own_number',
+                'anthropic_reports_companion_only', 'anthropic_reports_either', 'in_house', 'outside', 'quarters', 'nvidia_reports_either', 'report_uuids', 'plain', 'plain_source_phrase'], bills)
+reps = []
+for u, bs in sorted(rep_rows.items(), key=lambda x: REP[x[0]]['posted']):
+    r = REP[u]
+    reps.append([u, r['registrant'], r['in_house'], r['year'], r['quarter'], r['posted'], '; '.join(sorted(r['bills'])), '; '.join(sorted(bs)),
+                 f'pages/ld2-{u}.html' if (P / f'ld2-{u}.html').exists() else ''])
+w('reports.tsv', ['uuid', 'registrant', 'in_house', 'year', 'quarter', 'posted', 'bills_named_in_project_table', 'crawford_bills_or_companion', 'saved_page'], reps)
+
+# the members' other AI bills that no report names (member_subject_bills.tsv)
+sub = [r for r in rd(M / 'bills/member_subject_bills.tsv') if r['member_key'] in KEYS]
+w('subject_bills.tsv', ['member', 'bill', 'role', 'date', 'original', 'subject', 'subject_phrase', 'named_own', 'named_companion', 'status_source'],
+  [[r['member_key'], r['bill'], r['role'], r['date'], r['original'], r['rules'], r['ai_phrase'] or r['chip_exports_phrase'], r['named_own'], r['named_companion'], r['status_source']] for r in sub])
+
+# the LD-2 census of Anthropic reports saved by lane mt6-crawford: which name the committee's bills, H.R. 2683 and the intelligence authorizations
+cen = []
+for f in sorted(glob.glob(str(M / 'lanes/mt6-crawford/pages/ld2-*.html'))):
+    t = norm(page_text(f))
+    cen.append([Path(f).name, sha(f), 'yes' if re.search('anthropic', t, re.I) else 'no',
+                'yes' if re.search(r'H\.?\s?R\.?\s?9624\b', t) else 'no', 'yes' if re.search(r'H\.?\s?R\.?\s?5167\b', t) else 'no',
+                'yes' if re.search(r'S\.?\s?4615\b', t) else 'no', 'yes' if re.search(r'H\.?\s?R\.?\s?2683\b|Remote Access Security', t, re.I) else 'no',
+                'yes' if re.search(r'H\.?\s?R\.?\s?6875\b', t) else 'no'])
+w('ld2_census.tsv', ['file', 'sha256', 'names_anthropic', 'names_hr9624', 'names_hr5167', 'names_s4615', 'names_hr2683_or_remote_access', 'names_hr6875_control'], cen)
+
+# ---------------- quotations (each checked word for word against its page or posts_all.tsv)
+POSTS = ROOT / 'research/posts-study-20261126/posts_all.tsv'
+prow = {}
+pall = []
+for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t'):
+    if r['bioguide'] in KEYS.values():
+        pall.append(r)
+        prow[r['url']] = r
+qs = []
+for q in rd(HERE / 'tools/quotes_spec.tsv'):
+    src = q['source']
+    if src.startswith('posts_all.tsv#'):
+        r = prow[src.split('#', 1)[1]]
+        text = r['text']
+        url = r['url']
+        shaw = sha(POSTS)
+    else:
+        text = page_text(P / src)
+        url = next((s['url'] for s in rd(P / 'SOURCES.tsv') if s['file'] == src), '')
+        shaw = sha(P / src)
+    found = norm(q['quote']) in norm(text)
+    qs.append([q['qid'], q['who'], q['date'], q['kind'], q['venue'], src, url, shaw, 'yes' if found else 'NO', q['quote']])
+w('quotes.tsv', ['qid', 'who', 'date', 'kind', 'venue', 'source', 'url', 'source_sha256', 'found_word_for_word', 'quote'], qs)
+
+# ---------------- posts naming Huang / Nvidia / chips (text read by regex; the unaudited stance column is never used)
+PAT = re.compile(r'huang|jensen|nvidia|\bchips?\b|semiconductor|export control|megaspeed|lutnick', re.I)
+pp = []
+span = {}
+for r in pall:
+    k = [x for x, b in KEYS.items() if b == r['bioguide']][0]
+    span.setdefault(k, []).append(r['date'])
+    t = (r['text'] or '') + ' ' + (r['quoted_text'] or '')
+    if PAT.search(t):
+        pp.append([k, r['date'], r['handle'], r['is_repost'], r['url'], ' '.join(sorted({m.lower() for m in PAT.findall(t)})), norm(r['text'])[:400]])
+w('posts_matched.tsv', ['member', 'date', 'handle', 'is_repost', 'url', 'words_matched', 'text_start'], pp)
+w('posts_span.tsv', ['member', 'rows', 'first', 'last'], [[k, len(v), min(v), max(v)] for k, v in span.items()])
+
+# ---------------- hearing sources
+w('hearing_sources.tsv', ['what', 'date', 'source_file', 'source_url', 'quote_id', 'official'],
+  [['first request to Huang (letter dated Nov. 4, released Nov. 5)', '2026-11-05', 'hfac-20261105-release.html', 'see pages/SOURCES.tsv', 'D3', 'committee'],
+   ['Huang agrees: transcribed interview Dec. 1; Teter Dec. 2', '2026-11-17', 'hpsci-20261117-huang-agree.html', 'https://intelligence.house.gov/2026/11/17/jensen-huang-and-nvidia-agree-to-appear-before-congress/', 'D1', 'committee'],
+   ['same, Foreign Affairs release', '2026-11-17', 'hfac-20261117-huang-agree.html', 'https://foreignaffairs.house.gov/news/press-releases/jensen-huang-and-nvidia-agree-to-appear-before-congress', 'D1', 'committee'],
+   ['confirmed after reinstatement', '2026-11-23', 'hpsci-20261123-reinstatement.html', 'https://intelligence.house.gov/2026/11/23/statement-on-jensen-huangs-reinstatement-at-nvidia/', 'D2', 'committee']])
+print('tables written:', len(list(T.glob('*.tsv'))))
+
+# ---------------- reconciliation with the published chairmen repository (<owner's machine>/huang-three-chairmen-ties; read only)
+REPO = Path('/home/kevin/code/huang-three-chairmen-ties/research')
+eg = [r for r in csv.DictReader(open(REPO / 'employee_gifts.csv', newline='')) if r['member'] == 'crawford' and r['side'] == 'anthropic']
+lg = [r for r in csv.DictReader(open(REPO / 'lobbyist_gifts.csv', newline='')) if r.get('member') == 'crawford' or 'crawford' in ','.join(r.values())[:40]]
+here_tr = {r[10] for r in gifts if r[0] == 'crawford'}
+repo_tr = {r['tran_id'] for r in eg}
+rec = [['crawford', 'employees’ own gifts', f"{sum(float(r['usd']) for r in eg):.2f}", f"{sum(float(r[3]) for r in gifts if r[0] == 'crawford'):.2f}",
+        'lines here, not in the repository: ' + '; '.join(f'{r[2]} {r[3]} {r[4]} (employer as filed: {emp.get((r[9], r[10]), "")}, {r[11]})' for r in gifts if r[0] == 'crawford' and r[10] not in repo_tr) +
+        ' | lines in the repository, not here: ' + ('; '.join(sorted(repo_tr - here_tr)) or 'none'),
+        'the repository counts the FEC bulk file of Nov. 13, 2026 by employer; this set counts the project’s ledger (filings on file Nov. 26, 2026), which adds the line filed “ANTRHOPIC”']]
+for r in lg:
+    vals = list(r.values())
+    rec.append(['crawford', f'lobbyist gift ({vals[1]}, basis {vals[5]})', vals[4], f"{sum(float(o[3]) for o in other if o[0] == 'crawford' and o[1].startswith('lobbyist') and o[2] == vals[3]):.2f}",
+                f'{vals[3]} {vals[6]} for {vals[7]} to {vals[13]}', 'this set counts only a lobbyist named for Anthropic on the filing for the quarter of the gift (basis "named"); other bases are the repository’s'])
+w('reconcile_chairmen_repo.tsv', ['member', 'item', 'repository_usd', 'this_set_usd', 'lines', 'reason'], rec)

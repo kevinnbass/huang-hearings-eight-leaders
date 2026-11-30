@@ -1,13 +1,13 @@
 check	status	detail	control
 card count within 10	PASS	9 PNG, 9 text	failed as it must
-banking-1.png 1290 wide, height within 3300	PASS	1290x2781	failed as it must
+banking-1.png 1290 wide, height within 3300	PASS	1290x3273	failed as it must
 banking-2.png 1290 wide, height within 3300	PASS	1290x3279	failed as it must
 banking-3.png 1290 wide, height within 3300	PASS	1290x3111	failed as it must
-banking-4.png 1290 wide, height within 3300	PASS	1290x2871	failed as it must
+banking-4.png 1290 wide, height within 3300	PASS	1290x2910	failed as it must
 banking-5.png 1290 wide, height within 3300	PASS	1290x3165	failed as it must
 banking-6.png 1290 wide, height within 3300	PASS	1290x3231	failed as it must
-banking-7.png 1290 wide, height within 3300	PASS	1290x2790	failed as it must
-banking-8.png 1290 wide, height within 3300	PASS	1290x2433	failed as it must
+banking-7.png 1290 wide, height within 3300	PASS	1290x2877	failed as it must
+banking-8.png 1290 wide, height within 3300	PASS	1290x2499	failed as it must
 banking-9.png 1290 wide, height within 3300	PASS	1290x3261	failed as it must
 Scott $75,000 from 9 lines in the filing	PASS	75000.00 9	
 Warren $0: whole-word test finds 0 in her filings and 9 in the control	PASS	22 filings	failed as it must
@@ -80,7 +80,7 @@ v6 footer (ruling 5): built date and repository on every card; no version label,
 NRSC: Markov $15,000 on Aug. 20 and $15,000 on April 28 ($30,000 aggregate as filed), AnthroPAC $15,000 received Aug. 26	PASS	[('Peter Lofgren', '20260217', Decimal('18300.00'), Decimal('44300.00')), ('Peter Lofgren', '20260218', Decimal('26000.00'), Decimal('44300.00')), ('Daniel Ziegler', '20260205', Decimal('44300.00'), Decimal('44300.00')), ('Todor Markov', '20260428', Decimal('15000.00'), Decimal('15000.00')), ('Todor Markov', '20260820', Decimal('15000.00'), Decimal('30000.00')), ('PAC', '20260826', Decimal('15000.00'))]	
 NRSC: AnthroPAC dated by its own sending date, Aug. 6 (R199), receipt Aug. 26 beside it	PASS		failed as it must
 NRSC card: the nine’s direct total $118,600 from 3 people, every line printed	PASS		failed as it must
-NRSC card cannot be read as the $75,000: “Separately” in the headline, “Separate from the $75,000” kicker, “None of it is part of the $75,000”; money headline unchanged	PASS	Three of the nine gave the NRSC, which Scott chairs, $118,600 of their own; Anthropic’s PAC, $15,000; one person who lists Nvidia as employer, $226.82	failed as it must
+NRSC card cannot be read as the $75,000: “Separately” in the headline, “Separate from the $75,000” kicker, “None of it is part of the $75,000”; money headline unchanged	PASS	Three of the nine gave the NRSC, which Scott chairs, $118,600 of their own; Anthropic’s PAC, $15,000	failed as it must
 NRSC lines agree with donor_other_federal.tsv and network/anthropac_gifts.tsv (both directions)	PASS		failed as it must
 BK3-14 card 4: no “straight”/“themselves”; each line as filed (directly or through WinRed)	PASS		failed as it must
 BK3-16 card 4 says what the NRSC is and that it funds the party’s races, not his campaign	PASS		failed as it must
@@ -105,7 +105,7 @@ R2S-06 card 6: resignation and reinstatement dates from the 8-Ks	PASS	on Nov. 11
 R2S-07 card 5 headline: Senate and House stated	PASS		failed as it must
 R2S-08 card 7: card 2 shapes, no per-person shapes	PASS		failed as it must
 R2S-09 card 4: names in card 8 form	PASS		failed as it must
-R2S-10 card 4: WinRed explained at first use, in the body (v6)	PASS		failed as it must
+R2S-10 (v7) WinRed explained at its first use in the set (card 1) and on card 4, never in a headline	PASS		failed as it must
 R2S-11 card 1: terms defined at first use	PASS		failed as it must
 R2S-12 two leadership PACs	PASS		failed as it must
 R2S-13 card 1: both filing windows	PASS		failed as it must
@@ -128,7 +128,7 @@ R3S-05 the money is the givers’ own: “the nine’s $75,000”, never “Scot
 R3S-07 card 3: the transfer arrow is drawn as other people’s gifts (none of the nine’s)	PASS		failed as it must
 R3S-06 card 3: one point in the headline (no report yet), the 22.4% as subhead; “that quarter” (earlier transfers exist)	PASS	earlier transfer lines 8; memo cover True	failed as it must
 R3S-18 card 7: Axios’s “followed” marked as Axios’s words	PASS		failed as it must
-R3S-08 card 4 headline: shorter, “of their own”, WinRed moved to the body	PASS	Three of the nine gave the NRSC, which Scott chairs, $118,600 of their own; Anthropic’s PAC, $15,000; one person who lists Nvidia as employer, $226.82	failed as it must
+R3S-08 card 4 headline: shorter, “of their own”, WinRed moved to the body	PASS	Three of the nine gave the NRSC, which Scott chairs, $118,600 of their own; Anthropic’s PAC, $15,000	failed as it must
 R3S-09 card 4 deck: no count of contributions beside “the nine”	PASS		failed as it must
 R3S-10 card 4: $292,486.63 stated plainly, as the five’s own money	PASS		failed as it must
 R3S-16 card 7 note: no “money side by side”; contact is not agreement	PASS		failed as it must
@@ -139,9 +139,23 @@ R3S-12/13/23 plain words: no “read twice”, “their committee”, form numbe
 R3S-14 card 6: Scott first in the counts, as in the headline and quotes	PASS		failed as it must
 R3S-21 terms defined at first use (leadership PAC, itemized, House version, WinRed, NRSC, SEC)	PASS		failed as it must
 R3S-24 card 9: plain description of the employer test	PASS		failed as it must
-ruling 1: every headline that states Anthropic’s side states Nvidia’s (cards 2, 4, 5, 8), numbers recomputed from the saved pages	PASS	blade 0, S.1705 control 8, of5 3, fec {'scott': Decimal('0'), 'warren': Decimal('54.00'), 'nrsc': Decimal('226.82')}	failed as it must
+ruling 1 (v7): Nvidia’s side in the lobbying headlines (cards 2, 5), small figures in the bodies (cards 4, 8); numbers recomputed from the saved pages	PASS	blade 0, S.1705 control 8, of5 3, fec {'scott': Decimal('0'), 'warren': Decimal('54.00'), 'nrsc': Decimal('226.82')}	failed as it must
 ruling 2: AnthroPAC row gives the receipt date and the number of gifts its report lists that day	PASS	17 15000.00	failed as it must
 rule 6: no internal or version labels on any card	PASS		failed as it must
 rule 9: card 2 labels clear of the marks; both axis years labelled	PASS		failed as it must
 rule 7: card 7 lists only Warren’s own acts, none of them a row on card 2	PASS	['Feb. 10', 'March 23', 'Oct. 27', 'Nov. 18']	failed as it must
 R3 dispositions: one row per non-confirmed finding of both readers	PASS	28 rows	failed as it must
+v7 card 1: Anthropic and Nvidia side by side, counted the same way, earlier years apart (recomputed from N’s line table)	PASS	(Decimal('82.95'), 2, 3) (Decimal('709.50'), 5, 57) (Decimal('54.00'), 2, 9) (Decimal('655.50'), 5, 48)	failed as it must
+v7 Warren’s $54 on her campaign’s reports = this set’s own reading of her filings; Scott’s committees’ reports list none	PASS	54.00 vs 54.00	failed as it must
+v7 the limit sentence stands beside the Nvidia figures (card 1)	PASS		failed as it must
+v7 the v6 statements the measurement contradicts are gone from every card	PASS		failed as it must
+v7 placement: Nvidia in headlines only where a like comparison (cards 2, 5), no Nvidia dollar figure in any headline	PASS	['bills', 'timeline']	failed as it must
+v7 card 4: Nvidia figure in the body, not the headline; Nvidia’s PAC beside AnthroPAC (date and zero from its own filings)	PASS	2026-08-27 0	failed as it must
+v7 no card claims Nvidia has no PAC or connected committee	PASS		failed as it must
+v7 card 8: Nvidia out of the headline; body gives Scott’s $82.95, every line confirmed on the WinRed e-filings	PASS	[('2026143', 'A6F865F1A363F495F862', Decimal('12.75')), ('2026143', 'A71C909327CA74D82903', Decimal('24.30')), ('2038450', 'A291FBDE3A57F40B985E', Decimal('45.90'))]	failed as it must
+v7 Warren’s largest Nvidia lines ($100 x3) and two campaign-report lines confirmed on the e-filings	PASS	[(('1909062', 'SA11AI_688765568'), Decimal('100.00')), (('1909062', 'SA11AI_690354721'), Decimal('100.00')), (('1953256', 'SA11AI_741370415'), Decimal('100.00')), (('1994840', '15103795'), Decimal('4.00')), (('2048590', '15128094'), Decimal('10.00'))]	failed as it must
+v7 confirmation control: the same archive reading finds the nine’s lines in the fund’s report	PASS		failed as it must
+v7 card 7: Nvidia’s side beside Warren’s Anthropic $0	PASS		failed as it must
+v7 card 9: method states conduits, notices and the Anthropic control (N control PASS for both)	PASS		failed as it must
+v7 SOURCES.tsv lists the measurement files cited and the Nvidia PAC filings (hashes checked by R3N-04)	PASS		failed as it must
+v7 dispositions: one row per statement added or corrected	PASS	11 rows	failed as it must

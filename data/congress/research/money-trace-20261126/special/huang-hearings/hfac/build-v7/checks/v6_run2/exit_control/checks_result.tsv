@@ -1,0 +1,34 @@
+check	what	result	problems	control	detail
+C1	facts fresh; totals agree three ways	PASS	0	caught	
+C2	every printed number registered and re-derived	PASS	0	caught	
+C3	quotations word for word in saved pages or posts	PASS	0	caught	
+C4	no street address, email or phone	PASS	0	caught	
+C5	card count <= 10; PNGs 1290 wide, <= 3300 tall, newer than their HTML	PASS	0	caught	
+C6	headlines equal story.tsv	PASS	0	caught	
+C7	timeline dots: one per gift, sums equal totals, rings = joint	PASS	0	caught	
+C8	where-it-ended-up bars equal where_ended.tsv	PASS	0	caught	
+C9	landmark passages on their pages	PASS	0	caught	
+C10	the posts stance column is never read	PASS	0	caught	
+C12	Dec. 1 is never called a hearing (audit A001, A002)	PASS	0	caught	
+C13	no Nvidia report counts printed (audit A060)	PASS	0	caught	
+C14	PAC gifts dated by the PAC report (R199), rule stated (A012, A034, A053)	PASS	0	caught	
+C15	no superseded repository figure (A089)	PASS	0	caught	
+C16	"card 6: restriction line, full Hudson quote, dated meeting, ""to either man"""	PASS	0	caught	
+C17	subpoena line, gathering as invited, employer field, NRCC as derived	PASS	0	caught	
+C18	Senate Banking Dec. 3 from the committee notice (A087)	PASS	0	caught	
+C19	the fairness line once per card (V26)	PASS	0	caught	
+C20	card 2: Mast largest of the window members, by script (V24)	PASS	0	caught	
+C21	card 2: the two PAC markers do not merge	PASS	0	caught	
+C22	job title as filed, swapped lines marked (V14)	PASS	0	caught	
+C23	card 3: AnthroPAC first sending date and its batch, by script (V25); v3 footer	PASS	0	caught	
+C24	card 4 counts equal the companion-rule counts (control: v3 printed H.R. 3447 as 3)	PASS	0	caught	
+C25	the two joint letters apart: Nov. 4 (released Nov. 5) briefing Nov. 18; Nov. 12 interview or subpoena (X01; control: v4 build)	PASS	0	caught	
+C26	card 6: Public First Action TV spots equal the stations' files, re-read here (X20; control: v4 build); new pages in SOURCES.tsv with sha256	PASS	0	caught	
+C27	every printed rank (cards, story.tsv, pair_summary.tsv) equals M/rankings.tsv rank_counted (R200: Meeks #13; control: the v5 build prints #12)	PASS	0	caught	
+C28	R200: no reattributed line belongs to this set (none drawn or counted; dots sum to rankings.tsv; control: a Khanna reattributed line planted as a dot)	PASS	0	caught	
+C29	"plain words: ""people who list Anthropic as their employer""; terms defined at first use; no internal labels; one name for the China committee; occupation-field lines on cards 7 and 8 (control: the v5 build)"	PASS	0	caught	
+C30	cut quotations carry an ellipsis where cut (headlines too; woven lowercase fragments excepted, not after a colon)	PASS	0	caught	
+C31	a dated resignation (Nov. 11) and reinstatement (Nov. 22) line from the 8-Ks on every card quoting the Nov. 23 or Nov. 24 statements (control: the v5 build)	PASS	0	caught	
+C32	card 6 ads row as re-read: zip codes in his district by the Census table, the release's 12 and its 11 names, gifts as announced, aired as invoiced (control: the v5 build)	PASS	0	caught	
+CP	planted FAIL (exit-status control run)	FAIL	1	caught	planted
+C11	nothing written outside the output folder	PASS	0	caught	

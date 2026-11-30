@@ -27,7 +27,7 @@ EXTRA = """
 .q .who{display:block;font-size:9px;letter-spacing:0.9px;text-transform:uppercase;font-weight:700;color:#4A4843;margin-bottom:3px}
 .lgd{display:flex;flex-wrap:wrap;gap:3px 11px;font-size:9.6px;color:#4A4843;margin:6px 13px 0;line-height:1.35}
 .lgd span{display:inline-flex;align-items:center;gap:4px}
-.cb{display:grid;grid-template-columns:150px 1fr 52px;gap:0 7px;align-items:center;font-size:10.8px;line-height:1.25;padding:2.6px 0}
+.cb{display:grid;grid-template-columns:150px 1fr 52px;gap:0 7px;align-items:center;font-size:10.8px;line-height:1.25;padding:2.1px 0}
 .cb .n{font-weight:500;white-space:nowrap}
 .cb.k .n{font-weight:700}
 .cb .t{font-size:7.6px;letter-spacing:0.6px;font-weight:700;text-transform:uppercase;border:1px solid #9A3E20;color:#9A3E20;border-radius:3px;padding:0.5px 3px;margin-left:4px;vertical-align:1px}
@@ -44,7 +44,8 @@ EXTRA = """
 .gv .a{text-align:right;font-size:12.6px;font-weight:700}
 .gv.top .g,.gv.top .a{color:#9A3E20}
 .gv.z .g,.gv.z .a{color:#77736A;font-weight:500}
-.src{font-size:10.4px;line-height:1.45;color:#4A4843;padding:6px 0;border-top:1px solid #EEEBE2}.src:first-child{border-top:0;padding-top:0}.src b{color:#141413}
+.src{font-size:10.4px;line-height:1.4;color:#4A4843;padding:6px 0;border-top:1px solid #EEEBE2}.src:first-child{border-top:0;padding-top:0}.src b{color:#141413}
+.pts li{font-size:12.2px;line-height:1.36;padding:6px 0 6px 15px}
 .mini{font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#77736A;margin:10px 0 3px}
 """
 
@@ -146,7 +147,9 @@ assert all(r['found'] == 'yes' for r in PPL.values()), 'a title is not on its pa
 assert all(r['found_word_for_word'] == 'yes' for r in Q.values()), 'a quotation is not word for word in its source'
 NAME = {'crawford': 'Crawford', 'himes': 'Himes'}
 TERMS = rd('terms.tsv'); assert all(t['found'] == 'yes' for t in TERMS), 'a defined term is not on its page'
-APD = rd('anthropac_same_day.tsv')
+APD = rd('anthropac_days_summary.tsv')   # v8: AnthroPAC's same-day counts from its own reports (was anthropac_same_day.tsv, from a table with duplicate rows)
+NVS = {r['member']: r for r in rd('nvidia_side.tsv')}   # v8: gifts from people who list Nvidia as their employer (nvidia-side measurement, confirmed on the filings)
+NVPAC = rd('nvpac.tsv')[0]
 FOURT = rd('chairmen_four_both_sides.tsv')
 ONF = {r['side']: r for r in rd('lda_on_file.tsv')}
 HBN = rd('himes_bills_vs_nvidia.tsv')
@@ -167,6 +170,19 @@ for k in ('crawford', 'himes'):
     F[f'{k}_largest'] = max(float(g['usd']) for g in gs)
     assert abs(F[f'{k}_usd'] - float(RK[k]['counted'])) < 0.005
 F['pair_usd'] = F['crawford_usd'] + F['himes_usd']
+F['nv_pair_usd'] = sum(float(NVS[k]['nvidia_usd']) for k in ('crawford', 'himes'))
+F['nv_pair_lines'] = sum(int(NVS[k]['counted_lines_in_gifts_nvidia']) + int(NVS[k]['nvidia_lines_on_filings']) for k in ('crawford', 'himes')) + int(NVS['CONDUIT']['nvidia_lines_on_filings'])
+F['nv_through'] = max(NVS[k]['reports_through'] for k in ('crawford', 'himes'))
+F['nv_filings'] = sum(int(NVS[k]['filings_read_this_round']) for k in ('crawford', 'himes'))
+F['nvpac_reg'] = f"{NVPAC['form1_date'][:4]}-{NVPAC['form1_date'][4:6]}-{NVPAC['form1_date'][6:]}"
+F['nvpac_from'] = f"{NVPAC['report_cov_from'][:4]}-{NVPAC['report_cov_from'][4:6]}-{NVPAC['report_cov_from'][6:]}"
+F['nvpac_through'] = f"{NVPAC['report_cov_through'][:4]}-{NVPAC['report_cov_through'][4:6]}-{NVPAC['report_cov_through'][6:]}"
+F['nvpac_gifts'] = int(NVPAC['gift_lines_22_23_24'])
+assert F['nv_pair_usd'] == 0 and F['nv_pair_lines'] == 0 and F['nvpac_gifts'] == 0, 'the Nvidia sentences below are written for a zero'
+NVSENT = (f'no gift from people who list Nvidia as their employer in either member’s reports or in ActBlue’s and WinRed’s earmarks (fundraising sites), '
+          f'through {md(F["nv_through"])}; Nvidia’s PAC, registered {md(F["nvpac_reg"])}, reported no gifts through {md(F["nvpac_through"], False)}.')
+SUB1 = 'Gifts not listed by name (a giver’s total of $200 or less) count for neither company.'   # card 1: the limit beside the Nvidia sentence, short
+SUB200 = 'Gifts not listed by name (a giver’s total of $200 or less in an election cycle) carry no employer and count for neither company.'
 F['pair_people'] = len({g['giver_as_filed'] for g in G})
 F['pair_gifts'] = len(G)
 voting = [c for c in COM if c['key']]
@@ -253,20 +269,21 @@ def card1():
             f'<div class="l">from {F["pair_people"]} <em>{EMPP}</em> to the committee’s two leaders</div>'
             f'<div class="s">Crawford {usd(F["crawford_usd"])} from {F["crawford_people"]} people, {rank_short("crawford")} of the {F["house_n"]} serving House members · '
             f'Himes {usd(F["himes_usd"])} from {F["himes_people"]} people, {rank_short("himes")}</div></div>'
-            f'<div class="box"><div class="sec">The committee’s {F["com_n"]} voting members, by gifts from {EMPP}</div>'
+            f'<div class="box"><div class="sec">The committee’s {F["com_n"]} voting members, by the same count</div>'
             f'{"".join(bars)}<div class="note" style="margin-top:5px">The chair got the most of any member; the ranking member, the {ordinal(F["himes_com_rank"])} most. '
             f'The other {F["com_zero"]} got none. Not shown: the delegate.</div></div>'
             '<ul class="pts">'
             f'<li><b>Where it went.</b> Crawford: {usd(F["crawford_campaign"])} to his campaign; {usd(F["crawford_joint"])} to his joint fundraising committee (it raises money for several committees and splits it), Crawford Victory Committee, '
-            f'which has reported passing {"none of it" if F["jfc_passed_on"] == 0 else usd(F["jfc_passed_on"])} on to his committees (latest report, to Oct. 14, 2026). '
+            f'which has reported passing {"none of it" if F["jfc_passed_on"] == 0 else usd(F["jfc_passed_on"])} on (to Oct. 14, 2026). '
             f'Himes: {usd(F["himes_campaign"])} to his campaign; {usd(F["himes_leadership"])} to his leadership PAC, BEEPAC (a member’s committee for giving to other candidates).</li>'
-            f'<li><b>Not in these totals.</b> Anthropic’s PAC gave Crawford {usd(oth("crawford", "AnthroPAC"))} and Himes {usd(oth("himes", "AnthroPAC"))}. '
-            f'A lobbyist for Anthropic (Navigators Global) gave Crawford’s leadership PAC, Rural America Counts PAC, {usd(float(lob()["usd"]))}.</li>'
+            f'<li><b>Not in these totals.</b> Anthropic’s PAC gave Crawford {usd(oth("crawford", "AnthroPAC"))} and Himes {usd(oth("himes", "AnthroPAC"))}; '
+            f'a lobbyist for Anthropic (Navigators Global) gave Crawford’s leadership PAC, Rural America Counts PAC, {usd(float(lob()["usd"]))}. '
+            f'<b>Nvidia, counted the same way:</b> {NVSENT} {SUB1}</li>'
             f'<li><b>Dec. 1.</b> On Nov. 12 three chairmen, Brian Mast (Foreign Affairs), Crawford and John Moolenaar (Select Committee on the Chinese Communist Party), '
             f'asked Huang to “appear for a closed-door, transcribed interview on December 1, 2026,” or face a subpoena; on Nov. 17 they said he would.</li></ul>')
     foot = ('<b>A person’s gift is that person’s own money. A record shows dates, not a motive.</b><br>'
-            f'Sources: the committees’ own FEC reports (on file Nov. 26, 2026); the lobbyist’s contribution report filed with Congress; committee rosters (saved Nov. 29, 2026); '
-            f'the chairmen’s letter of Nov. 12 and release of Nov. 17. {FOOT}.')
+            f'Sources: FEC reports of the committees, ActBlue, WinRed and Nvidia’s PAC (on file Nov. 26, 2026); the lobbyist’s contribution report; committee rosters (Nov. 29, 2026); '
+            f'the chairmen’s Nov. 12 letter and Nov. 17 release. {FOOT}.')
     head = f'{usd(F["pair_usd"])} from {F["pair_people"]} {EMPP} to the committee’s two leaders'
     return page(PG['lead'], '', '', body, foot), head
 
@@ -556,15 +573,21 @@ def card4():
     rtxt = (f'{MON[int(rm[0][5:]) - 1]}–{MON[int(rm[-1][5:]) - 1]} {rm[-1][:4]}' if len(rm) > 1 and rm[0][:4] == rm[-1][:4] else f'{MON[int(rm[0][5:]) - 1]} {rm[0][:4]}')
     head = (f'{pct0(F["win_share"])} of the {usd(F["pair_usd"])} came {md(F["win_first"], False)}–{md(F["win_last"])}; '
             f'{usd(F["pair_usd"] - F["win_usd"])} in {rtxt}')   # v2 (audit A21): the gifts' timing only; v7 (audit-r3): kept; no election framing
-    pac = ('Anthropic’s PAC is drawn on the days it reported sending: ' +
-           '; '.join(f'{md(a["pac_date"], False)}, {NAME[a["member"]]} and {int(a["members_given_that_day"]) - 1} other members (received {md(a["recipient_date"], False)})' for a in APD) + '.')
+    def pday(a, first=False):   # v8: counted from the PAC's own reports, line by line (tables/anthropac_days.tsv)
+        n, m, o = int(a['gifts_that_day']), int(a['members_that_day']), int(a['gifts_to_other_committees'])
+        twice = int(a['gifts_to_members']) - m
+        tw = " (one twice)" if twice == 1 else f" ({twice} twice)" if twice else ""
+        if o == 0:
+            return f'{n}{" gifts" if first else ""} on {md(a["pac_date"], False)}, all to members: {NAME[a["member"]]} (received {md(a["recipient_date"], False)}) and {m - 1} others{tw}'
+        return f'{n}{" gifts" if first else ""} on {md(a["pac_date"], False)}: to {NAME[a["member"]]} (received {md(a["recipient_date"], False)}), {m - 1} other members{tw} and {o} other committees'
+    pac = ('Anthropic’s PAC lists ' + pday(APD[0], True) + '; ' + '; '.join(pday(a) for a in APD[1:]) + f'. Nvidia’s PAC: none through {md(F["nvpac_through"], False)}.')
     body = (f'<div class="box chart"><div class="sec in">Gifts from {EMPP}</div>{"".join(svg)}'
             f'<div class="sec in" style="margin-top:4px">November 2026, day by day: acts and dates</div>{"".join(sv)}{lg}'
             f'<div style="padding:0 13px"><div class="mini">The dated record</div>{dl}{nk}'
             f'<div class="note">Of the shaded {usd(F["win_usd"])}, {usd(sum(float(g["usd"]) for g in win if g["member"] == "crawford"))} went to Crawford and '
             f'{usd(sum(float(g["usd"]) for g in win if g["member"] == "himes"))} to Himes. {pac} '
             f'The chairmen’s first joint letter (dated {md(Q["D3"]["date"], False)}) cites “{esc(Q["L2"]["quote"])} …” and asks about his “{esc(Q["L3"]["quote"])},” '
-            f'a Megaspeed executive (a Singapore company, per The Hill); the three chairmen signed it, Himes did not.</div></div></div>')
+            f'a Megaspeed executive (a Singapore company, per The Hill); Himes did not sign it.</div></div></div>')
     foot = ('<b>A person’s gift is that person’s own money. A record shows dates, not a motive.</b><br>'
             f'Sources: FEC reports (on file Nov. 26, 2026); Senate lobbying reports; committee releases; MeriTalk; posts on X. {FOOT}.')
     return page(PG['axis'], 'The record on one axis', head, body, foot), head
@@ -627,7 +650,8 @@ def card6():
             f'<div class="note">Names, employers and occupations as the committees filed them with the FEC; a filing’s spelling is kept (“ANTRHOPIC”). '
             f'Crawford Victory Committee, his joint fundraising committee, shows in its latest report (Oct. 1–14, 2026) '
             f'{"no" if F["jfc_passed_on"] == 0 else usd(F["jfc_passed_on"])} transfer to his committees. Not in the totals: Anthropic’s PAC '
-            f'({usd(oth("crawford", "AnthroPAC"))} to Crawford, {usd(oth("himes", "AnthroPAC"))} to Himes) and a lobbyist’s {usd(float(lob()["usd"]))} (card 1).</div>')
+            f'({usd(oth("crawford", "AnthroPAC"))} to Crawford, {usd(oth("himes", "AnthroPAC"))} to Himes) and a lobbyist’s {usd(float(lob()["usd"]))} (card 1). '
+            f'No gift from a person who lists Nvidia as their employer is on file for either member (card 1).</div>')
     return page(PG['who'], 'Who gave', head, body), head
 
 
@@ -637,14 +661,17 @@ def card7():
         ('Money', f'Gifts from {EMPP}: each gift’s own filing names Anthropic as employer, in the reports of each member’s campaign, joint fundraising committee and leadership PAC '
                   f'(FEC, on file Nov. 26, 2026). All {F["pair_people"]} givers filed as employees: employer Anthropic (one filing spells it “ANTRHOPIC”) and an occupation there. '
                   f'Ranks are among the {F["house_n"]} serving House members on the same count. Refunds are left out; none here. '
-                  f'Anthropic’s PAC and lobbyists are shown apart, in no total. A joint fundraising committee divides what it receives among its participants; '
-                  f'Crawford’s reported no transfer through Oct. 14, 2026 (the FEC’s list of its filings checked Nov. 29: no later report). '
+                  f'Nvidia, counted the same way: no gift from people who list it as their employer in the five committees’ {F["nv_filings"]} filings (48-hour notices included) '
+                  f'or ActBlue’s and WinRed’s earmarks, through {md(F["nv_through"])}; the same search finds the Anthropic gifts. '
+                  f'Nvidia’s PAC (NVIDIA Corporation Employees Federal PAC), registered {md(F["nvpac_reg"])}, lists no gift to anyone in its one report (to {md(F["nvpac_through"], False)}). '
+                  f'A joint fundraising committee divides what it receives among its participants; '
+                  f'Crawford’s reported no transfer through Oct. 14, 2026. '
                   f'A lobbyist’s gift is shown only if the firm’s lobbying report for Anthropic for the quarter of the gift names that lobbyist: '
                   f'{lb_shown["lobbyist"]}’s {usd(float(lb_shown["usd"]))} ({firm(lb_shown)}) is shown; {lb_not["lobbyist"]}’s {usd(float(lb_not["usd"]))} to Crawford’s campaign '
                   f'({firm(lb_not)}) is not, because the firm’s {qtr(lb_not)} report for Anthropic does not list that lobbyist. '
                   f'Himes for Congress’s July–Sept. 2025 report also carries two memo lines for Steven Bills, dated {md(D8(MEMO[1]["date"]))}, moving '
-                  f'{usd(float(MEMO[2]["usd"]))} of his {usd(float(MEMO[0]["usd"]))} gift from one 2026 election, the party convention, to another, the general election '
-                  f'(minus and plus {usd(float(MEMO[2]["usd"]))}); they net to zero and change no total. The published report “{RPT_TITLE}” (github.com/kevinnbass/huang-three-chairmen-ties, draft of {RPT_DATE}) '
+                  f'{usd(float(MEMO[2]["usd"]))} of his {usd(float(MEMO[0]["usd"]))} gift from one 2026 election, the party convention, to another, the general election'
+                  f'; they net to zero and change no total. The published report “{RPT_TITLE}” (github.com/kevinnbass/huang-three-chairmen-ties, draft of {RPT_DATE}) '
                   f'gives the same {usd(rcn("employees"))} in gifts to Crawford from {EMPP} and, on wider bases, also lists '
                   f'that {usd(rcn("BALLARD"))} from a lobbyist at a firm registered for Anthropic (Ballard Partners), {usd(rcn("TIBER"))} from one at a firm registered for '
                   f'Nvidia (Tiber Creek Group) and {usd(rcn("Responsible Innovation"))} from the PAC of Americans for Responsible Innovation, a group that is not Anthropic, its employees or its lobbyists, so not counted here.'),
@@ -655,9 +682,8 @@ def card7():
                   f'(control: {F["census_6875_control"]} name H.R. 6875). Nvidia’s reports are counted once each, in their latest version (an amended report replaces its original).'),
         ('Words', 'Each quotation checked word for word against the saved page or the post as collected; a cut is marked “…”. Posts: a collection of '
                   f'members’ posts on X, {md(F["posts_first"], False)}–{md(F["posts_last"])}, each read in full.'),
-        ('Committee', f'Members from the public congress-legislators committee file (the unitedstates project on GitHub), saved Nov. 29, 2026: {F["com_n"]} voting members and one delegate. '
-                      'The ranking member is the senior member of the minority party; a leadership PAC is a committee a member runs to give to other candidates.'),
-        ('Limits', 'A gift is the giver’s own money, not the company’s. A contribution is not a vote. A lobbying report names a bill, not a position or the office contacted. '
+        ('Committee', f'Members from the public congress-legislators committee file (the unitedstates project on GitHub), saved Nov. 29, 2026: {F["com_n"]} voting members and one delegate.'),   # v8: the two definitions stay on card 1, where the terms are first used
+        ('Limits', f'A gift is the giver’s own money, not the company’s. {SUB200} A contribution is not a vote. A lobbying report names a bill, not a position or the office contacted. '
                    'A record shows dates, not a motive.'),
     ]
     body = '<div class="box">' + ''.join(f'<div class="src"><b>{esc(a)}.</b> {esc(b)}</div>' for a, b in src) + '</div>'

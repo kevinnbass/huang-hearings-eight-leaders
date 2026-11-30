@@ -141,6 +141,30 @@ def compute():
     put('three_n_either', len(set().union(*(set(nb[b]['uuids'].split()) for b in appr[:3]))), 'distinct Nvidia reports naming any of the first three or its companion')
     put('nv_approved_named_n', sum(1 for b in appr if int(nb[b]['either']) > 0), 'approved bills Nvidia reports name')
     put('both_approved_named_n', sum(1 for b in appr if int(nb[b]['either']) > 0 and F[b.replace('H.R. ', 'hr') + '_a_either'] > 0), 'approved bills both companies\' reports name')
+    # v8 (round "Nvidia's side"): people who list Nvidia as their employer, Nvidia's PAC, the trade groups' PACs (tools/nvidia_side.py tables)
+    ns = {r['member']: r for r in rd('nvidia_side.tsv')}
+    for m in ('mast', 'meeks'):
+        assert abs(float(ns[m]['anthropic_control_usd']) - F[f'{m}_usd']) < .01      # N's code reproduces this set's Anthropic figure
+        put(f'nv_{m}_usd', float(ns[m]['nvidia_usd']), 'nvidia_side.tsv nvidia_usd (N by_member.tsv)'); put(f'nv_{m}_people', int(ns[m]['nvidia_people']), 'nvidia_side.tsv')
+    cv = rd('conduit_reports.tsv'); thr = max(r['cov_through'] for r in cv)
+    assert {r['conduit'] for r in cv if r['cov_through'] == thr} == {'ActBlue', 'WinRed'}
+    put('conduit_through', f'{thr[:4]}-{thr[4:6]}-{thr[6:]}', 'conduit_reports.tsv: latest coverage date, both conduits')
+    nv = rd('nvpac.tsv')[0]
+    put('nvpac_form1', nv['form1_date'], 'nvpac.tsv form1_date (FEC file 2009877)'); put('nvpac_through', nv['report_through'], 'nvpac.tsv report_through (FEC file 2022059)')
+    put('nvpac_gifts', int(nv['gifts_to_candidates_or_committees']), 'nvpac.tsv Schedule B gift lines')
+    tp = rd('trade_pac_gifts.tsv')
+    def tps(pac, m): return [r for r in tp if r['pac'] == pac and r['member'] == m]
+    put('sia_mast_usd', sum(float(r['usd']) for r in tps('sia', 'mast')), 'trade_pac_gifts.tsv sia mast'); put('sia_mast_n', len(tps('sia', 'mast')), 'count')
+    put('sia_mast_d1', tps('sia', 'mast')[0]['date_sent'], 'trade_pac_gifts.tsv'); put('sia_mast_d2', tps('sia', 'mast')[1]['date_sent'], 'trade_pac_gifts.tsv')
+    put('sia_meeks_usd', sum(float(r['usd']) for r in tps('sia', 'meeks')), 'trade_pac_gifts.tsv sia meeks'); put('sia_meeks_n', len(tps('sia', 'meeks')), 'count')
+    put('sia_meeks_date', tps('sia', 'meeks')[0]['date_sent'], 'trade_pac_gifts.tsv'); put('sia_meeks_receipt', tps('sia', 'meeks')[0]['receipt_date'], 'trade_pac_gifts.tsv receipt_date')
+    put('iti_mast_usd', sum(float(r['usd']) for r in tps('iti', 'mast')), 'trade_pac_gifts.tsv iti mast'); put('iti_mast_date', tps('iti', 'mast')[0]['date_sent'], 'trade_pac_gifts.tsv')
+    tg = {r['group']: r for r in rd('trade_groups.tsv')}
+    put('technet_gifts', int(tg['technet']['gifts_to_mast']) + int(tg['technet']['gifts_to_meeks']), 'trade_groups.tsv technet')
+    assert tg['sia']['lists_nvidia'] == tg['iti']['lists_nvidia'] == tg['technet']['lists_nvidia'] == tg['technet']['lists_anthropic'] == 'yes'
+    put('lists_saved', tg['sia']['list_saved'], 'trade_groups.tsv list_saved')
+    # card 7: the July 28, 2025 letter and the first gift, as two dated facts
+    put('meeks_letter_date', rd('quotes.tsv')[7]['date'], 'quotes.tsv row 7 date (Meeks-Krishnamoorthi letter)')
     return F, H
 
 if __name__ == '__main__':

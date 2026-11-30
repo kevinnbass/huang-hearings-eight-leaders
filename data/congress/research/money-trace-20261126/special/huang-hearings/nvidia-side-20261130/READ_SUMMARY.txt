@@ -1,0 +1,74 @@
+NVIDIA'S SIDE, COUNTED THE SAME WAY: what people who list Nvidia as employer gave the eight leaders (measured 2026-11-30)
+
+Rule (identical to Anthropic's): a receipt line from an individual whose employer or occupation names the company (whole word; Nvidia
+spellings NVIDIA, NVIDIA CORP(ORATION), NVDIA, NIVIDIA, NVIDA, NIVIDA, NVIDEA), on the member's campaign, own joint fundraising and
+leadership committees, latest version of each report, net of refunds, reattributions per R200; plus conduit (ActBlue, WinRed) earmarks no
+committee report itemises and 48-hour-notice lines no report covers yet. Run by the project's own ledger code (fec_member_money.lines_for)
+with only the employer word changed. No start date in the main window beyond the filings on file (Jan. 2025 on); 2020-2024 reported apart.
+
+                Nvidia-employer (Jan 2025 - latest on file)          Anthropic-employer (rankings.tsv)
+                dollars     people  gifts  largest                  dollars    people  gifts
+  Mast          $0          0       0      -                        $57,000    7       10
+  Meeks         $0          0       0      -                        $53,000    7       11
+  Crawford      $0          0       0      -                        $45,500    3       5
+  Himes         $0          0       0      -                        $29,000    3       6
+  Moolenaar     $0          0       0      -                        $31,750    6       7
+  Khanna        $22,760     22      74     $3,500                   $55,800    13      19
+  Scott         $82.95      2       3      $45.90                   $75,000    9       9
+  Warren        $709.50     5       57     $100                     $0         0       0
+  The eight     $23,552.45  29                                      $347,050   30 (all/tables/givers.tsv)
+Khanna's $22,760 = $18,069 itemised by his campaign (9 people) + $1,191 seen only in ActBlue's earmarks (30 gifts, 12 more people) +
+$3,500 on a 48-hour notice of Oct. 19, 2026 that no report covers yet (Lane Allen Albanese, NVIDIA, Engineering Manager).
+Scott's $82.95: three WinRed earmarks to Tim Scott for America (Sept. 5, Sept. 30, Oct. 6, 2026); his committees itemise none.
+Warren's $709.50: $54 itemised by her campaign (2 people) + $655.50 in 48 ActBlue earmarks under the $200 itemising line (3 more people).
+People are counted by the project's person key (name). By name and ZIP5 (the stricter giver-identity reading) Khanna has 24 and Warren 7.
+Where the givers file: Khanna 22 of 22 in California, 13 of 22 in Santa Clara County cities (Khanna represents part of Silicon Valley,
+where Nvidia is headquartered; the district itself cannot be read from a city as filed). Scott 0 of 2 in South Carolina; Warren 3 of 5 in
+Massachusetts. Earlier years (FEC bulk 2020-2024, the lake): Nvidia-employer Khanna $8,250 (8 people), Warren $6,560 (7), Scott $50 (1),
+others $0; Anthropic-employer $0 for all eight in those years.
+
+PACs. Nvidia has a PAC: NVIDIA Corporation Employees Federal PAC (NVPAC, C00960070), connected organisation NVIDIA Corporation, Form 1
+filed Aug. 27, 2026 (FEC committee list of Nov. 26, 2026; the lake's list of May 15, 2026 predates it). Its one report on file
+(Aug. 17 - Sept. 30, 2026; $257,572 raised) shows no gift to any candidate or committee: $0 to the eight. No other committee named for
+or connected to Nvidia is in the FEC lists for 2020-2026. Trade groups' PACs (from their own reports, all eight searched, the
+repository's method; the repository itself covers only Mast, Moolenaar, Crawford): Semiconductor Industry Association PAC gave Mast
+$1,000 (Oct. 28, 2025) and $2,500 (Apr. 28, 2026) and Meeks $2,500 (May 7, 2026, new here); ITI's PAC gave Mast $1,000 (Dec. 30, 2025);
+TechNet's PAC (lists both Nvidia and Anthropic) gave none of the eight anything; nothing to Crawford, Himes, Moolenaar, Khanna, Scott,
+Warren. The lake's 2020-2024 committee transfers show no gift from these three PACs to the eight's committees.
+
+What was searched: the 22 committees above (campaign, own joint, leadership; reports through Oct. 14, 2026, Sept. 30 for some),
+all 21 ActBlue and WinRed report versions in force (74 GB, Jan. 2025 - Oct. 14, 2026), every 48-hour notice of the eight's committees,
+the FEC bulk individual file of Nov. 22, 2026 and the lake (2020-2026) as cross-checks. Not searched: shared joint committees (Crawford's
+FARM Trust; the project counts those only as shares, none for these eight), party committees except a re-read of the NRSC (one person
+listing Nvidia, $226.82 in Jan. 2026, as the banking set prints; a 2024 WeDriveU shuttle driver whose occupation names Nvidia excluded on
+reading), lobbyists for Nvidia (the china and hpsci sets carry those), post-general reports (due Dec. 3), unitemised gifts no conduit lists.
+
+Contradictions with what the sets print now:
+ 1. banking v6: "people who list Nvidia as their employer gave Scott's committees $0 and Warren's $54 (two people, nine gifts)" and "no one
+    who lists Nvidia gave to his committees". Counted by the Anthropic rule (conduit earmarks included, as Gardner-Price's $50 is for
+    Khanna's Anthropic figure): Scott $82.95 (2 people, 3 gifts), Warren $709.50 (5 people, 57 gifts). Settled by WinRed files 2026143 and
+    2038450 and ActBlue files 1909062, 1953256, 1949164-2038132 (tables/gifts_nvidia.tsv rows "counted (conduit)").
+ 2. china: "Khanna $18,069 in itemised gifts from 9 people". True as worded (itemised), but the like-for-like figure is $22,760 from
+    22 people (conduit earmarks and the Oct. 19 48-hour notice; FEC file 2034953).
+ 3. all: "Nvidia: no committee named for it or connected to it is in the FEC's committee lists for 2020-2026 (list of May 15, 2026)".
+    Stale: NVPAC registered Aug. 27, 2026 (cm26 of Nov. 26; FEC file 2009877). Its gifts to the eight through Sept. 30: none (file 2022059).
+ 4. hfac, hpsci, three-chairmen repository: no contradiction ($0 for Mast, Meeks, Crawford, Himes, Moolenaar holds after conduits).
+
+Sentences each set could print (true under every reading; dates are the filings on file):
+ - hfac: "People who list Nvidia as their employer: no gift to Mast's or Meeks's committees in their reports or in ActBlue's and WinRed's
+   earmarks through Oct. 14, 2026. Nvidia's own PAC, formed in Aug. 2026, reported no gifts through Sept. 30. The PAC of the
+   Semiconductor Industry Association, whose members include Nvidia, gave Mast $3,500 and Meeks $2,500; ITI's PAC gave Mast $1,000."
+ - hpsci: "People who list Nvidia as their employer: no gift to Crawford's or Himes's committees in their reports or the conduits'
+   earmarks through Oct. 14, 2026; Nvidia's PAC reported no gifts through Sept. 30."
+ - china: "People who list Nvidia as their employer gave Khanna $22,760 from Jan. 2025 to Oct. 19, 2026 (22 people, all filing California
+   addresses), against $55,800 from 13 who list Anthropic; they gave Moolenaar nothing."
+ - banking: "People who list Nvidia as their employer gave Scott's committees $82.95 (two people, three small gifts) and Warren's $709.50
+   (five people), against $75,000 and $0 from people who list Anthropic; Nvidia's PAC reported no gifts through Sept. 30."
+ - all: "Counted the same way, people who list Nvidia as their employer gave the eight $23,552 (29 people), $22,760 of it to Khanna;
+   people who list Anthropic gave $347,050 (30 people). Nvidia's employees' PAC, registered Aug. 27, 2026, reported no gifts through Sept. 30."
+ Each needs, once per set: "Gifts under $200 that neither the committee nor a conduit itemises carry no employer and are not counted for
+ either company." A record shows gifts, not a motive.
+
+Controls: the same code with the employer word ANTHROPIC reproduces rankings.tsv for all eight exactly (dollars, people, gifts; Khanna's
+$50 conduit-only line and Meeks's split $7,000 earmarks included); planted Nvidia lines (NVIDIA CORP, NIVIDIA, a conduit NVDIA) are found
+and a planted INVIDIAN LLC is not; a second parser over the bulk archive, the FEC bulk file and the lake agree (CHECKS.txt: 0 FAIL).

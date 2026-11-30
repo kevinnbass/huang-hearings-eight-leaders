@@ -56,8 +56,8 @@ def rounds(s):
         if readers:
             kind = 'reader round'
             who = [(READER.get(x.name, x.name), x, rd(x / 'findings.tsv')) for x in readers]
-        elif 'xcheck' in d.name or 'r200' in d.name:
-            kind = 'cross-check' if 'xcheck' in d.name else 'counting rule'
+        elif 'xcheck' in d.name or 'r200' in d.name or 'nvside' in d.name:
+            kind = 'cross-check' if 'xcheck' in d.name else 'nvidia side' if 'nvside' in d.name else 'counting rule'
             who = [('one auditor', d, rd(d / 'findings.tsv'))] if (d / 'findings.tsv').exists() else []
         elif (d / 'findings.tsv').exists():
             kind = 'audit'

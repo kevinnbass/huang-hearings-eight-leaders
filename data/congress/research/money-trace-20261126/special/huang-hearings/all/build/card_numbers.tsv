@@ -3,51 +3,62 @@ card	part	printed	kind	ref	fmt
 1	head	eight	fact	leaders_n	word
 1	head	$347,050	fact	all_usd	usd
 1	head	2025	fact	first_year	str
+1	head	$23,552	fact	nv_all_usd	usd
 1	body	10	cell	members.tsv :: key=mast :: rank	int
 1	body	433	cell	members.tsv :: key=mast :: rank_of	int
 1	body	7	fact	mast_people	int
 1	body	R	literal	party	
 1	body	$57,000	fact	mast_counted_usd	usd
+1	body	$0	fact	nv_mast_usd	usd
 1	body	13	cell	members.tsv :: key=meeks :: rank	int
 1	body	433	cell	members.tsv :: key=meeks :: rank_of	int
 1	body	7	fact	meeks_people	int
 1	body	D	literal	party	
 1	body	$53,000	fact	meeks_counted_usd	usd
+1	body	$0	fact	nv_meeks_usd	usd
 1	body	23	cell	members.tsv :: key=crawford :: rank	int
 1	body	433	cell	members.tsv :: key=crawford :: rank_of	int
 1	body	3	fact	crawford_people	int
 1	body	R	literal	party	
 1	body	$45,500	fact	crawford_counted_usd	usd
+1	body	$0	fact	nv_crawford_usd	usd
 1	body	63	cell	members.tsv :: key=himes :: rank	int
 1	body	433	cell	members.tsv :: key=himes :: rank_of	int
 1	body	3	fact	himes_people	int
 1	body	D	literal	party	
 1	body	$29,000	fact	himes_counted_usd	usd
+1	body	$0	fact	nv_himes_usd	usd
 1	body	51	cell	members.tsv :: key=moolenaar :: rank	int
 1	body	433	cell	members.tsv :: key=moolenaar :: rank_of	int
 1	body	6	fact	moolenaar_people	int
 1	body	R	literal	party	
 1	body	$31,750	fact	moolenaar_counted_usd	usd
+1	body	$0	fact	nv_moolenaar_usd	usd
 1	body	11	cell	members.tsv :: key=khanna :: rank	int
 1	body	433	cell	members.tsv :: key=khanna :: rank_of	int
 1	body	13	fact	khanna_people	int
 1	body	D	literal	party	
 1	body	$55,800	fact	khanna_counted_usd	usd
+1	body	$22,760	fact	nv_khanna_usd	usd
 1	body	19	cell	members.tsv :: key=scott :: rank	int
 1	body	100	cell	members.tsv :: key=scott :: rank_of	int
 1	body	9	fact	scott_people	int
 1	body	R	literal	party	
 1	body	$75,000	fact	scott_counted_usd	usd
+1	body	$82.95	fact	nv_scott_usd	usd2
 1	body	38	fact	senate_zero	int
 1	body	D	literal	party	
 1	body	$0	fact	warren_counted_usd	usd
+1	body	$709.50	fact	nv_warren_usd	usd2
 1	body	8	literal	SEC form name 8-K	
 1	body	Nov. 11, 2026	cell	records.tsv :: rid=R7 :: date	dlong
 1	body	Nov. 22, 2026	cell	records.tsv :: rid=R8 :: date	dlong
 1	body	67	fact	gifts_n	int
 1	body	30	fact	people_n	int
-1	body	seven	fact	bills_n	word
-1	body	seven	fact	bills_members_n	word
+1	body	$23,552	fact	nv_all_usd	usd
+1	body	29	fact	nv_people_n	int
+1	body	$22,760	fact	nv_khanna_usd	usd
+1	body	$200	literal	FEC itemisation threshold (52 U.S.C. 30104(b)(3)(A))	
 1	body	four	fact	occ_only_lines	word
 1	body	1	literal	page number	
 1	body	16	literal	page count	
@@ -99,30 +110,51 @@ card	part	printed	kind	ref	fmt
 2	body	16	literal	page count	
 3	head	four	fact	nov12_n	word
 3	head	three	fact	nov12_named_n	word
-3	head	six	fact	nov12_named_backers_n	word
+3	head	three	fact	nv_nov12_named_n	word
+3	head	two	fact	nov12_both_named_n	word
+3	head	six	fact	nov12_backers_any_n	word
 3	body	8	cell	bills.tsv :: family=AI OVERWATCH Act :: anthropic_reports	int
 3	body	3	cell	bills.tsv :: family=AI OVERWATCH Act :: in_house	int
 3	body	5	cell	bills.tsv :: family=AI OVERWATCH Act :: outside	int
+3	body	6	cell	nvidia_bill_reports.tsv :: family=AI OVERWATCH Act :: nvidia_reports	int
+3	body	3	cell	nvidia_bill_reports.tsv :: family=AI OVERWATCH Act :: nvidia_in_house	int
+3	body	3	cell	nvidia_bill_reports.tsv :: family=AI OVERWATCH Act :: nvidia_outside	int
 3	body	5	cell	bills.tsv :: family=Chip Security Act :: anthropic_reports	int
 3	body	2	cell	bills.tsv :: family=Chip Security Act :: in_house	int
 3	body	3	cell	bills.tsv :: family=Chip Security Act :: outside	int
+3	body	11	cell	nvidia_bill_reports.tsv :: family=Chip Security Act :: nvidia_reports	int
+3	body	6	cell	nvidia_bill_reports.tsv :: family=Chip Security Act :: nvidia_in_house	int
+3	body	5	cell	nvidia_bill_reports.tsv :: family=Chip Security Act :: nvidia_outside	int
 3	body	5	cell	bills.tsv :: family=MATCH Act :: anthropic_reports	int
 3	body	2	cell	bills.tsv :: family=MATCH Act :: in_house	int
 3	body	3	cell	bills.tsv :: family=MATCH Act :: outside	int
+3	body	0	cell	nvidia_bill_reports.tsv :: family=MATCH Act :: nvidia_reports	int
 3	body	0	cell	bills.tsv :: family=Remote Access Security Act :: anthropic_reports	int
+3	body	5	cell	nvidia_bill_reports.tsv :: family=Remote Access Security Act :: nvidia_reports	int
+3	body	3	cell	nvidia_bill_reports.tsv :: family=Remote Access Security Act :: nvidia_in_house	int
+3	body	2	cell	nvidia_bill_reports.tsv :: family=Remote Access Security Act :: nvidia_outside	int
 3	body	Oct. 21, 2026	fact	q3_last_posted	dlong
 3	body	Nov. 12, 2026	cell	quotes.tsv :: qid=B1 :: date	dlong
 3	body	Nov. 22, 2026	cell	quotes.tsv :: qid=B2 :: date	dlong
 3	body	3	literal	page number	
 3	body	16	literal	page count	
 4	head	seven	fact	bills_n	word
+4	head	three	fact	nv_of_seven_n	word
 4	head	five	fact	bills_max	word
+4	head	$709.50	fact	nv_warren_usd	usd2
+4	body	6	cell	nvidia_bill_reports.tsv :: family=AI OVERWATCH Act :: nvidia_reports	int
 4	body	8	cell	bills.tsv :: family=AI OVERWATCH Act :: anthropic_reports	int
+4	body	11	cell	nvidia_bill_reports.tsv :: family=Chip Security Act :: nvidia_reports	int
 4	body	5	cell	bills.tsv :: family=Chip Security Act :: anthropic_reports	int
+4	body	0	cell	nvidia_bill_reports.tsv :: family=MATCH Act :: nvidia_reports	int
 4	body	5	cell	bills.tsv :: family=MATCH Act :: anthropic_reports	int
+4	body	1	cell	nvidia_bill_reports.tsv :: family=GAIN AI Act :: nvidia_reports	int
 4	body	2	cell	bills.tsv :: family=GAIN AI Act :: anthropic_reports	int
+4	body	0	cell	nvidia_bill_reports.tsv :: family=Ratepayer Protection Act :: nvidia_reports	int
 4	body	1	cell	bills.tsv :: family=Ratepayer Protection Act :: anthropic_reports	int
+4	body	0	cell	nvidia_bill_reports.tsv :: family=Kids Online Safety Act :: nvidia_reports	int
 4	body	1	cell	bills.tsv :: family=Kids Online Safety Act :: anthropic_reports	int
+4	body	0	cell	nvidia_bill_reports.tsv :: family=BLADE Act :: nvidia_reports	int
 4	body	1	cell	bills.tsv :: family=BLADE Act :: anthropic_reports	int
 4	body	1	fact	bills_mast	int
 4	body	1	fact	bills_meeks	int
@@ -141,11 +173,23 @@ card	part	printed	kind	ref	fmt
 4	body	$56k	fact	khanna_counted_usd	klab
 4	body	$75k	fact	scott_counted_usd	klab
 4	body	$0	fact	warren_counted_usd	usd
+4	body	$0	literal	nv_mast_usd is 0 (nvidia_by_member.tsv)	
+4	body	$0	literal	nv_meeks_usd is 0 (nvidia_by_member.tsv)	
+4	body	$0	literal	nv_crawford_usd is 0 (nvidia_by_member.tsv)	
+4	body	$0	literal	nv_himes_usd is 0 (nvidia_by_member.tsv)	
+4	body	$0	literal	nv_moolenaar_usd is 0 (nvidia_by_member.tsv)	
+4	body	$23k	fact	nv_khanna_usd	klab
+4	body	$83	fact	nv_scott_usd	usd
+4	body	$710	fact	nv_warren_usd	usd
+4	body	$1,000	literal	label rule threshold	
 4	body	Oct. 21, 2026	fact	q3_last_posted	dlong
 4	body	two	cell	bills.tsv :: family=GAIN AI Act :: reports_without_number	word
 4	body	2025	literal	gain_nonum.tsv year	
 4	body	3505	literal	S.Amdt. 3505, gain_nonum.tsv words_as_filed	
 4	body	2025	literal	gain_nonum.tsv year	
+4	body	two	fact	nv_gain_nonum_n	word
+4	body	3505	literal	S.Amdt. 3505, nvidia_gain_nonum.tsv how_named	
+4	body	5	fact	nvrep_remoteaccesssecurityact	int
 4	body	4	literal	page number	
 4	body	16	literal	page count	
 5	head	seven	fact	acts_n	word
@@ -204,10 +248,12 @@ card	part	printed	kind	ref	fmt
 6	body	$14,000	cell	givers.tsv :: person_key=BRICKEN,TRENTON :: usd	usd
 6	body	22	fact	singles_n	int
 6	body	$124,550	literal	sum of givers.tsv usd where members_n=1	
+6	body	29	fact	nv_people_n	int
 6	body	6	literal	page number	
 6	body	16	literal	page count	
 7	head	thirteen	fact	khanna_givers_n	word
 7	head	nine	fact	khanna_only_n	word
+7	head	22	fact	nv_khanna_people	int
 7	body	Anthropic / Anthropic PBC	cell	givers.tsv :: person_key=LOFGREN,PETER :: employers_as_filed	str
 7	body	Software Engineer / Member of Technical Staff	cell	givers.tsv :: person_key=LOFGREN,PETER :: occupations_as_filed	str
 7	body	$7,000	cell	givers.tsv :: person_key=LOFGREN,PETER :: to_khanna	usd
@@ -308,6 +354,10 @@ card	part	printed	kind	ref	fmt
 8	body	$2,500	fact	oe_b_usd	usd
 8	body	METR	fact	oe_employer	str
 8	body	tech researcher	fact	oe_occupation	str
+8	body	two	fact	nv_scott_people	word
+8	body	$82.95	fact	nv_scott_usd	usd2
+8	body	five	fact	nv_warren_people	word
+8	body	$709.50	fact	nv_warren_usd	usd2
 8	body	8	literal	page number	
 8	body	16	literal	page count	
 9	head	$110,000	fact	where_in_no_report	usd
@@ -327,6 +377,7 @@ card	part	printed	kind	ref	fmt
 9	body	$110,000	fact	where_in_no_report	usd
 9	body	$35,000	cell	members.tsv :: key=crawford :: in_no_report	usd
 9	body	$75,000	cell	members.tsv :: key=scott :: in_no_report	usd
+9	body	$23,552	fact	nv_all_usd	usd
 9	body	$49,000	cell	hfac_where_ended.tsv :: member=mast && recipient_kind=his campaign :: usd	usd
 9	body	$5,000	cell	hfac_where_ended.tsv :: member=mast && recipient_kind=his leadership PAC :: usd	usd
 9	body	$3,000	cell	hfac_where_ended.tsv :: member=mast && recipient_kind=party committee :: usd	usd
@@ -354,9 +405,14 @@ card	part	printed	kind	ref	fmt
 10	body	five	fact	nrsc_memo_people	word
 10	body	nine	fact	nrsc_memo_parents	word
 10	body	$15,000	fact	nrsc_pac_usd	usd
+10	body	one	fact	nrsc_nv_people	word
+10	body	$226.82	fact	nrsc_nv_usd	usd2
+10	body	two	fact	nv_scott_people	word
 10	body	10	literal	page number	
 10	body	16	literal	page count	
 11	head	$8,000	fact	pac_usd	usd
+11	head	Aug. 27, 2026	fact	nvpac_registered	dlong
+11	head	Sept. 30	fact	nvpac_to	dshort
 11	body	June 29, 2026	cell	pac_gifts.tsv :: member=meeks :: sent	dlong
 11	body	6	cell	pac_gifts.tsv :: member=meeks :: pac_candidate_committees_same_day	int
 11	body	July 14, 2026	cell	pac_gifts.tsv :: member=meeks :: received	dlong
@@ -383,47 +439,76 @@ card	part	printed	kind	ref	fmt
 11	body	Sept. 25	cell	pac_party.tsv :: payee=DCCC :: sent	dshort
 11	body	$347,050	fact	all_usd	usd
 11	body	seven	fact	pac_reports_n	word
-11	body	April 3, 2026	fact	pac_reports_from	dlong
+11	body	April 3	fact	pac_reports_from	dshort
 11	body	Oct. 14, 2026	fact	pac_reports_to	dlong
 11	body	four	fact	pac_lines	word
-11	body	2020-2026	fact	nvidia_pac_cycles	str
-11	body	May 15, 2026	fact	nvidia_pac_list_date	dlong
+11	body	Aug. 27, 2026	fact	nvpac_registered	dlong
+11	body	Aug. 17	fact	nvpac_from	dshort
+11	body	Sept. 30, 2026	fact	nvpac_to	dlong
+11	body	Oct. 28, 2025	cell	trade_pac_gifts.tsv :: filing=1925030 && tran=SB23.4622 :: date	dlong
+11	body	$1,000	cell	trade_pac_gifts.tsv :: filing=1925030 && tran=SB23.4622 :: usd	usd
+11	body	Dec. 30, 2025	cell	trade_pac_gifts.tsv :: filing=1942128 && tran=SB23.7271 :: date	dlong
+11	body	$1,000	cell	trade_pac_gifts.tsv :: filing=1942128 && tran=SB23.7271 :: usd	usd
+11	body	April 28, 2026	cell	trade_pac_gifts.tsv :: filing=1976467 && tran=SB23.4656 :: date	dlong
+11	body	$2,500	cell	trade_pac_gifts.tsv :: filing=1976467 && tran=SB23.4656 :: usd	usd
+11	body	May 7, 2026	cell	trade_pac_gifts.tsv :: filing=1983907 && tran=SB23.4666 :: date	dlong
+11	body	$2,500	cell	trade_pac_gifts.tsv :: filing=1983907 && tran=SB23.4666 :: usd	usd
+11	body	$4,500	fact	tp_mast_usd	usd
+11	body	$2,500	fact	tp_sia_meeks_usd	usd
+11	body	$7,000	fact	tp_usd	usd
+11	body	Nov. 14, 2026	fact	tg_saved	dlong
+11	body	Oct. 14, 2026	fact	tp_sia_to	dlong
+11	body	Nov. 23	fact	tp_technet_to	dshort
 11	body	11	literal	page number	
 11	body	16	literal	page count	
-12	head	433	fact	house_n	int
-12	head	283	fact	house_zero	int
-12	head	four	fact	house_top25_n	word
-12	head	six	fact	house_leaders_n	word
-12	head	25	literal	threshold of facts key house_top25_n (rank <= 25)	
-12	body	10	cell	chamber_counted.tsv :: key=mast :: rank	int
-12	body	11	cell	chamber_counted.tsv :: key=khanna :: rank	int
-12	body	13	cell	chamber_counted.tsv :: key=meeks :: rank	int
-12	body	23	cell	chamber_counted.tsv :: key=crawford :: rank	int
-12	body	51	cell	chamber_counted.tsv :: key=moolenaar :: rank	int
-12	body	63	cell	chamber_counted.tsv :: key=himes :: rank	int
-12	body	19	cell	chamber_counted.tsv :: key=scott :: rank	int
-12	body	10	cell	members.tsv :: key=mast :: rank	int
-12	body	433	cell	members.tsv :: key=mast :: rank_of	int
-12	body	11	cell	members.tsv :: key=khanna :: rank	int
-12	body	433	cell	members.tsv :: key=khanna :: rank_of	int
-12	body	13	cell	members.tsv :: key=meeks :: rank	int
-12	body	433	cell	members.tsv :: key=meeks :: rank_of	int
-12	body	23	cell	members.tsv :: key=crawford :: rank	int
-12	body	433	cell	members.tsv :: key=crawford :: rank_of	int
-12	body	51	cell	members.tsv :: key=moolenaar :: rank	int
-12	body	433	cell	members.tsv :: key=moolenaar :: rank_of	int
-12	body	63	cell	members.tsv :: key=himes :: rank	int
-12	body	433	cell	members.tsv :: key=himes :: rank_of	int
-12	body	19	cell	members.tsv :: key=scott :: rank	int
-12	body	100	cell	members.tsv :: key=scott :: rank_of	int
-12	body	38	fact	senate_zero	int
-12	body	433	fact	house_n	int
-12	body	283	fact	house_zero	int
-12	body	100	fact	senate_n	int
-12	body	38	fact	senate_zero	int
-12	body	$209,250	fact	chairs_usd	usd
-12	body	$137,800	fact	ranking_usd	usd
-12	body	three	fact	house_both_n	word
+12	head	$23,552	fact	nv_all_usd	usd
+12	head	$22,760	fact	nv_khanna_usd	usd
+12	head	$347,050	fact	all_usd	usd
+12	body	$57,000	fact	mast_counted_usd	usd
+12	body	$0	fact	nv_mast_usd	usd
+12	body	$53,000	fact	meeks_counted_usd	usd
+12	body	$0	fact	nv_meeks_usd	usd
+12	body	$45,500	fact	crawford_counted_usd	usd
+12	body	$0	fact	nv_crawford_usd	usd
+12	body	$29,000	fact	himes_counted_usd	usd
+12	body	$0	fact	nv_himes_usd	usd
+12	body	$31,750	fact	moolenaar_counted_usd	usd
+12	body	$0	fact	nv_moolenaar_usd	usd
+12	body	$55,800	fact	khanna_counted_usd	usd
+12	body	$22,760	fact	nv_khanna_usd	usd
+12	body	$75,000	fact	scott_counted_usd	usd
+12	body	$82.95	fact	nv_scott_usd	usd2
+12	body	$0	fact	warren_counted_usd	usd
+12	body	$709.50	fact	nv_warren_usd	usd2
+12	body	$22,760	fact	nv_khanna_usd	usd
+12	body	22	fact	nv_khanna_people	int
+12	body	74	fact	nv_khanna_gifts	int
+12	body	$18,069	fact	nv_khanna_rep_usd	usd
+12	body	nine	fact	nv_khanna_rep_people	word
+12	body	$1,191	fact	nv_khanna_cond_usd	usd
+12	body	12	fact	nv_khanna_cond_new_people	int
+12	body	$3,500	fact	nv_khanna_note_usd	usd
+12	body	48	literal	48-hour notice	
+12	body	Oct. 19, 2026	fact	nv_notice_date	dlong
+12	body	22	fact	nv_khanna_ca_n	int
+12	body	17th	literal	roster_serving.csv CA-17	
+12	body	$82.95	fact	nv_scott_usd	usd2
+12	body	two	fact	nv_scott_people	word
+12	body	three	fact	nv_scott_gifts	word
+12	body	$709.50	fact	nv_warren_usd	usd2
+12	body	five	fact	nv_warren_people	word
+12	body	57	fact	nv_warren_gifts	int
+12	body	$54	fact	nv_warren_rep_usd	usd
+12	body	$655.50	fact	nv_warren_cond_usd	usd2
+12	body	2020	fact	nv_early_from	str
+12	body	2024	fact	nv_early_to	str
+12	body	$8,250	fact	nv_khanna_early_usd	usd
+12	body	$6,560	fact	nv_warren_early_usd	usd
+12	body	$50	fact	nv_scott_early_usd	usd
+12	body	48	literal	48-hour notice	
+12	body	$1,000	literal	48-hour notice threshold, 11 CFR 104.5(f)	
+12	body	20	literal	48-hour notice window, 11 CFR 104.5(f)	
+12	body	$200	literal	FEC itemisation threshold (52 U.S.C. 30104(b)(3)(A))	
 12	body	12	literal	page number	
 12	body	16	literal	page count	
 13	body	Nov. 17, 2026	cell	quotes.tsv :: qid=CH3 :: date	dlong
@@ -474,7 +559,11 @@ card	part	printed	kind	ref	fmt
 16	body	May 14, 2025	fact	reattr_date	dlong
 16	body	four	fact	tb_lines	word
 16	body	$52.50	fact	tb_usd	usd2
-16	body	April 3, 2026	fact	pac_reports_from	dlong
+16	body	Jan. 5, 2025	fact	nv_first_date	dlong
+16	body	Oct. 19, 2026	fact	nv_last_date	dlong
+16	body	four	fact	nv_confirmed_n	word
+16	body	Nov. 14, 2026	fact	tg_saved	dlong
+16	body	April 3	fact	pac_reports_from	dshort
 16	body	Oct. 14, 2026	fact	pac_reports_to	dlong
 16	body	April 16, 2025	cell	records.tsv :: rid=R3 :: date	dlong
 16	body	8	literal	SEC form name 8-K	
@@ -483,6 +572,8 @@ card	part	printed	kind	ref	fmt
 16	body	2025	literal	gain_nonum.tsv year	
 16	body	3505	literal	S.Amdt. 3505, gain_nonum.tsv words_as_filed	
 16	body	2025	literal	gain_nonum.tsv year	
+16	body	two	fact	nv_gain_nonum_n	word
+16	body	3505	literal	S.Amdt. 3505, nvidia_gain_nonum.tsv how_named	
 16	body	$300	literal	fold threshold	
 16	body	16	literal	page number	
 16	body	16	literal	page count	

@@ -29,6 +29,34 @@ The lines it touches across Congress, and what moved (the project's measure over
 
 3 FEC lines in all; the other rows only move in rank. In these sets: Khanna's total, the combined set's total and people, Khanna's and Meeks's ranks. Each set's dispositions for it are in its `audit-r200/` folder (below).
 
+## Nvidia's side, counted the same way (Nov. 30, 2026)
+
+The current versions state, beside what people who list Anthropic as their employer gave the eight leaders, what people who list Nvidia gave them, counted by the same rule and the same code. The measurement is in `data/congress/research/money-trace-20261126/special/huang-hearings/nvidia-side-20261130/` (its summary `READ_SUMMARY.txt`, checks `CHECKS.txt`, tables and tools; how to rerun it: `AGENTS.md`).
+
+**What was counted:** a receipt line from an individual whose employer or occupation names the company (whole word; Nvidia spellings NVIDIA, NVIDIA CORP(ORATION), NVDIA, NIVIDIA, NVIDA, NIVIDA, NVIDEA), on the member's campaign, own joint fundraising and leadership committees, latest version of each report, net of refunds, reattributions per R200; plus conduit (ActBlue, WinRed) earmarks no committee report itemises and 48-hour-notice lines no report covers yet. Run by the project's own ledger code (fec_member_money.lines_for) with only the employer word changed. No start date in the main window beyond the filings on file (Jan. 2025 on); 2020-2024 reported apart.
+
+| Leader | Nvidia: dollars | people | gifts | of which on the committees' own reports | only in conduit earmarks | only on 48-hour notices | Anthropic: dollars | people |
+|---|---|---|---|---|---|---|---|---|
+| Mast | $0 | 0 | 0 | $0 | $0 | $0 | $57,000 | 7 |
+| Meeks | $0 | 0 | 0 | $0 | $0 | $0 | $53,000 | 7 |
+| Crawford | $0 | 0 | 0 | $0 | $0 | $0 | $45,500 | 3 |
+| Himes | $0 | 0 | 0 | $0 | $0 | $0 | $29,000 | 3 |
+| Moolenaar | $0 | 0 | 0 | $0 | $0 | $0 | $31,750 | 6 |
+| Khanna | $22,760 | 22 | 74 | $18,069 | $1,191 | $3,500 | $55,800 | 13 |
+| Scott | $82.95 | 2 | 3 | $0 | $82.95 | $0 | $75,000 | 9 |
+| Warren | $709.50 | 5 | 57 | $54 | $655.50 | $0 | $0 | 0 |
+
+**The control:** the same code, with Anthropic as the employer word, reproduces every Anthropic figure of the sets (dollars, people, gifts, for all eight): mast 57000.00/7/10 vs 57000.00/7/10 PASS; meeks 53000.00/7/11 vs 53000.00/7/11 PASS; crawford 45500.00/3/5 vs 45500.00/3/5 PASS; himes 29000.00/3/6 vs 29000.00/3/6 PASS; moolenaar 31750.00/6/7 vs 31750.00/6/7 PASS; khanna 55800.00/13/19 vs 55800.00/13/19 PASS; scott 75000.00/9/9 vs 75000.00/9/9 PASS; warren 0.00/0/0 vs 0.00/0/0 PASS
+
+**What earlier versions printed wrongly** (the measurement's reconciliation with the sets as they then stood, and the sets' corrections, each in its `audit-nvside/dispositions.tsv` below):
+
+- [warren]: banking v6 Warren: sibling prints $54.00, 2 people; this measurement, committees' own reports $54.00 (2 people); plus conduit-only $655.50 (48 gifts, 3 more people); plus 48-hour-notice-only $0.00 (0 gifts, 0 more people) = $709.50, 5 people.
+- [scott]: banking v6 Scott: sibling prints $0, 0 people; this measurement, committees' own reports $0.00 (0 people); plus conduit-only $82.95 (3 gifts, 2 more people); plus 48-hour-notice-only $0.00 (0 gifts, 0 more people) = $82.95, 2 people.
+- [khanna]: china Khanna: sibling prints $18069, 9 people; this measurement, committees' own reports $18069.00 (9 people); plus conduit-only $1191.00 (30 gifts, 12 more people); plus 48-hour-notice-only $3500.00 (1 gifts, 1 more people) = $22760.00, 22 people.
+- Senate Banking (Scott, Warren), correction: NV7-06 — card 8 — corrected — headline: removed “; no one who lists Nvidia gave to his committees” (false by the Anthropic rule) — WinRed 2026143, 2038450 (confirmed on the e-filings) — v7 card 8 …; v7 the v6 statements … are gone
+- Select Committee on the CCP (Moolenaar, Khanna), correction: NV4 — 2 — Nvidia’s side box — corrected — Old: “Gifts filed with Nvidia as employer: Moolenaar $0; Khanna $18,069 in itemised gifts from 9 people.” New: “Counted the same way, people who list Nvidia as their employer gave Khanna $22,760 from 22 people and Moolenaar $0: who they are on card 3.” (true as worded before, not like for like: conduit earmarks and the Oct. 19 48-hour notice left out) — pages/nvside-READ_SUMMARY.txt contradiction 2; FEC 2034953; ActBlue earmark rows in pages/nvside-tables-gifts_nvidia.tsv — C55
+- The combined set (all eight leaders), correction: D16 — 11 — note — corrected (removed) — removed: 'Nvidia: no committee named for it or connected to it is in the FEC’s committee lists for 2020-2026 (list of May 15, 2026).' (stale: NVPAC registered Aug. 27, 2026) — same — C56
+
 ## The combined set (all eight leaders)
 
 ### Versions
@@ -64,6 +92,10 @@ The lines it touches across Congress, and what moved (the project's measure over
   - Aim: dispose of both r3 reads (read_n 8 non-confirmed, read_s 20) and apply rulings a-j. v6 kept: build-v6/, tools-v6/, tables-v6/ (SOURCES-pages-v6.tsv), story-v6.tsv, cards_dropped-v6.tsv. Inputs unchanged since v6 except the three-chairs repository README (still "fourth version").
   - Checks: "checks: 67, FAIL 0" three runs 2026-11-30T19:42Z (build/checks/v7run1-3), every control caught.
   - Failed on the way (defect): PAC line fields read one column off (kind/payee) -> no match, fixed; Nvidia check first matched people who list Nvidia as employer (restricted to committees); the other-employer scan found four $52.50 lines to Warren under the name Thomas Brown (not employed; a name only, stated on card 16); heights over 3300 on cards 1, 2, 5, 11, 16 after the longer footer (card 11 table compacted, card 1 points to a note, card 2 key row and note trimmed, lanes from 22 px).
+- **Round 9 (v8), 2026-11-30T20:35Z: Nvidia's side, counted the same way (brief nvside.txt; launch points a-f)**
+  - Aim: state Nvidia's side wherever the set states Anthropic's same kind of fact, from N = ../nvidia-side-20261130 (its Anthropic control reproduces every Anthropic figure here; asserted again member by member in build_tables.py). v7 kept: build-v7/, tools-v7/, tables-v7/ (SOURCES-pages-v7.tsv), story-v7.tsv, cards_dropped-v7.tsv.
+  - Checks: "checks: 76, FAIL 0" three runs 2026-11-30T20:34Z (build/checks/v8run1-3.txt), every control caught.
+  - Failed on the way (defect): cards 1, 3, 4, 7, 11, 12, 16 over 3,300 after the additions (layout tightened: card 1 grid and callout, card 11 party line as a note and short PAC labels, card 12 prose not bullets, card 16 at 9.2 px); NVPAC header index off by one; "itemises" tripped C31 (internal word) -> "lists by name"; card 16 "(cards 1, 3, 4, 11, 12)" unregistered digits; card 12 bars first went into bars.tsv (C8) -> build/nv_bars.tsv.
 
 ### audit: audit, Nov. 30, 2026; 13 dispositions
 
@@ -84,6 +116,38 @@ The lines it touches across Congress, and what moved (the project's measure over
 | ALL1-92 | wording | applied | card 2 headline "on one axis with" |
 | ALL1-93 | wording | applied | card 14 note: "None of the three ranking members signed the chairmen’s letters to Huang." |
 | ALL1-96 | wording | applied | checks.py C11 label and docstring: "every counted giver of $300+ named as filed; folded givers unnamed" |
+
+### audit-nvside: Nvidia's side added (the measurement below), Nov. 30, 2026; 26 dispositions
+
+
+| id | card | element | change | words | record | check |
+|---|---|---|---|---|---|---|
+| D01 | 1 | headline | added | …, Warren none; from people who list Nvidia, $23,552 | N/tables/by_member.tsv -> tables/nvidia_by_member.tsv; control N/control_anthropic.tsv | C54 |
+| D02 | 1 | body | added | each leader: 'From people listing Nvidia: $X' ($0 x5; Khanna $22,760; Scott $82.95; Warren $709.50) | tables/nvidia_by_member.tsv | C54 |
+| D03 | 1 | body | added (replaces the bills sentence, which cards 3-4 carry) | Counted the same way, people who list Nvidia as their employer gave the eight $23,552 from 29 people, $22,760 of it to Khanna (card 12). + under-$200 limit | nvidia_by_member.tsv; N/by_giver.tsv | C54 |
+| D04 | 3 | headline | corrected | Anthropic’s lobbying reports name three of them and Nvidia’s three, two in common; six of the eight leaders back at least one | nvidia_bill_reports.tsv (Senate LDA lists for Nvidia saved 2026-11-30; = china v7, hfac v7, hpsci v7 tables) | C58 |
+| D05 | 3 | table | added | Nvidia reports column: OVERWATCH 6 (3 own, 3 firms), Chip Security 11 (6/5), MATCH 0, Remote Access 5 (3/2) | nvidia_bill_reports.tsv; hfac/tables/bill_reports.tsv split control | C58 |
+| D06 | 4 | headline | corrected | …, Nvidia’s three of them … Warren received nothing from people who list Anthropic as their employer, $709.50 from people who list Nvidia | nvidia_bill_reports.tsv; nvidia_by_member.tsv | C58, C55 |
+| D07 | 4 | table | added | Nvidia reports column (6, 11, 0, 1, 0, 0, 0) and a row 'From people listing Nvidia as employer' | nvidia_bill_reports.tsv (KOSA, Ratepayer, BLADE 0 by the same rule; no sibling table for KOSA) | C58, C2 |
+| D08 | 4, 16 | note | added | On Nvidia’s side, two of its own reports, for July–Sept. and Oct.–Dec. 2025, name Senate amendment 3505 without the act’s name; listed apart too. | china/tables/gain_no_number.tsv -> nvidia_gain_nonum.tsv | C58 |
+| D09 | 4 | note | added | Remote Access Security Act (…; 5 Nvidia reports) and the SAFE Chips Act (…; no Nvidia report) | nvidia_bill_reports.tsv; banking nvidia_reports_bills.tsv S. 3374 | C2 |
+| D10 | 6 | note | added | Counted the same way, none of the 29 people who list Nvidia as their employer gave to more than one of the eight (card 12). | N/by_giver.tsv members column | C55 |
+| D11 | 7 | headline | added | More people who list Anthropic gave to Khanna, thirteen, …. Counted the same way, 22 who list Nvidia gave to him | nvidia_by_member.tsv | C55, C33-F28, C37 |
+| D12 | 8 | note | added | Counted the same way, two people who list Nvidia gave to Scott only ($82.95) and five to Warren only ($709.50) (card 12). | nvidia_by_member.tsv | C55 |
+| D13 | 9 | note | added | Of the $23,552 from people who list Nvidia, none went to a joint fundraising committee; all went to the members’ campaigns (card 12). | N/gifts_nvidia.tsv committee_kind | C55 |
+| D14 | 10 | note | added | Nvidia’s side: in the same reports, one person who lists Nvidia as employer gave the NRSC $226.82, not one of the two who list Nvidia and gave to Scott (card 12). | banking/tables/nvidia_employer_gifts.tsv -> tables/nrsc_nvidia.tsv | C64 |
+| D15 | 11 | headline | corrected | …; Nvidia’s PAC, registered Aug. 27, 2026, reported none through Sept. 30 | N/nvpac/2009877.fec (Form 1, 20260827), 2022059.fec (Q3, 15 SB21B lines, no gifts); repo cm26_selected.txt; e-file index through 2026-11-29 | C56 |
+| D16 | 11 | note | corrected (removed) | removed: 'Nvidia: no committee named for it or connected to it is in the FEC’s committee lists for 2020-2026 (list of May 15, 2026).' (stale: NVPAC registered Aug. 27, 2026) | same | C56 |
+| D17 | 11 | box | added | Nvidia’s own PAC … statement of organization on Aug. 27, 2026; its one report, Aug. 17 to Sept. 30, 2026, shows no gift …; no later report is on file. | same | C56 |
+| D18 | 11 | table | added | PACs of trade groups whose members include Nvidia (SIA, ITI): SIA→Mast $1,000 Oct. 28, 2025 and $2,500 April 28, 2026; ITI→Mast $1,000 Dec. 30, 2025; SIA→Meeks $2,500 May 7, 2026; TechNet (lists both) none | N/pac_gifts.tsv confirmed on efile 1925030, 1976467, 1983907, 1942128; repo sources/trade-groups member lists (saved 2026-11-14) | C57 |
+| D19 | 12 | card | added (new card; v7 card 12 folded, cards_dropped.tsv) | People who list Nvidia as their employer gave the eight $23,552, $22,760 of it to Khanna; people who list Anthropic, $347,050 + per-member paired bars | nvidia_by_member.tsv; build/nv_bars.tsv | C60, C55 |
+| D20 | 12 | body | added | Khanna’s parts ($18,069 / $1,191 / $3,500 notice of Oct. 19, 2026); Scott, Warren detail; none for the five; no one to two leaders | nvidia_by_member.tsv; largest lines confirmed in nvidia_confirmed.tsv (2016366, 2034953, 1940216, 1978561) | C55, C59 |
+| D21 | 12 | body | added | All 22 filed California addresses. His district, California’s 17th, takes in part of Santa Clara County (Census Bureau); Nvidia’s headquarters are in the city of Santa Clara (its SEC filings). | pages/census--tab20_cd11920_county20_natl.txt (CD 0617: Alameda, Santa Clara); roster_serving.csv CA-17; repo--nvda-20261111-8k.htm cover | C63 |
+| D22 | 12 | body | added | Earlier years, kept apart (FEC bulk files, 2020–2024): Nvidia Khanna $8,250, Warren $6,560, Scott $50; Anthropic nothing | N/by_member.tsv nvidia_2020_2024_usd; N READ_SUMMARY | C55 |
+| D23 | 12 | note | added | the same rules; definitions of conduits and 48-hour notices; under-$200 limit; a gift is the person’s own money | N/READ_SUMMARY.txt rule; N/CHECKS K3 control | C54, C31 |
+| D24 | 16 | source | added | Nvidia’s side paragraph (count, control, largest lines, PAC filings, trade groups, LDA lists, Census file) | pages/SOURCES.tsv | C2, C61 |
+| D25 | 16 | source | checked | no 'independent audit' wording anywhere (none was present; now checked) | build/cards_text.tsv | C61 |
+| D26 | - | table | re-run | pair_compare.tsv re-run against china v7, hfac v7, hpsci v7, banking v6 (same except 4 where-rows, basis); new pair_compare_nvidia.tsv (Khanna china 18,069 vs 22,760; banking Scott 0 vs 82.95, Warren 54 vs 709.50: basis = committee-itemised lines; Chip Security banking 8 vs 11: window) | tables/pair_compare.tsv, pair_compare_nvidia.tsv | C62 |
 
 ### audit-r200: counting-rule check, Nov. 30, 2026; 26 dispositions
 
@@ -272,6 +336,10 @@ The lines it touches across Congress, and what moved (the project's measure over
   - Set out to: dispose of the r3 readers' findings (audit-r3/read_n: 152 rows, 145 confirmed; read_s: 23 rows, 4 confirmed) and apply the session's nine standing rulings and this set's rulings.
   - Checks: checks: 43, FAIL 0, exit 0, three runs on the final files (build/checks/checks_v7_run1-3.txt). Heights: 3300, 3294, 2994, 3255, 3279, 3261, 3261, 3282.
   - Failed in round and fixed: all cards over 3,300 px after the footer and new lines (footer's sources sentence dropped, notes cut); FEC parse returned 0 rows (splitlines on \x1c); C30 fragment after a colon (Reuters wording). Cause class: defect.
+- **Round 8 (2026-11-30, hearing set v8: Nvidia's side)**
+  - Set out to: state Nvidia's side from the nvidia-side measurement (N = special/huang-hearings/nvidia-side-20261130) where the set states Anthropic's; Nvidia's PAC and the trade groups' PACs; card 8's "independent audit" wording; card 7's act-before-gift sentence (rule 1).
+  - Checks: checks: 49, FAIL 0, exit 0, three runs on the final files (build/checks/checks_v8_run1-3.txt). build/checks/try_v8 is a pre-final run (C22 FAIL on the moved string), kept.
+  - Failed in round and fixed: cards 1, 4, 7, 8 over 3,300 px after the additions (cuts above); NVPAC fields read at the wrong index (fixed, asserted). Cause class: defect.
 
 ### audit: audit, Nov. 30, 2026; 17 dispositions
 
@@ -296,6 +364,23 @@ The lines it touches across Congress, and what moved (the project's measure over
 | A087 | cannot check | applied | Senate Banking notice copied to pages/banking-huang-hearing-notice.html (sha256 in SOURCES.tsv): hearing with Huang, Dec. 3, 2026; card 7 and card 8 cite it | C18 |
 | A089 | wrong | applied | repository paragraph dropped (its v4 gives $57,000 / 7 people); card 8 now states only the 4 swapped lines; reconcile_repo.tsv and pages/repo-employee_gifts.csv kept as the superseded version's record | C15 |
 | A090 | wording | applied | card 8: the Nov. 12 scan's quoted words were checked against its image by the independent audit | C17 (text); audit A013 |
+
+### audit-nvside: Nvidia's side added (the measurement below), Nov. 30, 2026; 11 dispositions
+
+
+| id | card | what | old_words | new_words | record | check |
+|---|---|---|---|---|---|---|
+| NV01 | 1 | added: Nvidia-employer gifts to both, by the Anthropic rule, with the conduits' date | (none; headline "no gift in their filings lists Nvidia" kept) | People who list Nvidia as their employer: no gift to either man’s committees in their reports or in ActBlue’s and WinRed’s earmarks through Oct. 14, 2026. | N tables/by_member.tsv (mast, meeks $0; control_anthropic.tsv reproduces $57,000 and $53,000); tables/nvidia_side.tsv, nvidia_side_rows.tsv; tables/conduit_reports.tsv (ActBlue 2038132, WinRed 2038450 through 2026-10-14) | C45 |
+| NV02 | 1 | added: the limit, once per set | (none) | Gifts under $200 that neither the committee nor a conduit for online gifts (ActBlue, WinRed) lists by name carry no employer and are not counted for either company. | N READ_SUMMARY.txt rule; gifts_nvidia.tsv rows "unitemized-not-visible" | C45 |
+| NV03 | 1 | added: Nvidia's own PAC | (none) | Nvidia’s PAC, registered Aug. 27, reported none through Sept. 30. | pages/fec-nvpac-2009877.fec (Form 1, 2026-08-27); pages/fec-nvpac-2022059.fec (Q3 2026-08-17..09-30: 15 SB21b expense lines, no SB22/23 gift line); tables/nvpac.tsv; e-filing index through 2026-11-29 lists no later NVPAC filing | C46 |
+| NV04 | 1 | cut for height (card 1 at the limit): the Ziegler bullet and the lobbying bullet; both points stand on cards 3 and 5 | 13 people gave the 21 gifts; one, Daniel Ziegler, gave to both. / Lobbying reports filed for Anthropic name three bills the committee approved, first among them Mast’s AI OVERWATCH Act, which Meeks cosponsors; Nvidia’s name three, two the same. | (removed; card 3 table shows Ziegler to both; card 5 headline carries the bills) | cards 3 and 5 | C6, C13, C24 (unchanged, pass) |
+| NV05 | 4 | added: Nvidia's PAC and the trade groups' PACs, in the body beside Anthropic's PAC | (none) | Nvidia’s side. Nvidia’s PAC, registered Aug. 27, 2026, reported no gifts to candidates or committees through Sept. 30. PACs of trade groups that list Nvidia as a member: the Semiconductor Industry Association’s gave Mast $3,500 (two gifts) and Meeks $2,500 (May 7, 2026); ITI’s gave Mast $1,000 (Anthropic left ITI in Sept. 2026); TechNet’s, which lists both companies, gave neither. | SIA PAC files 1925030 (SB23.4622, Mast $1,000, 2025-10-28), 1976467 (SB23.4656, Mast $2,500, 2026-04-28), 1983907 (SB23.4666, Meeks $2,500, 2026-05-07; byte-identical to N's archive copy; Meeks's campaign receipt SA11C 2026-05-20 in file 1986530); ITI PAC 1942128 (SB23.7271, Mast $1,000, 2025-12-30); Mast receipts in 1932456, 2004593; member lists sia/iti/technet-members.txt (saved 2026-11-14); TechNet 24 reports read through 2026-11-23, 63 gift lines, none to the six; tables/trade_pac_gifts.tsv, trade_groups.tsv | C47 |
+| NV06 | 4 | cut for height: joint-committee names in the "Joint" note (card 8 names them); gift rows tightened (line-height 1.5 -> 1.3) | given to his joint fundraising committee (Mast Victory Committee; Meeks Victory), which passed | given to his joint fundraising committee, which passed | card 8 Money paragraph | C38, C14 (pass) |
+| NV07 | 7 | reworded under rule 1: two dated facts, no before/after sentence | Meeks’s July 2025 letter came before anyone who lists Anthropic as their employer gave to either man. | Meeks’s letter is dated July 28, 2025; the first gift to either man from people who list Anthropic as their employer, Oct. 6, 2025. | tables/quotes.tsv row 7 (letter, 2025-07-28, hfacdem-meeks-h20-20250728.html); tables/gifts.tsv (first gift 2025-10-06, Mast, Lofgren) | C49 |
+| NV08 | 8 | corrected: the Nvidia sentence widened to the conduits, notices and PACs | Nvidia: no line in the six committees’ filings on file names Nvidia (the same scan finds the Anthropic lines). | Nvidia, by the same rule and code (which reproduce every Anthropic figure here): no gift from a person who lists Nvidia as employer in the six committees’ reports on file, their 48-hour notices, or ActBlue’s and WinRed’s earmarks through Oct. 14, 2026. Nvidia’s PAC: its statement of organization and its one report, through Sept. 30 (FEC files 2009877 and 2022059). Trade groups’ PACs: their own reports and the campaigns’ receipts; member lists as saved Nov. 14, 2026, which do not say when a company joined. | as NV01, NV03, NV05; N CHECKS.txt (0 FAIL; K3 Anthropic control exact for all eight) | C45, C46, C50 |
+| NV09 | 8 | reworded: no "audit"; says what was done | the words quoted were checked against its image by the independent audit. | the words quoted were read against the scanned letter’s image. | pages/hfac-letter-huang-20261112.pdf page 1 rendered (pdftoppm -r 110) and read whole this round: "appear for a closed-door, transcribed interview on December 1, 2026." and "...on November 13, 2026, or a subpoena will be issued."; tables/letter_image_read.tsv | C48 |
+| NV10 | 8 | cut for height: the Givers paragraph (its swapped-lines fact stays in Money; names as filed on card 3); "Not shown" drops what the footer says | Givers. Names and job titles as filed ... Private individuals appear only as their filings show them. / A gift is not a vote; a joint fundraising committee shares what it receives; a lobbying report names a bill, not a position. | Not shown ... Givers appear only as their filings show them. | cards 3 and footer | C22 (string moved to the Money paragraph's), C29 |
+| NV11 | all | searched: any claim that Nvidia has no PAC or connected committee | (none in v7) | (none) | build/cards_text.tsv | C46 |
 
 ### audit-r200: counting-rule check, Nov. 30, 2026; 28 dispositions
 
@@ -427,6 +512,11 @@ The lines it touches across Congress, and what moved (the project's measure over
   - Set out to: disposition every non-confirmed finding of the two audit-r3 readers (read_n 5, read_s 23) under the session's rulings for this set and the nine set-wide rules.
   - Checks: checks: 75, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 912e8e7d...). Heights 3273, 2619, 3276, 3285, 3288, 3276, 3222 (width 1290).
   - Failed in round and fixed (defect): card 5 at 4443 px with the strip -> lanes tightened, dated rows shortened, dated record moved into the chart box, legend regrouped; cards 1, 4, 6 over 3,300 -> trims; strip lane labels overlapped (single line); C42 first "Lutnick" fell on card 5 (wording changed); disposition keys numbered over all rows of read_n.
+- **Round 8 (2026-11-30, hpsci pair set v8; Nvidia's side and AnthroPAC's same-day counts)**
+  - Set out to: state Nvidia's side wherever the set states Anthropic's (launch message: card 1 body where the $74,500 is met, and the sources card), from the measurement special/huang-hearings/nvidia-side-20261130 (Crawford and Himes $0; NVPAC registered Aug. 27, 2026, no gifts through Sept. 30); and recount card 5's AnthroPAC same-day members (v7 builder's flag: hard_money.csv holds duplicate rows) from AnthroPAC's own reports.
+  - Result of the recount: July 7: 8 gifts, 7 members (Rogers twice: campaign and leadership PAC), no other committee; Sept. 25: 46 gifts, 43 members (41 campaigns, 2 leadership PACs), 3 other committees (DCCC, New Democrat Coalition Action Fund, House Conservatives Fund). v7's 7 and 43 were right; hard_money.csv has 80 rows for July 7.
+  - Checks: checks: 83, FAIL 0, three runs in a row on the final bytes (cards_text.tsv cc35a6cb...). Heights 3276, 2712, 3276, 3285, 3288, 3276, 3270 (width 1290).
+  - Failed in round and fixed (defect): cards 1/5/7 at 3807/3384/3582 px after the additions -> trims above; build_tables first read FEC SB fields one off (cid at 24, candidate at 26) and the NVPAC Form 1 name at the wrong index -> fixed, asserted.
 
 ### audit: audit, Nov. 30, 2026; 9 dispositions
 
@@ -443,6 +533,21 @@ The lines it touches across Congress, and what moved (the project's measure over
 | A29 | not supported | fixed | card 6 prints no name and no address basis; tables/not_counted.tsv drops the v1 "115 lines with Anthropic" columns and records the audit's recount (115 lines in the name, any employer; 94 Anthropic; 68 Anthropic at the same address, all Oct. 28, 2025 or later; METR at that address Mar.-Apr. and Sept. 8, 2025); v1 table kept as not_counted_v1.tsv | C17 |
 | A30 | wording | fixed | card 6: "Not counted: one more giver → Crawford, 2 gifts, Sept. 8, 2025, filed with employer “METR”. A gift is counted only where its own filing says Anthropic." Name kept only in tables/not_counted.tsv | C17, C17b |
 | A33 | wording | fixed | reconciliation rebuilt against the chairmen repository as republished (v4, Nov. 29 22:20 CST): employees now equal ($45,500 both); rows for Ballard Partners $2,500, Tiber Creek Group (Nvidia) $1,000 and the PAC of Americans for Responsible Innovation $1,000 (network basis, outside scope); card 7 states all three | C23 |
+
+### audit-nvside: Nvidia's side added (the measurement below), Nov. 30, 2026; 9 dispositions
+
+
+| statement | card | kind | what | record | check |
+|---|---|---|---|---|---|
+| N1-card1-nvidia | 1 | added | Body, bullet "Not in these totals", beside the $74,500: "Nvidia, counted the same way: no gift from people who list Nvidia as their employer in either member's reports or in ActBlue's and WinRed's earmarks (fundraising sites), through Oct. 14, 2026; Nvidia's PAC, registered Aug. 27, 2026, reported no gifts through Sept. 30." Body, not headline: $0 against $74,500 is not a comparison that changes how the Anthropic figure reads in the headline's terms (launch message: card 1 body). | nvidia-side-20261130 tables/by_member.tsv (crawford, himes 0.00; Anthropic control 45,500/29,000 = this set), gifts_nvidia.tsv (no counted line for either), committees_read.tsv (5 committees, reports to 2026-10-14); this round's own read of all 113 filings of the five committees in fec-efile-bulk (tables/nvidia_confirm.tsv: 0 Nvidia lines, 27 Anthropic lines as control; conduit scan 0 Nvidia, 6 Anthropic); pages/nvpac-2009877.fec (Form 1 dated 20260827, connected org NVIDIA Corporation); pages/nvpac-2022059.fec (Aug. 17-Sept. 30, 2026: 15 Schedule B lines, all 21b operating expenses; no line 22/23/24) | C72;C78 |
+| N2-card1-limit | 1 | added | Beside it: "Gifts not listed by name (a giver's total of $200 or less) count for neither company." ($200 allowed in C1 only inside this limit phrase.) | 52 U.S.C. 30104(b)(3)(A) itemizing threshold as the measurement states it (READ_SUMMARY.txt; gifts_nvidia.tsv rows kind=unitemized-not-visible for all five committees) | C74;C1 |
+| N3-card2-nvidia | 2 | added | Note: "No gift from a person who lists Nvidia as their employer is on file for either member (card 1)." | as N1 | C76 |
+| N4-card5-pacdays | 5 | corrected (wording; counts confirmed) | Was: "July 7, Crawford and 6 other members (received Aug. 5); Sept. 25, Himes and 42 other members (received Sept. 30)" (counted from research/hard_money.csv, which holds 80 rows for July 7's 8 gifts). Now, from AnthroPAC's own reports: "Anthropic's PAC lists 8 gifts on July 7, all to members: Crawford (received Aug. 5) and 6 others (one twice); 46 on Sept. 25: to Himes (received Sept. 30), 42 other members and 3 other committees." The member counts 7 and 43 were right; the card now gives gifts, members and other committees as the Foreign Affairs set does for June 29. | pages/anthropac-2007147.fec (M8, July 2026: 8 SB23 lines dated 20260707: 7 candidate committees, 1 to American Security PAC = leadership PAC of Mike Rogers, who also got a campaign gift); pages/anthropac-2031402.fec (M10, Sept. 2026: 46 lines dated 20260925: 41 candidate committees, leadership PACs of Katie Britt (Alabama First PAC) and Eric Schmitt (Winning For America PAC), DCCC, New Democrat Coalition Action Fund, House Conservatives Fund (designated leadership PAC, no sponsoring candidate)); sponsors: pages/fec-api-committee-*.json and Form 1s fec-1883402, fec-2049605, fec-1880275; member ids: pages/roster-serving.csv; tables/anthropac_days.tsv, anthropac_days_summary.tsv | C70 |
+| N5-card5-nvpac | 5 | added | Beside Anthropic's PAC days: "Nvidia's PAC: none through Sept. 30." | pages/nvpac-2022059.fec | C77 |
+| N6-card7-method | 7 | added | Money: "Nvidia, counted the same way: no gift from people who list it as their employer in the five committees' 113 filings (48-hour notices included) or ActBlue's and WinRed's earmarks, through Oct. 14, 2026; the same search finds the Anthropic gifts. Nvidia's PAC (NVIDIA Corporation Employees Federal PAC), registered Aug. 27, 2026, lists no gift to anyone in its one report (to Sept. 30)." | as N1 | C73 |
+| N7-card7-limit | 7 | added | Limits: "Gifts not listed by name (a giver's total of $200 or less in an election cycle) carry no employer and count for neither company." | as N2 | C74 |
+| N8-no-nopac-claim | all | checked, nothing to remove | No card of this set (v7 or v8) claims Nvidia has no PAC or connected committee; a check keeps it so. | cards_text.tsv v7 and v8; NVPAC Form 1 (pages/nvpac-2009877.fec) | C75 |
+| N9-sources | - | added | N's files cited (by_member, gifts_nvidia, committees_read, control_anthropic, pac_reports_read, pac_gifts, READ_SUMMARY, CHECKS), NVPAC's two filings, AnthroPAC's July and Sept. reports, three Form 1s, four FEC committee records and the serving roster copied into pages/ with sha256 in SOURCES.tsv; tables/nvidia_side.tsv copies N's rows with filing pointers. | pages/SOURCES.tsv (20 v8 rows) | C78 |
 
 ### audit-r2: reader round, Nov. 30, 2026; 32 dispositions
 
@@ -578,6 +683,9 @@ The lines it touches across Congress, and what moved (the project's measure over
 - **Round 7 (v7, audit-r3 readers N and S, the session's rulings) — 2026-11-30T19:36Z**
   - Set out: disposition every non-confirmed finding of audit-r3/read_n (9) and read_s (29) plus the 3 planted controls; apply the session's rulings (rule 1 Nvidia side on card 1 and the four-bills headline; Moolenaar quoted as spoken; no bill-action row in the timeline list; Public First Action explained; givers card to 2nd; rule 5 footer; plain words); keep v6; deliver <owner's machine>/huang-hearing-china-cards-v7
   - Failed and cause (defect): cards 2, 3, 7 first ran 3480, 3375, 3513 px (new notes, longer headline, longer footer) -> footer sources shortened, rows tightened, card 7 body points to the headline's sentence instead of repeating it -> 3261, 3288, 3225. First Q13 split ate a space ("withtechnology"; fixed). C41 first matched "hearings" in the repository address (context match now). C51 first used a local name of another function (fixed).
+- **Round 8 (v8, Nvidia's side counted the same way) — 2026-11-30T20:19Z**
+  - Set out: state Nvidia's side wherever the set states Anthropic's, from the measurement ../nvidia-side-20261130 (Anthropic control exact); correct card 2's "$18,069 in itemised gifts from 9 people" (true, not like for like); Nvidia's PAC beside Anthropic's; Khanna's district only as official pages state it; keep v7; deliver <owner's machine>/huang-hearing-china-cards-v8
+  - Failed and cause (defect of layout): card 3 first 4,323 px, then 3,660, 3,369, 3,315 -> givers folded under $1,000, first/last rows into the note, one box, section title into the table header, lobbyist line to card 10 -> 3,291. Card 4 3,381 -> 3,288; card 10 3,366 -> 3,234 (repeat of the under-$200 line dropped there). nvside_tables first read the notice's and NVPAC's fields at wrong indices (asserts caught both). Control run first crashed: story and build mapped together (fixed).
 
 ### audit: audit, Nov. 30, 2026; 16 dispositions
 
@@ -601,6 +709,29 @@ The lines it touches across Congress, and what moved (the project's measure over
 | CH-A1-62 | 8 | wording | fixed | By the fold, no Sihao Huang line remains on the card. | C19 |
 | CH-A1-64 | 8, 9 | cannot check | fixed: marked not searched | Khanna's Nvidia-lobbyist figure dropped: "Khanna not searched (no table held here covers him)". Moolenaar's $2,625 now read directly from the three-chairmen repo's lobbyist_gifts.csv (v4 columns; 3 BGR items, 2025 on, lobbyist listed) because the shared builder's lobbyist_rows no longer parses that file. | C20, C5 |
 | CH-A1-67 | 9 | not supported | fixed | The interview is closed-door replaced by the quoted Nov. 12 letter sentence; the Nov. 17 release cited for "transcribed interviews" (Q22). | C15, C4b |
+
+### audit-nvside: Nvidia's side added (the measurement below), Nov. 30, 2026; 17 dispositions
+
+
+| id | card | statement | kind | what | record | check |
+|---|---|---|---|---|---|---|
+| NV1 | 1 | headline | corrected | Headline adds “; people who list Nvidia gave them $22,760, all to Khanna” (like for like; was Anthropic only) | pages/nvside-tables-by_member.tsv khanna 22760.00/22/74, moolenaar 0; tables/nvside_summary.tsv | C55;C3 |
+| NV2 | 1 | columns | added | Under each leader: “People who list Nvidia as their employer: $0” / “$22,760 from 22 people, 74 gifts, Jan. 7, 2025–Oct. 19, 2026” | tables/nvside_summary.tsv (nv_usd, nv_people, nv_gifts, nv_first, nv_last) | C55;C5 |
+| NV3 | 1 | body | added | “Counted the same way, people who list Nvidia as their employer gave $22,760, all to Khanna (card 3).” + Nvidia’s PAC sentence beside “Nothing counted from Anthropic’s PAC” + the under-$200 limit | pages/nvside-nvpac-2009877.fec (F1, 20260827); pages/nvside-nvpac-2022059.fec (Q3, no SB22/23/24/SE line) | C55;C57;C59 |
+| NV4 | 2 | Nvidia’s side box | corrected | Old: “Gifts filed with Nvidia as employer: Moolenaar $0; Khanna $18,069 in itemised gifts from 9 people.” New: “Counted the same way, people who list Nvidia as their employer gave Khanna $22,760 from 22 people and Moolenaar $0: who they are on card 3.” (true as worded before, not like for like: conduit earmarks and the Oct. 19 48-hour notice left out) | pages/nvside-READ_SUMMARY.txt contradiction 2; FEC 2034953; ActBlue earmark rows in pages/nvside-tables-gifts_nvidia.tsv | C55 |
+| NV5 | 3 | headline + comparison table | added | New card 3 “22 people who list Nvidia gave Khanna $22,760 in 74 gifts, half of them $25 or less; 13 who list Anthropic gave him $55,800 in 19, 15 of them $3,500”; table: dollars, people, gifts, median, largest, givers in California (22 of 22 vs 12 of 13) | tables/nvside_summary.tsv; tables/gifts.tsv; M/donor_gifts.tsv state_as_filed | C56;C5;C3 |
+| NV6 | 3 | where on file | added | $18,069 from 9 people on his campaign’s reports; $1,191 in 30 gifts from 12 more people only ActBlue itemises; $3,500 one gift of Oct. 19, 2026 on a notice filed two days later. Three largest lines confirmed on the filings: Albanese $3,500 (48-hour notice 2034953, tran 15055923), Jahshan $3,500 (2016366 line 2090), Byrne $2,500 (1978561 line 260) | pages/xc8-khanna-48h-2034953.fec; M/filings/C00503185/2016366.fec, 1978561.fec; tables/nvside_gifts.tsv confirmed_on_filing | C56 |
+| NV7 | 3 | givers table | added | Five givers of $1,000 or more by name, occupation and city as filed; 17 more folded (61 gifts, $2,510); 22 people, 74 gifts | pages/nvside-tables-by_giver.tsv; tables/nvside_givers.tsv | C5;C56 |
+| NV8 | 3 | district and headquarters | added | “All 22 file California addresses. Khanna represents California’s 17th District; his House website says it takes in cities in Santa Clara and Alameda counties and lists Nvidia’s headquarters among its sites. Nvidia’s own lobbying reports give its address as Santa Clara, Calif.” No conclusion drawn. The set said nothing about his district before. | pages/xc8-clerk-K000389.html; pages/xc8-khanna-our-district.html; pages/xc-lda-nvidia-2025.json (registrant NVIDIA CORPORATION, Santa Clara, CA); pages/xc8-khanna-48h-2034953.fec header CA 17 | C58 |
+| NV9 | 3 | Moolenaar, PACs, trade groups | added | Moolenaar: none in his three committees’ reports or WinRed’s and ActBlue’s; Nvidia’s PAC registered Aug. 27, 2026, no gifts through Sept. 30, 2026; Anthropic’s PAC nothing for either; none from SIA, ITI or TechNet PACs to either | pages/nvside-tables-committees_read.tsv; pages/nvside-tables-pac_gifts.tsv (no row for the pair); NVPAC filings | C57;C5 |
+| NV10 | 3 | earlier years | added | “Before 2025, kept apart: $8,250 to Khanna from 8 people who list Nvidia (Dec. 2019 to Sept. 2024); none to Moolenaar; none from people who list Anthropic.” | pages/nvside-tables-gifts_nvidia_2020_2024.tsv; nvidia-side-20261130/lake own_/conduit_ 2020-2024 (whole-word scan, 0 Anthropic) | C61 |
+| NV11 | 3 | limit | added | “Gifts under $200 that neither the committee nor a donation site such as ActBlue or WinRed itemises carry no employer and are not counted for either company.” (also card 1) | measurement rule, pages/nvside-READ_SUMMARY.txt | C59 |
+| NV12 | 4 | timeline note | added | “Nvidia’s side is not drawn (card 3); in no week did its gifts reach $10,000.” (same burst rule as the list; largest Nvidia run $5,265); body only, never the headline | pages/nvside-tables-gifts_nvidia.tsv | C60 |
+| NV13 | 10 | the money | added | Nvidia’s side counted by the same rule and code; run for Anthropic it gives every Anthropic figure here; “Nvidia’s PAC: none (registered Aug. 27, 2026; no gifts through Sept. 30, 2026)” beside “Anthropic’s PAC: nothing found for either” | pages/nvside-CHECKS.txt K3 (Anthropic control exact for all eight); NVPAC filings | C57 |
+| NV14 | 10 | lobbyists | moved | Nvidia lobbyists’ line (Moolenaar $2,625 named / $2,875 wider; Khanna not searched) moved from card 2 to card 10 unchanged; card 3 points to it | tables/nvidia.tsv; tables/nvidia_lobbyists_wider.tsv | C29;C20 |
+| NV15 | 10 | not shown | corrected | “A gift from a person who lists Anthropic or Nvidia as their employer is that person’s own money, not the company’s.” (was Anthropic only) | ruling 3 | C59 |
+| NV16 | all | no-PAC claim | checked | No card claims Nvidia has no PAC or connected committee (none did in v7 either); guarded | pages/nvside-nvpac-2009877.fec | C57 |
+| NV17 | 2-10 | order and cross-references | changed | New card 3; old 3-9 become 4-10; every “card N” reference read from POS; story.tsv rewritten by tools/story_v8.py | story.tsv; cards_dropped.tsv | C3;C46;C16 |
 
 ### audit-r200: counting-rule check, Nov. 30, 2026; 8 dispositions
 
@@ -740,6 +871,10 @@ The lines it touches across Congress, and what moved (the project's measure over
   - Set out to: disposition every non-confirmed finding of audit-r3/read_n (4) and read_s (24); apply the session's card 2/3/4/7 rulings and the nine all-set rulings; keep v5 (build-v5/, tools-v5/, tables-v5/, story-v5.tsv); deliver <owner's machine>/huang-hearing-banking-cards-v6
   - Failed and cause: card 2 3,609 px and card 6 3,411 px after the footer gained the repository line (defect: layout); fixed by joining the footer lines, a nowrap URL, a shorter chart (lanes 16/70/168), shorter rows, tighter quote padding, shorter 8-K line. Card 5 header labels ran together at first (COSPONSORANTHROPIC*NVIDIA*; seen in the PNG): two-row header. Two new checks' controls first passed on v5 (ring gap threshold, label overlap): thresholds tightened so v5's July ring touching the diamond fails.
   - Result: checks: 146, FAIL 0, three runs on the final bytes. Heights 2,781 / 3,279 / 3,111 / 2,871 / 3,165 / 3,231 / 2,790 / 2,433 / 3,261 px; all 9 PNGs looked at whole.
+- **Round 7 (v7, 2026-11-30, ended 20:19Z): Nvidia's side, counted the same way (measurement nvidia-side-20261130)**
+  - Set out to: state Nvidia's side by the Anthropic rule (conduit earmarks and 48-hour notices included) wherever the set states Anthropic's same kind of fact; correct what v6 printed (Scott $0, Warren $54, "no one who lists Nvidia gave to his committees"); session ruling: small Nvidia figures in bodies, Nvidia in headlines only on cards 2 and 5; add Nvidia's PAC beside AnthroPAC. Kept v6 (build-v6/, tools-v6/, tables-v6/, story-v6.tsv); delivered <owner's machine>/huang-hearing-banking-cards-v7
+  - Failed and cause: card 9 at 3,441 then 3,351 px (layout defect): Nvidia method paragraph shortened, "each saved with a hash" dropped from The hearing (SOURCES carries hashes). Two v6 checks failed on the intended change (headline placement; WinRed first use moved to card 1): moved to v7 wording.
+  - Result: checks: 160, FAIL 0, three runs on the final bytes. Heights 3,273 / 3,279 / 3,111 / 2,910 / 3,165 / 3,231 / 2,877 / 2,499 / 3,261 px; changed PNGs (1, 4, 7, 8, 9) looked at whole.
 
 ### audit: audit, Nov. 30, 2026; 13 dispositions
 
@@ -760,6 +895,23 @@ The lines it touches across Congress, and what moved (the project's measure over
 | BK1-40 | applied | truncated quotations end with an ellipsis inside the marks (March 23, Oct. 27, June 11); check BK1-40 finds any quotation cut before its sentence ends without one (control: the v1 March 23 text) |
 | BK1-44 | applied | card 7 header “employer filed as Anthropic or Anthropic PBC”; names as filed with middle name (Elizabeth Edwards Appell); check BK1-44 |
 | BK1-48 | applied | tables/scott_all_reports_check.tsv: the whole-word test on all 22 Scott reports (campaign 7, joint committee 5, two leadership PACs 10), Jan. 1, 2025 to Sept. 30, 2026: 9 lines, all in 2026545; card 8 says so with the start date; check BK1-48 recomputes from the filings |
+
+### audit-nvside: Nvidia's side added (the measurement below), Nov. 30, 2026; 11 dispositions
+
+
+| id | card | kind | what | record | check |
+|---|---|---|---|---|---|
+| NV7-01 | card 1 | corrected | body bullet: v6 “people who list Nvidia as their employer gave Scott’s committees $0 and Warren’s $54 (two people, nine gifts)” -> “Nvidia’s side, counted the same way: people who list Anthropic … gave Scott $75,000 and Warren $0; people who list Nvidia … gave Scott $82.95 (two people, three gifts to his campaign through WinRed …) and Warren $709.50 (five people, 57 gifts: $54 on her campaign’s reports, $655.50 through ActBlue …)” | N tables/gifts_nvidia.tsv (WinRed 2026143, 2038450; ActBlue 1909062, 1953256, 1949164, 1955709, 2034257-2034271; Warren 1994840, 2048590); confirmed on the e-filings: audit-nvside/confirm/confirmed_lines.tsv | v7 card 1: Anthropic and Nvidia side by side …; v7 the v6 statements … are gone |
+| NV7-02 | card 1 | added | “Earlier, in 2020 to 2024, people who list Nvidia gave Warren $6,560 and Scott $50; people who list Anthropic gave neither anything.” | N tables/gifts_nvidia_2020_2024.tsv; N lake/ own_ and conduit_ 2020-2024 (0 Anthropic lines for their committees; control: Nvidia lines and 2026 Anthropic lines seen) | v7 card 1: Anthropic and Nvidia side by side … |
+| NV7-03 | card 1 | added | limit: “Gifts under $200 that neither the committee nor a conduit itemizes carry no employer and are not counted for either company.” (and WinRed, ActBlue defined at first use) | N READ_SUMMARY.txt (rule); FEC itemization threshold | v7 the limit sentence …; R2S-10 (v7) |
+| NV7-04 | card 4 | corrected | headline: removed “; one person who lists Nvidia as employer, $226.82” (session ruling: small figure in the body); body keeps “one person who lists Nvidia as employer gave the NRSC $226.82 in four gifts” | NRSC 2026 reports filings/C00027466 (tables/nvidia_employer_gifts.tsv) | v7 card 4 …; v7 placement …; ruling 1 (v7) |
+| NV7-05 | card 4 | corrected | body: removed “no committee named Nvidia gave it anything”; added “Nvidia’s own PAC, the NVIDIA Corporation Employees Federal PAC, registered with the FEC on Aug. 27, 2026; its one report on file, Aug. 17 to Sept. 30, 2026, lists no gift to any candidate or committee, and the NRSC’s reports list none from it.” | pages/nvpac-form1-2009877.fec; pages/nvpac-q3-2022059.fec (15 SB lines, all SB21 operating); NRSC SA11C lines | v7 card 4 …; v7 no card claims Nvidia has no PAC |
+| NV7-06 | card 8 | corrected | headline: removed “; no one who lists Nvidia gave to his committees” (false by the Anthropic rule) | WinRed 2026143, 2038450 (confirmed on the e-filings) | v7 card 8 …; v7 the v6 statements … are gone |
+| NV7-07 | card 8 | added | body: “Nvidia’s side, counted the same way: two people who list Nvidia as their employer gave Tim Scott for America, his campaign, $82.95 in three gifts through WinRed (Sept. 5 to Oct. 6, 2026); only WinRed’s reports list them.” | WinRed 2026143 (A71C9093…, A6F865F1…), 2038450 (A291FBDE…); audit-nvside/confirm/confirmed_lines.tsv | v7 card 8 … |
+| NV7-08 | card 7 | added | “People who list Nvidia as their employer gave her campaign $709.50 (card 1).” beside “Warren’s committees’ reports show no gifts from people who list Anthropic” | N tables/gifts_nvidia.tsv (warren) | v7 card 7 … |
+| NV7-09 | card 9 | corrected | Nvidia paragraph: v6 “Scott $0, Warren $54, the NRSC $226.82” (own reports only) -> the same rule over the same reports, 48-hour notices and ActBlue’s and WinRed’s 21 reports to Oct. 14, 2026; run with the word Anthropic it gives back both members’ Anthropic figures; 2020-2024 apart; people by name; Nvidia’s PAC read | N tables/control_anthropic.tsv (scott 75000/9/9 PASS, warren 0 PASS); N raw/ conduit headers | v7 card 9 … |
+| NV7-10 | sources | added | SOURCES.tsv: 15 measurement files referenced in place with sha256; 2 Nvidia PAC filings copied into pages/ | pages/SOURCES.tsv (137 rows) | v7 SOURCES.tsv lists …; R3N-04 |
+| NV7-11 | cards 2, 5 | kept | headlines keep Nvidia where the comparison is like for like: card 2 BLADE Act named by Anthropic’s reports, not Nvidia’s; card 5 Nvidia’s reports name three of the five | pages/lda-api-nvidia-2025.json, 2026.json | v7 placement …; ruling 1 (v7) |
 
 ### audit-r2: reader round, Nov. 30, 2026; 31 dispositions
 

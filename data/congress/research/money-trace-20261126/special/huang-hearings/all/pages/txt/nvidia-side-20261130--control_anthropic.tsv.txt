@@ -1,0 +1,9 @@
+member	recomputed_usd	recomputed_people	recomputed_gifts	rankings_usd	rankings_people	rankings_gifts	result
+mast	57000.00	7	10	57000.00	7	10	PASS
+meeks	53000.00	7	11	53000.00	7	11	PASS
+crawford	45500.00	3	5	45500.00	3	5	PASS
+himes	29000.00	3	6	29000.00	3	6	PASS
+moolenaar	31750.00	6	7	31750.00	6	7	PASS
+khanna	55800.00	13	19	55800.00	13	19	PASS
+scott	75000.00	9	9	75000.00	9	9	PASS
+warren	0.00	0	0	0.00	0	0	PASS

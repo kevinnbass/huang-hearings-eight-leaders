@@ -1,0 +1,7 @@
+member	committee	committee_id	filing	tran	date	usd	election	name_as_filed	employer_as_filed	occupation_as_filed
+crawford	Crawford for Congress	C00462374	1919777	SA11A.15872	2025-09-08	3500.00	P2026	Tao Lin	METR	TECH RESEARCHER
+crawford	Crawford for Congress	C00462374	1919777	SA11A.15873	2025-09-08	2500.00	G2026	Tao Lin	METR	TECH RESEARCHER
+warren	Warren for Senate, Inc.	C00500843	1942459	15037890	2025-10-21	15.00	P2030	Thomas Brown	None	Not Employed
+warren	Warren for Senate, Inc.	C00500843	1942459	15039534	2025-10-24	15.00	P2030	Thomas Brown	None	Not Employed
+warren	Warren for Senate, Inc.	C00500843	1942459	15039535	2025-10-25	15.00	P2030	Thomas Brown	None	Not Employed
+warren	Warren for Senate, Inc.	C00500843	1942459	15040654	2025-10-28	7.50	P2030	Thomas Brown	None	Not Employed

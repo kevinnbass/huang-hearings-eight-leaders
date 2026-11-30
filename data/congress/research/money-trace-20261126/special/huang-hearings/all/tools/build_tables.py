@@ -1,4 +1,5 @@
-"""Build the combined hearing set's tables (all eight leaders of the four committees before which Jensen Huang appears, Dec. 1 and Dec. 3, 2026).
+"""v8 (2026-11-30): adds Nvidia's side, counted the same way (N = ../nvidia-side-20261130), Nvidia's PAC, trade-group PACs, Nvidia's lobbying reports for the same bills.
+Build the combined hearing set's tables (all eight leaders of the four committees before which Jensen Huang appears, Dec. 1 and Dec. 3, 2026).
 Run: python3 -I tools/build_tables.py      (read-only on the project; writes only tables/ and pages/ of this folder)
 Inputs (sha256 in tables/inputs.tsv): M/rankings.tsv, M/members.sqlite (gifts_card), M/bills/companion_counts.tsv, companion_reports.tsv,
 member_named_bills.tsv, BILLSTATUS files, posts_all.tsv (text, date, url, is_repost only; the stance column is never read), the four pair folders'
@@ -37,7 +38,13 @@ def norm(s):
 INPUTS = [M / 'rankings.tsv', M / 'members.sqlite', M / 'bills' / 'companion_counts.tsv', M / 'bills' / 'companion_reports.tsv',
           M / 'bills' / 'member_named_bills.tsv', POSTS] + [HH / p / 'tables' / 'pair_summary.tsv' for p in ('hfac', 'hpsci', 'china', 'banking')] + [HH / 'china' / 'tables' / 'bills.tsv', M / 'filings' / 'C00503185' / '1901934.fec', M / 'donor_gifts.tsv', HH / 'hfac' / 'tables' / 'where_ended.tsv', HH / 'banking' / 'tables' / 'nrsc_direct.tsv', HH / 'banking' / 'tables' / 'nrsc_nine_via_other_jfc.tsv', Path((_RCH + '/README.md')), M / 'filings' / 'C00503185' / '2036910.fec', M / 'filings' / 'C00027466' / '2014360.fec',
           M / 'reattributions_applied.tsv', HH / 'hpsci' / 'pages' / 'lda-api-anthropic-2025.json', HH / 'banking' / 'pages' / 'lda-anthropic-from-2025-10-lake.json',
-          HH / 'banking' / 'tables' / 'gain_reports_scan.tsv']
+          HH / 'banking' / 'tables' / 'gain_reports_scan.tsv',
+          # v8: Nvidia's side (N = nvidia-side-20261130) and the pair sets' Nvidia tables
+          HH / 'nvidia-side-20261130' / 'tables' / 'by_member.tsv', HH / 'nvidia-side-20261130' / 'tables' / 'gifts_nvidia.tsv', HH / 'nvidia-side-20261130' / 'tables' / 'by_giver.tsv',
+          HH / 'nvidia-side-20261130' / 'tables' / 'pac_gifts.tsv', HH / 'nvidia-side-20261130' / 'tables' / 'pac_reports_read.tsv', HH / 'nvidia-side-20261130' / 'CHECKS.txt',
+          HH / 'china' / 'tables' / 'bills.tsv', HH / 'china' / 'tables' / 'gain_no_number.tsv', HH / 'hfac' / 'tables' / 'bill_reports.tsv', HH / 'hfac' / 'tables' / 'nvidia_gifts_check.tsv',
+          HH / 'hpsci' / 'tables' / 'chairmen_four_both_sides.tsv', HH / 'banking' / 'tables' / 'nvidia_reports_bills.tsv', HH / 'banking' / 'tables' / 'facts.tsv',
+          ROOT / 'research' / 'roster_serving.csv', M / 'fec-efile-bulk' / 'index.tsv']
 wr('inputs.tsv', ['path', 'sha256', 'bytes'], [(str(p), sha(p), p.stat().st_size) for p in INPUTS])
 
 # ---------------------------------------------------------------- pages: copy what the cards quote (no fetches)
@@ -46,14 +53,22 @@ REPO_ROOT = Path(_RCH)
 def page(rel):
     """Copy a pair folder's saved page here (once); return its local name and its text version."""
     # 'M:' the money-trace folder; 'R:' the three-chairmen repository (read-only; its saved primary records only); otherwise a pair folder
-    src = (M / rel[2:]) if rel.startswith('M:') else (REPO_ROOT / rel[2:]) if rel.startswith('R:') else (ROOT / 'research' / 'primary' / rel[2:]) if rel.startswith('P:') else HH / rel
-    name = ('M' if rel.startswith('M:') else 'repo' if rel.startswith('R:') else 'primary' if rel.startswith('P:') else rel.split('/')[0]) + '--' + rel.split('/')[-1]; dst = PG / name
-    if not dst.exists() or sha(dst) != sha(src): shutil.copyfile(src, dst)
+    if rel.startswith('E:'):   # v8: one filing from the FEC's daily e-filing archives on file (M/fec-efile-bulk/<day>.zip), extracted byte for byte
+        ix = [r for r in rd(M / 'fec-efile-bulk' / 'index.tsv') if r['file_number'] == rel[2:]]; assert len(ix) == 1, rel
+        src = M / 'fec-efile-bulk' / f"{ix[0]['day']}.zip"; name = f'efile--{rel[2:]}.fec'; dst = PG / name
+        import zipfile
+        b = zipfile.ZipFile(src).read(ix[0]['member'])
+        if not dst.exists() or dst.read_bytes() != b: dst.write_bytes(b)
+        src = f"{src}::{ix[0]['member']}"
+    else:
+        src = (M / rel[2:]) if rel.startswith('M:') else (REPO_ROOT / rel[2:]) if rel.startswith('R:') else (ROOT / 'research' / 'primary' / rel[2:]) if rel.startswith('P:') else HH / rel
+        name = ('M' if rel.startswith('M:') else 'repo' if rel.startswith('R:') else 'primary' if rel.startswith('P:') else rel.split('/')[0]) + '--' + rel.split('/')[-1]; dst = PG / name
+        if not dst.exists() or sha(dst) != sha(src): shutil.copyfile(src, dst)
     txt = TX / (name + '.txt')
     if not txt.exists():
         if name.endswith('.pdf'): out = subprocess.run(['pdftotext', '-layout', str(dst), '-'], capture_output=True, text=True, check=True).stdout
         elif name.endswith('.json'): out = dst.read_text(errors='replace')
-        elif name.endswith('.fec'): out = dst.read_text(errors='replace').replace('\x1c', ' | ')
+        elif name.endswith('.fec'): out = dst.read_bytes().decode('latin-1').replace('\x1c', ' | ')
         elif name.endswith(('.html', '.htm', '.xml')):
             raw = dst.read_text(errors='replace'); raw = re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>', ' ', raw); out = re.sub(r'<[^>]+>', ' ', raw)
         else: out = dst.read_text(errors='replace')
@@ -579,6 +594,233 @@ F['oe_lines'] = len(TL); F['oe_usd'] = sum(float(r[6]) for r in TL); F['oe_date'
 F['oe_a_usd'] = float(TL[0][6]); F['oe_b_usd'] = float(TL[1][6]); F['oe_filing'] = TL[0][3]
 F['tb_lines'] = len(TB); F['tb_usd'] = sum(float(r[6]) for r in TB)
 page(f'M:filings/{TL[0][2]}/{TL[0][3]}.fec')
+
+# ---------------------------------------------------------------- v8: Nvidia's side, counted the same way (folder N = ../nvidia-side-20261130, read-only)
+# N counted gifts from people who list Nvidia as their employer to the eight by the Anthropic rule (its control reproduces every Anthropic figure, N/CHECKS.txt);
+# this set copies the rows it uses, with their filing pointers, and confirms the largest lines on the filings themselves.
+NV = HH / 'nvidia-side-20261130'
+for rel in ('READ_SUMMARY.txt', 'CHECKS.txt', 'tables/by_member.tsv', 'tables/gifts_nvidia.tsv', 'tables/by_giver.tsv', 'tables/pac_gifts.tsv', 'tables/pac_reports_read.tsv',
+            'tables/committees_read.tsv', 'tables/control_anthropic.tsv', 'nvpac/2009877.fec', 'nvpac/2022059.fec'):
+    page('nvidia-side-20261130/' + rel)
+assert (NV / 'CHECKS.txt').read_text().strip().endswith('checks: 0 FAIL'), 'N checks not clean'
+NBM = {r['member']: r for r in rd(NV / 'tables' / 'by_member.tsv')}; assert list(NBM) == KEYS
+# the control: N's Anthropic figures equal this set's, member by member (same code, employer word swapped)
+for k in KEYS:
+    r = NBM[k]
+    assert abs(float(r['anthropic_counted_usd']) - float(MEM[k]['counted_usd'])) < .01 and int(r['anthropic_people']) == int(MEM[k]['people']) and int(r['anthropic_gifts']) == int(MEM[k]['gifts']), (k, 'N control')
+NG = [r for r in rd(NV / 'tables' / 'gifts_nvidia.tsv') if r['kind'].startswith('counted')]
+wr('nvidia_gifts.tsv', ['member', 'committee_id', 'committee', 'giver', 'employer', 'occupation', 'city', 'state', 'date', 'usd', 'filing', 'line_no', 'tran', 'kind', 'source'],
+   [[r[c] for c in ('member', 'committee_id', 'committee', 'giver', 'employer', 'occupation', 'city', 'state', 'date', 'amount', 'filing', 'line_no', 'tran', 'kind', 'source')]
+    for r in sorted(NG, key=lambda r: (KEYS.index(r['member']), r['date'], r['filing'], r['tran']))])
+nvb = []
+for k in KEYS:
+    rows = [r for r in NG if r['member'] == k]; usd = sum(float(r['amount']) for r in rows)
+    ppl = {re.sub(r'[^A-Z]', '', r['giver'].split(',')[0].upper()) + ',' + r['giver'].split(',')[1].strip().upper().split(' ')[0] for r in rows}
+    assert abs(usd - float(NBM[k]['nvidia_counted_usd'])) < .01 and len(rows) == int(NBM[k]['nvidia_gifts']) and len(ppl) == int(NBM[k]['nvidia_people']), (k, usd, len(rows), len(ppl))
+    assert all(r['committee'] and r['filing'] for r in rows)
+    nvb.append([k, f'{usd:.2f}', len(ppl), len(rows), NBM[k]['nvidia_from_committee_reports_usd'], NBM[k]['nvidia_conduit_only_usd'], NBM[k]['nvidia_notice_only_usd'],
+                NBM[k]['givers_in_member_state'], NBM[k]['nvidia_2020_2024_usd'], NBM[k]['nvidia_2020_2024_people'], MEM[k]['counted_usd'], MEM[k]['people'],
+                ';'.join(sorted({r['committee_kind'] if 'committee_kind' in r else '' for r in rows}))])
+    F[f'nv_{k}_usd'] = round(usd, 2); F[f'nv_{k}_people'] = len(ppl); F[f'nv_{k}_gifts'] = len(rows)
+    F[f'nv_{k}_early_usd'] = float(NBM[k]['nvidia_2020_2024_usd'])
+wr('nvidia_by_member.tsv', ['member', 'nvidia_usd', 'nvidia_people', 'nvidia_gifts', 'from_committee_reports_usd', 'conduit_only_usd', 'notice_only_usd', 'givers_in_member_state',
+                            'nvidia_2020_2024_usd', 'nvidia_2020_2024_people', 'anthropic_usd', 'anthropic_people', 'committee_kinds'], nvb)
+NGV = rd(NV / 'tables' / 'by_giver.tsv')
+F['nv_all_usd'] = round(sum(F[f'nv_{k}_usd'] for k in KEYS), 2); F['nv_people_n'] = len(NGV)
+assert abs(F['nv_all_usd'] - 23552.45) < .01 and F['nv_people_n'] == sum(F[f'nv_{k}_people'] for k in KEYS) == 29
+F['nv_multi_n'] = sum(1 for r in NGV if ';' in r['members'] or ',' in r['members']); assert F['nv_multi_n'] == 0      # no one who lists Nvidia gave to two of the eight
+F['nv_with_money_n'] = sum(1 for k in KEYS if F[f'nv_{k}_usd'] > 0); F['nv_zero_n'] = len(KEYS) - F['nv_with_money_n']
+assert [k for k in KEYS if F[f'nv_{k}_usd'] > 0] == ['khanna', 'scott', 'warren']
+F['nv_khanna_share'] = F['nv_khanna_usd'] / F['nv_all_usd']
+F['nv_campaign_only'] = int(all(r['committee_kind'] == 'campaign committee' for r in NG)); assert F['nv_campaign_only'] == 1
+F['nv_conduit_usd_khanna'] = float(NBM['khanna']['nvidia_conduit_only_usd']); F['nv_notice_usd_khanna'] = float(NBM['khanna']['nvidia_notice_only_usd'])
+F['nv_itemised_usd_khanna'] = float(NBM['khanna']['nvidia_from_committee_reports_usd'])
+ca = [r for r in NG if r['member'] == 'khanna']; assert all(r['state'] == 'CA' for r in ca)
+F['nv_khanna_ca_n'] = int(NBM['khanna']['givers_in_member_state'].split(' of ')[0]); assert F['nv_khanna_ca_n'] == F['nv_khanna_people'] == 22
+F['nv_last_date'] = max(r['date'] for r in NG); F['nv_first_date'] = min(r['date'] for r in NG)
+F['nv_scott_largest'] = max(float(r['amount']) for r in NG if r['member'] == 'scott')
+# the largest lines, confirmed on the filings themselves (committee reports in M/filings, the 48-hour notice from the e-filing archive)
+conf = []
+top = sorted(NG, key=lambda r: (-float(r['amount']), r['date']))[:4]
+for r in top:
+    rel = f"M:filings/{r['committee_id']}/{r['filing']}.fec" if (M / 'filings' / r['committee_id'] / f"{r['filing']}.fec").exists() else f"E:{r['filing']}"
+    name, _ = page(rel); raw = (PG / name).read_bytes().decode('latin-1')
+    ln = [l for l in raw.split('\n') if r['tran'] in l.split('\x1c')]
+    assert len(ln) == 1, (r['filing'], r['tran'], len(ln)); q = [x.strip() for x in ln[0].rstrip('\r').split('\x1c')]
+    last = r['giver'].split(',')[0].strip(); amt = f"{float(r['amount']):.2f}"; d8 = r['date'].replace('-', '')
+    ok = last in q and amt in q and d8 in q and any(re.fullmatch(r'nvidia', x, re.I) for x in q)
+    assert ok, (r['filing'], r['tran'], q[:25])
+    conf.append([r['member'], r['giver'], r['date'], amt, r['filing'], r['tran'], q[0], name, sha(PG / name), 'name, date, amount and employer NVIDIA on the line'])
+wr('nvidia_confirmed.tsv', ['member', 'giver', 'date', 'usd', 'filing', 'tran', 'line_type', 'page', 'sha256', 'confirmed'], conf)
+F['nv_confirmed_n'] = len(conf)
+# Nvidia's PAC: its statement of organization (filed Aug. 27, 2026) and its one report on file (Aug. 17 to Sept. 30, 2026): no gift to any candidate or committee
+f1 = (NV / 'nvpac' / '2009877.fec').read_bytes().decode('latin-1').split('\n'); h1 = [x.strip() for x in f1[1].split('\x1c')]
+assert h1[0] == 'F1N' and h1[1] == 'C00960070' and 'NVIDIA Corporation' in h1 and h1[3].startswith('NVIDIA Corporation Employees Federal Political Action Committee')
+F['nvpac_registered'] = '2026-08-27'; assert '20260827' in h1
+q3 = (NV / 'nvpac' / '2022059.fec').read_bytes().decode('latin-1').split('\n'); h3 = [x.strip() for x in q3[1].split('\x1c')]
+assert h3[0] == 'F3XN' and h3[9] == 'Q3' and h3[13] == '20260817' and h3[14] == '20260930', h3[:16]
+F['nvpac_from'] = '2026-08-17'; F['nvpac_to'] = '2026-09-30'
+sb = [l.split('\x1c')[0] for l in q3 if l.startswith('SB')]
+F['nvpac_sb_lines'] = len(sb); F['nvpac_gift_lines'] = sum(1 for t in sb if t.upper().startswith(('SB23', 'SB22', 'SB21A', 'SB24', 'SB25', 'SB26', 'SB27', 'SB28')))
+assert F['nvpac_sb_lines'] == 15 and F['nvpac_gift_lines'] == 0 and set(t.upper() for t in sb) == {'SB21B'}      # control: the read sees the 15 operating-expense lines
+nvf = [r for r in rd(M / 'fec-efile-bulk' / 'index.tsv') if r['filer_id'] == 'C00960070']
+assert sorted(r['file_number'] for r in nvf) == ['2009877', '2022059'], nvf      # no later report in the archives on file
+F['efile_index_last_day'] = max(r['day'] for r in rd(M / 'fec-efile-bulk' / 'index.tsv'))
+page('R:data/money/raw/fec/bulk/cm26_selected.txt')
+assert 'C00960070|NVIDIA CORPORATION EMPLOYEES FEDERAL POLITICAL ACTION COMMITTEE (NVPAC)' in (PG / 'repo--cm26_selected.txt').read_text() and '|NVIDIA CORPORATION|' in (PG / 'repo--cm26_selected.txt').read_text()
+# trade groups whose members include Nvidia: their PACs' gifts to the eight (N/tables/pac_gifts.tsv), confirmed on each PAC's own report
+TP = []
+for r in rd(NV / 'tables' / 'pac_gifts.tsv'):
+    name, _ = page('E:' + r['filing']); raw = (PG / name).read_bytes().decode('latin-1')
+    ln = [l for l in raw.split('\n') if l.split('\x1c')[2:3] == [r['tran']]]; assert len(ln) == 1, r
+    q = [x.strip() for x in ln[0].split('\x1c')]
+    assert q[0] == r['line'] and r['to_committee_id'] in q and f"{float(r['usd']):.2f}" in q and r['date'].replace('-', '') in q, q[:30]
+    TP.append([r['pac_id'], r['pac'], r['member'], r['to_committee'], r['date'], r['usd'], r['filing'], r['tran'], name, sha(PG / name)])
+wr('trade_pac_gifts.tsv', ['pac_id', 'pac', 'member', 'to_committee', 'date', 'usd', 'filing', 'tran', 'page', 'sha256'], TP)
+for m in ('mast', 'meeks'):
+    for code in ('SIA', 'ITI'):
+        F[f'tp_{code.lower()}_{m}_usd'] = sum(float(r[5]) for r in TP if r[2] == m and f'({code})' in r[1])
+        F[f'tp_{code.lower()}_{m}_n'] = sum(1 for r in TP if r[2] == m and f'({code})' in r[1])
+assert (F['tp_sia_mast_usd'], F['tp_sia_meeks_usd'], F['tp_iti_mast_usd'], F['tp_iti_meeks_usd']) == (3500, 2500, 1000, 0)
+assert not any(r[2] not in ('mast', 'meeks') for r in TP) and not any('TechNet' in r[1] for r in TP)
+F['tp_usd'] = sum(float(r[5]) for r in TP); F['tp_mast_usd'] = F['tp_sia_mast_usd'] + F['tp_iti_mast_usd']
+F['tp_sia_meeks_date'] = [r[4] for r in TP if r[2] == 'meeks'][0]
+PR = rd(NV / 'tables' / 'pac_reports_read.tsv')
+F['tp_technet_reports'] = sum(1 for r in PR if r['pac_id'] == 'C00328369'); F['tp_reports_to'] = max(r['cov_through'] for r in PR if r['pac_id'] != 'C00960070')
+F['tp_reports_to'] = F['tp_reports_to'][:4] + '-' + F['tp_reports_to'][4:6] + '-' + F['tp_reports_to'][6:]
+for pid, code in (('C00613521', 'sia'), ('C00419036', 'iti'), ('C00328369', 'technet')):
+    x = max(r['cov_through'] for r in PR if r['pac_id'] == pid); F[f'tp_{code}_to'] = x[:4] + '-' + x[4:6] + '-' + x[6:]
+    x = min(r['cov_from'] for r in PR if r['pac_id'] == pid); F[f'tp_{code}_from'] = x[:4] + '-' + x[4:6] + '-' + x[6:]
+assert F['tp_sia_to'] == F['tp_iti_to'] == '2026-10-14' and F['tp_technet_to'] == '2026-11-23'
+# the trade groups' member lists, as saved Nov. 14, 2026 (three-chairmen repository sources/trade-groups; the list does not say who was a member when a gift was made)
+TG = []
+for code, f_ in (('SIA', 'sia-members.txt'), ('ITI', 'iti-members.txt'), ('TechNet', 'technet-members.txt')):
+    name, _ = page('R:sources/trade-groups/' + f_); t = (PG / name).read_text()
+    names = [l.strip() for l in t.split('\n')]
+    nv = any(re.fullmatch(r'nvidia', x, re.I) for x in names); an = any(re.fullmatch(r'anthropic', x, re.I) for x in names)
+    fetched = re.search(r'FETCHED: (\d{4}-\d\d-\d\d)', t).group(1)
+    TG.append([code, name, fetched, int(nv), int(an), sha(PG / name)])
+wr('trade_group_members.tsv', ['group', 'page', 'saved', 'lists_nvidia', 'lists_anthropic', 'sha256'], TG)
+assert [(r[0], r[3], r[4]) for r in TG] == [('SIA', 1, 0), ('ITI', 1, 0), ('TechNet', 1, 1)]
+F['tg_saved'] = TG[0][2]
+# Khanna: all 22 givers who list Nvidia filed California addresses; his district (California 17) takes in part of Santa Clara County (Census Bureau's district-to-county
+# file, 119th Congress); Nvidia's principal executive offices are in Santa Clara, Calif. (its Form 8-K cover page)
+CEN = PG / 'census--tab20_cd11920_county20_natl.txt'      # fetched by this round (v8) 2026-11-30 from the URL below; read as data
+SRC.append((CEN.name, sha(CEN), CEN.stat().st_size, 'https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/tab20_cd11920_county20_natl.txt (fetched 2026-11-30T20:10:51Z by round v8)'))
+ros = [r for r in csv.reader(open(ROOT / 'research' / 'roster_serving.csv', encoding='utf-8')) if len(r) > 6 and r[5] == 'K000389']
+assert len(ros) == 1 and ros[0][2] == 'CA' and ros[0][3] == '17', ros
+cen = [l.split('|') for l in CEN.read_text(encoding='utf-8-sig').split('\n') if l.startswith('2') or l.startswith('O')]
+cd17 = [r for r in cen if len(r) > 9 and r[1] == '0617']
+assert sorted(r[9] for r in cd17) == ['Alameda County', 'Santa Clara County'], cd17
+F['khanna_cd'] = '17'; F['khanna_cd_counties'] = '; '.join(sorted(r[9] for r in cd17))
+F['khanna_cd_sc_land_share'] = int([r for r in cd17 if r[9] == 'Santa Clara County'][0][15]) / int(cd17[0][3])
+eight_k = norm((TX / 'repo--nvda-20261111-8k.htm.txt').read_text(errors='replace'))
+assert re.search(r'2788 San Tomas Expressway , Santa Clara , CA 95051 \(Address of principal executive offices\)', eight_k), 'Nvidia HQ line'
+F['nv_hq_city'] = 'Santa Clara'
+wr('khanna_place.tsv', ['fact', 'value', 'record'], [['district', 'California 17', 'research/roster_serving.csv (K000389, CA-17)'],
+   ['counties of the district', F['khanna_cd_counties'], CEN.name + ' rows GEOID_CD119_20 = 0617'],
+   ['Santa Clara County share of the district land area', f"{F['khanna_cd_sc_land_share']:.3f}", CEN.name],
+   ['Nvidia principal executive offices', '2788 San Tomas Expressway, Santa Clara, CA 95051', 'repo--nvda-20261111-8k.htm (Form 8-K cover page)'],
+   ['Khanna givers who list Nvidia, filing a California address', f"{F['nv_khanna_ca_n']} of {F['nv_khanna_people']}", 'nvidia_gifts.tsv state column']])
+# Nvidia's lobbying reports naming the same bills, by the same rule (the bill or its version in the other chamber; latest version of each report), counted here from
+# the Senate's lists for Nvidia saved by the Intelligence set (hpsci/pages/lda-api-nvidia-2024..2026.json) and checked against the four pair sets' own tables
+NVL = []
+for y in (2024, 2025, 2026):
+    name, _ = page(f'hpsci/pages/lda-api-nvidia-{y}.json'); d = json.load(open(PG / name)); assert d['count'] == len(d['results']) and not d['next']
+    NVL += d['results']
+lat = {}
+for x in NVL:
+    k_ = (x['registrant']['id'], x['filing_year'], x['filing_period'])
+    if k_ not in lat or x['dt_posted'] > lat[k_]['dt_posted']: lat[k_] = x
+def brx(b):
+    ch, n = b.split(' '); pre = r'H\.?\s?R\.?' if ch == 'H.R.' else r'S\.?'
+    return re.compile(r'(?<![A-Za-z.])' + pre + r'\s?' + n + r'(?!\d)')
+def nv_reports(nums, pool):
+    return sorted(x['filing_uuid'] for x in pool if any(brx(n).search(' '.join(a['description'] or '' for a in x['lobbying_activities'])) for n in nums))
+SIB = {}
+for r in rd(HH / 'china' / 'tables' / 'bills.tsv'): SIB.setdefault(r['bill'], {})['china'] = r['nvidia_reports_either']
+for r in rd(HH / 'hfac' / 'tables' / 'bill_reports.tsv'):
+    if r['side'] == 'nvidia': SIB.setdefault(r['bill'], {})['hfac'] = r['reports']
+for r in rd(HH / 'hpsci' / 'tables' / 'chairmen_four_both_sides.tsv'): SIB.setdefault(r['bill'], {})['hpsci'] = r['nvidia_reports']
+for r in rd(HH / 'banking' / 'tables' / 'nvidia_reports_bills.tsv'): SIB.setdefault(r['house_version'] or r['bill'], {})['banking (Oct. 2025 to Sept. 2026 only)'] = r['nvidia_reports_either']
+nbr = []
+for b in rd(T / 'bills.tsv'):
+    nums = [x for x in (b['house'], b['senate']) if x]
+    u = nv_reports(nums, lat.values()); ua = nv_reports(nums, NVL)
+    sib = SIB.get(b['house'] or b['senate'], {})
+    for setname, v in sib.items():
+        if not setname.startswith('banking'): assert int(v) == len(u), (b['family'], setname, v, len(u))
+    inh = sum(1 for x in lat.values() if x['filing_uuid'] in u and 'NVIDIA' in x['registrant']['name'].upper())
+    nbr.append([b['family'], b['house'], b['senate'], b['anthropic_reports'], len(u), len(ua), ' '.join(x[:8] for x in u), '; '.join(f'{a}={v}' for a, v in sorted(sib.items())) or 'no sibling table', inh, len(u) - inh])
+    F['nvrep_' + re.sub(r'[^a-z]', '', b['family'].lower()) + '_inhouse'] = inh; F['nvrep_' + re.sub(r'[^a-z]', '', b['family'].lower()) + '_outside'] = len(u) - inh
+    F['nvrep_' + re.sub(r'[^a-z]', '', b['family'].lower())] = len(u)
+# the SAFE Chips Act (S. 3374, Warren cosponsors; named in no Anthropic report): Nvidia's reports too
+u = nv_reports(['S. 3374'], lat.values()); assert len(u) == int([r for r in rd(HH / 'banking' / 'tables' / 'nvidia_reports_bills.tsv') if r['bill'] == 'S. 3374'][0]['nvidia_reports_either'])
+F['nvrep_safechips'] = len(u)
+nbr.append(['SAFE Chips Act (named in no Anthropic report)', '', 'S. 3374', '0', len(u), len(nv_reports(['S. 3374'], NVL)), ' '.join(x[:8] for x in u), 'banking (Oct. 2025 to Sept. 2026 only)=' + str(len(u)), 0, 0])
+# control on the in-house split: hfac's own Nvidia split (bill_reports.tsv in_house/outside)
+for r in rd(HH / 'hfac' / 'tables' / 'bill_reports.tsv'):
+    if r['side'] == 'nvidia' and int(r['reports']):
+        mine = [x for x in nbr if x[1] == r['bill']][0]; assert (mine[8], mine[9]) == (int(r['in_house']), int(r['outside'])), (r['bill'], mine[8:], r)
+wr('nvidia_bill_reports.tsv', ['family', 'house', 'senate', 'anthropic_reports', 'nvidia_reports', 'nvidia_filings_any_version', 'nvidia_uuids', 'sibling_tables', 'nvidia_in_house', 'nvidia_outside'], nbr)
+F['nvidia_lda_reports_n'] = len(lat); F['nvidia_lda_filings_n'] = len(NVL)
+# control: the count reproduces the pair sets' Nvidia counts for the five bills they carry (asserted above) and sees a hit (Chip Security Act 11)
+assert F['nvrep_chipsecurityact'] == 11 and F['nvrep_aioverwatchact'] == 6 and F['nvrep_remoteaccesssecurityact'] == 5 and F['nvrep_matchact'] == 0 and F['nvrep_gainaiact'] == 1
+assert F['nvrep_kidsonlinesafetyact'] == 0 and F['nvrep_ratepayerprotectionact'] == 0 and F['nvrep_bladeact'] == 0
+BF = {b['family']: b for b in rd(T / 'bills.tsv')}
+nov12 = [r for r in nbr if r[0] in BF and BF[r[0]]['in_nov12_list'] == 'yes']
+F['nv_nov12_named_n'] = sum(1 for r in nov12 if r[4] > 0); F['nov12_both_named_n'] = sum(1 for r in nov12 if r[4] > 0 and int(r[3]) > 0)
+seven = [r for r in nbr if r[0] in BF and int(r[3]) > 0]; F['nv_of_seven_n'] = sum(1 for r in seven if r[4] > 0)
+assert (F['nv_nov12_named_n'], F['nov12_both_named_n'], F['nv_of_seven_n']) == (3, 2, 3)
+# the leaders who back at least one of the four bills the chairs named, and at least one of Nvidia's three
+B4 = [b for b in rd(T / 'bills.tsv') if b['in_nov12_list'] == 'yes']
+F['nov12_backers_any_n'] = sum(1 for k in KEYS if any(b['role_' + k] for b in B4))
+F['nv_nov12_backers_n'] = sum(1 for k in KEYS if any(b['role_' + k] for b in B4 if F['nvrep_' + re.sub(r'[^a-z]', '', b['family'].lower())] > 0))
+# the GAIN AI Act without a bill number on Nvidia's side (china/tables/gain_no_number.tsv: two Nvidia reports name Senate amendment 3505 without the act's name)
+GNN = [r for r in rd(HH / 'china' / 'tables' / 'gain_no_number.tsv') if r['side'] == 'nvidia']
+assert len(GNN) == 2 and all(r['uuid'][:8] in {x['filing_uuid'][:8] for x in lat.values()} for r in GNN)
+F['nv_gain_nonum_n'] = len(GNN)
+wr('nvidia_gain_nonum.tsv', list(GNN[0].keys()), [list(r.values()) for r in GNN])
+# card 12 detail (N/by_member.tsv parts) and the NRSC's lines filed with employer Nvidia (banking/tables/nvidia_employer_gifts.tsv, read only)
+for k in ('khanna', 'warren', 'scott'):
+    F[f'nv_{k}_rep_usd'] = float(NBM[k]['nvidia_from_committee_reports_usd']); F[f'nv_{k}_rep_people'] = int(NBM[k]['nvidia_from_committee_reports_people'])
+    F[f'nv_{k}_cond_usd'] = float(NBM[k]['nvidia_conduit_only_usd']); F[f'nv_{k}_cond_new_people'] = int(NBM[k]['nvidia_conduit_only_new_people']); F[f'nv_{k}_cond_gifts'] = int(NBM[k]['nvidia_conduit_only_gifts'])
+    F[f'nv_{k}_note_usd'] = float(NBM[k]['nvidia_notice_only_usd'])
+    assert abs(F[f'nv_{k}_rep_usd'] + F[f'nv_{k}_cond_usd'] + F[f'nv_{k}_note_usd'] - F[f'nv_{k}_usd']) < .01
+nt = [r for r in NG if r['kind'] == 'counted (notice)']; assert len(nt) == 1 and nt[0]['member'] == 'khanna'
+F['nv_notice_date'] = nt[0]['date']; F['nv_notice_filing'] = nt[0]['filing']
+assert all('WinRed' in r['source'] for r in NG if r['member'] == 'scott') and F['nv_scott_rep_usd'] == 0
+assert all('ActBlue' in r['source'] for r in NG if r['member'] in ('khanna', 'warren') and r['kind'] == 'counted (conduit)')
+F['nv_early_from'] = '2020'; F['nv_early_to'] = '2024'
+assert F['first_year'] == '2025' or F['first_year'] == 2025
+NR = [r for r in rd(HH / 'banking' / 'tables' / 'nvidia_employer_gifts.tsv') if r['recipient'] == 'nrsc' and r['memo'] == 'no']
+sg = {(r['giver'].split(',')[0].strip().upper()) for r in NG if r['member'] == 'scott'}
+wr('nrsc_nvidia.tsv', list(NR[0].keys()) + ['one_of_scotts_nvidia_givers'], [list(r.values()) + ['yes' if r['surname'].upper() in sg else 'no'] for r in NR])
+F['nrsc_nv_people'] = len({(r['surname'], r['first']) for r in NR}); F['nrsc_nv_usd'] = round(sum(float(r['usd']) for r in NR), 2)
+F['nrsc_nv_scott_overlap'] = sum(1 for r in NR if r['surname'].upper() in sg)
+assert (F['nrsc_nv_people'], F['nrsc_nv_usd'], F['nrsc_nv_scott_overlap']) == (1, 226.82, 0)
+# what the pair sets print for Nvidia's side, beside this set's like-for-like figure (read only; recorded, never edited)
+pcn = []
+cs = {r['key']: r for r in rd(HH / 'china' / 'tables' / 'pair_summary.tsv')}
+for k in ('moolenaar', 'khanna'):
+    v = cs[k].get('nvidia_employees_usd', '')
+    pcn.append([k, 'china', 'nvidia_employees_usd', f"{F['nv_' + k + '_usd']:.2f}", v, 'same' if v and abs(float(v) - F['nv_' + k + '_usd']) < .01 else
+                ('DIFFERENT (basis: the pair set counts lines its committees itemise; this set adds conduit earmarks and 48-hour-notice lines, as for Anthropic; '
+                 f"the pair figure equals this set's committee-report part {NBM[k]['nvidia_from_committee_reports_usd']})" if v and abs(float(v) - float(NBM[k]['nvidia_from_committee_reports_usd'])) < .01 else 'DIFFERENT')])
+bf = {r['key']: r for r in rd(HH / 'banking' / 'tables' / 'facts.tsv')}
+for k in ('scott', 'warren'):
+    v = bf.get(f'nv_{k}_usd', {}).get('value', '')
+    pcn.append([k, 'banking', f'nv_{k}_usd', f"{F['nv_' + k + '_usd']:.2f}", v, 'same' if v and abs(float(v) - F['nv_' + k + '_usd']) < .01 else
+                ('DIFFERENT (basis: the pair set counts lines its committees itemise; this set adds conduit earmarks, as for Anthropic; '
+                 f"the pair figure equals this set's committee-report part {NBM[k]['nvidia_from_committee_reports_usd']})" if v and abs(float(v) - float(NBM[k]['nvidia_from_committee_reports_usd'])) < .01 else 'DIFFERENT')])
+hg = rd(HH / 'hfac' / 'tables' / 'nvidia_gifts_check.tsv')
+for k in ('mast', 'meeks'):
+    v = sum(int(r['lines_naming_nvidia']) for r in hg if r['member'] == k)
+    pcn.append([k, 'hfac', 'lines_naming_nvidia (count of lines)', str(F['nv_' + k + '_gifts']), str(v), 'same' if v == F['nv_' + k + '_gifts'] else 'DIFFERENT'])
+for r in nbr:
+    for a, v in ([x.split('=') for x in r[7].split('; ')] if r[7] != 'no sibling table' else []):
+        pcn.append([r[0], a, 'nvidia lobbying reports naming the bill', str(r[4]), v, 'same' if int(v) == r[4] else ('DIFFERENT (basis: Oct. 2025 to Sept. 2026 only)' if a.startswith('banking') else 'DIFFERENT')])
+wr('pair_compare_nvidia.tsv', ['member_or_bill', 'pair', 'field', 'this_set', 'pair_set', 'result'], pcn)
 
 with open(T / 'facts.tsv', 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['key', 'value'])

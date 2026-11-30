@@ -293,7 +293,7 @@ check('C21', 'card 2: the two PAC markers do not merge', c21, lambda: True)
 def c22(planted):
     t7 = TX['3'] if not planted else TX['3'].replace('job title as filed', 'occupation as filed')
     p = [] if 'Giver, job title as filed' in t7 else ['givers card head (V14)']
-    if 'Names and job titles as filed (on four of Mast’s lines the title is in the employer field)' not in TX['8']: p.append('card 8 givers line (V14)')
+    if 'his campaign committee filed “Anthropic” in the occupation field and the job title in the employer field' not in TX['8']: p.append('card 8 swapped-lines line (V14; v8: the Givers paragraph was cut for height, the Money paragraph carries it)')
     return p
 check('C22', 'job title as filed, swapped lines marked (V14)', c22, lambda: True)
 def c23(planted):
@@ -591,6 +591,90 @@ def c44(planted):
     if not band or float(band.group(1)) + float(band.group(2)) > 130: p.append(('window band reaches the landmark rows', band.groups() if band else None))
     return p
 check('C44', 'card 2 figure: every axis year labelled; the window band covers only Mast\'s gift lane (rules 1, 9; control: the v6 figure)', c44, lambda: True)
+
+# ---- v8 checks (round "Nvidia's side", audit-nvside/dispositions.tsv). Controls: the v7 build (build-v7/) unless stated.
+V7 = HERE / 'build-v7'
+def v7(): return {c['card']: c['text'] for c in rd(V7 / 'cards_text.tsv')}
+NVN = HERE.parents[0] / 'nvidia-side-20261130'
+def fecl(p): return [l.rstrip('\r').split('\x1c') for l in Path(p).read_text(encoding='latin-1').split('\n') if l.strip()]
+def c45(planted):
+    tx = v7() if planted else TX; p = []
+    bm = {r['member']: r for r in rd(NVN / 'tables' / 'by_member.tsv')}; ct = {r['member']: r for r in rd(NVN / 'tables' / 'control_anthropic.tsv')}
+    for m in ('mast', 'meeks'):
+        if float(bm[m]['nvidia_counted_usd']) != 0: p.append((m, 'Nvidia-employer gifts not zero'))
+        if abs(float(ct[m]['recomputed_usd']) - F[f'{m}_usd']) > .01: p.append((m, 'N control does not reproduce this set'))    # the code can see a hit
+    thr = max(r['cov_through'] for r in rd(T / 'conduit_reports.tsv'))
+    d = FMT2['dlong'](f'{thr[:4]}-{thr[4:6]}-{thr[6:]}')
+    if f'People who list Nvidia as their employer: no gift to either man’s committees in their reports or in ActBlue’s and WinRed’s earmarks through {d}' not in tx['1']: p.append('card 1 Nvidia-employer line')
+    if 'lists by name carry no employer and are not counted for either company' not in tx['1']: p.append('card 1 limit line')
+    if f'ActBlue’s and WinRed’s earmarks through {d}' not in tx['8']: p.append('card 8 Nvidia-employer line')
+    return p
+check('C45', 'Nvidia-employer gifts: $0 for both by N (its Anthropic control reproduces this set), conduits through their latest report, stated with its limit on cards 1 and 8', c45, lambda: True)
+def c46(planted):
+    tx = v7() if planted else TX; p = []
+    f1 = fecl(PG / 'fec-nvpac-2009877.fec')[1]; f3 = fecl(PG / 'fec-nvpac-2022059.fec')
+    if f1[0] != 'F1N' or f1[1] != 'C00960070' or 'NVIDIA Corporation' not in f1: p.append('Form 1')
+    sb = [x for x in f3[2:] if x[0].startswith('SB')]
+    if not sb: p.append('report has no Schedule B line: the read is blind')
+    if any(x[0].startswith(('SB22', 'SB23', 'SB24')) for x in sb): p.append('NVPAC gave a gift')
+    reg = FMT2['dlong'](f'{f1[14][:4]}-{f1[14][4:6]}-{f1[14][6:]}'); thr = FMT2['dlong'](f'{f3[1][14][:4]}-{f3[1][14][4:6]}-{f3[1][14][6:]}')
+    if f'Nvidia’s PAC, registered {reg}, reported no gifts to candidates or committees through {thr[:-6]}' not in tx['4']: p.append('card 4 NVPAC line')
+    if f'Nvidia’s PAC, registered {reg[:-6]}, reported none through {thr[:-6]}' not in tx['1']: p.append('card 1 NVPAC line')
+    for k, t in tx.items():
+        if re.search(r'Nvidia (?:has|had) no (?:PAC|political action committee)|no committee named for or connected to Nvidia', t): p.append(('claim of no Nvidia PAC', k))
+    return p
+check('C46', 'Nvidia\'s PAC: Form 1 date and its one report (no gift lines; the read sees its expense lines) as printed on cards 1 and 4; no claim that Nvidia has no PAC', c46, lambda: True)
+def c47(planted):
+    t = v7()['4'] if planted else TX['4']; p = []
+    tp = rd(T / 'trade_pac_gifts.tsv')
+    for r in tp:
+        x = [y for y in fecl(PG / r['pac_file']) if len(y) > 20 and y[2] == r['tran']]
+        if len(x) != 1 or x[0][0] != 'SB23' or abs(float(x[0][20]) - float(r['usd'])) > .01 or x[0][19] != r['date_sent'].replace('-', ''): p.append(('PAC line', r['pac_filing'], r['tran']))
+        if r['pac_file_equals_archive_copy'] != 'yes' or not r['receipt_date']: p.append(('second copy or receipt missing', r['pac_filing']))
+    def amt(pac, m): return sum(float(r['usd']) for r in tp if r['pac'] == pac and r['member'] == m)
+    meeks = [r for r in tp if r['pac'] == 'sia' and r['member'] == 'meeks']
+    want = (f'the Semiconductor Industry Association’s gave Mast ${amt("sia", "mast"):,.0f} (two gifts) and Meeks ${amt("sia", "meeks"):,.0f} ({FMT2["dlong"](meeks[0]["date_sent"])}); '
+            f'ITI’s gave Mast ${amt("iti", "mast"):,.0f} (Anthropic left ITI in Sept. 2026); TechNet’s, which lists both companies, gave neither.')
+    if want not in t: p.append('card 4 trade-group line')
+    for g, nv, an in (('sia', True, False), ('iti', True, False), ('technet', True, True)):
+        names = (PG / f'{g}-members.txt').read_text(encoding='utf-8').splitlines()
+        if ('NVIDIA' in names) != nv or ('Anthropic' in names) != an: p.append(('member list', g))
+    tg = {r['group']: r for r in rd(T / 'trade_groups.tsv')}
+    if int(tg['technet']['sb_lines_nonmemo']) == 0 or int(tg['technet']['gifts_to_mast']) + int(tg['technet']['gifts_to_meeks']) != 0: p.append('TechNet read')
+    return p
+check('C47', 'trade groups\' PAC gifts re-read from each PAC\'s own filing (copy = archive copy; campaign receipt found), member lists, TechNet none with its read seeing lines; card 4 line (control: the v7 build)', c47, lambda: True)
+def c48(planted):
+    t = v7()['8'] if planted else TX['8']; p = []
+    if re.search(r'audit', t, re.I): p.append('card 8 names an audit')
+    if 'the words quoted were read against the scanned letter’s image' not in t: p.append('image read wording')
+    li = rd(T / 'letter_image_read.tsv')
+    if len(li) != 2 or any(r['read_against_image'][:3] != 'yes' or r['in_ocr_text'] != 'yes' for r in li): p.append('letter_image_read.tsv')
+    for r in li:
+        if norm(r['words']) not in norm(TX['1']): p.append(('quoted words not on card 1', r['words']))
+    return p
+check('C48', 'card 8: the Nov. 12 scan "read against the scanned letter\'s image" (recorded in letter_image_read.tsv), no "audit" (control: the v7 build)', c48, lambda: True)
+def c49(planted):
+    t = v7()['7'] if planted else TX['7']; p = []
+    if re.search(r'came before|before anyone|\bbefore\b[^.]*\bgave\b|\bafter\b[^.]*\bgift', unq(t).replace('came after the reinstatement', '')): p.append('a before/after sentence between a gift and an act')
+    want = f'Meeks’s letter is dated {FMT2["dlong"](F["meeks_letter_date"])}; the first gift to either man from people who list Anthropic as their employer, {FMT2["dlong"](F["pair_first"])}.'
+    if want not in t: p.append('the two dated facts')
+    if F['pair_first'] != min(r['date'] for r in rd(T / 'gifts.tsv')): p.append('first gift date')
+    return p
+check('C49', 'card 7: the July 2025 letter and the first gift as two dated facts, no before/after sentence (rule 1; control: the v7 build)', c49, lambda: True)
+def c50(planted):
+    src = rd(PG / 'SOURCES.tsv'); p = []
+    if planted: src = [r for r in src if not r['file'].startswith('fec-siapac-1983907')]
+    have = {r['file']: r['sha256'] for r in src}
+    need = [r['pac_file'] for r in rd(T / 'trade_pac_gifts.tsv')] + ['fec-nvpac-2009877.fec', 'fec-nvpac-2022059.fec', 'sia-members.txt', 'iti-members.txt', 'technet-members.txt']
+    for n in need:
+        if n not in have: p.append(('not in SOURCES.tsv', n)); continue
+        if __import__('hashlib').sha256((PG / n).read_bytes()).hexdigest() != have[n]: p.append(('sha256', n))
+    for fn in ('tables/by_member.tsv', 'tables/pac_gifts.tsv', 'READ_SUMMARY.txt'):
+        k = f'(not copied) nvidia-side-20261130/{fn}'
+        if k not in have: p.append(('N file not cited', fn))
+        elif __import__('hashlib').sha256((NVN / fn).read_bytes()).hexdigest() != have[k]: p.append(('N file changed since cited', fn))
+    return p
+check('C50', 'the round\'s new pages and the N files it cites are in pages/SOURCES.tsv with matching sha256 (control: a row removed)', c50, lambda: True)
 if A.plant_fail:
     check('CP', 'planted FAIL (exit-status control run)', lambda planted: ['planted'], lambda: True)
 else:

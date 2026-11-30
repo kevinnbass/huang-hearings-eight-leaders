@@ -1,0 +1,14 @@
+cyc	cmte_id	name_	other_id	transaction_tp	transaction_dt	transaction_amt	memo_cd	file_num	tran_id
+(0 rows)
+exit 0
+cyc	cmte_id	name_	other_id	transaction_tp	transaction_dt	transaction_amt	memo_cd	file_num	tran_id
+(0 rows)
+exit 0
+cyc	cmte_id	name_	other_id	transaction_tp	transaction_dt	transaction_amt	memo_cd	file_num	tran_id
+(0 rows)
+exit 0
+cyc	cmte_id	name_	other_id	transaction_tp	transaction_dt	transaction_amt	memo_cd	file_num	tran_id
+2026	C00419036	MAST FOR CONGRESS	C00632257	24K	12302025	1000		1942128	SB23.7271
+2026	C00613521	MAST FOR CONGRESS	C00632257	24K	10282025	1000		1925030	SB23.4622
+(2 rows)
+exit 0

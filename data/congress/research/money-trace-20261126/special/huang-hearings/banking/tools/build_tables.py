@@ -738,6 +738,91 @@ kid_ = [[x.strip('"') for x in r] for r in NFX[1] if r[0][:4] in ('SA12', 'SA17'
 fact('fund_transfer_memo_cover', 'yes' if all(sum(Decimal(k[20]) for k in kid_ if k[3] == p[2]) >= Decimal(p[20]) for p in par_) else 'no',
      'NRSC filing 2014360: per account, the memo lines under the fund transfer sum to at least the transfer')
 
+# ================= 13. v7 (Nvidia's side, counted the same way): the measurement in special/huang-hearings/nvidia-side-20261130 (N), read by script.
+# Rule identical to Anthropic's (employer or occupation names the company; the members' campaign, joint and leadership committees, latest report
+# versions, net of refunds; plus ActBlue/WinRed earmarks no committee report lists and 48-hour notices no report covers). N's control reproduces every
+# Anthropic figure with the same code. Rows used are copied here with their filing pointers; city and ZIP left out (no addresses in a table).
+NS = HERE.parent / 'nvidia-side-20261130'
+bym = {r['member']: r for r in rd(NS / 'tables/by_member.tsv')}
+wt('nvidia_side_by_member.tsv', [bym['scott'], bym['warren']], list(bym['scott'].keys()))
+gcols = ['member', 'committee_id', 'committee', 'committee_kind', 'giver', 'employer', 'occupation', 'state', 'date', 'amount', 'filing', 'line_no', 'tran', 'kind', 'source', 'note']
+gn = [{k: r[k] for k in gcols} for r in rd(NS / 'tables/gifts_nvidia.tsv') if r['member'] in ('scott', 'warren')]
+wt('nvidia_side_gifts.tsv', gn, gcols)
+ecols = ['member', 'cycle_table', 'committee_id', 'earmarked_for', 'giver', 'employer', 'occupation', 'state', 'date', 'amount', 'tp', 'memo_cd', 'file_num', 'tran_id', 'sub_id', 'kind']
+ge = [{k: r[k] for k in ecols} for r in rd(NS / 'tables/gifts_nvidia_2020_2024.tsv') if r['member'] in ('scott', 'warren')]
+wt('nvidia_side_2020_2024.tsv', ge, ecols)
+anth_ctl = {r['member']: r for r in rd(NS / 'tables/control_anthropic.tsv')}
+for who in ('scott', 'warren'):
+    cr = [g for g in gn if g['member'] == who and g['kind'].startswith('counted')]
+    own = [g for g in cr if g['kind'] == 'counted']
+    cnd = [g for g in cr if g['kind'] == 'counted (conduit)']
+    ppl = lambda rr: {re.sub(r'\s+', ' ', g['giver'].upper()) for g in rr}
+    usd_ = sum(Decimal(g['amount']) for g in cr)
+    b_ = bym[who]
+    # recomputed from the copied rows; must equal N's summary table
+    assert f'{usd_:.2f}' == b_['nvidia_counted_usd'] and len(ppl(cr)) == int(b_['nvidia_people']) and len(cr) == int(b_['nvidia_gifts']), (who, usd_)
+    assert f"{sum(Decimal(g['amount']) for g in own):.2f}" == b_['nvidia_from_committee_reports_usd'] and f"{sum(Decimal(g['amount']) for g in cnd):.2f}" == b_['nvidia_conduit_only_usd']
+    assert not [g for g in cr if g['kind'] == 'counted (notice)']
+    fact(f'nv7_{who}_usd', f'{usd_:.2f}', f'tables/nvidia_side_gifts.tsv member {who}, kind counted*; = N tables/by_member.tsv')
+    fact(f'nv7_{who}_people', len(ppl(cr)), f'tables/nvidia_side_gifts.tsv member {who} (people by name as filed)')
+    fact(f'nv7_{who}_gifts', len(cr), f'tables/nvidia_side_gifts.tsv member {who}')
+    fact(f'nv7_{who}_own_usd', f"{sum(Decimal(g['amount']) for g in own):.2f}", f'tables/nvidia_side_gifts.tsv member {who}, kind counted (on the committee’s own reports)')
+    fact(f'nv7_{who}_own_people', len(ppl(own)), f'tables/nvidia_side_gifts.tsv member {who}, kind counted')
+    fact(f'nv7_{who}_own_gifts', len(own), f'tables/nvidia_side_gifts.tsv member {who}, kind counted')
+    fact(f'nv7_{who}_conduit_usd', f"{sum(Decimal(g['amount']) for g in cnd):.2f}", f'tables/nvidia_side_gifts.tsv member {who}, kind counted (conduit)')
+    fact(f'nv7_{who}_conduit_gifts', len(cnd), f'tables/nvidia_side_gifts.tsv member {who}, kind counted (conduit)')
+    fact(f'nv7_{who}_conduit_new_people', len(ppl(cnd) - ppl(own)), f'tables/nvidia_side_gifts.tsv member {who}: conduit-only givers not on the committee’s reports')
+    fact(f'nv7_{who}_conduits', '; '.join(sorted({re.search(r'conduit (\w+)', g['source']).group(1) for g in cnd})), f'tables/nvidia_side_gifts.tsv member {who} source')
+    fact(f'nv7_{who}_first', min(g['date'] for g in cr), f'tables/nvidia_side_gifts.tsv member {who}')
+    fact(f'nv7_{who}_last', max(g['date'] for g in cr), f'tables/nvidia_side_gifts.tsv member {who}')
+    fact(f'nv7_{who}_largest', f"{max(Decimal(g['amount']) for g in cr):.2f}", f'tables/nvidia_side_gifts.tsv member {who}')
+    fact(f'nv7_{who}_recipients', '; '.join(sorted({g['committee'] for g in cr})), f'tables/nvidia_side_gifts.tsv member {who}')
+    # N's Anthropic control with the same code equals what this set counts from the filings (Scott $75,000 / 9 / 9; Warren 0)
+    assert anth_ctl[who]['result'] == 'PASS' and Decimal(anth_ctl[who]['recomputed_usd']) == Decimal(facts[f'{who}_usd'][0]), (who, anth_ctl[who])
+    fact(f'nv7_{who}_anth_same_code', anth_ctl[who]['recomputed_usd'], f'N tables/control_anthropic.tsv {who} (same code, employer word Anthropic, conduits included)')
+    # earlier years, kept apart
+    ec = [g for g in ge if g['member'] == who and g['kind'].startswith('counted')]
+    fact(f'nv7_{who}_early_usd', f"{sum(Decimal(g['amount']) for g in ec):.2f}", f'tables/nvidia_side_2020_2024.tsv member {who}, kind counted*')
+    fact(f'nv7_{who}_early_people', len({g['giver'].upper() for g in ec}), f'tables/nvidia_side_2020_2024.tsv member {who}')
+    fact(f'nv7_{who}_early_first', min((g['date'] for g in ec), default=''), f'tables/nvidia_side_2020_2024.tsv member {who}')
+    fact(f'nv7_{who}_early_last', max((g['date'] for g in ec), default=''), f'tables/nvidia_side_2020_2024.tsv member {who}')
+    assert f"{sum(Decimal(g['amount']) for g in ec):.2f}" == b_['nvidia_2020_2024_usd'] and len({g['giver'].upper() for g in ec}) == int(b_['nvidia_2020_2024_people'])
+    fact(f'nv7_{who}_trade_pacs_usd', b_['trade_pacs_listing_nvidia_usd'], 'N tables/by_member.tsv trade_pacs_listing_nvidia_usd (SIA, ITI, TechNet PACs, their own reports)')
+# the conduits' reports read (N raw/ headers: '#', 'conduit', filer, file, form, from, through, ...)
+_ch = [l.split('\t') for f_ in sorted((NS / 'raw').glob('*.tsv')) for l in [f_.open(encoding='latin-1').readline()] if l.startswith('#\tconduit')]
+assert len(_ch) == 21, len(_ch)
+fact('nv7_conduit_through', max(f'{h[6][:4]}-{h[6][4:6]}-{h[6][6:8]}' for h in _ch), 'N raw/ conduit report headers (ActBlue and WinRed reports in force)')
+fact('nv7_conduit_reports', len(_ch), 'N raw/ conduit report headers')
+# Anthropic in the earlier years: the same lake extracts (N lake/, 2020-2024) hold no line naming Anthropic as employer or occupation for either member's committees;
+# control: the same reading sees Nvidia lines there and Anthropic lines in the 2026 extract
+SW_IDS = {'C00540302', 'C00776526', 'C00827519', 'C00495887', 'C00500843', 'C00916700', 'C00912543'}
+def _lake(kind, yr):
+    rr_ = rd(NS / f'lake/{kind}_{yr}.tsv')
+    return [r for r in rr_ if r['cmte_id'] in SW_IDS or any(i in ((r.get('memo_text') or '') + (r.get('other_id') or '')) for i in SW_IDS)]
+_ew = lambda r, rx: re.search(rx, (r.get('employer') or '') + ' ' + (r.get('occupation') or ''), re.I)
+early_anth = sum(1 for yr in (2020, 2022, 2024) for k in ('own', 'conduit') for r in _lake(k, yr) if _ew(r, r'\bANTHROPIC\b'))
+early_nv_seen = sum(1 for yr in (2020, 2022, 2024) for k in ('own', 'conduit') for r in _lake(k, yr) if _ew(r, r'\bNVIDIA\b'))
+anth26_seen = sum(1 for k in ('own', 'conduit') for r in rd(NS / f'lake/{k}_2026.tsv') if _ew(r, r'\bANTHROPIC\b'))
+assert early_nv_seen > 0 and anth26_seen > 0, (early_nv_seen, anth26_seen)
+fact('anth_early_lines_sw', early_anth, 'N lake/own_ and conduit_ 2020-2024 extracts, Scott’s and Warren’s committees: lines naming Anthropic (whole word)')
+fact('anth_early_ctl_nvidia_seen', early_nv_seen, 'control: the same reading sees Nvidia lines for their committees in 2020-2024')
+fact('anth_early_ctl_2026_seen', anth26_seen, 'control: the same reading sees Anthropic lines in the 2026 extract')
+# Nvidia's own PAC: its registration (Form 1) and its one report on file (Q3 2026), copied into pages/
+f1 = [r for r in fec_records(P / 'nvpac-form1-2009877.fec') if r[0].startswith('F1')][0]
+assert f1[1] == 'C00960070' and 'NVIDIA' in f1[3].upper()
+fact('nvpac_name', f1[3].replace('Political Action Committee', 'PAC').replace(' (NVPAC)', ''), 'pages/nvpac-form1-2009877.fec F1N committee name')
+assert re.fullmatch(r'2026\d{4}', f1[14])
+fact('nvpac_registered', f'{f1[14][:4]}-{f1[14][4:6]}-{f1[14][6:]}', 'pages/nvpac-form1-2009877.fec F1N date')
+q3 = fec_records(P / 'nvpac-q3-2022059.fec')
+h3 = [r for r in q3 if r[0].startswith('F3X')][0]
+assert re.fullmatch(r'2026\d{4}', h3[13]) and re.fullmatch(r'2026\d{4}', h3[14]) and h3[9] == 'Q3'
+fact('nvpac_report_from', f'{h3[13][:4]}-{h3[13][4:6]}-{h3[13][6:]}', 'pages/nvpac-q3-2022059.fec F3XN coverage from')
+fact('nvpac_report_to', f'{h3[14][:4]}-{h3[14][4:6]}-{h3[14][6:]}', 'pages/nvpac-q3-2022059.fec F3XN coverage through')
+gifts_out = [r for r in q3 if r[0][:4] in ('SB21', 'SB22', 'SB23', 'SB24', 'SB25', 'SB26', 'SB27', 'SB28', 'SB29') and r[0][:4] != 'SB21']
+assert sum(1 for r in q3 if r[0].startswith('SB')) > 0   # control: the report has schedule B lines, so a gift line could be seen
+fact('nvpac_gifts_n', len(gifts_out), 'pages/nvpac-q3-2022059.fec: schedule B lines other than operating expenses (SB21)')
+fact('nvpac_sb_lines', sum(1 for r in q3 if r[0].startswith('SB')), 'pages/nvpac-q3-2022059.fec: all schedule B lines (control)')
+
 # ---------------------------------------------------------------- facts
 wt('facts.tsv', [{'key': k, 'value': v, 'source': s} for k, (v, s) in facts.items()], ['key', 'value', 'source'])
 print(f'tables written: {len(list(T.glob("*.tsv")))}; facts {len(facts)}')

@@ -48,6 +48,45 @@ def grid(s, per_row=4):
     return '<table>\n' + '\n'.join(rows) + '\n</table>'
 
 
+def and_join(xs):
+    return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+
+
+def status_line():
+    """The status line, from the files: what each set has been through (its audit folders), the reader round running now
+    (docs/IN_PROGRESS.tsv, written by the import) and the reports still to come (the Nvidia-side measurement's log of rounds)."""
+    sys.path.insert(0, str(REPO / 'scripts'))
+    import reader_rounds as RR
+    order = ['all', 'hfac', 'hpsci', 'china', 'banking']
+    short = {'all': 'combined', 'hfac': 'Foreign Affairs', 'hpsci': 'Intelligence', 'china': 'China', 'banking': 'Banking'}
+    rs = {s: RR.rounds(s) for s in order}
+    nread = {s: sum(1 for r in rs[s] if r['kind'] == 'reader round') for s in order}
+    words = {1: 'one', 2: 'two', 3: 'three', 4: 'four'}
+    xc = collections.Counter(x.strip() for r in rd(HH / 'xcheck-20261130' / 'xcheck.tsv') for x in r['set'].split(';'))
+    r200 = [s for s in order if any(r['round'] == 'audit-r200' for r in rs[s])]
+    nv = [s for s in order if any(r['kind'] == 'nvidia side' for r in rs[s])]
+    reads = ', '.join(f'{short[s]} {words.get(nread[s], nread[s])}' for s in order)
+    lead = (('all five sets' if all(xc.get(s) for s in order) else ', '.join(short[s] for s in order if xc.get(s)))
+            + f' have been through the cross-check and rounds of two independent readers each ({reads});'
+            + ' the reattribution rule was applied to all (it changed the ' + and_join([short[s] for s in r200]) + ' sets); and '
+            + ('all five now state' if len(nv) == 5 else ', '.join(short[s] for s in nv) + ' now state')
+            + ' what people who list Nvidia as their employer gave, beside Anthropic\'s.**')
+    ip = rd(REPO / 'docs' / 'IN_PROGRESS.tsv') if (REPO / 'docs' / 'IN_PROGRESS.tsv').exists() else []
+    out = [lead]
+    if ip:
+        folders = sorted({r['folder'] for r in ip})
+        sets = [s for s in order if any(r['set'] == s for r in ip)]
+        n = ', '.join(f'`{f}`' for f in folders)
+        out.append(f'Reader round {", ".join(f.split("-r")[-1] for f in folders)} of '
+                   + ('all five sets' if len(sets) == 5 else ', '.join(short[s] for s in sets))
+                   + f' is running now on these versions ({n}); it is not included here, and its fixes will follow.')
+    nr = HH / 'nvidia-side-20261130' / 'ROUNDS.md'
+    due = re.findall(r'post-general reports? \(due ([A-Z][a-z]+\.? \d+, \d{4})\)', nr.read_text(encoding='utf-8')) if nr.exists() else []
+    if due:
+        out.append(f'Still to come: the committees\' post-general reports, due {due[-1]}, which may add gifts for either company.')
+    return ' '.join(out)
+
+
 def rank_of(r):
     """From the rank columns (rank, rank_of, rank_tied), not rank_text: the project's printed rank text was not refreshed by the
     round that applied the reattribution rule (the cards print the rank column)."""
@@ -80,16 +119,31 @@ def main():
     for r in imp:
         ver.setdefault(r['set'], r['version'])
     vals['VERSIONS'] = ', '.join(f'{NAMES[s]} {ver.get(s, "?")}' for s in ['hfac', 'hpsci', 'china', 'banking', 'all'])
-    vals['STATUS'] = (REPO / 'docs' / 'STATUS.txt').read_text(encoding='utf-8').strip()
+    vals['STATUS'] = status_line()
     for s in SETS:
         vals[f'CARDS:{s}'] = grid(s)
     vals['N_ALL'] = str(len(headlines('all')))
     # the leaders
-    lines = ['| Committee | Post | Leader | From people who list Anthropic as employer | People | Rank in chamber | Their bills named in Anthropic’s lobbying reports |',
-             '|---|---|---|---|---|---|---|']
+    NVT = HH / 'nvidia-side-20261130' / 'tables'
+    nvm = {r['member']: r for r in rd(NVT / 'by_member.tsv')}
+    nvg = rd(NVT / 'by_giver.tsv')
+
+    def cents(x):
+        x = float(x)
+        return f'${x:,.0f}' if x == int(x) else f'${x:,.2f}'
+
+    def nvcell(k):
+        r = nvm[k]
+        return cents(r['nvidia_counted_usd']) + (f" from {r['nvidia_people']} people" if int(r['nvidia_people']) else '')
+    lines = ['| Committee | Post | Leader | From people who list Anthropic as employer | People | From people who list Nvidia as employer | Rank in chamber | Their bills named in Anthropic’s lobbying reports |',
+             '|---|---|---|---|---|---|---|---|']
     for r in mem:
         lines.append(f"| {r['committee']} | {r['title_as_listed']} | {r['name']} ({r['party']}-{r['state']}) | {usd(r['counted_usd'])} | {r['people']} | "
-                     f"{rank_of(r)} | {F.get('bills_' + r['key'], '–')} |")
+                     f"{nvcell(r['key'])} | {rank_of(r)} | {F.get('bills_' + r['key'], '–')} |")
+    nv_total = sum(float(r['nvidia_counted_usd']) for r in nvm.values())
+    vals['NV_TOTAL'] = f'${nv_total:,.0f}'
+    vals['NV_PEOPLE'] = str(len({r['person_key'] for r in nvg}))
+    vals['NV_WITH'] = str(sum(1 for r in nvm.values() if float(r['nvidia_counted_usd'])))
     vals['LEADERS'] = '\n'.join(lines)
     vals['TOTAL'] = usd(F['all_usd']); vals['N_GIFTS'] = F['gifts_n']; vals['N_PEOPLE'] = F['people_n']
     words = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight'}

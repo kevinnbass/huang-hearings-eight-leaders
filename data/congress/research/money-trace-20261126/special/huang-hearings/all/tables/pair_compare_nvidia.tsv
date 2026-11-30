@@ -1,0 +1,28 @@
+member_or_bill	pair	field	this_set	pair_set	result
+moolenaar	china	nvidia_employees_usd	0.00	0.00	same
+khanna	china	nvidia_employees_usd	22760.00	18069.00	DIFFERENT (basis: the pair set counts lines its committees itemise; this set adds conduit earmarks and 48-hour-notice lines, as for Anthropic; the pair figure equals this set's committee-report part 18069.00)
+scott	banking	nv_scott_usd	82.95	0.00	DIFFERENT (basis: the pair set counts lines its committees itemise; this set adds conduit earmarks, as for Anthropic; the pair figure equals this set's committee-report part 0.00)
+warren	banking	nv_warren_usd	709.50	54.00	DIFFERENT (basis: the pair set counts lines its committees itemise; this set adds conduit earmarks, as for Anthropic; the pair figure equals this set's committee-report part 54.00)
+mast	hfac	lines_naming_nvidia (count of lines)	0	0	same
+meeks	hfac	lines_naming_nvidia (count of lines)	0	0	same
+AI OVERWATCH Act	banking (Oct. 2025 to Sept. 2026 only)	nvidia lobbying reports naming the bill	6	6	same
+AI OVERWATCH Act	china	nvidia lobbying reports naming the bill	6	6	same
+AI OVERWATCH Act	hfac	nvidia lobbying reports naming the bill	6	6	same
+AI OVERWATCH Act	hpsci	nvidia lobbying reports naming the bill	6	6	same
+Chip Security Act	banking (Oct. 2025 to Sept. 2026 only)	nvidia lobbying reports naming the bill	11	8	DIFFERENT (basis: Oct. 2025 to Sept. 2026 only)
+Chip Security Act	china	nvidia lobbying reports naming the bill	11	11	same
+Chip Security Act	hfac	nvidia lobbying reports naming the bill	11	11	same
+Chip Security Act	hpsci	nvidia lobbying reports naming the bill	11	11	same
+MATCH Act	banking (Oct. 2025 to Sept. 2026 only)	nvidia lobbying reports naming the bill	0	0	same
+MATCH Act	china	nvidia lobbying reports naming the bill	0	0	same
+MATCH Act	hfac	nvidia lobbying reports naming the bill	0	0	same
+MATCH Act	hpsci	nvidia lobbying reports naming the bill	0	0	same
+Remote Access Security Act	banking (Oct. 2025 to Sept. 2026 only)	nvidia lobbying reports naming the bill	5	5	same
+Remote Access Security Act	china	nvidia lobbying reports naming the bill	5	5	same
+Remote Access Security Act	hfac	nvidia lobbying reports naming the bill	5	5	same
+Remote Access Security Act	hpsci	nvidia lobbying reports naming the bill	5	5	same
+GAIN AI Act	banking (Oct. 2025 to Sept. 2026 only)	nvidia lobbying reports naming the bill	1	1	same
+GAIN AI Act	china	nvidia lobbying reports naming the bill	1	1	same
+Ratepayer Protection Act	china	nvidia lobbying reports naming the bill	0	0	same
+BLADE Act	banking (Oct. 2025 to Sept. 2026 only)	nvidia lobbying reports naming the bill	0	0	same
+SAFE Chips Act (named in no Anthropic report)	banking (Oct. 2025 to Sept. 2026 only)	nvidia lobbying reports naming the bill	0	0	same

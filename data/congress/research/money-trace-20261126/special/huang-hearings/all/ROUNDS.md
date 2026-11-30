@@ -166,3 +166,27 @@
   sibling builds.
 - Next round must check first: pair_compare after the sibling v7/v6 builds; a fresh read of cards 2, 5, 9, 10, 11, 12, 16; the session's call on Nvidia-employer gifts
   (a first scan finds lines to Khanna and Warren; rule 1 asks a headline stating Anthropic's side to state Nvidia's or say it was not searched); Khanna's post-general report.
+
+## Round 9 (v8), 2026-11-30T20:35Z: Nvidia's side, counted the same way (brief nvside.txt; launch points a-f)
+- Aim: state Nvidia's side wherever the set states Anthropic's same kind of fact, from N = ../nvidia-side-20261130 (its Anthropic control reproduces every
+  Anthropic figure here; asserted again member by member in build_tables.py). v7 kept: build-v7/, tools-v7/, tables-v7/ (SOURCES-pages-v7.tsv), story-v7.tsv, cards_dropped-v7.tsv.
+- Records read first: N tables (copied to pages/ with sha256); the four largest Nvidia lines on the filings (2016366 Jahshan $3,500; 2034953 F65 Albanese $3,500
+  Oct. 19, 2026; 1940216 Qadri $2,500; 1978561 Byrne $2,500); NVPAC Form 1 2009877 (Aug. 27, 2026, connected org NVIDIA Corporation) and Q3 2022059 (Aug. 17-Sept. 30,
+  15 SB21B fee lines, no gifts; no later filing in the e-file index through Nov. 29); SIA/ITI PAC lines on efile 1925030, 1976467, 1983907, 1942128; the trade groups'
+  member lists (repo, saved Nov. 14); Census CD119-county file (fetched 20:10:51Z: CD 0617 = Alameda + Santa Clara); Nvidia 8-K cover (Santa Clara, CA 95051).
+- Changed: build_tables.py 508020c6 (page() 'E:' extracts a filing from M/fec-efile-bulk; Nvidia block: nvidia_gifts, nvidia_by_member, nvidia_confirmed,
+  trade_pac_gifts, trade_group_members, khanna_place, nvidia_bill_reports (counted from hpsci's saved Senate lists, asserted equal to china/hfac/hpsci; KOSA,
+  Ratepayer, BLADE, SAFE Chips 0), nvidia_gain_nonum, nrsc_nvidia, pair_compare_nvidia); build_cards.py 22a34b8c (cards 1, 3, 4, 6-11 Nvidia lines; new card 12
+  card_nv; v7 card 12 "against all of Congress" folded through cards_dropped.tsv as the weakest card: its ranks repeat card 1); checks.py 849bd985 (C23, C37,
+  C41, C42, C48, C51, F25/F26 retired, F28 adapted; new C54-C64). story.tsv rows 1, 3, 4, 7, 11, 12. cards_text 572a1438.
+- Decision (b): the comparison got its own card by the story rule (a real same-kind comparison that changes how card 1's total reads) and the card-1 headline
+  clause; placed at 12 so no card number moves (strongest-to-front is served by card 1's headline and body).
+- Checks: "checks: 76, FAIL 0" three runs 2026-11-30T20:34Z (build/checks/v8run1-3.txt), every control caught.
+- Heights: 3297 3282 3219 3291 3282 2754 3291 2661 2445 2178 3279 3165 2949 2745 2658 3228 (1290 wide); all 16 looked at whole.
+- Failed on the way (defect): cards 1, 3, 4, 7, 11, 12, 16 over 3,300 after the additions (layout tightened: card 1 grid and callout, card 11 party line as a
+  note and short PAC labels, card 12 prose not bullets, card 16 at 9.2 px); NVPAC header index off by one; "itemises" tripped C31 (internal word) -> "lists by
+  name"; card 16 "(cards 1, 3, 4, 11, 12)" unregistered digits; card 12 bars first went into bars.tsv (C8) -> build/nv_bars.tsv.
+- Not done: card 2 (3,282 px) states Anthropic's $347,050 bunching without an Nvidia line (no room; the bunching of Nvidia's gifts is not computed).
+- Dispositions: audit-nvside/dispositions.tsv, 26 rows.
+- Next round must check first: a fresh independent read of cards 1, 3, 4, 7, 11, 12, 16; N's next round (post-general reports Dec. 3, NVPAC's next report);
+  whether the pair sets adopt the like-for-like Nvidia figures (pair_compare_nvidia.tsv still shows china 18,069 and banking 0 / 54 on the itemised basis).

@@ -24,8 +24,16 @@ C:research/money-trace-20261126/donor_other_federal.tsv	whole		derived: a table 
 C:research/money-trace-20261126/donors.tsv	whole		derived: a table of the project (built from FEC, Senate lobbying and Congress records)	donors.tsv
 C:research/money-trace-20261126/dossier-khanna/campaign_receipts.csv	grep:NVIDIA		derived: the project table of the committees’ FEC receipts (from the filings)	receipt lines of the member’s committees (only lines naming Nvidia are read)
 C:research/money-trace-20261126/dossier-moolenaar/campaign_receipts.csv	grep:NVIDIA		derived: the project table of the committees’ FEC receipts (from the filings)	receipt lines of the member’s committees (only lines naming Nvidia are read)
+C:research/money-trace-20261126/dossier-scott/MONEY.txt	whole		derived: the project’s money summary for Scott	named in the Banking set's SOURCES.tsv
 C:research/money-trace-20261126/dossier-scott/committee_status.tsv	whole		derived: a table of the project (built from FEC, Senate lobbying and Congress records)	committee_status.tsv
 C:research/money-trace-20261126/dossier-scott/share_lines.tsv	whole		derived: a table of the project (built from FEC, Senate lobbying and Congress records)	share_lines.tsv
+C:research/money-trace-20261126/dossier-warren/MONEY.txt	whole		derived: the project’s money summary for Warren	named in the Banking set's SOURCES.tsv
+C:research/money-trace-20261126/fec-efile-bulk/20251117.zip	zip_members:1925030.fec		https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/electronic/20251117.zip	FEC daily e-filing archive (one filing kept)
+C:research/money-trace-20261126/fec-efile-bulk/20260131.zip	zip_members:1942128.fec		https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/electronic/20260131.zip	FEC daily e-filing archive (one filing kept)
+C:research/money-trace-20261126/fec-efile-bulk/20260519.zip	zip_members:1976467.fec		https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/electronic/20260519.zip	FEC daily e-filing archive (one filing kept)
+C:research/money-trace-20261126/fec-efile-bulk/20260617.zip	zip_members:1983907.fec		https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/electronic/20260617.zip	FEC daily e-filing archive (one filing kept)
+C:research/money-trace-20261126/fec-efile-bulk/20261021.zip	zip_members:2034953.fec		https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/electronic/20261021.zip	FEC daily e-filing archive (one filing kept)
+C:research/money-trace-20261126/fec-efile-bulk/index.tsv	whole		https://www.fec.gov/data/browse-data/?tab=bulk-data (the project’s index of its daily e-filing archives)	index of the FEC daily e-filing archives on file
 C:research/money-trace-20261126/filings/C00027466/1881856.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/1881856.fec	FEC electronic filing 1881856 of committee C00027466
 C:research/money-trace-20261126/filings/C00027466/1889595.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/1889595.fec	FEC electronic filing 1889595 of committee C00027466
 C:research/money-trace-20261126/filings/C00027466/1893498.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/1893498.fec	FEC electronic filing 1893498 of committee C00027466
@@ -485,6 +493,7 @@ C:research/primary/C05-anthropic-employees-direct-giving/sched_a_2026_employer_A
 C:research/primary/C181-lda-q3/B_ANTHROPIC-458c30bd__p01.json	whole		derived: a file of the project (see what the set tools read it for)	B_ANTHROPIC-458c30bd__p01.json
 C:research/primary/C181-lda-q3/B_ANTHROPIC-PBC-751ebb87__p01.json	whole		derived: a file of the project (see what the set tools read it for)	B_ANTHROPIC-PBC-751ebb87__p01.json
 C:research/primary/C181-lda-q3/B_AQUIA-GROUP-ON-BEHALF-OF-ANTHROPIC-PBC-70a491d9__p01.json	whole		derived: a file of the project (see what the set tools read it for)	B_AQUIA-GROUP-ON-BEHALF-OF-ANTHROPIC-PBC-70a491d9__p01.json
+C:research/roster_serving.csv	whole		derived: a file of the project (see what the set tools read it for)	roster_serving.csv
 C:scripts/dot_timeline.py	whole		code: the project’s shared marker shapes (china/tools/build_cards.py imports shape() and icon())	script
 CH:README.md	version_read_by:all		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/README.md	file of the published three-chairmen repository
 CH:data/ads_key/raw/sec/nvda-20261111-8k.htm	whole		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/data/ads_key/raw/sec/nvda-20261111-8k.htm	file of the published three-chairmen repository
@@ -507,10 +516,11 @@ CH:data/money/raw/lda/network_filings/85071_59700__page_0001_20260929T081646Z.js
 CH:research/employee_gifts.csv	whole		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/research/employee_gifts.csv	file of the published three-chairmen repository
 CH:research/lobbyist_gifts.csv	whole		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/research/lobbyist_gifts.csv	file of the published three-chairmen repository
 CH:research/nv13_ties.csv	whole		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/research/nv13_ties.csv	file of the published three-chairmen repository
+CH:sources/trade-groups/iti-members.txt	whole		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/sources/trade-groups/iti-members.txt	file of the published three-chairmen repository
+CH:sources/trade-groups/sia-members.txt	whole		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/sources/trade-groups/sia-members.txt	file of the published three-chairmen repository
+CH:sources/trade-groups/technet-members.txt	whole		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/sources/trade-groups/technet-members.txt	file of the published three-chairmen repository
 NV:research/employee_gifts.csv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	employee_gifts.csv
 NV:research/lobbying_bill_reports.csv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	lobbying_bill_reports.csv
 NV:research/lobbying_filings.csv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	lobbying_filings.csv
 NV:research/lobbyist_gifts_map.csv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	lobbyist_gifts_map.csv
 NV:research/nv13_v4_20261130/lobbying/rows/reports_naming_bills.tsv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	reports_naming_bills.tsv
-C:research/money-trace-20261126/dossier-scott/MONEY.txt	whole		derived: the project’s money summary for Scott	named in the Banking set's SOURCES.tsv
-C:research/money-trace-20261126/dossier-warren/MONEY.txt	whole		derived: the project’s money summary for Warren	named in the Banking set's SOURCES.tsv

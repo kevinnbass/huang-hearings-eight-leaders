@@ -70,6 +70,43 @@ def main():
             nlines = sum(len([x for x in r['lines'].split(';') if ':' in x]) for r in bm)
             L += ['', f'{nlines} FEC lines in all; the other rows only move in rank. In these sets: Khanna\'s total, the combined set\'s total and '
                   'people, Khanna\'s and Meeks\'s ranks. Each set\'s dispositions for it are in its `audit-r200/` folder (below).', '']
+    NV = MT / 'special/huang-hearings/nvidia-side-20261130'
+    if (NV / 'tables/by_member.tsv').exists():
+        rs = RR.rd(NV / 'tables/by_member.tsv')
+        summ = (NV / 'READ_SUMMARY.txt').read_text(encoding='utf-8')
+        rule = re.search(r'Rule \(identical to Anthropic.s\):(.*?)\n\n', summ, re.S).group(1)
+        chk = (NV / 'CHECKS.txt').read_text(encoding='utf-8').splitlines()
+        k3 = next(l for l in chk if l.startswith('PASS  K3 Anthropic control'))
+        k5 = [l for l in chk if ' K5 reconciliation' in l and 'DISAGREES' in l]
+        usd2 = lambda x: f'${float(x):,.2f}'.replace('.00', '')
+        names = {'mast': 'Mast', 'meeks': 'Meeks', 'crawford': 'Crawford', 'himes': 'Himes', 'moolenaar': 'Moolenaar', 'khanna': 'Khanna',
+                 'scott': 'Scott', 'warren': 'Warren'}
+        L += ['## Nvidia\'s side, counted the same way (Nov. 30, 2026)', '',
+              'The current versions state, beside what people who list Anthropic as their employer gave the eight leaders, what people who list '
+              'Nvidia gave them, counted by the same rule and the same code. The measurement is in '
+              '`data/congress/research/money-trace-20261126/special/huang-hearings/nvidia-side-20261130/` (its summary `READ_SUMMARY.txt`, '
+              'checks `CHECKS.txt`, tables and tools; how to rerun it: `AGENTS.md`).', '',
+              '**What was counted:** ' + clean(' '.join(rule.split())), '',
+              '| Leader | Nvidia: dollars | people | gifts | of which on the committees\' own reports | only in conduit earmarks | only on 48-hour notices | Anthropic: dollars | people |',
+              '|---|---|---|---|---|---|---|---|---|']
+        for r in rs:
+            L.append(f'| {names.get(r["member"], r["member"])} | {usd2(r["nvidia_counted_usd"])} | {r["nvidia_people"]} | {r["nvidia_gifts"]} | '
+                     f'{usd2(r["nvidia_from_committee_reports_usd"])} | {usd2(r["nvidia_conduit_only_usd"])} | {usd2(r.get("nvidia_notice_only_usd") or 0)} | '
+                     f'{usd2(r["anthropic_counted_usd"])} | {r["anthropic_people"]} |')
+        L += ['', '**The control:** the same code, with Anthropic as the employer word, reproduces every Anthropic figure of the sets '
+              '(dollars, people, gifts, for all eight): ' + clean(k3[len('PASS  K3 Anthropic control, same code: '):]), '',
+              '**What earlier versions printed wrongly** (the measurement\'s reconciliation with the sets as they then stood, and the sets\' '
+              'corrections, each in its `audit-nvside/dispositions.tsv` below):', '']
+        for l in k5:
+            L.append('- ' + clean(l.split('reconciliation ', 1)[1].replace('  << DISAGREES with what the set prints', '')) + '.')
+        hh = MT / 'special/huang-hearings'
+        for s_, pat in (('banking', 'no one who lists Nvidia'), ('china', '18,069'), ('all', 'no committee named for it')):
+            for row in RR.rd(hh / s_ / 'audit-nvside/dispositions.tsv'):
+                t = ' — '.join(v for v in row.values() if v)
+                if pat in t:
+                    L.append(f'- {dict(SETS)[s_]}, correction: ' + clean(t))
+                    break
+        L.append('')
     for s, title in SETS:
         L += [f'## {title}', '', '### Versions', '']
         for head, items in rounds(s):
@@ -82,7 +119,7 @@ def main():
                 continue
             d = HH / s / r['round']
             h, rows = disp_rows(d / 'dispositions.tsv')
-            what = {'reader round': 'reader round', 'audit': 'audit', 'cross-check': 'cross-check', 'counting rule': 'counting-rule check'}[r['kind']]
+            what = {'reader round': 'reader round', 'audit': 'audit', 'cross-check': 'cross-check', 'counting rule': 'counting-rule check', 'nvidia side': 'Nvidia\'s side added (the measurement below)'}[r['kind']]
             L += [f'### {r["round"]}: {what}' + (f', {r["date"]}' if r['date'] else '') + f'; {len(rows)} dispositions', '']
             for name, n, vc in r['readers']:
                 L.append(f'- {name}: {n} findings: ' + ', '.join(f'{c} {k}' for k, c in vc))

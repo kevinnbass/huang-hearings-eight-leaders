@@ -40,5 +40,11 @@ C40	story order: givers third; the words card after the contacts card (story.tsv
 C41	"plain words: ITI, Public First Action and H.R. 6875 explained at first use; ""the committee""; one form of Huang's titles; each Senate companion beside its bill (control: the v6 build)"	PASS	0	caught	
 C43	"footer (rule 5) on every card; no version label or ""Independently audited"" (control: the v6 build)"	PASS	0	caught	
 C44	card 2 figure: every axis year labelled; the window band covers only Mast's gift lane (rules 1, 9; control: the v6 figure)	PASS	0	caught	
+C45	Nvidia-employer gifts: $0 for both by N (its Anthropic control reproduces this set), conduits through their latest report, stated with its limit on cards 1 and 8	PASS	0	caught	
+C46	Nvidia's PAC: Form 1 date and its one report (no gift lines; the read sees its expense lines) as printed on cards 1 and 4; no claim that Nvidia has no PAC	PASS	0	caught	
+C47	trade groups' PAC gifts re-read from each PAC's own filing (copy = archive copy; campaign receipt found), member lists, TechNet none with its read seeing lines; card 4 line (control: the v7 build)	PASS	0	caught	
+C48	"card 8: the Nov. 12 scan ""read against the scanned letter's image"" (recorded in letter_image_read.tsv), no ""audit"" (control: the v7 build)"	PASS	0	caught	
+C49	card 7: the July 2025 letter and the first gift as two dated facts, no before/after sentence (rule 1; control: the v7 build)	PASS	0	caught	
+C50	the round's new pages and the N files it cites are in pages/SOURCES.tsv with matching sha256 (control: a row removed)	PASS	0	caught	
 C33	checks.py exits non-zero when any check FAILs (control: a run with one planted FAIL, read with its exit status)	PASS	0	caught	
 C11	nothing written outside the output folder	PASS	0	caught	

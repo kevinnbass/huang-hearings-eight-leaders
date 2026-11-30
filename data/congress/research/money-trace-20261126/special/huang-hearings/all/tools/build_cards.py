@@ -29,16 +29,16 @@ EXTRA = """
 h1.hd{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:21px;line-height:1.18;letter-spacing:-0.3px;margin-top:6px}
 .kk{font-size:9.2px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:#9A3E20;margin-top:13px}
 .grp{font-size:8.6px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:#77736A;margin:12px 0 4px;padding-bottom:3px;border-bottom:1px solid #E1DCD0}
-.cm{display:grid;grid-template-columns:62px 1fr 1fr;gap:0 8px;padding:6px 0;border-bottom:1px solid #EEEBE2;align-items:start}
-.cm .c{font-size:9.6px;font-weight:700;color:#4A4843;line-height:1.25;padding-top:2px}
+.cm{display:grid;grid-template-columns:56px 1fr 1fr;gap:0 6px;padding:4px 0;border-bottom:1px solid #EEEBE2;align-items:start}
+.cm .c{font-size:8.4px;font-weight:700;color:#4A4843;line-height:1.25;padding-top:2px}
 .cm .p .nm{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:13px;line-height:1.15}
 .cm .p .po{font-size:8.8px;color:#77736A;margin-top:1px}
-.cm .p .v{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:20px;letter-spacing:-0.5px;margin-top:3px;line-height:1}
-.cm .p .r{font-size:9px;color:#4A4843;margin-top:2px;line-height:1.3}
+.cm .p .v{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:18px;letter-spacing:-0.5px;margin-top:3px;line-height:1}
+.cm .p .r{font-size:8.6px;color:#4A4843;margin-top:2px;line-height:1.3;letter-spacing:-0.1px}
 .cm .p.z .v{color:#77736A}
-.callout{margin-top:12px;border:1px solid #141413;border-radius:8px;padding:9px 11px;background:#FFFFFF}
+.callout{margin-top:10px;border:1px solid #141413;border-radius:8px;padding:7px 10px;background:#FFFFFF}
 .callout .t{font-size:8.6px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:#141413}
-.callout .x{font-size:11px;line-height:1.42;margin-top:3px}
+.callout .x{font-size:10.4px;line-height:1.36;margin-top:3px}
 .key{list-style:none;margin:4px 13px 2px;padding:0}
 .key li{display:grid;grid-template-columns:0 74px 1fr;gap:0 6px;align-items:baseline;font-size:9.4px;line-height:1.15;padding:0;border-top:1px solid #EEEBE2}
 .key .no{font-weight:700;font-size:9px}
@@ -67,8 +67,10 @@ table.t .sub{display:block;white-space:normal;font-size:8.8px;color:#77736A;marg
 .src{font-size:9.8px;line-height:1.42;color:#4A4843;padding:5px 0;border-top:1px solid #EEEBE2}
 .src b{color:#141413}
 .rgk{display:flex;flex-wrap:wrap;gap:2px 10px;margin:4px 13px 0;font-size:9.2px;color:#4A4843}
-.note{font-size:9.8px;line-height:1.42;color:#4A4843;margin-top:8px}
+.note{font-size:9.8px;line-height:1.42;color:#4A4843;margin-top:6px}
 .note.in{margin:6px 13px 0}
+.pp p{font-size:10.6px;line-height:1.4;color:#141413;margin:0 0 5px}
+table.t.tight td{padding:3px 2px}
 """
 # ---------------------------------------------------------------- number registry
 NUMS = []; CUR = {'card': 0, 'part': 'body'}
@@ -90,7 +92,7 @@ def lit(printed, why): return _reg(printed, 'literal', why, '')
 def start(c): CUR['card'] = CUR['idx']; CUR['part'] = 'head'
 def part(p): CUR['part'] = p
 def esc(s): return html.escape(s, quote=False)
-DOTS = []; BARS = []; PACM = []
+DOTS = []; BARS = []; PACM = []; NVB = []
 def audit_v4_complete():
     """True only when every non-confirmed finding of both independent reads of v4 (audit-v4/read_s, keyed F01..; audit-v4/read_n, by its row number
     in findings.tsv) has exactly one disposition row in audit-v4/dispositions.tsv."""
@@ -151,13 +153,18 @@ CM = [('Foreign Affairs', 'mast', 'meeks'), ('Intelligence', 'crawford', 'himes'
 CMFULL = {'Foreign Affairs': 'House Foreign Affairs', 'Intelligence': 'House Intelligence', 'China': 'House China committee', 'Banking': 'Senate Banking'}
 CMLAB = {'Foreign Affairs': 'Foreign Affairs', 'Intelligence': 'Intelligence', 'China': 'China committee', 'Banking': 'Banking'}
 EMP = 'people who list Anthropic as their employer'
+NVEMP = 'people who list Nvidia as their employer'
+def under200(): return f'Gifts under {lit("$200", "FEC itemisation threshold (52 U.S.C. 30104(b)(3)(A))")} that neither the committee nor a conduit lists by name carry no employer and are not counted for either company.'
+def nvusd(k):
+    """v8: a member's Nvidia-employer dollars as printed: whole dollars, cents where the total has them (Scott $82.95, Warren $709.50)."""
+    v = F['nv_' + k + '_usd']; return fv('nv_' + k + '_usd', 'usd2' if abs(v - round(v)) > .001 else 'usd')
 ORD = {6: 'sixth', 7: 'seventh', 8: 'eighth'}
 
 # 1 ------------------------------------------------------------------ lead
 def card1():
     start(1)
     head = (f'{fv("with_money_n", "Word")} of the {fv("leaders_n", "word")} leaders of the committees Huang faces on Dec. 1 and 3 have received '
-            f'{fv("all_usd", "usd")} since {fv("first_year", "str")} from {EMP}; Warren none')
+            f'{fv("all_usd", "usd")} since {fv("first_year", "str")} from {EMP}, Warren none; from people who list Nvidia, {fv("nv_all_usd", "usd")}')
     part('body')
     def person(k):
         m = MEM[k]
@@ -167,7 +174,7 @@ def card1():
             r = f'#{cell("members.tsv", {"key": k}, "rank", "int")}{" (tied)" if m["rank_tied"] else ""} of {cell("members.tsv", {"key": k}, "rank_of", "int")} {"House members" if m["chamber"] == "H" else "senators"} · {fv(k + "_people", "int")} people'
             z = ''
         return (f'<div class="p{z}"><div class="nm">{esc(m["name"])}</div><div class="po">{esc(postw(k).capitalize())} · {lit(m["party"], "party")}-{esc(m["state"])}</div>'
-                f'<div class="v">{fv(k + "_counted_usd", "usd")}</div><div class="r">{r}</div></div>')
+                f'<div class="v">{fv(k + "_counted_usd", "usd")}</div><div class="r">{r}</div><div class="r nv">From people listing Nvidia: <b>{nvusd(k)}</b></div></div>')
     rows = '<div class="grp">Dec. 1 · closed-door transcribed interview · House</div>'
     for c, a, b in CM:
         if c == 'Banking': rows += '<div class="grp">Dec. 3 · Senate Banking Committee hearing · open session</div>'
@@ -181,9 +188,10 @@ def card1():
             f'{cell("records.tsv", {"rid": "R7"}, "date", "dlong")}, and reinstated him on {cell("records.tsv", {"rid": "R8"}, "date", "dlong")}.</div></div>')
     assert F['occ_only_members'] == 'mast' and F['givers_emp_field_n'] == F['people_n']
     pts = (f'<p class="note" style="font-size:10.6px;color:#141413">{fv("gifts_n", "int")} gifts from {fv("people_n", "int")} people, counted the same way for every member of Congress. '
-           f'Lobbying reports filed for Anthropic name {fv("bills_n", "word")} bills that {fv("bills_members_n", "word")} of the eight sponsor or cosponsor, Warren among them (cards 3 and 4).</p>'
-           f'<p class="note">As filed: on {fv("occ_only_lines", "word")} lines, all to Mast, his committee filed Anthropic in the occupation field. Chair: the committee’s leader, from the majority party. '
-           f'Ranking member: the senior member of the minority party. The China committee is the House Select Committee on the Chinese Communist Party.</p>')
+           f'Counted the same way, {NVEMP} gave the eight {fv("nv_all_usd", "usd")} from {fv("nv_people_n", "int")} people, {fv("nv_khanna_usd", "usd")} of it to Khanna (card 12). '
+           f'<span style="font-size:9.8px;color:#4A4843">{under200()} ' 
+           f'As filed: on {fv("occ_only_lines", "word")} lines, all to Mast, his committee filed Anthropic in the occupation field. Chair: the committee’s leader, from the majority party. '
+           f'Ranking member: the senior member of the minority party. The China committee is the House Select Committee on the Chinese Communist Party.</span></p>')
     return pagehtml(1, 'Huang before Congress, Dec. 1 and 3 · four committees', head, rows + call + pts), head
 
 # 2 ------------------------------------------------------------------ dot timeline, eight lanes
@@ -333,8 +341,11 @@ def rolecell(b, keys=None):
     return '<br>'.join(out) or '—'
 def card3():
     start(3)
+    NB = {r['family']: int(r['nvidia_reports']) for r in rd('nvidia_bill_reports.tsv')}; AB = {r['family']: int(r['anthropic_reports']) for r in rd('bills.tsv')}
+    assert [f for f in ('AI OVERWATCH Act', 'Chip Security Act') if NB[f] and AB[f]] == ['AI OVERWATCH Act', 'Chip Security Act'] and AB['MATCH Act'] and not NB['MATCH Act'] and NB['Remote Access Security Act'] and not AB['Remote Access Security Act']
     head = (f'On Nov. 12 the House chairs named {fv("nov12_n", "word")} chip bills Congress “must immediately pass”; Anthropic’s lobbying reports name '
-            f'{fv("nov12_named_n", "word")}, which {fv("nov12_named_backers_n", "word")} of the eight leaders back')
+            f'{fv("nov12_named_n", "word")} of them and Nvidia’s {fv("nv_nov12_named_n", "word")}, {fv("nov12_both_named_n", "word")} in common; {fv("nov12_backers_any_n", "word")} of the eight leaders back at least one')
+    assert F['nov12_backers_any_n'] == F['nov12_backers_n']
     part('body')
     q = {r['qid']: r for r in rd('quotes.tsv')}
     rows = ''
@@ -343,12 +354,16 @@ def card3():
         w = {'family': b['family']}
         nums = ' / '.join(x for x in (b['house'], b['senate']) if x)
         a = cell('bills.tsv', w, 'anthropic_reports', 'int')
-        sub = (f'{cell("bills.tsv", w, "in_house", "int")} Anthropic’s own, {cell("bills.tsv", w, "outside", "int")} by firms it hired' if int(b['anthropic_reports']) else 'none on file')
+        sub = (f'{cell("bills.tsv", w, "in_house", "int")} its own, {cell("bills.tsv", w, "outside", "int")} by firms' if int(b['anthropic_reports']) else 'none on file')
+        nv = cell('nvidia_bill_reports.tsv', w, 'nvidia_reports', 'int')
+        nsub = (f'{cell("nvidia_bill_reports.tsv", w, "nvidia_in_house", "int")} its own, {cell("nvidia_bill_reports.tsv", w, "nvidia_outside", "int")} by firms' if int(nv) else 'none on file')
         rows += (f'<tr><td><span class="bn">{esc(b["family"])}</span><span class="sub">{esc(nums)} · {esc(b["plain"])}</span></td>'
-                 f'<td style="text-align:left;font-weight:400">{rolecell(b)}</td><td class="n">{a}<span class="sub" style="font-weight:400">{sub}</span></td></tr>')
+                 f'<td style="text-align:left;font-weight:400">{rolecell(b)}</td><td class="n">{a}<span class="sub" style="font-weight:400">{sub}</span></td>'
+                 f'<td class="n">{nv}<span class="sub" style="font-weight:400">{nsub}</span></td></tr>')
     table = (f'<div class="box"><div class="sec">The four bills, who among the eight backs each, and the reports that name it</div>'
-             f'<table class="t"><tr><th style="width:126px">Bill</th><th style="text-align:left">Of the eight</th><th style="width:84px;text-align:right">Anthropic reports</th></tr>{rows}</table>'
-             f'<p class="note">A report is counted when it names the bill or its version in the other chamber. Reports through the third quarter of 2026 (the last filed {fv("q3_last_posted", "dlong")}).</p></div>')
+             f'<table class="t"><tr><th style="width:112px">Bill</th><th style="text-align:left">Of the eight</th><th style="width:66px;text-align:right">Anthropic reports</th><th style="width:66px;text-align:right">Nvidia reports</th></tr>{rows}</table>'
+             f'<p class="note">Lobbying reports filed for each company, by itself or a firm it hired. A report is counted when it names the bill or its version in the other chamber, once, in its latest version. '
+             f'Reports through the third quarter of 2026 (Anthropic’s last filed {fv("q3_last_posted", "dlong")}; Nvidia’s from the Senate’s lists saved Nov. 30, 2026).</p></div>')
     qq = (f'<div class="box"><div class="q">“{qtext("B1")}.”<span class="w">Mast, Crawford and Moolenaar, {cell("quotes.tsv", {"qid": "B1"}, "date", "dlong")}, release on their second request to Huang (NDAA: the annual defense bill)</span></div>'
           f'<div class="q d">“{qtext("B2")}”<span class="w">Sarah Heck of Anthropic, on X, {cell("quotes.tsv", {"qid": "B2"}, "date", "dlong")}: three of the four the chairs named</span></div>'
           f'<p class="note">A lobbying report names a bill. It does not say which office was contacted or what position was taken. Himes and Scott back none of the four.</p></div>')
@@ -357,17 +372,18 @@ def card3():
 def gain_apart():
     """The one basis for reports naming the GAIN AI Act without a bill number (tables/gain_nonum.tsv), worded the same wherever it appears."""
     g = rd('gain_nonum.tsv'); assert len(g) == int([b for b in rd('bills.tsv') if b['family'] == 'GAIN AI Act'][0]['reports_without_number']) == 2
+    assert sorted((r['year'], r['quarter']) for r in rd('nvidia_gain_nonum.tsv')) == [('2025', 'Q3'), ('2025', 'Q4')] and all(r['registrant'] == 'NVIDIA CORPORATION' for r in rd('nvidia_gain_nonum.tsv'))
     a = [r for r in g if r['class'] == 'in-house'][0]; b = [r for r in g if r['class'] == 'outside'][0]
     def per(r): return f'{MON[int(r["period_from"][5:7]) - 1]}–{MON[int(r["period_to"][5:7]) - 1]} {lit(r["year"], "gain_nonum.tsv year")}'
     return (f'Counted by number only. Listed apart, not counted: {cell("bills.tsv", {"family": "GAIN AI Act"}, "reports_without_number", "word")} reports '
             f'name the GAIN AI Act without a bill number: Anthropic’s own report for {per(a)}, which names it as Senate amendment {lit("3505", "S.Amdt. 3505, gain_nonum.tsv words_as_filed")} to S. 2296, '
-            f'and Aquia Group’s for {per(b)}, by name.')
+            f'and Aquia Group’s for {per(b)}, by name. On Nvidia’s side, {fv("nv_gain_nonum_n", "word")} of its own reports, for July–Sept. and Oct.–Dec. 2025, name Senate amendment {lit("3505", "S.Amdt. 3505, nvidia_gain_nonum.tsv how_named")} without the act’s name; listed apart too.')
 # 4 ------------------------------------------------------------------ every bill the reports name, by member
 SHORT = {'mast': 'Mast', 'meeks': 'Meeks', 'crawford': 'Craw-ford', 'himes': 'Himes', 'moolenaar': 'Moo-lenaar', 'khanna': 'Khan-na', 'scott': 'Scott', 'warren': 'War-ren'}
 def card4():
     start(4)
-    head = (f'Anthropic’s lobbying reports name {fv("bills_n", "word")} bills these leaders sponsor or cosponsor. Moolenaar and Warren are on {fv("bills_max", "word")} each; '
-            f'Warren received nothing from {EMP}')
+    head = (f'Anthropic’s lobbying reports name {fv("bills_n", "word")} bills these leaders sponsor or cosponsor, Nvidia’s {fv("nv_of_seven_n", "word")} of them. Moolenaar and Warren are on {fv("bills_max", "word")} each; '
+            f'Warren received nothing from {EMP}, {nvusd("warren")} from people who list Nvidia')
     assert sorted(k for k in KEYS if F['bills_' + k] == F['bills_max']) == ['moolenaar', 'warren'] and F['warren_counted_usd'] == 0
     part('body')
     ths = ''.join(f'<th class="mk">{SHORT[k].replace("-", "-<br>")}</th>' for k in KEYS)
@@ -380,19 +396,25 @@ def card4():
         for k in KEYS:
             v = b[f'role_{k}']
             mk += f'<td class="mk">{icon("tri", NAVY, 4) if v.startswith("sponsor") else (icon("tri", NAVY, 4, hollow=True) if v else "")}</td>'
-        rows += (f'<tr><td><span class="bn">{esc(b["family"])}</span><span class="sub">{esc(nums)}</span></td>'
-                 f'<td class="n">{cell("bills.tsv", w, "anthropic_reports", "int")}</td>{mk}</tr>')
+        nv = cell('nvidia_bill_reports.tsv', w, 'nvidia_reports', 'int')
+        rows += (f'<tr><td style="font-size:9.2px;line-height:1.2"><span class="bn">{esc(b["family"])}</span><span class="sub" style="font-size:8.2px">{esc(nums)}</span></td>'
+                 f'<td class="n">{cell("bills.tsv", w, "anthropic_reports", "int")}</td><td class="n" style="{"color:#77736A;font-weight:400" if nv == "0" else ""}">{nv}</td>{mk}</tr>')
     tot = ''.join(f'<td class="mk">{fv("bills_" + k, "int")}</td>' for k in KEYS)
-    rows += f'<tr class="tot"><td>Bills, of the {fv("bills_n", "int")}</td><td></td>{tot}</tr>'
+    rows += f'<tr class="tot"><td>Bills, of the {fv("bills_n", "int")}</td><td></td><td></td>{tot}</tr>'
     money = ''.join(f'<td class="mk" style="font-size:7px;font-weight:600;color:#4A4843">{_reg(FMT2["klab"](F[k + "_counted_usd"]) if F[k + "_counted_usd"] else "$0", "fact", k + "_counted_usd", "klab" if F[k + "_counted_usd"] else "usd")}</td>' for k in KEYS)
-    rows += f'<tr><td style="font-size:8.8px;color:#77736A">From people listing Anthropic as employer</td><td></td>{money}</tr>'
+    rows += f'<tr><td style="font-size:8.8px;color:#77736A">From people listing Anthropic as employer</td><td></td><td></td>{money}</tr>'
+    def nvk(k):
+        v = F['nv_' + k + '_usd']
+        return _reg(FMT2['klab'](v), 'fact', 'nv_' + k + '_usd', 'klab') if v >= 1000 else (fv('nv_' + k + '_usd', 'usd') if v else lit('$0', 'nv_' + k + '_usd is 0 (nvidia_by_member.tsv)'))
+    nmoney = ''.join(f'<td class="mk" style="font-size:7px;font-weight:600;color:#4A4843">{nvk(k)}</td>' for k in KEYS)
+    rows += f'<tr><td style="font-size:8.8px;color:#77736A">From people listing Nvidia as employer</td><td></td><td></td>{nmoney}</tr>'
     gain = [b for b in rd('bills.tsv') if b['family'] == 'GAIN AI Act'][0]
-    table = (f'<div class="box"><table class="t fx"><tr><th>Bill</th><th style="text-align:right;width:44px">Reports</th>{ths}</tr>{rows}</table>'
+    table = (f'<div class="box"><table class="t fx"><tr><th>Bill</th><th style="text-align:right;width:38px">Anthro-<br>pic</th><th style="text-align:right;width:32px">Nvidia</th>{ths}</tr>{rows}</table>'
              f'<div class="rgk" style="margin:6px 0 0"><span>{icon("tri", NAVY, 4)} sponsor</span><span>{icon("tri", NAVY, 4, hollow=True)} cosponsor</span>'
-             f'<span>$k: dollars from {EMP}, nearest thousand</span></div>'
-             f'<p class="note">Reports: lobbying reports filed for Anthropic, itself or a firm it hired, that name the bill or its version in the other chamber, through the third quarter of 2026 (the last filed {fv("q3_last_posted", "dlong")}). '
+             f'<span>$k: thousands, rounded (under {lit("$1,000", "label rule threshold")}: dollars)</span></div>'
+             f'<p class="note">Anthropic, Nvidia: reports filed for each company, by itself or a firm it hired, naming the bill or its version in the other chamber, through the third quarter of 2026 (Anthropic’s last filed {fv("q3_last_posted", "dlong")}); each counted once. '
              f'{gain_apart()} '
-             f'Also on file, named in no Anthropic report: the Remote Access Security Act (Moolenaar cosponsors) and the SAFE Chips Act (Warren cosponsors). '
+             f'Also on file, named in no Anthropic report: the Remote Access Security Act (Moolenaar cosponsors; {fv("nvrep_remoteaccesssecurityact", "int")} Nvidia reports) and the SAFE Chips Act (Warren cosponsors; no Nvidia report). '
              f'Plain words: the Ratepayer Protection Act concerns the costs of grid upgrades for large-load customers; the BLADE Act, introduced Aug. 5, 2026 by four senators of both parties, '
              f'concerns foreign adversaries extracting features of U.S. AI models.</p>'
              f'<p class="note"><b>A lobbying report names a bill, not a position.</b> The money row and the bills are shown side by side; nothing here says that one explains the other.</p></div>')
@@ -448,7 +470,8 @@ def card6():
              f'<td class="n">{lit(FMT2["usd"](sum(float(r["usd"]) for r in one)), "sum of givers.tsv usd where members_n=1")}</td><td colspan="8"></td></tr>')
     table = (f'<div class="box"><table class="t fx"><tr><th>Giver · occupation · employer, as filed</th><th style="text-align:right;width:52px">To the eight</th>{ths}</tr>{rows}</table>'
              f'<p class="note">Names, occupations and employers as the committees filed them with the FEC; one person is one name across committees. '
-             f'Rows ordered by dollars to the eight. Warren received from none of them.</p></div>')
+             f'Rows ordered by dollars to the eight. Warren received from none of them. Counted the same way, none of the {fv("nv_people_n", "int")} {NVEMP} gave to more than one of the eight (card 12).</p></div>')
+    assert F['nv_multi_n'] == 0
     return pagehtml(6, 'Who gave', head, table), head
 
 def single_rows(rows, member_col=True):
@@ -464,7 +487,9 @@ def reat_name(): return [r for r in rd('givers.tsv') if r['person_key'] == F['re
 def card7():
     start(7)
     assert F['khanna_givers_n'] > F['max_givers_other']
-    head = (f'More people gave to Khanna, {fv("khanna_givers_n", "word")}, than to any other of the eight; {fv("khanna_only_n", "word")} of them gave to none of the others')
+    assert F['nv_khanna_people'] > F['khanna_givers_n']
+    head = (f'More people who list Anthropic gave to Khanna, {fv("khanna_givers_n", "word")}, than to any other of the eight; {fv("khanna_only_n", "word")} of them gave to none of the others. '
+            f'Counted the same way, {fv("nv_khanna_people", "int")} who list Nvidia gave to him')
     part('body')
     gv = [r for r in rd('givers.tsv') if float(r['to_khanna']) > 0]
     big = [r for r in gv if float(r['to_khanna']) >= 300]; small = [r for r in gv if float(r['to_khanna']) < 300]
@@ -474,6 +499,7 @@ def card7():
     rows += f'<tr class="tot"><td>All to Khanna</td><td></td><td class="n">{fv("khanna_counted_usd", "usd")}</td></tr>'
     table = (f'<div class="box"><table class="t fx"><tr><th>Giver · occupation · employer, as filed</th><th style="width:84px">Also gave to</th><th style="text-align:right;width:56px">To Khanna</th></tr>{rows}</table>'
              f'<p class="note">All to his campaign committee, Ro for Congress. Givers under {lit("$300", "fold threshold")} are folded into one line. Names, occupations and employers as filed. '
+             f'Nvidia: card 12. '
              f'Abdul Rahman Jandali’s $7,000 is two lines of {lit("$3,500", "each Jandali line, filing 2025567")} on Aug. 19, 2026; the second carries the memo “{qtext("J1")}”. It is counted as filed: no refund or '
              f'reattribution of his is on file through Khanna’s pre-general report (Oct. 1 to {lit("14", "pre-general report period end, filing 2036910 header")}, 2026); his next report, public from Dec. {lit("3", "post-general report public from Dec. 3-4, 2026")}–{lit("4", "post-general report public from Dec. 3-4, 2026")}, 2026, may change it.</p>'
              f'<p class="note"><b>A reattributed gift.</b> {esc(reat_name())}’s {fv("reattr_usd", "usd")} is two lines of {fv("reattr_half_usd", "usd")} (primary and general) dated {fv("reattr_date", "dlong")} on Khanna’s report for '
@@ -499,7 +525,8 @@ def card8():
     table = (f'<div class="box"><table class="t fx"><tr><th>Giver · occupation · employer, as filed</th><th style="width:72px">Gave to</th><th style="text-align:right;width:56px">Dollars</th></tr>{rows}</table>'
              f'<p class="note">Each gave to no other of the eight. Givers under {lit("$300", "fold threshold")} are folded into one line. Names, occupations and employers as filed; a filing’s spelling is kept '
              f'(“ANTRHOPIC”). Not counted: two lines under the name of Tao Lin (card 6), to Crawford’s campaign on {fv("oe_date", "dlong")}, {fv("oe_a_usd", "usd")} and {fv("oe_b_usd", "usd")}, '
-             f'filed with employer {fv("oe_employer", "str")} and occupation {fv("oe_occupation", "str")}.</p></div>')
+             f'filed with employer {fv("oe_employer", "str")} and occupation {fv("oe_occupation", "str")}. '
+             f'Counted the same way, {fv("nv_scott_people", "word")} people who list Nvidia gave to Scott only ({nvusd("scott")}) and {fv("nv_warren_people", "word")} to Warren only ({nvusd("warren")}) (card 12).</p></div>')
     return pagehtml(8, 'Who gave · one leader each', head, table), head
 
 # 7 ------------------------------------------------------------------ where it ended up
@@ -532,13 +559,15 @@ def card9():
     note = (f'<p class="note">A joint fundraising committee raises money for several committees at once and passes on each one’s share. '
             f'The two here: Crawford’s joint fundraising committee ({cell("members.tsv", {"key": "crawford"}, "in_no_report", "usd")}) and Scott’s '
             f'({cell("members.tsv", {"key": "scott"}, "in_no_report", "usd")}). Each gift is followed to the committees that received it, by their own reports on file Nov. 26, 2026; '
-            f'what a joint fundraising committee passed on to the member’s own committees is shown as one piece. Reports due Dec. 3 may show more. Anthropic’s PAC is not in these totals (card 11).</p>'
+            f'what a joint fundraising committee passed on to the member’s own committees is shown as one piece. Reports due Dec. 3 may show more. Anthropic’s PAC is not in these totals (card 11). '
+            f'Of the {fv("nv_all_usd", "usd")} from people who list Nvidia, none went to a joint fundraising committee; all went to the members’ campaigns (card 12).</p>'
             f'<p class="note"><b>Followed one step further</b>, by what the reports of Mast’s and Meeks’s joint fundraising committees show they passed on: '
             f'Mast’s campaign {cell("hfac_where_ended.tsv", {"member": "mast", "recipient_kind": "his campaign"}, "usd", "usd")}, his leadership PAC (Valor PAC) '
             f'{cell("hfac_where_ended.tsv", {"member": "mast", "recipient_kind": "his leadership PAC"}, "usd", "usd")}, the House Republicans’ party committee (NRCC) '
             f'{cell("hfac_where_ended.tsv", {"member": "mast", "recipient_kind": "party committee"}, "usd", "usd")} (worked out from the shares; no single report line shows it); Meeks’s campaign '
             f'{cell("hfac_where_ended.tsv", {"member": "meeks", "recipient_kind": "his campaign"}, "usd", "usd")}, his leadership PAC (Build America PAC) '
             f'{cell("hfac_where_ended.tsv", {"member": "meeks", "recipient_kind": "his leadership PAC"}, "usd", "usd")}. The same totals, split more finely.</p>')
+    assert F['nv_campaign_only'] == 1
     return pagehtml(9, 'Where it ended up', head, f'<div class="box">{rows}<div style="margin-top:8px">{leg}</div>{note}</div>'), head
 
 # NRSC -------------------------------------------------------------- Scott's givers and the party committee he chairs (Banking set v4)
@@ -561,7 +590,9 @@ def card_nrsc():
              f'(“{qtext("N1")}”, Senate Republican leadership release, Nov. 13, 2024). None of this is part of the nine’s {fv("scott_counted_usd", "usd")}, and none went through his joint fundraising committee.</p>'
              f'<p class="note">The NRSC also reports {fv("nrsc_memo_usd", "usd2")} from {fv("nrsc_memo_people", "word")} of the nine that reached it through {fv("nrsc_memo_parents", "word")} other joint fundraising committees, none of them Scott’s. '
              f'WinRed is a Republican fundraising platform that passes gifts on.</p>'
-             f'<p class="note">From the NRSC’s ten reports for 2026, Jan. 1 to Oct. 14. A person’s gift to a party committee is not a gift to Scott. Anthropic’s PAC also gave the NRSC {fv("nrsc_pac_usd", "usd")} (card 11).</p></div>')
+             f'<p class="note">From the NRSC’s ten reports for 2026, Jan. 1 to Oct. 14. A person’s gift to a party committee is not a gift to Scott. Anthropic’s PAC also gave the NRSC {fv("nrsc_pac_usd", "usd")} (card 11). '
+             f'Nvidia’s side: in the same reports, {fv("nrsc_nv_people", "word")} person who lists Nvidia as employer gave the NRSC {fv("nrsc_nv_usd", "usd2")}, not one of the {fv("nv_scott_people", "word")} who list Nvidia and gave to Scott (card 12).</p></div>')
+    assert F['nrsc_nv_people'] == 1 and F['nrsc_nv_scott_overlap'] == 0
     return pagehtml(0, 'The same givers, another committee', head, table), head
 
 
@@ -571,13 +602,15 @@ def card_pac():
     got = [k for k in KEYS if ('pac_' + k + '_usd') in F]
     assert got == ['mast', 'meeks', 'crawford', 'himes'] and {MEM[k]['committee'] for k in got} == {'Foreign Affairs', 'Intelligence'}
     assert all(not any(('pac_' + k + '_usd') in F for k in KEYS if MEM[k]['committee'] == c) for c in ('China', 'Banking'))
-    head = (f'Anthropic’s own PAC gave {fv("pac_usd", "usd")} to both Foreign Affairs leaders and both Intelligence leaders, and nothing to the China committee’s or Banking’s')
+    head = (f'Anthropic’s own PAC gave {fv("pac_usd", "usd")} to both Foreign Affairs and both Intelligence leaders, none to the China or Banking leaders; '
+            f'Nvidia’s PAC, registered {fv("nvpac_registered", "dlong")}, reported none through {fv("nvpac_to", "dshort")}')
+    assert F['nvpac_gift_lines'] == 0
     assert F['pac_members_n'] == 4
     part('body')
     rows = ''
     for k in sorted(got, key=lambda k: (F['pac_' + k + '_sent'], KEYS.index(k))):
         w = {'member': k}
-        rows += (f'<tr><td style="text-align:left;font-weight:400"><b>{esc(MEM[k]["short"])}</b><span class="sub">{esc(CMLAB[MEM[k]["committee"]])}, {esc(postw(k))}</span></td>'
+        rows += (f'<tr><td style="text-align:left;font-weight:400"><b>{esc(MEM[k]["short"])}</b><span class="sub" style="font-size:7.9px;letter-spacing:-0.1px">{esc(CMLAB[MEM[k]["committee"]])}, {esc(postw(k))}</span></td>'
                  f'<td style="text-align:left;font-weight:700">{cell("pac_gifts.tsv", w, "sent", "dlong")}<span class="sub" style="font-weight:400">to {cell("pac_gifts.tsv", w, "pac_candidate_committees_same_day", "int")} campaigns that day</span></td>'
                  f'<td style="text-align:left;font-weight:400">{cell("pac_gifts.tsv", w, "received", "dlong")}</td>'
                  f'<td class="n">{cell("pac_gifts.tsv", w, "usd", "usd")}</td></tr>')
@@ -585,19 +618,33 @@ def card_pac():
     rows += (f'<tr><td colspan="3" style="text-align:left;font-weight:400"><b>{", ".join(esc(MEM[k]["short"]) for k in none)}</b> (China committee and Banking): none</td>'
              f'<td class="n">{lit("$0", "no PAC line to these four (pac_gifts.tsv; asserted in build_tables.py)")}</td></tr>')
     rows += f'<tr class="tot"><td colspan="3">To the eight</td><td class="n">{fv("pac_usd", "usd")}</td></tr>'
-    table = (f'<div class="box"><table class="t fx"><tr><th style="width:104px">Leader</th><th>Sent, by the PAC’s report</th><th style="width:92px">Received, by the committee</th>'
+    table = (f'<div class="box"><table class="t fx"><tr><th>Leader</th><th style="width:108px">Sent, by the PAC’s report</th><th style="width:76px">Received, by the committee</th>'
              f'<th style="text-align:right;width:46px">Dollars</th></tr>{rows}</table>'
-             f'<p class="note">Each gift is dated the day the PAC’s own report says it sent it; beside it, the day the receiving campaign’s report says it arrived, and how many candidates’ campaigns the PAC gave to that day.</p></div>')
+             f'<p class="note">Sent: by the PAC’s own report, with the number of campaigns it gave to that day. Received: by the campaign’s report.</p></div>')
     pp = {r['payee']: r for r in rd('pac_party.tsv')}
     assert set(pp) == {'NRCC', 'NRSC', 'DSCC', 'DCCC'} and len({r['usd'] for r in pp.values()}) == 1
-    def pl(code, words): return f'{code}, {words}, {cell("pac_party.tsv", {"payee": code}, "sent", "dshort")}'
-    party = (f'<div class="box"><div class="sec">To the parties’ committees, {cell("pac_party.tsv", {"payee": "NRSC"}, "usd", "usd")} each</div>'
-             f'<p class="note" style="margin-top:4px">{pl("NRCC", "the House Republicans’")}; {pl("NRSC", "the Senate Republicans’, which Scott chairs")} (received {fv("nrsc_pac_received", "dshort")} by its report); '
-             f'{pl("DSCC", "the Senate Democrats’")}; {pl("DCCC", "the House Democrats’")}, all 2026. A gift to a party committee is not a gift to its chair.</p></div>')
+    def pl(code, words): return f'{code} ({words}) {cell("pac_party.tsv", {"payee": code}, "sent", "dshort")}'
+    party = (f'<div class="note"><b>To the parties’ committees, {cell("pac_party.tsv", {"payee": "NRSC"}, "usd", "usd")} each, 2026:</b> ')
+    party = party + (f'{pl("NRCC", "House Republicans")}; {pl("NRSC", "Senate Republicans; Scott chairs it")}, received {fv("nrsc_pac_received", "dshort")}; '
+             f'{pl("DSCC", "Senate Democrats")}; {pl("DCCC", "House Democrats")}. A gift to a party committee is not a gift to its chair.</div>')
     note = (f'<p class="note">Anthropic’s PAC (AnthroPAC, Anthropic PBC Political Action Committee) gives its own money; none of it is in the {fv("all_usd", "usd")}, which counts gifts by {EMP}. '
-            f'From the PAC’s {fv("pac_reports_n", "word")} reports on file ({fv("pac_reports_from", "dlong")} to {fv("pac_reports_to", "dlong")}) and every report on file of the eight’s campaigns, joint fundraising committees and leadership PACs: '
-            f'the same {fv("pac_lines", "word")} gifts, no other. Nvidia: no committee named for it or connected to it is in the FEC’s committee lists for {fv("nvidia_pac_cycles", "str")} (list of {fv("nvidia_pac_list_date", "dlong")}).</p>')
-    return pagehtml(0, 'Anthropic’s own PAC', head, table + party + note), head
+            f'From the PAC’s {fv("pac_reports_n", "word")} reports on file ({fv("pac_reports_from", "dshort")} to {fv("pac_reports_to", "dlong")}) and every report on file of the eight’s committees: '
+            f'the same {fv("pac_lines", "word")} gifts, no other.</p>')
+    nvp = (f'<div class="box">'
+           f'<p class="note" style="margin-top:0"><b>Nvidia’s own PAC</b> (NVIDIA Corporation Employees Federal PAC) filed its statement of organization on {fv("nvpac_registered", "dlong")}. '
+           f'Its one report on file, {fv("nvpac_from", "dshort")} to {fv("nvpac_to", "dlong")}, shows no gift to any candidate or committee; no later report is on file. '
+           f'<b>The nearest like-for-like: PACs of trade groups whose members include Nvidia</b>, the Semiconductor Industry Association (SIA) and the Information Technology Industry Council (ITI). Each gives its own money.</p>'
+           f'<table class="t fx tight" style="margin-top:4px"><tr><th>PAC</th><th style="width:70px">To</th><th style="width:110px">Sent</th><th style="text-align:right;width:46px">Dollars</th></tr>')
+    for r in sorted(rd('trade_pac_gifts.tsv'), key=lambda r: r['date']):
+        w = {'filing': r['filing'], 'tran': r['tran']}
+        lab = 'SIA’s PAC' if '(SIA)' in r['pac'] else 'ITI’s PAC'
+        nvp += (f'<tr><td style="text-align:left;font-weight:400">{lab}</td><td style="text-align:left;font-weight:400">{esc(MEM[r["member"]]["short"])}</td>'
+                f'<td style="text-align:left;font-weight:400">{cell("trade_pac_gifts.tsv", w, "date", "dlong")}</td><td class="n">{cell("trade_pac_gifts.tsv", w, "usd", "usd")}</td></tr>')
+    nvp += (f'<tr class="tot"><td colspan="3">To the eight: Mast {fv("tp_mast_usd", "usd")}, Meeks {fv("tp_sia_meeks_usd", "usd")}; the other six none</td><td class="n">{fv("tp_usd", "usd")}</td></tr></table>'
+            f'<p class="note">TechNet’s PAC, whose members include both Nvidia and Anthropic, gave none of the eight anything. Member lists as the groups’ sites showed them on {fv("tg_saved", "dlong")}: '
+            f'SIA and ITI list Nvidia, not Anthropic; a list does not say who was a member when a gift was made. '
+            f'From the PACs’ own reports through {fv("tp_sia_to", "dlong")} (TechNet’s, {fv("tp_technet_to", "dshort")}).</p></div>')
+    return pagehtml(0, 'Anthropic’s own PAC · Nvidia’s side', head, table + party + note + nvp), head
 
 # 8 ------------------------------------------------------------------ the four committees compared (v7: folded into card 12, cards_dropped.tsv)
 def card10():
@@ -658,6 +705,43 @@ def card11():
             f'<p class="note">Ranks recomputed from the counted totals (ties share a rank), from the filings on file Nov. 26, 2026. Highlighted bars: the eight leaders.</p></div>')
     return pagehtml(11, 'Against all of Congress', head, body), head
 
+# 12 ----------------------------------------------------------------- v8: Nvidia's side, counted the same way (replaces v7 card 12, folded: cards_dropped.tsv)
+def card_nv():
+    start(0)
+    assert F['nv_khanna_share'] > .95 and F['nv_with_money_n'] == 3
+    head = (f'People who list Nvidia as their employer gave the eight {fv("nv_all_usd", "usd")}, {fv("nv_khanna_usd", "usd")} of it to Khanna; '
+            f'people who list Anthropic, {fv("all_usd", "usd")}')
+    part('body')
+    mx = max(max(F[k + '_counted_usd'], F['nv_' + k + '_usd']) for k in KEYS); rows = ''
+    for c, a, b in CM:
+        rows += f'<div class="grp" style="margin-top:6px">{esc(CMFULL[c])}</div>'
+        for k in (a, b):
+            def bar(v, sty): return (f'<span style="display:flex;height:9px;background:#F4F2EC;border-radius:2px;overflow:hidden">'
+                                     f'<i style="display:block;height:100%;width:{max(100 * v / mx, 0.6 if v else 0):.2f}%;{sty}"></i></span>')
+            va, vn = F[k + '_counted_usd'], F['nv_' + k + '_usd']
+            NVB.append((k, f'{va:.2f}', f'{vn:.2f}'))
+            rows += (f'<div style="display:grid;grid-template-columns:66px 52px 1fr 62px;gap:0 6px;align-items:center;padding:2px 0;border-bottom:1px solid #EEEBE2;line-height:1.2">'
+                     f'<span style="grid-row:span 2;font-size:10.2px;font-weight:700">{esc(MEM[k]["short"])}<span style="display:block;font-size:8.4px;font-weight:400;color:#77736A">{esc(postw(k))}</span></span>'
+                     f'<span style="font-size:8.4px;color:#4A4843">Anthropic</span>{bar(va, SOLID)}<span style="font-size:10px;font-weight:700;text-align:right">{fv(k + "_counted_usd", "usd")}</span>'
+                     f'<span style="font-size:8.4px;color:#4A4843">Nvidia</span>{bar(vn, HATCH)}<span style="font-size:10px;font-weight:700;text-align:right">{nvusd(k)}</span></div>')
+    leg = (f'<div class="rgk" style="margin:8px 0 0"><span>{sw(SOLID)} from people who list Anthropic as their employer</span><span>{sw(HATCH)} from people who list Nvidia</span></div>')
+    pts = (f'<div class="pp" style="margin-top:8px">'
+           f'<p><b>Khanna:</b> {fv("nv_khanna_usd", "usd")} from {fv("nv_khanna_people", "int")} people in {fv("nv_khanna_gifts", "int")} gifts: {fv("nv_khanna_rep_usd", "usd")} on his campaign’s own reports '
+           f'({fv("nv_khanna_rep_people", "word")} people), {fv("nv_khanna_cond_usd", "usd")} seen only in ActBlue’s earmarks ({fv("nv_khanna_cond_new_people", "int")} more people), and '
+           f'{fv("nv_khanna_note_usd", "usd")}, one gift on a {lit("48", "48-hour notice")}-hour notice of {fv("nv_notice_date", "dlong")} that no report covers yet. '
+           f'All {fv("nv_khanna_ca_n", "int")} filed California addresses. His district, California’s {lit("17th", "roster_serving.csv CA-17")}, takes in part of Santa Clara County (Census Bureau); Nvidia’s headquarters are in the city of Santa Clara (its SEC filings).</p>'
+           f'<p><b>Scott</b> {nvusd("scott")} from {fv("nv_scott_people", "word")} people, in {fv("nv_scott_gifts", "word")} gifts sent through WinRed; <b>Warren</b> {nvusd("warren")} from '
+           f'{fv("nv_warren_people", "word")} people in {fv("nv_warren_gifts", "int")} gifts ({fv("nv_warren_rep_usd", "usd")} on her campaign’s reports, {fv("nv_warren_cond_usd", "usd2")} in ActBlue’s earmarks). '
+           f'Mast, Meeks, Crawford, Himes and Moolenaar: none. No one who lists Nvidia gave to more than one of the eight; all of it went to the members’ campaigns.</p>'
+           f'<p><b>Earlier years, kept apart</b> (the FEC’s bulk files, {fv("nv_early_from", "str")}–{fv("nv_early_to", "str")}): people who list Nvidia gave Khanna {fv("nv_khanna_early_usd", "usd")}, '
+           f'Warren {fv("nv_warren_early_usd", "usd")} and Scott {fv("nv_scott_early_usd", "usd")}; people who list Anthropic gave the eight nothing.</p></div>')
+    note = (f'<p class="note">The same rules as for Anthropic: the member’s campaign, leadership PAC and joint fundraising committee, net of refunds; gifts sent through ActBlue or WinRed '
+            f'(platforms that pass a gift on to the campaign the giver names, and list it in their own reports) and lines on {lit("48", "48-hour notice")}-hour notices (filed within two days for a gift of '
+            f'{lit("$1,000", "48-hour notice threshold, 11 CFR 104.5(f)")} or more received in the {lit("20", "48-hour notice window, 11 CFR 104.5(f)")} days before an election) that no report covers yet. The same count with the word Anthropic gives every Anthropic figure on these cards. '
+            f'{under200()} A person’s gift is that person’s own money; a record shows a home address, not a motive. Nvidia’s PAC and the trade groups’ PACs: card 11.</p>')
+    assert F['khanna_cd_counties'] == 'Alameda County; Santa Clara County' and F['nv_hq_city'] == 'Santa Clara' and F['nv_scott_rep_usd'] == 0
+    return pagehtml(0, 'Nvidia’s side, counted the same way', head, f'<div class="box"><div class="sec">Dollars to each leader since 2025</div>{rows}{leg}</div>{pts}{note}'), head
+
 # 10-12 ------------------------------------------------------------- their words
 def qblock(qid, who_, cls=''):
     q = {r['qid']: r for r in rd('quotes.tsv')}[qid]
@@ -715,26 +799,29 @@ def card15():
           f'{fv("reattr_usd", "usd")} of a spouse’s earlier gift, reattributed on {fv("reattr_date", "dlong")} to a person filed with employer Anthropic, is counted for her (cards 2 and 7). Memo entries (notes to other lines) are not counted. '
           f'Not counted either: Tao Lin’s two lines filed with another employer (card 8), and {fv("tb_lines", "word")} gifts to Warren of {fv("tb_usd", "usd2")} in all under the name Thomas Brown, filed as not employed. '
           f'Anthropic’s PAC and lobbyists are not added to the totals. A separate study of the three chairs gives the same totals and the same numbers of people for Mast, Crawford and Moolenaar.'),
-         ('Where it ended up (card 9)', 'Each gift followed to the committees that received it, by their own reports. On this basis what a joint fundraising committee passed on to the member’s own committees is left as one piece; '
+         ('Where it ended up (card 9)', 'Each gift followed to the committees that received it, by their reports. On this basis what a joint fundraising committee passed on to the member’s own committees is left as one piece; '
           'the Foreign Affairs cards split it between campaign and leadership PAC by the joint fundraising committees’ reports. The totals agree; only the split differs.'),
-         ('Anthropic’s PAC (card 11)', f'The PAC’s own reports, {fv("pac_reports_from", "dlong")} to {fv("pac_reports_to", "dlong")}, and the receiving committees’ reports; a PAC’s gift is dated the day its own report says it sent it, with the receipt date beside it. '
+         ('Nvidia’s side (card 12, and beside the Anthropic figures)', f'The same count with the word Nvidia in the employer or occupation field, {fv("nv_first_date", "dlong")} to {fv("nv_last_date", "dlong")}; '
+          f'with the word Anthropic it gives every Anthropic figure here. The {fv("nv_confirmed_n", "word")} largest lines read on the filings. Nvidia’s PAC: its own filings and the FEC’s committee file. '
+          f'Trade groups: their PACs’ reports; member lists saved {fv("tg_saved", "dlong")}. Nvidia’s lobbying reports: the Senate’s lists, saved Nov. 30, 2026, same rule. Khanna’s district: the Census Bureau’s district-to-county file.'),
+         ('Anthropic’s PAC (card 11)', f'The PAC’s own reports ({fv("pac_reports_from", "dshort")} to {fv("pac_reports_to", "dlong")}) and the receiving committees’; dated as the PAC’s report gives it, the receipt date beside it. '
           f'The NRSC’s reports for 2026 (card 10); the Senate Republican leadership release of Nov. 13, 2024 for Scott’s chair.'),
          ('The appearances', 'Dec. 1: the three chairs’ first joint letter, dated Nov. 4 and released Nov. 5, asked Huang for a closed-door briefing on Nov. 18; their second, of Nov. 12, '
-          'asks for a “closed-door, transcribed interview” on Dec. 1, or a subpoena (card 2). Moolenaar had written to Huang before, on '
-          + cell("records.tsv", {"rid": "R3"}, "date", "dlong") + ', with the China committee’s then ranking member (card 14). The Intelligence Committee’s releases of Nov. 17 '
+          'asks for a “closed-door, transcribed interview” on Dec. 1, or a subpoena. Moolenaar had written to Huang before, on '
+          + cell("records.tsv", {"rid": "R3"}, "date", "dlong") + ', with the China committee’s then ranking member. The Intelligence Committee’s releases of Nov. 17 '
           'and Nov. 23. It is an interview, not a hearing. Dec. 3: the Senate Banking Committee’s hearing notice, open session, Huang the only witness listed. '
           f'Nvidia’s reports to the Securities and Exchange Commission (Form {lit("8", "SEC form name 8-K")}-K) for his resignation and reinstatement (card 1).'),
          ('Bills', 'Bill records from govinfo.gov for sponsors and cosponsors. Lobbying reports filed for Anthropic, by itself or firms it hired, through the third quarter of 2026 '
           f'(the last filed {fv("q3_last_posted", "dlong")}): a report counts when it names the bill or its version in the other chamber. ' + gain_apart()),
-         ('Words and contacts', 'Quotations and card 5’s contacts from saved pages (committee releases and letters, the House Majority Leader’s weekly recap, NPR, Fox News, MeriTalk, Axios, the hearing transcripts, the Stanford event page; for card 5’s note, the witness’s written statement and the Intelligence Committee’s witness listing) and '
+         ('Words and contacts', 'Quotations and card 5’s contacts from saved pages (committee releases, letters, transcripts and a witness listing and statement, the Majority Leader’s weekly recap, NPR, Fox News, MeriTalk, Axios, Stanford’s event page) and '
           'from a collection of the members’ posts on X (Oct. 27 to Nov. 26, 2026), read by text match for Huang, Jensen or Nvidia; reposts are labelled; the collection’s stance tags are not used.'),
-         ('Givers', f'Every counted giver is named as filed, with occupation and employer as filed (public record); one person is one name across committees. Givers under ' + lit('$300', 'fold threshold') + ' are folded into one line.'),
+         ('Givers', f'Every counted giver is named, with occupation and employer, as filed; one person is one name across committees. Givers under ' + lit('$300', 'fold threshold') + ' are folded into one line.'),
          ('Not shown', 'Why anyone gave or acted; what was said at any meeting or at the interview.')]
-    body = '<div class="box">' + ''.join(f'<div class="src"><b>{esc(a)}.</b> {b}</div>' for a, b in s) + '</div>'
+    body = '<div class="box">' + ''.join(f'<div class="src" style="font-size:9.2px;line-height:1.38;padding:4px 0">{"<b>" + esc(a) + ".</b>"} {b}</div>' for a, b in s) + '</div>'
     return pagehtml(15, 'Sources', head, body), head
 
 def main():
-    fns = (card1, card2, card3, card4, card5, card6, card7, card8, card9, card_nrsc, card_pac, card11, card12, card13, card14, card15)   # v7: card10 (committees compared) folded into card 12
+    fns = (card1, card2, card3, card4, card5, card6, card7, card8, card9, card_nrsc, card_pac, card_nv, card12, card13, card14, card15)   # v8: card11 (against all of Congress) folded; card_nv in its place   # v7: card10 (committees compared) folded into card 12
     assert len(fns) == N
     jobs, text = [], []
     for i, fn in enumerate(fns, 1):
@@ -745,7 +832,7 @@ def main():
         text.append((i, hd, vis)); jobs.append({'html': str(p), 'png': str(OUT / f'all-{i}.png'), 'width': 430, 'height': None, 'scale': 3})
     (OUT / 'jobs.json').write_text(json.dumps(jobs, indent=1))
     for name, hdr, rows in (('cards_text.tsv', ['card', 'headline', 'text'], text), ('card_numbers.tsv', ['card', 'part', 'printed', 'kind', 'ref', 'fmt'], NUMS),
-                            ('dots.tsv', ['member', 'seq', 'date', 'usd', 'shape'], DOTS), ('pac_marks.tsv', ['member', 'sent', 'usd'], PACM), ('givers_shown.tsv', ['card', 'person_key', 'name'], GSHOWN), ('bars.tsv', ['member', 'kind', 'usd'], BARS)):
+                            ('dots.tsv', ['member', 'seq', 'date', 'usd', 'shape'], DOTS), ('pac_marks.tsv', ['member', 'sent', 'usd'], PACM), ('givers_shown.tsv', ['card', 'person_key', 'name'], GSHOWN), ('bars.tsv', ['member', 'kind', 'usd'], BARS), ('nv_bars.tsv', ['member', 'anthropic_usd', 'nvidia_usd'], NVB)):
         with open(OUT / name, 'w', newline='') as f:
             w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(hdr); w.writerows(rows)
     for i, head, _ in text: print(i, head)

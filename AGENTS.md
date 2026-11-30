@@ -44,6 +44,8 @@ names a log with each step's output. Needs Python 3.12+, Pillow and `pdftotext`;
 - `IMPORT_MANIFEST.tsv`: every imported set file with the set's version and sha256 (here and in the project) and the file's
   time in the project (the README and CHANGES date each audit and reader round by it). The cards print no version: a set's version
   is the one its `ROUNDS.md` names in its last round heading.
+- The README's status line is written by `scripts/build_readme.py` (`status_line()`) from the audit folders, `docs/IN_PROGRESS.tsv`
+  and the Nvidia-side measurement's log; `docs/STATUS.txt` is no longer read.
 - `scripts/reader_rounds.py`: one summary of every audit and reader round (date, readers, verdict counts, planted faults caught and
   missed, wrong numbers not planted, dispositions) that both `build_readme.py` and `build_changes.py` print.
 - `cards/<set>/NN.png|html`: copies of the current cards.
@@ -89,7 +91,8 @@ extract written by the import (their headers say which); `data/congress/scripts/
 - FEC filings that the build reads only in part (mode `fec_lines` in `data/MANIFEST.tsv`: the NRSC's reports, AnthroPAC's and one more committee's): the lines read.
 - Two receipt tables of the China committee's leaders: the header and the lines naming Nvidia.
 - The owner's scratch paths are replaced by `<scratch>` in the posts collection and in the Intelligence set's member records.
-- A reader round still in progress (none now; `scripts/import_from_project.py` IN_PROGRESS): left out until it has dispositions.
+- A reader round still in progress (`audit-r4/` and `r4-planted.tsv` now; `scripts/import_from_project.py` IN_PROGRESS): left out until
+  it has dispositions; `docs/IN_PROGRESS.tsv` lists them and the README's status line names them.
 - Paths of the owner's machine that no rebuild needs (a Downloads folder in a style comment, a rendering venv, other projects):
   rewritten to `<owner's machine>/<file name>` by the import, and by `build_all.py` in every rebuilt file (one rule,
   `scripts/repo_paths.py` `scrub_local()`); `docs/LOCAL_PATHS_REWRITTEN.tsv` lists each file and how many.
@@ -126,6 +129,31 @@ Each set's `PREP.md` lists its own; in short:
   README version it read is vendored here (`data/huang-three-chairmen-ties/README.md`, mode `version_read_by` in the manifest: taken
   from that repository's history by the sha256 the set recorded), so nothing here depends on the live README. Reading the
   repository's own data table instead would need a change to the set's code, not only a path; it is left to the set's builder.
+
+## 6a. Rerunning the Nvidia-side count
+
+The sets' Nvidia figures come from one measurement, kept here in
+`data/congress/research/money-trace-20261126/special/huang-hearings/nvidia-side-20261130/`: `READ_SUMMARY.txt` (what was counted and
+found), `CHECKS.txt` (its checks, each with a control), `ROUNDS.md`, `tables/` (what the sets read: `by_member.tsv`, `gifts_nvidia.tsv`,
+`by_giver.tsv`, `pac_gifts.tsv`, the Anthropic control `control_anthropic.tsv`), `raw/`, `lake/`, `nvpac/`, `bulkfile/` and `tools/`.
+
+- **What this repository reruns:** `python3 scripts/build_all.py --check` rebuilds every set from those tables and checks every Nvidia
+  figure the cards print against them. It does not recount the measurement.
+- **Recounting it** needs the owner's project, not this copy: the FEC e-filing archive the tools scan (every ActBlue and WinRed report
+  in force, about 74 GB, and every filing of the eight leaders' committees), the FEC bulk file `indiv26`, and the project's own ledger
+  code (`scripts/fec_member_money.py`, whose `lines_for` the count runs with only the employer word changed). In the project, from the
+  measurement's folder, in this order (each reads its parser first: none takes `--help`; each skips work already done):
+  1. `python3 -I tools/bulk_scan.py raw [--jobs N]` - raw byte scan of the archive into `raw/<file number>.tsv` (resumable).
+  2. `bash tools/indiv26_grep.sh` - the bulk-file lines into `bulkfile/` (idempotent).
+  3. `python3 -I tools/count.py` - the count, by the project's ledger code, Nvidia and the Anthropic control.
+  4. `python3 -I tools/pac_scan.py` - gifts from Nvidia's PAC (NVPAC) and the trade groups' PACs.
+  5. `python3 -I tools/write_tables.py` - the tables.
+  6. `python3 -I tools/checks.py` - writes `CHECKS.txt`; exits 1 on any FAIL. Its K3 must reproduce every Anthropic figure.
+  Then re-import (section 7): the sets read the new tables, and `--check` shows every card that changes.
+- **The limit, stated on the cards:** a gift under $200 that neither the member's committee nor a conduit lists by name carries no
+  employer, so it is counted for neither company.
+- **Due next:** the committees' post-general reports (due Dec. 3, 2026), NVPAC's next report, and ActBlue's and WinRed's reports after
+  Oct. 14, 2026 (the measurement's `ROUNDS.md`, "Next round must check first").
 
 ## 7. Updating from the owner's project
 

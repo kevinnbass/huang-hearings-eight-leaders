@@ -48,7 +48,9 @@ the scripts that rebuild it all, and the audits the cards went through.
 {{LEADERS}}
 
 - {{N_WITH}} of the eight received gifts from people who list Anthropic as their employer: {{TOTAL}} in {{N_GIFTS}} gifts from {{N_PEOPLE}} people, by
-  the FEC filings on file {{FILED}}. Warren received none.
+  the FEC filings on file {{FILED}}. Warren received none. Counted the same way, people who list Nvidia as their employer gave
+  {{NV_TOTAL}} from {{NV_PEOPLE}} people, to {{NV_WITH}} of the eight. Both totals have the same limit: a gift under $200 that neither the
+  member's committee nor a conduit (ActBlue, WinRed) lists by name carries no employer, and is counted for neither company.
 - Anthropic's lobbying reports, through the {{LOBBY_THROUGH}}, name {{N_BILLS}} bills that one or more of the eight sponsor or
   cosponsor, in {{N_REPORTS}} reports.
 - "Rank" is the member's place among every serving member of the same chamber, by the same count, members with nothing included.

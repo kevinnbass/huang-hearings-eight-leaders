@@ -134,3 +134,54 @@ nrsc_rest_direct	2	tables/nrsc_other_people_lines.tsv
 anthropac_sameday_dscc_usd	15000.00	tables/anthropac_same_day.tsv recipient DSCC
 anthropac_sameday_n	17	tables/anthropac_same_day.tsv (AnthroPAC SB lines dated 2026-08-06)
 fund_transfer_memo_cover	yes	NRSC filing 2014360: per account, the memo lines under the fund transfer sum to at least the transfer
+nv7_scott_usd	82.95	tables/nvidia_side_gifts.tsv member scott, kind counted*; = N tables/by_member.tsv
+nv7_scott_people	2	tables/nvidia_side_gifts.tsv member scott (people by name as filed)
+nv7_scott_gifts	3	tables/nvidia_side_gifts.tsv member scott
+nv7_scott_own_usd	0.00	tables/nvidia_side_gifts.tsv member scott, kind counted (on the committee’s own reports)
+nv7_scott_own_people	0	tables/nvidia_side_gifts.tsv member scott, kind counted
+nv7_scott_own_gifts	0	tables/nvidia_side_gifts.tsv member scott, kind counted
+nv7_scott_conduit_usd	82.95	tables/nvidia_side_gifts.tsv member scott, kind counted (conduit)
+nv7_scott_conduit_gifts	3	tables/nvidia_side_gifts.tsv member scott, kind counted (conduit)
+nv7_scott_conduit_new_people	2	tables/nvidia_side_gifts.tsv member scott: conduit-only givers not on the committee’s reports
+nv7_scott_conduits	WinRed	tables/nvidia_side_gifts.tsv member scott source
+nv7_scott_first	2026-09-05	tables/nvidia_side_gifts.tsv member scott
+nv7_scott_last	2026-10-06	tables/nvidia_side_gifts.tsv member scott
+nv7_scott_largest	45.90	tables/nvidia_side_gifts.tsv member scott
+nv7_scott_recipients	TIM SCOTT FOR AMERICA	tables/nvidia_side_gifts.tsv member scott
+nv7_scott_anth_same_code	75000.00	N tables/control_anthropic.tsv scott (same code, employer word Anthropic, conduits included)
+nv7_scott_early_usd	50.00	tables/nvidia_side_2020_2024.tsv member scott, kind counted*
+nv7_scott_early_people	1	tables/nvidia_side_2020_2024.tsv member scott
+nv7_scott_early_first	2022-09-25	tables/nvidia_side_2020_2024.tsv member scott
+nv7_scott_early_last	2022-09-25	tables/nvidia_side_2020_2024.tsv member scott
+nv7_scott_trade_pacs_usd	0.00	N tables/by_member.tsv trade_pacs_listing_nvidia_usd (SIA, ITI, TechNet PACs, their own reports)
+nv7_warren_usd	709.50	tables/nvidia_side_gifts.tsv member warren, kind counted*; = N tables/by_member.tsv
+nv7_warren_people	5	tables/nvidia_side_gifts.tsv member warren (people by name as filed)
+nv7_warren_gifts	57	tables/nvidia_side_gifts.tsv member warren
+nv7_warren_own_usd	54.00	tables/nvidia_side_gifts.tsv member warren, kind counted (on the committee’s own reports)
+nv7_warren_own_people	2	tables/nvidia_side_gifts.tsv member warren, kind counted
+nv7_warren_own_gifts	9	tables/nvidia_side_gifts.tsv member warren, kind counted
+nv7_warren_conduit_usd	655.50	tables/nvidia_side_gifts.tsv member warren, kind counted (conduit)
+nv7_warren_conduit_gifts	48	tables/nvidia_side_gifts.tsv member warren, kind counted (conduit)
+nv7_warren_conduit_new_people	3	tables/nvidia_side_gifts.tsv member warren: conduit-only givers not on the committee’s reports
+nv7_warren_conduits	ActBlue	tables/nvidia_side_gifts.tsv member warren source
+nv7_warren_first	2025-01-05	tables/nvidia_side_gifts.tsv member warren
+nv7_warren_last	2026-10-11	tables/nvidia_side_gifts.tsv member warren
+nv7_warren_largest	100.00	tables/nvidia_side_gifts.tsv member warren
+nv7_warren_recipients	WARREN FOR SENATE, INC.	tables/nvidia_side_gifts.tsv member warren
+nv7_warren_anth_same_code	0.00	N tables/control_anthropic.tsv warren (same code, employer word Anthropic, conduits included)
+nv7_warren_early_usd	6560.00	tables/nvidia_side_2020_2024.tsv member warren, kind counted*
+nv7_warren_early_people	7	tables/nvidia_side_2020_2024.tsv member warren
+nv7_warren_early_first	2020-06-21	tables/nvidia_side_2020_2024.tsv member warren
+nv7_warren_early_last	2024-11-02	tables/nvidia_side_2020_2024.tsv member warren
+nv7_warren_trade_pacs_usd	0.00	N tables/by_member.tsv trade_pacs_listing_nvidia_usd (SIA, ITI, TechNet PACs, their own reports)
+nv7_conduit_through	2026-10-14	N raw/ conduit report headers (ActBlue and WinRed reports in force)
+nv7_conduit_reports	21	N raw/ conduit report headers
+anth_early_lines_sw	0	N lake/own_ and conduit_ 2020-2024 extracts, Scott’s and Warren’s committees: lines naming Anthropic (whole word)
+anth_early_ctl_nvidia_seen	56	control: the same reading sees Nvidia lines for their committees in 2020-2024
+anth_early_ctl_2026_seen	36	control: the same reading sees Anthropic lines in the 2026 extract
+nvpac_name	NVIDIA Corporation Employees Federal PAC	pages/nvpac-form1-2009877.fec F1N committee name
+nvpac_registered	2026-08-27	pages/nvpac-form1-2009877.fec F1N date
+nvpac_report_from	2026-08-17	pages/nvpac-q3-2022059.fec F3XN coverage from
+nvpac_report_to	2026-09-30	pages/nvpac-q3-2022059.fec F3XN coverage through
+nvpac_gifts_n	0	pages/nvpac-q3-2022059.fec: schedule B lines other than operating expenses (SB21)
+nvpac_sb_lines	15	pages/nvpac-q3-2022059.fec: all schedule B lines (control)

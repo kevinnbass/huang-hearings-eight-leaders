@@ -96,3 +96,23 @@ One entry per round: what it set out to do, what changed, what failed and why, w
   also run in a sandbox with the three source folders hidden before the commit.
 - Next round must check first: the status line says "two or three" reader rounds; Foreign Affairs and China have one each.
 - Result: `--check` green; card pages and card text equal the project's.
+
+## Round 5 (2026-11-30): v8 sets (Banking v7), Nvidia's side
+
+- Set out to: re-import after the sets added Nvidia's side from the measurement `nvidia-side-20261130/`; leave out reader round 4
+  (`audit-r4/`, `r4-planted.tsv`: no check reads them); add the Nvidia column and both totals to the README; status line by script;
+  CHANGES section on the measurement; AGENTS section on rerunning it.
+- Changed: the measurement folder imported whole as a sibling (its `work/` intermediates left out, its hashes kept); new mode
+  `zip_members` (five FEC daily e-filing archives of 1.5 MB to 2.8 GB: only the five filings the combined set extracts, byte for
+  byte); `fec-efile-bulk/index.tsv` whole; `docs/IN_PROGRESS.tsv` (rounds running, from the import) and `status_line()` in
+  build_readme (docs/STATUS.txt retired); a Banking check's source-list test accepts the relative rows `localize_sources` writes.
+- Failed on the way (defect each): the tracer's mirror lacked the measurement folder (sets failed there); two archives over 50 MB
+  refused (now members only); Banking's v7 check looked for absolute project paths in SOURCES.tsv.
+- Checked: every page kept whole, by its site (an audit of all pages): no news or organisation page is kept whole (the three trade
+  groups' member lists and one ad transcript are facts or the committee's own words, kept). A Hudson Institute page that looked new
+  was already an excerpt; its excerpt grew because v8 quotes more of it. A history rewrite made on that false lead was undone
+  (main is back on the commit it replaced; the trees were identical).
+- Next round must check first: the China set's `pair_summary.tsv` nvidia_employees_usd (18,069) and Banking's `facts.tsv` nv_scott_usd
+  and nv_warren_usd (0, 54) still hold the committee-report-only figures while their cards print the like-for-like ones; the combined
+  set's `pair_compare_nvidia.tsv` reads those fields and says DIFFERENT.
+- Result: `--check` green with the three source folders hidden; card pages and card text equal the project's.

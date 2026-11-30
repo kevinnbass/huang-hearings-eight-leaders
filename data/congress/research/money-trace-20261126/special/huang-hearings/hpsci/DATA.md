@@ -37,3 +37,10 @@ v7 tables (audit-r3 fix round, 2026-11-30):
 | anthropac_same_day.tsv | one AnthroPAC gift: members of Congress it gave to that day, receipt date | research/hard_money.csv (pack table, read only) |
 | terms.tsv | one plain-words definition or name on a card, with the page and phrase it rests on | pages/ |
 | other_money.tsv (changed) | lobbyist gift now dated by the receiving committee (FEC 1976862, Apr. 14); LD-203 date in ld203_date | pages/fec-1976862.fec |
+
+## v8 tables (Nvidia's side; AnthroPAC's same-day counts), 2026-11-30
+- tables/nvidia_side.tsv: per member, gifts from people who list Nvidia as their employer (rows copied from special/huang-hearings/nvidia-side-20261130/tables/by_member.tsv; pages/nvidia-side-*.tsv), with this round's own read of the filings.
+- tables/nvidia_confirm.tsv, nvidia_confirm_lines.tsv: every filing of Crawford's and Himes's five committees in fec-efile-bulk (113), Nvidia lines 0, Anthropic lines (control) 27; conduit lines from the measurement's raw scan (0 Nvidia, 6 Anthropic). Built by tools/nvidia_confirm.py.
+- tables/nvpac.tsv: NVIDIA Corporation Employees Federal PAC, Form 1 Aug. 27, 2026; its one report (Aug. 17-Sept. 30, 2026) has no gift line.
+- tables/trade_pacs.tsv: SIA, ITI and TechNet PACs' gifts to the two (none; not printed on the cards).
+- tables/anthropac_days.tsv, anthropac_days_summary.tsv: AnthroPAC's Schedule B lines of July 7 and Sept. 25, 2026, each mapped to a serving member (candidate id or leadership-PAC sponsor) or marked as another committee. Replaces anthropac_same_day.tsv (from research/hard_money.csv, which holds duplicate rows) on card 5.

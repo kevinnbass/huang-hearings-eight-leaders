@@ -54,6 +54,7 @@ def prev_build(v):
     return {OLD2NEW[int(r['card'])]: r['text'] for r in rd(HERE / f'build-{v}/cards_text.tsv')}
 PREV5 = prev_build('v5'); PREV4 = prev_build('v4')
 PREV6 = {int(r['card']): r['text'] for r in rd(HERE / 'build-v6/cards_text.tsv')}   # v7: the v6 build, same card order
+PREV7 = {int(r['card']): r['text'] for r in rd(HERE / 'build-v7/cards_text.tsv')}   # v8: the v7 build, same card order
 EMPP = 'people who list Anthropic as their employer'
 TEXT = {i: r['text'] for i, r in CT.items()}
 ALLT = ' '.join(TEXT.values())
@@ -95,6 +96,7 @@ ALLOWED = money_set()
 
 def c_money(text):
     bad = []
+    text = text.replace('a giver’s total of $200 or less', '')   # v8: the FEC's itemizing line, a fixed legal number, allowed only in the limit sentence
     for m in re.finditer(r'\$([0-9][0-9,]*)(?:\.\d+)?(?!\s*(?:million|billion))', text):
         v = int(m.group(1).replace(',', ''))
         if v not in ALLOWED:
@@ -888,22 +890,45 @@ def c_plain7(texts):
     return (ok, f'jargon {bad[:4]}; NDAA defined near first use; Megaspeed first use: {order[md_:md_ + 60]!r}')
 check('C69', 'rule 6 plain words: no CCP, form numbers, in-house/by firms, quarters, "convention", internal scope; NDAA and Megaspeed explained at first use (control: the v6 build)', c_plain7, TEXT, PREV6)
 
-# C70: rule 2: Anthropic's PAC drawn on the day it reported sending; the card gives each receipt date and how many members it gave to that day (recomputed from the pack table)
-HMF = M.parent / 'hard_money.csv'
-with open(HMF, newline='') as f:
+# C70 (v8): rule 2 and the same-day counts, recomputed here from AnthroPAC's own reports (pages/anthropac-*.fec, Schedule B), each recipient mapped to a
+# serving member by candidate id (roster) or leadership-PAC sponsor (FEC committee record); the v7 count came from research/hard_money.csv, which holds 80 rows for July 7's 8 gifts
+def _fec(p):
+    return [l.split('\x1c') for l in (P / p).read_text(encoding='latin-1').split('\n') if l.strip()]
+_ros = {}
+with open(P / 'roster-serving.csv', newline='') as f:
     next(f)
-    HMR = [r for r in csv.DictReader(f) if r['payer_id'] == 'C00946111']
+    for r in csv.DictReader(f):
+        for c in re.split(r'[;,\s]+', r['fec_candidate_ids']):
+            if c:
+                _ros[c] = r['member_bioguide']
+_sp = {}
+for fj in P.glob('fec-api-committee-*.json'):
+    d = json.loads(fj.read_text())['results'][0]
+    _sp[d['committee_id']] = (d.get('sponsor_candidate_ids') or [''])[0]
+def pac_day(fn, day):
+    out = []
+    for x in _fec(fn):
+        if x[0].startswith('SB') and day in x:
+            mid = x[26] if x[5] == 'CCM' else _sp.get(x[24], '')
+            out.append(_ros.get(mid, ''))
+    return out
+PACD = {'2026-07-07': pac_day('anthropac-2007147.fec', '20260707'), '2026-09-25': pac_day('anthropac-2031402.fec', '20260925')}
+APS8 = {r['pac_date']: r for r in rd(T / 'anthropac_days_summary.tsv')}
 def c_pac(t5):
     miss = []
     for o in OTH:
         if o['channel'].startswith('AnthroPAC'):
-            n = len({r['member_bioguide'] for r in HMR if r['date'] == o['date'] and r['member_bioguide']})
+            ls = PACD[o['date']]; mem = {b for b in ls if b}; oth_ = sum(1 for b in ls if not b); twice = sum(1 for b in ls if b) - len(mem)
             who = 'Crawford' if o['member'] == 'crawford' else 'Himes'
-            s_ = f'{mdf(o["date"]).rsplit(",", 1)[0]}, {who} and {n - 1} other members (received {mdf(o["recipient_date"]).rsplit(",", 1)[0]})'
-            if s_ not in t5:
-                miss.append(s_)
-    return (not miss, f'missing: {miss}')
-check('C70', 'rule 2: card 5 gives the PAC’s receipt dates and the members it gave to that day, recomputed from hard_money.csv (control: the v6 build)', c_pac, TEXT[5], PREV6[5])
+            assert int(APS8[o['date']]['members_that_day']) == len(mem) and int(APS8[o['date']]['gifts_that_day']) == len(ls)
+            d0, r0_ = mdf(o['date']).rsplit(',', 1)[0], mdf(o['recipient_date']).rsplit(',', 1)[0]
+            tw = ' (one twice)' if twice == 1 else f' ({twice} twice)' if twice else ''
+            s_ = (f'on {d0}, all to members: {who} (received {r0_}) and {len(mem) - 1} others{tw}' if oth_ == 0
+                  else f'on {d0}: to {who} (received {r0_}), {len(mem) - 1} other members{tw} and {oth_} other committees')
+            if f'{len(ls)} gifts {s_}' not in t5 and f'; {len(ls)} {s_}' not in t5:
+                miss.append(f'{len(ls)} {s_}')
+    return (not miss, f'recomputed from the PAC’s reports: July 7 {len(PACD["2026-07-07"])} gifts, Sept. 25 {len(PACD["2026-09-25"])} gifts; missing: {miss}')
+check('C70', 'rule 2 (v8): card 5 gives each PAC day’s gifts, members (one counted once though given twice) and other committees, recomputed from AnthroPAC’s own reports (control: the v7 build)', c_pac, TEXT[5], PREV7[5])
 
 # C71: every non-confirmed audit-r3 finding has exactly one disposition row naming checks that exist
 DSP3 = HERE / 'audit-r3' / 'dispositions.tsv'
@@ -922,6 +947,75 @@ def c_disp3(rows):
     return (ok, f'{len(keys)} non-confirmed findings; rows {len(rows)}; unknown checks {bad}')
 D3R = rd(DSP3) if DSP3.exists() else []
 check('C71', 'every non-confirmed audit-r3 finding dispositioned once, with its record and check (control: one row removed)', c_disp3, D3R, D3R[1:])
+
+# ================= v8 checks (Nvidia's side; one per statement added or corrected), each with a control
+NVB = {r['member']: r for r in rd(P / 'nvidia-side-by_member.tsv')}
+NVS = {r['member']: r for r in rd(T / 'nvidia_side.tsv')}
+NVP = rd(T / 'nvpac.tsv')[0]
+SRC = {r['file']: r for r in rd(P / 'SOURCES.tsv')}
+import hashlib
+def _nvzero():
+    # zero from the measurement's table, from its line table, and from this round's own read of the filings (with the Anthropic control seen)
+    lines = [g for g in rd(P / 'nvidia-side-gifts_nvidia.tsv') if g['member'] in ('crawford', 'himes') and g['kind'].startswith('counted')]
+    conf = rd(T / 'nvidia_confirm.tsv')
+    return (all(float(NVB[k]['nvidia_counted_usd']) == 0 for k in ('crawford', 'himes')) and not lines
+            and sum(int(c['nvidia_lines']) for c in conf) == 0 and sum(int(c['anthropic_lines']) for c in conf if c['member'] != 'CONDUIT') > 0
+            and int(next(c for c in conf if c['member'] == 'CONDUIT')['anthropic_lines']) > 0)
+def _pac():
+    f1 = [l.split('\x1c') for l in (P / 'nvpac-2009877.fec').read_text(encoding='latin-1').split('\n') if l.startswith('F1')][0]
+    sb = [l.split('\x1c')[0] for l in (P / 'nvpac-2022059.fec').read_text(encoding='latin-1').split('\n') if l.startswith('SB')]
+    return f1[14] == '20260827' and f1[40] == 'NVIDIA Corporation' and sb and not [x for x in sb if x[:4] in ('SB22', 'SB23', 'SB24')]
+def c_nv1(t1):
+    i = t1.find('Nvidia, counted the same way:')
+    seg = t1[i:i + 600] if i >= 0 else ''
+    ok = (_nvzero() and _pac() and 'no gift from people who list Nvidia as their employer in either member’s reports or in ActBlue’s and WinRed’s earmarks' in seg
+          and 'through Oct. 14, 2026' in seg and 'Nvidia’s PAC, registered Aug. 27, 2026, reported no gifts through Sept. 30' in seg
+          and i > t1.find('$74,500') and i < t1.find('Dec. 1.'))
+    return (ok, f'card 1 Nvidia sentence at {i}; zero on the filings {_nvzero()}; PAC Form 1 Aug. 27, 2026 and no gift lines {_pac()}')
+check('C72', 'v8: card 1 states Nvidia’s side where the $74,500 is met: no gift from people who list Nvidia as their employer (reports and conduits through Oct. 14, 2026), its PAC (registered Aug. 27, 2026) none through Sept. 30; recomputed from the filings (control: the v7 build)', c_nv1, TEXT[1], PREV7[1])
+def c_nv7(t7):
+    n = sum(int(c['filings_read_this_round'] or 0) for c in rd(T / 'nvidia_side.tsv') if c['member'] in ('crawford', 'himes'))
+    n2 = sum(1 for c in rd(T / 'nvidia_confirm.tsv') if c['member'] in ('crawford', 'himes'))
+    ok = (n == n2 and _nvzero() and _pac() and f'in the five committees’ {n} filings (48-hour notices included)' in t7 and 'the same search finds the Anthropic gifts' in t7
+          and 'NVIDIA Corporation Employees Federal PAC), registered Aug. 27, 2026, lists no gift to anyone in its one report (to Sept. 30)' in t7)
+    return (ok, f'{n} filings read (table {n2}); Nvidia method on card 7')
+check('C73', 'v8: card 7 states how Nvidia’s side was counted (filings read, conduits, control) and Nvidia’s PAC’s one report (control: the v7 build)', c_nv7, TEXT[7], PREV7[7])
+def c_lim(texts):
+    t1, t7 = texts
+    i = t1.find('Nvidia, counted the same way:')
+    return ('Gifts not listed by name (a giver’s total of $200 or less) count for neither company.' in t1[i:i + 600] and i >= 0
+            and 'Gifts not listed by name (a giver’s total of $200 or less in an election cycle) carry no employer and count for neither company.' in t7, 'limit beside the Nvidia sentence (card 1) and in Limits (card 7)')
+check('C74', 'v8: the unitemized-gift limit stands beside the Nvidia figure (card 1) and in the limits (card 7) (control: the v7 build)', c_lim, (TEXT[1], TEXT[7]), (PREV7[1], PREV7[7]))
+NOPAC = re.compile(r'Nvidia[^.]{0,80}\b(has no|had no|without a|no)\b[^.]{0,40}\b(PAC|political action committee|connected committee|committee named for)|no committee named for or connected to Nvidia', re.I)
+def c_nopac(texts):
+    bad = [(i, m.group(0)) for i, t in texts.items() for m in NOPAC.finditer(t)]
+    return (not bad and _pac(), f'claims that Nvidia has no PAC or connected committee: {bad[:3]}')
+check('C75', 'v8: no card claims Nvidia has no PAC or connected committee (NVPAC registered Aug. 27, 2026) (control: a planted sentence of the stale kind)', c_nopac, TEXT,
+      dict(TEXT, x='Nvidia: no committee named for or connected to Nvidia is in the FEC’s committee lists for 2020-2026.'))
+def c_nv2(t2):
+    return (_nvzero() and 'No gift from a person who lists Nvidia as their employer is on file for either member (card 1).' in t2, 'card 2 Nvidia line')
+check('C76', 'v8: card 2 (who gave) states that no giver who lists Nvidia is on file (control: the v7 build)', c_nv2, TEXT[2], PREV7[2])
+def c_nv5(t5):
+    return (_pac() and 'Nvidia’s PAC: none through Sept. 30.' in t5, 'card 5 Nvidia PAC clause beside Anthropic’s PAC days')
+check('C77', 'v8: card 5 states Nvidia’s PAC beside Anthropic’s PAC days (control: the v7 build)', c_nv5, TEXT[5], PREV7[5])
+def c_copy(arg):
+    nvs, srcs = arg
+    rows_ok = all(nvs[k]['nvidia_usd'] == NVB[k]['nvidia_counted_usd'] and nvs[k]['nvidia_people'] == NVB[k]['nvidia_people'] and nvs[k]['anthropic_usd_measurement'] == NVB[k]['anthropic_counted_usd']
+                  and nvs[k]['anthropic_usd_measurement'] == nvs[k]['anthropic_usd_this_set'] for k in ('crawford', 'himes'))
+    v8f = [f for f in srcs if f.startswith(('nvidia-side-', 'nvpac-', 'anthropac-20', 'fec-api-committee-', 'roster-serving', 'fec-1883402', 'fec-2049605', 'fec-1880275'))]
+    sha_ok = all(hashlib.sha256((P / f).read_bytes()).hexdigest() == srcs[f]['sha256'] for f in v8f)
+    return (rows_ok and sha_ok and len(v8f) == 20, f'rows copied as the measurement has them {rows_ok}; {len(v8f)} v8 sources with matching sha256 {sha_ok}')
+check('C78', 'v8: the Nvidia rows equal the measurement’s (and its Anthropic control equals this set), every v8 source file in SOURCES.tsv with its sha256 (control: a copied row altered)', c_copy,
+      (NVS, SRC), (dict(NVS, himes=dict(NVS['himes'], nvidia_usd='1.00')), SRC))
+DSP8 = HERE / 'audit-nvside' / 'dispositions.tsv'
+STMT8 = ['N1-card1-nvidia', 'N2-card1-limit', 'N3-card2-nvidia', 'N4-card5-pacdays', 'N5-card5-nvpac', 'N6-card7-method', 'N7-card7-limit', 'N8-no-nopac-claim', 'N9-sources']
+def c_disp8(rows):
+    names = {r[0] for r in RES} | {'C79'}
+    have = [r['statement'] for r in rows]
+    bad = [r['statement'] for r in rows if not all(c.strip() in names for c in r['check'].split(';'))]
+    return (set(STMT8) <= set(have) and len(have) == len(set(have)) and not bad and all(r['what'] and r['record'] for r in rows), f'{len(rows)} rows; unknown checks {bad}')
+D8R = rd(DSP8) if DSP8.exists() else []
+check('C79', 'v8: one disposition row per statement added or corrected, with its record and check (control: one row removed)', c_disp8, D8R, D8R[1:])
 
 with open(OUTD / 'checks.tsv', 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['check', 'status', 'what', 'detail']); w.writerows(RES)

@@ -511,7 +511,7 @@ check('R2S-09 card 4: names in card 8 form', n9 in TN4 and 'EDWARDS-APPELL, ELIZ
 w10 = 'WinRed, a conduit that passes gifts on'
 w10 = 'WinRed, a conduit that passes a gift on to the committee the giver names'
 fw = lambda t: t.find('WinRed') == t.find(w10) >= 0
-check('R2S-10 card 4: WinRed explained at first use, in the body (v6)', fw(K5['nrsc']['text']) and 'WinRed' not in K5['nrsc']['headline'] and min(i for i in TXT_ALL if 'WinRed' in TXT_ALL[i]) == POS['nrsc'],
+check('R2S-10 (v7) WinRed explained at its first use in the set (card 1) and on card 4, never in a headline', fw(K5['nrsc']['text']) and 'WinRed' not in K5['nrsc']['headline'] and fw(TXT_ALL[min(i for i in TXT_ALL if 'WinRed' in TXT_ALL[i])]),
       control_ok=fw(V4K['nrsc']['text']))
 # R2S-11
 def terms_ok(t):
@@ -713,11 +713,12 @@ for who, fs in (('scott', [Path(f"{_RC}/research/money-trace-20261126/filings/{r
             q = [x.strip('"') for x in l.split('\x1c')]
             if q[0].startswith('SA') and len(q) > 24 and (who != 'nrsc' or q[19] >= '20260101') and re.search(r'\bNVIDIA\b', q[23] + ' ' + q[24], re.I) and not (len(q) > 42 and q[42] == 'X'):
                 nv_fec[who] += Decimal(q[20])
-nv_heads = lambda hs: 'Nvidia’s do not' in hs['timeline'] and 'Nvidia’s name three' in hs['bills'] and 'one person who lists Nvidia as employer, $226.82' in hs['nrsc'] and 'no one who lists Nvidia gave' in hs['givers']
-check('ruling 1: every headline that states Anthropic’s side states Nvidia’s (cards 2, 4, 5, 8), numbers recomputed from the saved pages',
+rd_v6k = lambda: {r['key']: r for r in rd(HERE / 'build-v6/cards_text.tsv')}
+nv_heads = lambda hs: 'Nvidia’s do not' in hs['timeline'] and 'Nvidia’s name three' in hs['bills'] and 'Nvidia' not in hs['nrsc'] and 'Nvidia' not in hs['givers']   # v7: the small figures moved to the body (session ruling)
+check('ruling 1 (v7): Nvidia’s side in the lobbying headlines (cards 2, 5), small figures in the bodies (cards 4, 8); numbers recomputed from the saved pages',
       nv_heads({k: K6[k]['headline'] for k in K6}) and blade_hits == 0 and chip_hits > 0 and of5 == 3 and nv_fec == {'scott': Decimal('0'), 'warren': Decimal('54.00'), 'nrsc': Decimal('226.82')}
-      and '$54' in TXT_ALL[POS['lead']] and 'Gifts from lobbyists for either company were not searched' in TXT_ALL[POS['method']],
-      f'blade {blade_hits}, S.1705 control {chip_hits}, of5 {of5}, fec {nv_fec}', control_ok=nv_heads({k: V5K[k]['headline'] for k in V5K}))
+      and '$709.50' in TXT_ALL[POS['lead']] and '$82.95' in TXT_ALL[POS['lead']] and 'Gifts from lobbyists for either company were not searched' in TXT_ALL[POS['method']],
+      f'blade {blade_hits}, S.1705 control {chip_hits}, of5 {of5}, fec {nv_fec}', control_ok=nv_heads({k: r['headline'] for k, r in rd_v6k().items()}))
 # ruling 2: AnthroPAC's gift dated the day it sent it; the body gives the NRSC's receipt date and how many gifts the PAC's report lists that day (recomputed)
 apl = [l.split('\x1c') for f_ in (FD / 'C00946111').glob('*.fec') for l in f_.read_text(encoding='latin-1').split('\n') if l.startswith('SB')]
 same = [q for q in apl if len(q) > 20 and q[19] == '20260806']
@@ -758,6 +759,84 @@ def disp3_ok(drows):
     return sorted(got) == sorted(want) and len(got) == len(set(got)) and all(d['disposition'] and d['check'] for d in drows)
 DR3 = rd(A3 / 'dispositions.tsv') if (A3 / 'dispositions.tsv').exists() else []
 check('R3 dispositions: one row per non-confirmed finding of both readers', disp3_ok(DR3), f'{len(DR3)} rows', control_ok=disp3_ok(DR3[1:]))
+
+NW7 = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+# ------------------------------------------------ v7: Nvidia's side counted the same way (nvidia-side-20261130); each check's control is the v6 build
+NSD = HERE.parent / 'nvidia-side-20261130'
+V6K = {r['key']: r for r in rd(HERE / 'build-v6/cards_text.tsv')}
+K7 = BYKEY
+gN = rd(NSD / 'tables/gifts_nvidia.tsv')
+def nsum(who, kinds):
+    rr = [g for g in gN if g['member'] == who and g['kind'] in kinds]
+    return sum(Decimal(g['amount']) for g in rr), len({re.sub(r'\s+', ' ', g['giver'].upper()) for g in rr}), len(rr)
+CNT = ('counted', 'counted (conduit)', 'counted (notice)')
+sN, wN = nsum('scott', CNT), nsum('warren', CNT)
+wOwn, wCnd = nsum('warren', ('counted',)), nsum('warren', ('counted (conduit)',))
+eN = rd(NSD / 'tables/gifts_nvidia_2020_2024.tsv')
+esum = lambda who: sum(Decimal(g['amount']) for g in eN if g['member'] == who and g['kind'].startswith('counted'))
+fm = lambda d: f'${d:,.2f}' if d != d.to_integral_value() else f'${d:,.0f}'
+s1 = (f'people who list Anthropic as their employer gave Scott $75,000 and Warren $0; people who list Nvidia as their employer gave Scott {fm(sN[0])} '
+      f'({NW7[sN[1]]} people, {NW7[sN[2]]} gifts to his campaign through WinRed')
+s1b = (f'and Warren {fm(wN[0])} ({NW7[wN[1]]} people, {wN[2]} gifts: {fm(wOwn[0])} on her campaign’s reports, {fm(wCnd[0])} through ActBlue')
+s1c = f'in 2020 to 2024, people who list Nvidia gave Warren {fm(esum("warren"))} and Scott {fm(esum("scott"))}; people who list Anthropic gave neither anything'
+c1 = lambda t: s1 in t and s1b in t and s1c in t
+check('v7 card 1: Anthropic and Nvidia side by side, counted the same way, earlier years apart (recomputed from N’s line table)',
+      c1(K7['lead']['text']) and (sN[0], wN[0], wOwn[0] + wCnd[0]) == (Decimal('82.95'), Decimal('709.50'), Decimal('709.50')) and esum('warren') == Decimal('6560') and esum('scott') == Decimal('50'),
+      f'{sN} {wN} {wOwn} {wCnd}', control_ok=c1(V6K['lead']['text']))
+# the own-report part equals this set's own reading of the filings (nv_fec, recomputed above from the FEC files): Warren $54, Scott $0
+check('v7 Warren’s $54 on her campaign’s reports = this set’s own reading of her filings; Scott’s committees’ reports list none', wOwn[0] == nv_fec['warren'] and nv_fec['scott'] == 0 and nsum('scott', ('counted',))[0] == 0,
+      f'{wOwn[0]} vs {nv_fec["warren"]}', control_ok=(Decimal('54.00') + Decimal('1') == nv_fec['warren']))
+LIM = 'Gifts under $200 that neither the committee nor a conduit itemizes carry no employer and are not counted for either company.'
+check('v7 the limit sentence stands beside the Nvidia figures (card 1)', LIM in K7['lead']['text'], control_ok=(LIM in V6K['lead']['text']))
+# corrections: no card prints the v6 Nvidia figures or "no one who lists Nvidia gave"
+BAD = re.compile(r'no one who lists Nvidia|Scott’s committees \$0 and Warren’s \$54|Scott \$0, Warren \$54')
+check('v7 the v6 statements the measurement contradicts are gone from every card', not any(BAD.search(t) for t in TXT_ALL.values()),
+      control_ok=not any(BAD.search(r['text']) for r in V6K.values()))
+# placement: Nvidia in headlines only on cards 2 and 5 (lobbying reports); no Nvidia dollar figure in any headline
+nvh = lambda K: sorted(k for k, r in K.items() if re.search(r'Nvidia', r['headline'], re.I) and k != 'posts')
+nvd = lambda K: any(re.search(r'Nvidia[^.]*\$\d', r['headline']) for r in K.values())
+check('v7 placement: Nvidia in headlines only where a like comparison (cards 2, 5), no Nvidia dollar figure in any headline', nvh(K7) == ['bills', 'timeline'] and not nvd(K7),
+      str(nvh(K7)), control_ok=(nvh(V6K) == ['bills', 'timeline'] and not nvd(V6K)))
+# card 4: Nvidia's $226.82 in the body; Nvidia's PAC beside AnthroPAC, its date and its zero recomputed from the saved FEC files
+f1_ = [l.split('\x1c') for l in (P / 'nvpac-form1-2009877.fec').read_text(encoding='latin-1').split('\n') if l.startswith('F1')][0]
+q3_ = [l.split('\x1c') for l in (P / 'nvpac-q3-2022059.fec').read_text(encoding='latin-1').split('\n') if l.strip()]
+nvpac_gifts = sum(1 for q in q3_ if q[0].startswith('SB') and not q[0].startswith('SB21'))
+from datetime import date as _d
+regd = _d(int(f1_[14][:4]), int(f1_[14][4:6]), int(f1_[14][6:]))
+s4 = f'NVIDIA Corporation Employees Federal PAC, registered with the FEC on Aug. {regd.day}, 2026; its one report on file, Aug. 17 to Sept. 30, 2026, lists no gift to any candidate or committee'
+c4 = lambda r: s4 in r['text'] and 'gave the NRSC $226.82 in four gifts' in r['text'] and '226.82' not in r['headline'] and 'Nvidia' not in r['headline']
+check('v7 card 4: Nvidia figure in the body, not the headline; Nvidia’s PAC beside AnthroPAC (date and zero from its own filings)',
+      c4(K7['nrsc']) and regd == _d(2026, 8, 27) and nvpac_gifts == 0 and sum(1 for q in q3_ if q[0].startswith('SB')) > 0, f'{regd} {nvpac_gifts}', control_ok=c4(V6K['nrsc']))
+NOPAC = re.compile(r'no committee named Nvidia|Nvidia has no (PAC|committee)|no PAC of its own|no committee (named for|connected to) (it|Nvidia)', re.I)
+check('v7 no card claims Nvidia has no PAC or connected committee', not any(NOPAC.search(t) for t in TXT_ALL.values()) and 'Nvidia’s PAC' in TXT_ALL[POS['method']],
+      control_ok=not any(NOPAC.search(r['text']) for r in V6K.values()))
+# card 8: headline without Nvidia; the body gives Scott's $82.95 with dates, as confirmed on the e-filings themselves
+CF = rd(HERE / 'audit-nvside/confirm/confirmed_lines.tsv')
+cfs = sorted((r['file'], r['tran_id'], Decimal(r['usd'])) for r in CF if r['who'] == 'scott' and re.search(r'\bNVIDIA\b', r['employer'], re.I) and 'C00540302' in r['earmark_text'])
+nscott = sorted((g['filing'], g['tran'], Decimal(g['amount'])) for g in gN if g['member'] == 'scott' and g['kind'].startswith('counted'))
+s8 = f'two people who list Nvidia as their employer gave Tim Scott for America, his campaign, {fm(sN[0])} in three gifts through WinRed (Sept. 5 to Oct. 6, 2026)'
+c8 = lambda r: s8 in r['text'] and 'Nvidia' not in r['headline']
+check('v7 card 8: Nvidia out of the headline; body gives Scott’s $82.95, every line confirmed on the WinRed e-filings', c8(K7['givers']) and cfs == nscott and len(cfs) == 3,
+      f'{cfs}', control_ok=c8(V6K['givers']) or (cfs[:2] + [(cfs[2][0], cfs[2][1], cfs[2][2] + 1)] == nscott))
+cfw = {(r['file'], r['tran_id']): Decimal(r['usd']) for r in CF if r['who'] == 'warren' and re.search(r'\bNVIDIA\b', r['employer'], re.I)}
+nw_ = {(g['filing'], g['tran']): Decimal(g['amount']) for g in gN if g['member'] == 'warren' and (g['filing'], g['tran']) in cfw}
+check('v7 Warren’s largest Nvidia lines ($100 x3) and two campaign-report lines confirmed on the e-filings', len(cfw) == 5 and cfw == nw_ and sorted(cfw.values())[-3:] == [Decimal(100)] * 3,
+      str(sorted(cfw.items())), control_ok=(len(cfw) == 5 and any(v != nw_.get(k) for k, v in {**cfw, list(cfw)[0]: Decimal(1)}.items())) is False)
+check('v7 confirmation control: the same archive reading finds the nine’s lines in the fund’s report', sum(1 for r in CF if r['who'] == 'control') == 9,
+      control_ok=(sum(1 for r in CF if r['who'] == 'control') == 0))
+c7 = lambda t: 'People who list Nvidia as their employer gave her campaign $709.50' in t
+check('v7 card 7: Nvidia’s side beside Warren’s Anthropic $0', c7(K7['contact']['text']), control_ok=c7(V6K['contact']['text']))
+ctlA = {r['member']: r for r in rd(NSD / 'tables/control_anthropic.tsv')}
+c9 = lambda t: 'run with the word Anthropic, it gives back both members’ Anthropic figures' in t and 'ActBlue’s and WinRed’s 21 reports to Oct. 14, 2026' in t and 'Nvidia’s PAC: its registration and one report' in t
+check('v7 card 9: method states conduits, notices and the Anthropic control (N control PASS for both)', c9(K7['method']['text']) and ctlA['scott']['result'] == ctlA['warren']['result'] == 'PASS'
+      and Decimal(ctlA['scott']['recomputed_usd']) == Decimal(75000), control_ok=c9(V6K['method']['text']))
+NCITE = ['tables/by_member.tsv', 'tables/gifts_nvidia.tsv', 'tables/gifts_nvidia_2020_2024.tsv', 'tables/control_anthropic.tsv', 'READ_SUMMARY.txt', 'CHECKS.txt']
+srcs7 = lambda pth: {v for r in rd(pth) for v in (r['file'], __import__('os').path.normpath(str(HERE / r['file'])))}
+c10 = lambda s_: all(str(NSD / x) in s_ for x in NCITE) and 'pages/nvpac-form1-2009877.fec' in s_ and 'pages/nvpac-q3-2022059.fec' in s_
+check('v7 SOURCES.tsv lists the measurement files cited and the Nvidia PAC filings (hashes checked by R3N-04)', c10(srcs7(P / 'SOURCES.tsv')), control_ok=c10(srcs7(HERE / 'audit-nvside/SOURCES-v6.tsv')))
+DNV = rd(HERE / 'audit-nvside/dispositions.tsv') if (HERE / 'audit-nvside/dispositions.tsv').exists() else []
+dok = lambda d: len(d) >= 9 and all(x['what'] and x['record'] and x['check'] for x in d) and len({x['id'] for x in d}) == len(d)
+check('v7 dispositions: one row per statement added or corrected', dok(DNV), f'{len(DNV)} rows', control_ok=dok(DNV[:3]))
 
 # ------------------------------------------------ write
 with open(OUTD / 'checks_result.tsv', 'w', newline='', encoding='utf-8') as f:

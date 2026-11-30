@@ -162,3 +162,24 @@ hr6879_n_either	0	nvidia_bill_reports.tsv either
 three_n_either	11	distinct Nvidia reports naming any of the first three or its companion
 nv_approved_named_n	3	approved bills Nvidia reports name
 both_approved_named_n	2	approved bills both companies' reports name
+nv_mast_usd	0.0	nvidia_side.tsv nvidia_usd (N by_member.tsv)
+nv_mast_people	0	nvidia_side.tsv
+nv_meeks_usd	0.0	nvidia_side.tsv nvidia_usd (N by_member.tsv)
+nv_meeks_people	0	nvidia_side.tsv
+conduit_through	2026-10-14	conduit_reports.tsv: latest coverage date, both conduits
+nvpac_form1	2026-08-27	nvpac.tsv form1_date (FEC file 2009877)
+nvpac_through	2026-09-30	nvpac.tsv report_through (FEC file 2022059)
+nvpac_gifts	0	nvpac.tsv Schedule B gift lines
+sia_mast_usd	3500.0	trade_pac_gifts.tsv sia mast
+sia_mast_n	2	count
+sia_mast_d1	2025-10-28	trade_pac_gifts.tsv
+sia_mast_d2	2026-04-28	trade_pac_gifts.tsv
+sia_meeks_usd	2500.0	trade_pac_gifts.tsv sia meeks
+sia_meeks_n	1	count
+sia_meeks_date	2026-05-07	trade_pac_gifts.tsv
+sia_meeks_receipt	2026-05-20	trade_pac_gifts.tsv receipt_date
+iti_mast_usd	1000.0	trade_pac_gifts.tsv iti mast
+iti_mast_date	2025-12-30	trade_pac_gifts.tsv
+technet_gifts	0	trade_groups.tsv technet
+lists_saved	2026-11-14	trade_groups.tsv list_saved
+meeks_letter_date	2025-07-28	quotes.tsv row 7 date (Meeks-Krishnamoorthi letter)

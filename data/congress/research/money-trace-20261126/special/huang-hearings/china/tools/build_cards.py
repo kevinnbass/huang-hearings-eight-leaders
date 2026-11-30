@@ -66,6 +66,16 @@ EXTRA = """
 .src{font-size:10.2px;line-height:1.45;color:#4A4843;padding:5px 0;border-top:1px solid #EEEBE2}
 .src b{color:#141413}
 .ic{display:inline-block}
+.duo .nv{font-size:10.6px;color:#141413;margin-top:6px;line-height:1.35;padding-top:5px;border-top:1px dashed #E1DCD0}
+.cmp{display:grid;grid-template-columns:1fr 92px 92px;gap:0 8px;align-items:baseline;font-size:11.4px;padding:3px 0;border-top:1px solid #EEEBE2;line-height:1.3}
+.cmp.hd{font-size:8.2px;letter-spacing:0.7px;text-transform:uppercase;color:#77736A;font-weight:700;border-top:0;padding-bottom:5px;border-bottom:1px solid #E1DCD0}
+.cmp .r{text-align:right;font-weight:700}
+.nt{display:grid;grid-template-columns:1fr 34px 62px;gap:0 6px;align-items:baseline;font-size:11.2px;padding:2px 0;border-top:1px solid #EEEBE2;line-height:1.3}
+.nt.hd{font-size:8.2px;letter-spacing:0.7px;text-transform:uppercase;color:#77736A;font-weight:700;border-top:0;padding-bottom:5px;border-bottom:1px solid #E1DCD0}
+.nt .r{text-align:right;font-weight:700}
+.nt .o{display:block;font-size:9.2px;color:#77736A;font-weight:400}
+.nt .nm{font-weight:600}
+.nt.sum{border-top:1.5px solid #E1DCD0;font-weight:700}
 """
 _TEXT = []   # (card, kind, text) for cards_text.tsv
 
@@ -122,6 +132,10 @@ RA = [r for r in rd('reattributed.tsv') if r['member_key']]       # v6 (R200): r
 RA_IDS = {r['gift_id'] for r in RA}
 FLAG = [r for r in rd('flagged.tsv') if r['member_key']]          # v6: counted lines the committee flags for refund or reattribution
 GNN = rd('gain_no_number.tsv')                                    # v6: reports naming the GAIN AI Act without a number
+NS = {r['member_key']: r for r in rd('nvside_summary.tsv')}      # v8: Nvidia's side, copied by tools/nvside_tables.py from the measurement
+NSG = rd('nvside_givers.tsv')
+NSL = rd('nvside_gifts.tsv')
+UNDER200 = 'Gifts under $200 that neither the committee nor a donation site such as ActBlue or WinRed itemises carry no employer and are not counted for either company.'
 
 
 def cov_text():
@@ -133,9 +147,10 @@ def cov_text():
 
 TOT = {k: float(SUM[k]['counted_usd']) for k in KEYS}
 PAIR = sum(TOT.values())
-N = 9
+N = 10
 # v7 (audit-r3 ruling): the givers card moves to second place; every cross-reference reads its number from POS
-POS = {'lead': 1, 'givers': 2, 'timeline': 3, 'bills': 4, 'bills2': 5, 'hearing': 6, 'words': 7, 'pressed': 8, 'sources': 9}
+# v8 (Nvidia-side round): Nvidia's side of the givers gets its own card, third, beside the givers card; the rest move down one
+POS = {'lead': 1, 'givers': 2, 'nvside': 3, 'timeline': 4, 'bills': 5, 'bills2': 6, 'hearing': 7, 'words': 8, 'pressed': 9, 'sources': 10}
 REPO = 'github.com/kevinnbass/huang-hearings-eight-leaders'
 
 
@@ -173,15 +188,20 @@ def card1():
         s = SUM[k]
         cols += (f'<div class="c"><div class="who2">Rep. {esc(s["name"])}</div><div class="rl">{role}</div>'
                  f'<div class="n">{usd(TOT[k])}</div><div class="l">from {s["givers"]} <em>people who list Anthropic as their employer</em></div>'
-                 f'<div class="s">{s["gifts"]} gifts, {dlong(s["first_date"])}–{dlong(s["last_date"])} · {esc(s["rank_text"])} in such gifts</div></div>')
+                 f'<div class="s">{s["gifts"]} gifts, {dlong(s["first_date"])}–{dlong(s["last_date"])} · {esc(s["rank_text"])} in such gifts</div>'
+                 f'<div class="nv">{nv_col(k)}</div></div>')
     hl = STORY[str(POS['lead'])]['headline']
     # v6: the headline's number is recomputed here and must equal story.tsv's
-    assert hl == f'{usd(PAIR)} from people who list Anthropic as their employer to the two leaders of the committee Jensen Huang faces on Dec. 1', hl
+    nv_pair = sum(float(NS[k]['nv_usd']) for k in KEYS)
+    assert float(NS['moolenaar']['nv_usd']) == 0 and float(NS['khanna']['nv_usd']) == nv_pair   # v8: "all to Khanna"
+    assert hl == (f'{usd(PAIR)} from people who list Anthropic as their employer to the two leaders of the committee Jensen Huang faces on Dec. 1; '
+                  f'people who list Nvidia gave them {usd(nv_pair)}, all to Khanna'), hl
     body = (f'<div class="who"><div class="name" style="font-size:25px">{esc(hl)}</div>'
             f'<div class="role">House Select Committee on the Chinese Communist Party (the China committee)</div></div>'
             f'<div class="duo">{cols}</div>'
             f'<div class="big2">Together {usd(PAIR)} from {people} people in {gifts} gifts, all to their own campaign committees. '
-            f'Nothing counted from Anthropic’s PAC or its registered lobbyists ({cr("sources")}).</div>'
+            f'Counted the same way, people who list Nvidia as their employer gave {usd(nv_pair)}, all to Khanna ({cr("nvside")}). '
+            f'Nothing counted from Anthropic’s PAC or its registered lobbyists ({cr("sources")}); {nvpac_line()} {UNDER200}</div>'
             '<ul class="pts">'
             f'<li>On Dec. 1, Nvidia’s Jensen Huang is due before the China committee and the Foreign Affairs and Intelligence committees: '
             f'on Nov. 12 the chairmen asked him for “{q("Q21")}.”</li>'
@@ -190,6 +210,23 @@ def card1():
             f'to pass on Nov. 12, 2026; {nv_too()}.</li></ul>')
     _TEXT.append((1, 'body', re.sub(r'<[^>]+>', ' ', body)))
     page(1, '', hl, body, lead=True)
+
+
+def nv_col(k):
+    """v8: Nvidia's side under each leader's Anthropic figure, same basis (tables/nvside_summary.tsv)."""
+    n = NS[k]
+    if float(n['nv_usd']) == 0:
+        return 'People who list Nvidia as their employer: <b>$0</b>'
+    return (f'People who list Nvidia as their employer: <b>{usd(float(n["nv_usd"]))}</b> from {n["nv_people"]} people, {n["nv_gifts"]} gifts, '
+            f'{dlong(n["nv_first"])}–{dlong(n["nv_last"])}')
+
+
+def nvpac_line():
+    """v8: Nvidia's own PAC, from its own filings (Form 1 date; its one report's coverage; no line giving to a candidate or committee)."""
+    n = NS['khanna']
+    assert int(n['nvpac_gift_lines']) == 0 and n['nvpac_form1_date'] == '2026-08-27'
+    return (f'Nvidia’s own PAC, registered with the FEC on {dlong(n["nvpac_form1_date"])}, reported no gifts to anyone through '
+            f'{dlong(n["nvpac_report_through"])}.')
 
 
 def nv_too():
@@ -387,11 +424,26 @@ def card2():
     body = (f'<div class="box chart"><div class="sec in">Gifts, actions and reports, Jan. 2025 to Dec. 2026</div>{"".join(svg)}'
             f'<div class="lgd">{lg}</div></div>'
             f'<div class="box">{dl}'
-            f'<div class="note">All are drawn above. Their bill actions are dated on cards {POS["bills"]} and {POS["bills2"]}.{nc_note}</div>'
+            f'<div class="note">Bill actions are dated on cards {POS["bills"]} and {POS["bills2"]}.{nc_note} {nv_burst_line()}</div>'
             f'<div class="note">{pfa_line()}</div></div>')
     _TEXT.append((POS['timeline'], 'body', re.sub(r'<[^>]+>', ' ', re.sub(r'<svg.*?</svg>', ' ', body, flags=re.S))))
     _TEXT.append((POS['timeline'], 'figure', ' | '.join(re.findall(r'<text[^>]*>([^<]*)</text>', ''.join(svg)))))
     page(POS['timeline'], 'On one time axis', hl, body)
+
+
+def nv_burst_line():
+    """v8: the same kind of fact for Nvidia's side, by the same burst rule the list uses (gifts no more than 7 days apart), in the body only."""
+    best = 0.0
+    for k in KEYS:
+        gs = sorted([r for r in NSL if r['member'] == k and r['kind'].startswith('counted')], key=lambda r: r['date'])
+        cur = []
+        for g in gs:
+            if cur and (dt.date.fromisoformat(g['date']) - dt.date.fromisoformat(cur[-1]['date'])).days > 7:
+                best = max(best, sum(float(x['amount']) for x in cur)); cur = []
+            cur.append(g)
+        best = max(best, sum(float(x['amount']) for x in cur))
+    assert best < 10000, best
+    return f'Nvidia’s side is not drawn ({cr("nvside")}); in no week did its gifts reach $10,000.'
 
 
 def pfa_line():
@@ -599,8 +651,8 @@ def card8():
             + ', '.join(r['names_as_filed'].split(', ')[1] + ' ' + r['names_as_filed'].split(', ')[0] for r in both) + '. ' + esc(reattrib_line())
             + ' ' + esc(dagger_line()) + '</div></div>'
             f'<div class="box"><div class="sec">Nvidia’s side</div>'
-            f'<div class="note" style="margin-top:0">Gifts filed with Nvidia as employer: Moolenaar {usd(float(nv_m["nv_emp_usd"]))}; Khanna {usd(float(nv_k["nv_emp_usd"]))} '
-            f'in itemised gifts from {nv_k["nv_emp_people"]} people. {nv_lob_line()}</div></div>')
+            f'<div class="note" style="margin-top:0">Counted the same way, people who list Nvidia as their employer gave Khanna {usd(float(NS["khanna"]["nv_usd"]))} '
+            f'from {NS["khanna"]["nv_people"]} people and Moolenaar {usd(float(NS["moolenaar"]["nv_usd"]))}: who they are on {cr("nvside")}.</div></div>')
     _TEXT.append((POS['givers'], 'body', re.sub(r'<[^>]+>', ' ', body)))
     page(POS['givers'], 'Who gave', hl, body)
 
@@ -627,6 +679,77 @@ def nv_lob_line():
              f'lobbyist{"s" if len(un) > 1 else ""} not named on its Nvidia filings') if un else ''
     return (f'Nvidia’s lobbyists: Moolenaar {usd(s_n)} in {num_word(len(nmd))} gifts from lobbyists named on their firms’ Nvidia filings{extra}. '
             f'Nvidia lobbyists’ gifts to Khanna were not searched.')
+
+
+# ---------------------------------------------------------------- v8 card 3: Nvidia's side of the givers
+def notice_days():
+    """v8: days from the Oct. 19 gift to the notice's filing date (the notice's own F6 line, last field)."""
+    f6 = next(ln.split('\x1c') for ln in (HERE / 'pages/xc8-khanna-48h-2034953.fec').read_text(errors='replace').split('\n') if ln.startswith('F6'))
+    d = f6[-1].strip()
+    return (dt.date(int(d[:4]), int(d[4:6]), int(d[6:8])) - dt.date.fromisoformat(NS['khanna']['nv_notice_date'])).days
+
+
+def card_nv():
+    k, m = NS['khanna'], NS['moolenaar']
+    hl = STORY[str(POS['nvside'])]['headline']
+    ak = [float(g['usd']) for g in G if g['member_key'] == 'khanna']
+    at_top = sum(1 for x in ak if x == float(k['an_largest_gift']))
+    assert int(k['nv_gifts_at_or_below_median']) * 2 >= int(k['nv_gifts'])
+    assert hl == (f'{k["nv_people"]} people who list Nvidia gave Khanna {usd(float(k["nv_usd"]))} in {k["nv_gifts"]} gifts, half of them '
+                  f'{usd(float(k["nv_median_gift"]))} or less; {k["an_people"]} who list Anthropic gave him {usd(float(k["an_usd"]))} in {k["an_gifts"]}, '
+                  f'{at_top} of them {usd(float(k["an_largest_gift"]))}'), hl
+    rows = [('Dollars', usd(float(k['nv_usd'])), usd(float(k['an_usd']))), ('People', k['nv_people'], k['an_people']),
+            ('Gifts', k['nv_gifts'], k['an_gifts']),
+            ('Half the gifts were this or less', usd(float(k['nv_median_gift'])), usd(float(k['an_median_gift']))),
+            ('Largest gift', usd(float(k['nv_largest_gift'])), usd(float(k['an_largest_gift']))),
+            ('Givers in California, as filed', f'{k["nv_givers_ca"]} of {k["nv_people"]}', f'{k["an_givers_ca"]} of {k["an_people"]}'),
+            ]
+    cmp_ = ''.join(f'<div class="cmp"><span>{esc(a)}</span><span class="r">{esc(str(b))}</span><span class="r">{esc(str(c))}</span></div>' for a, b, c in rows)
+    split = (f'Nvidia’s side, {dlong(k["nv_first"])} to {dlong(k["nv_last"])}: {usd(float(k["nv_reports_usd"]))} from {k["nv_reports_people"]} people on his campaign’s reports; '
+             f'{usd(float(k["nv_conduit_usd"]))} in {k["nv_conduit_gifts"]} gifts from {k["nv_conduit_new_people"]} more people that only ActBlue, the site '
+             f'that passed them on, itemises; {usd(float(k["nv_notice_usd"]))}, one gift of {dlong(k["nv_notice_date"])}, on a notice filed '
+             f'{num_word(notice_days())} days later that no report covers yet.')
+    # givers table: $300 or more by name, the rest folded (as the givers card)
+    big = sorted([r for r in NSG if float(r['usd']) >= 1000], key=lambda r: -float(r['usd']))
+    small = [r for r in NSG if float(r['usd']) < 1000]
+    assert len(big) + len(small) == int(k['nv_people'])
+    trs = ''
+    for r in big:
+        occs = [o.strip() for o in r['occupations_as_filed'].split(';')]
+        occ = ' / '.join(dict.fromkeys(o for o in occs if o.lower() not in [x.lower() for x in occs[:occs.index(o)]]))
+        cs = sorted({c.strip() for c in r['city_state_as_filed'].split(';')}, key=lambda c: (c.isupper(), c))   # mixed case first
+        city = ' / '.join(dict.fromkeys(next(x for x in cs if x.lower() == c.lower()) for c in cs))
+        nms = sorted({x['giver'] for x in NSL if x['giver'].replace(' ', '').upper() == r['giver_as_filed'].replace(' ', '').upper()} | {r['giver_as_filed']},
+                     key=lambda s_: (s_.isupper(), s_))
+        trs += (f'<div class="nt"><span><span class="nm">{esc(person(nms[0]))}</span><span class="o">{esc(occ)} · {esc(city)}</span></span>'
+                f'<span class="r">{r["gifts"]}</span><span class="r">{usd(float(r["usd"]))}</span></div>')
+    if small:
+        trs += (f'<div class="nt"><span><span class="nm">{num_word(len(small)).capitalize()} more people</span><span class="o">each gave less than $1,000</span></span>'
+                f'<span class="r">{sum(int(r["gifts"]) for r in small)}</span><span class="r">{usd(sum(float(r["usd"]) for r in small))}</span></div>')
+    trs += (f'<div class="nt sum"><span>{k["nv_people"]} people</span><span class="r">{k["nv_gifts"]}</span><span class="r">{usd(float(k["nv_usd"]))}</span></div>')
+    dist = (f'All {k["nv_people"]} file California addresses. Khanna represents California’s 17th District; his House website says it takes in cities in '
+            'Santa Clara and Alameda counties and lists Nvidia’s headquarters among its sites. Nvidia’s own lobbying reports give its address as Santa Clara, Calif.')
+    e_first, e_last = k['nv_2020_2024_first'], k['nv_2020_2024_last']
+    assert float(k['an_2020_2024_usd']) == 0 and float(m['an_2020_2024_usd']) == 0 and float(m['nv_2020_2024_usd']) == 0
+    earlier = (f'Before 2025, kept apart: {usd(float(k["nv_2020_2024_usd"]))} to Khanna from {k["nv_2020_2024_people"]} people who list Nvidia '
+               f'({MON[int(e_first[5:7]) - 1]} {e_first[:4]} to {MON[int(e_last[5:7]) - 1]} {e_last[:4]}); none to Moolenaar; none from people who list Anthropic.')
+    assert float(m['trade_pac_usd']) == 0 and float(k['trade_pac_usd']) == 0
+    moo = ('Moolenaar: none, in the reports of every committee raising money for him (his campaign, a joint fund and his leadership PAC, a PAC a '
+           'member runs to give to others) or in WinRed’s and ActBlue’s.')
+    assert all(float(SUM[x]['anthropac_usd']) == 0 for x in KEYS)
+    pacs = (f'{nvpac_line()} Anthropic’s PAC: nothing found for either; nor from trade groups’ PACs whose members include Nvidia '
+            '(Semiconductor Industry Association, ITI, TechNet).')
+    body = (f'<div class="box">'
+            f'<div class="cmp hd"><span>Gifts to Khanna, counted the same way</span><span style="text-align:right">List Nvidia</span><span style="text-align:right">List Anthropic</span></div>{cmp_}'
+            f'<div class="note">{esc(split)}</div></div>'
+            f'<div class="box">'
+            f'<div class="nt hd"><span>Who gave on Nvidia’s side · as filed</span><span style="text-align:right">Gifts</span><span style="text-align:right">To Khanna</span></div>{trs}'
+            f'<div class="note">{esc(dist)}</div>'
+            f'<div class="note">{esc(moo)} {esc(pacs)}</div>'
+            f'<div class="note">{esc(earlier)}</div>'
+            f'<div class="note">{esc(UNDER200)}</div></div>')
+    _TEXT.append((POS['nvside'], 'body', re.sub(r'<[^>]+>', ' ', body)))
+    page(POS['nvside'], 'Nvidia’s side', hl, body)
 
 
 # ---------------------------------------------------------------- card 9: sources and method
@@ -729,6 +852,13 @@ def conduit_line():
             'from ActBlue’s report of passing it on.')
 
 
+def nv_method_line():
+    """v8: how Nvidia's side was counted (the measurement's rule and its control), and its PAC."""
+    n = NS['khanna']
+    return (f'Nvidia’s side ({cr("nvside")}): the same rule and code with Nvidia as the employer; run for Anthropic, the code gives every Anthropic '
+            f'figure here. Nvidia’s PAC: none (registered {dlong(n["nvpac_form1_date"])}; no gifts through {dlong(n["nvpac_report_through"])}).')
+
+
 def card9():
     hl = STORY[str(POS['sources'])]['headline']
     s_m, s_k = SUM['moolenaar'], SUM['khanna']
@@ -743,11 +873,10 @@ def card9():
         ('The money', f'Gifts filed with Anthropic as the employer, from the committees’ own FEC reports on file, {cov_text()}, each gift counted once '
                       f'and dated as the receiving committee reported it, {conduit_line()} Rank: among all 433 House members, on the same basis. '
                       f'All of it went to their campaign committees. {jfc_line()} {reattrib_line(short=True)} {flag_line()} '
-                      'Anthropic’s PAC: nothing found for either.'),
+                      f'Anthropic’s PAC: nothing found for either. {nv_method_line()}'),
         ('Lobbyists', f'No gift counted from a lobbyist registered for Anthropic. Read and not counted: {n_ld} items on lobbyists’ own reports naming '
                       f'Moolenaar (2023–24, before their firm was named for Anthropic{ari_line()}; each re-read on the lobbyist’s own report) and {n_rs} lines on the committees’ reports that match a lobbyist’s '
-                      f'name only (employer and occupation as filed fit neither). Nvidia ({cr("givers")}): lobbyists’ gifts to Moolenaar read from their own '
-                      'reports and their firms’ Nvidia filings; Nvidia lobbyists’ gifts to Khanna were not searched.'),
+                      f'name only (employer and occupation as filed fit neither). {nv_lob_line()}'),
         ('Elsewhere', f'Our earlier study of the three chairmen gives Moolenaar the same {usd(float(rec["repo_figure_usd"]))} from '
                       f'{rec["repo_people"]} people. Public First Action ({cr("timeline")}): Anthropic says its gifts to the group '
                       f'“{q("Q20")}”.'),
@@ -758,7 +887,7 @@ def card9():
                       'summary (or the sponsor’s release) mentions artificial intelligence or chip exports.'),
         ('The hearing and the posts', f'Transcript of the June 25, 2025 hearing, as published by the House. Posts on X for {win}, read in full; '
                                       'reposts are marked as such.'),
-        ('Not shown', 'A gift from a person who lists Anthropic as their employer is that person’s own money, not the company’s. A lobbying report names a bill, not a position. '
+        ('Not shown', 'A gift from a person who lists Anthropic or Nvidia as their employer is that person’s own money, not the company’s. A lobbying report names a bill, not a position. '
                       'A contribution is not a vote. Nothing here shows why anyone gave, wrote or acted. Committees report on different schedules, '
                       'so the latest weeks are incomplete.'),
     ]
@@ -769,7 +898,7 @@ def card9():
 
 
 def main():
-    card1(); card2(); card3(); card4(); card5(); card6(); card7(); card8(); card9()
+    card1(); card2(); card3(); card4(); card5(); card6(); card7(); card8(); card_nv(); card9()
     with open(OUT / 'cards_text.tsv', 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, delimiter='\t')
         w.writerow(['card', 'kind', 'text'])

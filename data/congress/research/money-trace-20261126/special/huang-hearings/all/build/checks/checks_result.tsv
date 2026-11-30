@@ -42,8 +42,6 @@ C33-F16	card 13: wording fix F16 (control: v4)	PASS	0	caught
 C33-F20	card 9: wording fix F20 (control: v4)	PASS	0	caught	
 C33-F21	card 1: wording fix F21 (control: v4)	PASS	0	caught	
 C33-F24	card 4: wording fix F24 (control: v4)	PASS	0	caught	
-C33-F25	card 12: wording fix F25 (control: v4)	PASS	0	caught	
-C33-F26	card 12: wording fix F26 (control: v4)	PASS	0	caught	
 C33-F27	card 6: wording fix F27 (control: v4)	PASS	0	caught	
 C33-F28	card 7: wording fix F28 (control: v4)	PASS	0	caught	
 C33-F29	card 10: wording fix F29 (control: v4)	PASS	0	caught	
@@ -66,3 +64,14 @@ C50	plain words: terms defined at first use, chairs in one order (rule 6, audit-
 C51	the audit-r3 planted faults absent from the build, the true text present (control: the audit-r3 copies)	PASS	0	caught	
 C52	tables newer than every spec file and build_tables.py; cards newer than tables (design note: stale-table builds of rounds 6-7; control: a spec newer)	PASS	0	caught	
 C53	card 2: every gift, bill and post mark inside its own lane, each lane’s rule at its own height (control: a rule moved as v6 drew it)	PASS	0	caught	
+C54	card 1: Nvidia’s total in the headline, each leader’s Nvidia figure under the Anthropic one, the body sentence and the under-$200 limit, all equal to N/by_member.tsv (control: v7)	PASS	0	caught	
+C55	every Nvidia figure on cards 4, 6, 7, 8, 9, 12 equals N’s tables, read directly (control: Khanna’s figure in N planted one dollar off)	PASS	0	caught	
+C56	no claim that Nvidia has no PAC; card 11 states its registration (Aug. 27, 2026) and its one report with no gift, from the saved filings (control: v7)	PASS	0	caught	
+C57	card 11: the trade-group PAC gifts equal N/pac_gifts.tsv and are on the saved filings; labelled as trade groups whose members include Nvidia; TechNet lists both and gave none (control: v7)	PASS	0	caught	
+C58	cards 3, 4: Nvidia’s report counts for the same bills equal the China, Foreign Affairs and Intelligence sets’ tables, read fresh; both headlines state Nvidia’s side (control: v7)	PASS	0	caught	
+C59	the three largest Nvidia lines are read on the filings themselves (control: one confirmation removed)	PASS	0	caught	
+C60	v7 card 12 (all of Congress) folded through cards_dropped.tsv; Nvidia’s side in its place; 16 cards (control: v7)	PASS	0	caught	
+C61	no card says “independent audit” (launch point f; control: planted on card 16)	PASS	0	caught	
+C62	pair_compare re-run after the sibling sets’ current tables; every difference has its basis (control: an old run)	PASS	0	caught	
+C63	card 12: Khanna’s givers’ California addresses and his district’s county stated from saved records, no conclusion drawn (control: v7)	PASS	0	caught	
+C64	card 10: the NRSC’s lines filed with employer Nvidia stated, none from Scott’s two Nvidia givers (control: v7)	PASS	0	caught	

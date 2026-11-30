@@ -5,6 +5,7 @@ import csv, hashlib, shutil, json
 from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 M = HERE.parents[2]                      # research/money-trace-20261126
+ROOT_ = M.parents[1]                     # congress
 PRI = Path((_RNV + '/research/primary'))
 L = M / 'lanes'
 P = HERE / 'pages'
@@ -70,6 +71,29 @@ ROWS.append(('fec-1976862.fec', B/'money/raw/fec/efile/C00570770/1976862.fec', '
              'Rural America Counts PAC (Crawford’s leadership PAC), April 2026 monthly report: Andrew Keiser, Navigators Global, $3,500 received Apr. 14, 2026'))
 ROWS.append(('chairmen-repo-README.md', Path((_RCH + '/README.md')), 'https://github.com/kevinnbass/huang-three-chairmen-ties',
              'the published report on the three chairmen (title, status line and date as its README prints them)'))
+# v8 (Nvidia's side): the measurement of gifts from people who list Nvidia as their employer, counted by the Anthropic rule
+# (special/huang-hearings/nvidia-side-20261130; its tables and the Nvidia PAC's own filings), AnthroPAC's own reports for July and Sept. 2026,
+# and the Form 1 statements of organization that name the sponsors of the leadership PACs AnthroPAC gave to on those days
+NV = M / 'special/huang-hearings/nvidia-side-20261130'
+for f, use in [('tables/by_member.tsv', 'Nvidia-side measurement: per member, gifts from people who list Nvidia (and, as control, Anthropic) as employer; Crawford and Himes $0'),
+               ('tables/gifts_nvidia.tsv', 'Nvidia-side measurement: every line read (counted, conduit, notice, memo, unitemized) with its FEC filing pointer'),
+               ('tables/committees_read.tsv', 'Nvidia-side measurement: the committees and reports read per member (Crawford 3 committees, Himes 2; through Oct. 14, 2026)'),
+               ('tables/control_anthropic.tsv', 'Nvidia-side measurement: the same code with employer Anthropic reproduces the rankings (Crawford $45,500, Himes $29,000)'),
+               ('tables/pac_reports_read.tsv', 'Nvidia-side measurement: the PAC reports read (NVPAC; SIA, ITI, TechNet PACs)'),
+               ('tables/pac_gifts.tsv', 'Nvidia-side measurement: trade-group PAC gifts to the eight leaders (none to Crawford or Himes)'),
+               ('READ_SUMMARY.txt', 'Nvidia-side measurement: summary and what was searched'),
+               ('CHECKS.txt', 'Nvidia-side measurement: its checks (0 FAIL), with the Anthropic control')]:
+    ROWS.append(('nvidia-side-' + f.split('/')[-1], NV / f, 'special/huang-hearings/nvidia-side-20261130/' + f, use))
+ROWS.append(('nvpac-2009877.fec', NV / 'nvpac/2009877.fec', 'https://docquery.fec.gov/dcdev/posted/2009877.fec', 'NVIDIA Corporation Employees Federal PAC (C00960070), Form 1 statement of organization, Aug. 27, 2026; connected organization NVIDIA Corporation'))
+ROWS.append(('nvpac-2022059.fec', NV / 'nvpac/2022059.fec', 'https://docquery.fec.gov/dcdev/posted/2022059.fec', 'NVPAC report Aug. 17-Sept. 30, 2026: its only report; no gift to any candidate or committee (Schedule B: 15 operating expenses)'))
+for fn, use in [('2007147', 'Anthropic PBC Political Action Committee (C00946111), monthly report for July 2026: every gift dated July 7, 2026'),
+                ('2031402', 'Anthropic PBC Political Action Committee (C00946111), monthly report for Sept. 2026: every gift dated Sept. 25, 2026')]:
+    ROWS.append((f'anthropac-{fn}.fec', M / f'filings/C00946111/{fn}.fec', f'https://docquery.fec.gov/dcdev/posted/{fn}.fec', use))
+ROWS.append(('roster-serving.csv', ROOT_ / 'research/roster_serving.csv', 'project table research/roster_serving.csv (the House Clerk\'s and Senate\'s lists)', 'serving members and their FEC candidate ids (maps AnthroPAC\'s recipients to members)'))
+for fn, day, use in [('1883402', '20250401', 'Alabama First PAC, Form 1: leadership PAC sponsor Katie Britt (S2AL00145)'),
+                     ('2049605', '20261125', 'Winning For America PAC, Form 1: leadership PAC sponsor Eric Schmitt (S2MO00544)'),
+                     ('1880275', '20250313', 'House Conservatives Fund, Form 1: no sponsoring candidate named')]:
+    ZIPROWS.append((f'fec-{fn}.fec', M / f'fec-efile-bulk/{day}.zip', f'{fn}.fec', f'https://docquery.fec.gov/dcdev/posted/{fn}.fec', use))
 out = []
 for pid, src, url, use in ROWS:
     dst = P / pid
@@ -88,6 +112,10 @@ for r in csv.reader(open(P / 'fetch_log.tsv'), delimiter='\t'):
     if r[3] == '200':
         f = P / r[7]
         out.append([r[7], r[1], 'fetched by tools/fetch.py ' + r[6], sha(f), str(f.stat().st_size), 'fetched for this set'])
+# v8: FEC API committee records fetched by this round (2026-11-30; the key is never stored): designation and sponsor of the PACs AnthroPAC gave to
+for c in ['C00439521', 'C00326439', 'C00821058', 'C00826362']:
+    f = P / f'fec-api-committee-{c}.json'
+    out.append([f.name, f'https://api.open.fec.gov/v1/committee/{c}/', 'fetched 2026-11-30 with scripts/fec_trace.get (read only)', sha(f), str(f.stat().st_size), 'FEC committee record: designation (leadership PAC) and sponsor_candidate_ids'])
 with open(P / 'SOURCES.tsv', 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['file', 'url', 'origin', 'sha256', 'bytes', 'use']); w.writerows(out)
 print(len(out), 'sources')

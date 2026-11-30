@@ -128,3 +128,25 @@
 - Did not work: the first strip layout (two-line lane labels, 4,443 px card) - see "Failed in round".
 - Next round must check first: a fresh read of card 5 (strip, key row, PAC sentence) and the card 3 / card 4 headlines (both companies' counts); PREP.md open questions;
   Crawford Victory Committee post-general report (due Dec. 3).
+
+## Round 8 (2026-11-30, hpsci pair set v8; Nvidia's side and AnthroPAC's same-day counts)
+- Set out to: state Nvidia's side wherever the set states Anthropic's (launch message: card 1 body where the $74,500 is met, and the sources card), from the
+  measurement special/huang-hearings/nvidia-side-20261130 (Crawford and Himes $0; NVPAC registered Aug. 27, 2026, no gifts through Sept. 30); and recount card 5's
+  AnthroPAC same-day members (v7 builder's flag: hard_money.csv holds duplicate rows) from AnthroPAC's own reports.
+- Records opened: N's READ_SUMMARY, CHECKS (0 FAIL; Anthropic control exact), by_member, gifts_nvidia, committees_read, pac tables; all 113 filings of the five committees
+  in fec-efile-bulk (own scan, tools/nvidia_confirm.py: 0 Nvidia lines, 27 Anthropic lines as control) and N's conduit scan (0 Nvidia, 6 Anthropic); NVPAC Form 1 2009877
+  and Q3 report 2022059 (15 lines, all 21b operating expenses); AnthroPAC M8 2007147 and M10 2031402; Form 1s 1883402 (Britt), 2049605 (Schmitt), 1880275 (House
+  Conservatives Fund, no sponsor); FEC API committee records for C00439521 (Rogers), C00326439, C00821058, C00826362 (fetched once via scripts/fec_trace.get).
+- Result of the recount: July 7: 8 gifts, 7 members (Rogers twice: campaign and leadership PAC), no other committee; Sept. 25: 46 gifts, 43 members (41 campaigns,
+  2 leadership PACs), 3 other committees (DCCC, New Democrat Coalition Action Fund, House Conservatives Fund). v7's 7 and 43 were right; hard_money.csv has 80 rows for July 7.
+- Changed: tools/collect.py (20 v8 sources), tools/nvidia_confirm.py (new), build_tables.py (v8 section: nvidia_side, nvpac, trade_pacs, anthropac_days[_summary]),
+  build_cards.py (card 1 Nvidia sentence + limit in "Not in these totals"; card 2 Nvidia line; card 5 PAC days from the PAC's reports + Nvidia's PAC; card 7 Nvidia method,
+  NVPAC, limit; trims to stay under 3,300 px: card 1 list/bar spacing, box title "by the same count", footer; card 5 "Himes did not sign it"; card 7 dropped the
+  definitions repeated from card 1, the memo +/- parenthesis, "shown apart, in no total" (card 1 says it), the FEC-list parenthesis), checks.py (83: C70 rewritten
+  on AnthroPAC's reports; C72-C79 new; C1 allows $200 only inside the limit phrase; controls = the v7 build or a planted row). story.tsv points (headlines unchanged).
+  v7 kept: build-v7/, tools-v7/, tables-v7/, story-v7.tsv, pages/SOURCES_v7.tsv.txt. Dispositions: audit-nvside/dispositions.tsv (9 rows).
+- Checks: checks: 83, FAIL 0, three runs in a row on the final bytes (cards_text.tsv cc35a6cb...). Heights 3276, 2712, 3276, 3285, 3288, 3276, 3270 (width 1290).
+- Failed in round and fixed (defect): cards 1/5/7 at 3807/3384/3582 px after the additions -> trims above; build_tables first read FEC SB fields one off (cid at 24,
+  candidate at 26) and the NVPAC Form 1 name at the wrong index -> fixed, asserted.
+- Not printed: trade groups' PACs (SIA, ITI, TechNet gave neither member anything; their membership of Nvidia not checked here) - tables/trade_pacs.tsv only.
+- Next round must check first: a fresh read of the v8 sentences (cards 1, 2, 5, 7); post-general reports (due Dec. 3) for both companies' sides and NVPAC's next report.
