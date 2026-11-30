@@ -1,7 +1,7 @@
 Clean-clone check of this repository (written by the round that made it; see docs/ROUNDS.md)
 
-When: transcript run at 2026-11-30 14:02:59 local, US Central (written 2026-11-30T20:03:10Z)
-Commit checked: 9b523246fd87d30df5606648c6eb29d7d20287fc
+When: transcript run at 2026-11-30 14:54:28 local, US Central (written 2026-11-30T20:54:38Z)
+Commit checked: 80a74588b82a22867e7f2dd60cee5ff51759bd13
 Clone: git clone <this repository> <scratch>/repo   (a new folder on the owner's machine, outside the repository)
 
 Command, run in a sandbox (bubblewrap) with the whole file system read-only except the scratch folder, no network, and the
@@ -21,40 +21,40 @@ Transcript (scratch paths shortened to <scratch>):
 == network:
 OSError: [Errno 101] Network is unreachable
 == git:
-9b52324 Rebuild without the project: Banking sources point at the repository's copies; outputs normalised once per set
-6d16300 All five sets at their round-3 versions (combined, China, Foreign Affairs, Intelligence v7; Banking v6); reader round 3 included
-e0d47ad Clean-clone check of the v6 import: rebuilt in a sandbox with the project hidden and no network, green
+80a7458 All five sets with Nvidia's side (combined, China, Foreign Affairs, Intelligence v8; Banking v7)
+597aee2 README status: state the reader rounds each set has actually had
+e36c2e9 Clean-clone check of the v7 import: rebuilt in a sandbox with the project hidden and no network, green
 == python3 scripts/build_all.py --check --work <scratch>/work
 build_all: check; sets hfac, hpsci, china, banking, all; python 3.14.4
-  verify_data: 517 files, FAIL 0
+  verify_data: 527 files, FAIL 0
   control: the checks rule judges 5 planted results as written (e.g. "FAIL 1" with exit 0 fails)
-  hfac: checks: 43, FAIL 0  (exit 0)
+  hfac: checks: 49, FAIL 0  (exit 0)
   hfac: same as committed
   hfac: control, a quotation altered on an excerpt: caught: pages/anthropic-publicfirst-20260721.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": 
-  hpsci: checks: 75, FAIL 0  (exit 0)
+  hpsci: checks: 83, FAIL 0  (exit 0)
   hpsci: same as committed
-  hpsci: control, a quotation altered on an excerpt: caught: pages/anthropic-20251118-nvidia-partnership.html (and 0 other copies), quotation "a deep technology partnership...": checks: 75, FAIL 2
-  china: checks: 55, FAIL 0  (exit 0)
+  hpsci: control, a quotation altered on an excerpt: caught: pages/anthropic-20251118-nvidia-partnership.html (and 0 other copies), quotation "a deep technology partnership...": checks: 83, FAIL 2
+  china: checks: 64, FAIL 0  (exit 0)
   china: same as committed
-  china: control, a quotation altered on an excerpt: caught: pages/anthropic-20260721-pfa.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": checks: 55, FAIL 1
-  banking: checks: 146, FAIL 0  (exit 0)
+  china: control, a quotation altered on an excerpt: caught: pages/anthropic-20260721-pfa.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": checks: 64, FAIL 1
+  banking: checks: 160, FAIL 0  (exit 0)
   banking: same as committed
-  banking: control, a quotation altered on an excerpt: caught: pages/anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 146, FAIL 2
-  all: checks: 67, FAIL 0  (exit 0)
+  banking: control, a quotation altered on an excerpt: caught: pages/anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 160, FAIL 2
+  all: checks: 76, FAIL 0  (exit 0)
   all: same as committed
-  all: control, a quotation altered on an excerpt: caught: pages/banking--anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 67, FAIL 2
+  all: control, a quotation altered on an excerpt: caught: pages/banking--anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 76, FAIL 2
   build_changes: CHANGES.md is current
   make_evidence: docs/EVIDENCE.tsv is current
   build_readme: README.md is current
-build_all: OK; 0 files differ; 35s; log <scratch>/work/build_all.log
+build_all: OK; 0 files differ; 55s; log <scratch>/work/build_all.log
 exit=0
 
 Every file the process tree opened successfully, outside the clone, grouped (from <scratch>/open.log, strace):
-  30117 successful opens; 25337 inside the clone and its scratch work folder; the rest:
-    2467  /usr/lib/python3.14
-    1067  /usr/lib/x86_64-linux-gnu
+  36195 successful opens; 31381 inside the clone and its scratch work folder; the rest:
+    2495  /usr/lib/python3.14
+    1069  /usr/lib/x86_64-linux-gnu
      514  /usr/lib/python3
-     168  /etc/ld.so.cache
+     170  /etc/ld.so.cache
       92  /usr/local/lib
       87  /usr/lib/locale
       63  /usr/share/poppler
@@ -64,7 +64,7 @@ Every file the process tree opened successfully, outside the clone, grouped (fro
       46  /proc/sys/vm
       28  ~/.local/lib/python3.14
       22  /etc/apt/apt.conf.d
-      16  /usr/lib/ssl
+      18  /usr/lib/ssl
       13  /proc/filesystems
       13  /usr/share/coreutils
        9  /usr/bin/pdftotext
