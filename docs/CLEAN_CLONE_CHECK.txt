@@ -1,7 +1,7 @@
 Clean-clone check of this repository (written by the round that made it; see docs/ROUNDS.md)
 
-When: 2026-11-30T17:45:31Z (transcript run at 2026-11-30 11:45:13 local, US Central)
-Commit checked: 0c5612f9c63d2261e8e9507e548072dd2284d93b
+When: transcript run at 2026-11-30 12:09:40 local, US Central (written 2026-11-30T18:09:50Z)
+Commit checked: 9ec40c06b1c311b5de920972c59395cd8fc9d9b4
 Clone: git clone <this repository> <scratch>/repo   (a new folder on the owner's machine, outside the repository)
 
 Command, run in a sandbox (bubblewrap) with the whole file system read-only except the scratch folder, no network, and the
@@ -21,49 +21,51 @@ Transcript (scratch paths shortened to <scratch>):
 == network:
 OSError: [Errno 101] Network is unreachable
 == git:
-0c5612f README, AGENTS.md, CHANGES.md, evidence table and rebuild documents, all generated from the sets
-e41f17f First import of the five card sets and their inputs (being corrected)
+9ec40c0 Five card sets on the eight committee leaders Huang faces, reproducible from data/ (combined v5, China v5, Foreign Affairs v5, Intelligence v5, Banking v4)
 == python3 scripts/build_all.py --check --work <scratch>/work
 build_all: check; sets hfac, hpsci, china, banking, all; python 3.14.4
-  verify_data: 246 files, FAIL 0
+  verify_data: 315 files, FAIL 0
+  control: the checks rule judges 5 planted results as written (e.g. "FAIL 1" with exit 0 fails)
   hfac: checks: 26, FAIL 0  (exit 0)
   hfac: same as committed
+  hfac: control, a quotation altered on an excerpt: caught: pages/anthropic-publicfirst-20260721.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": checks: 26, FAIL 1
   hpsci: checks: 36, FAIL 0  (exit 0)
   hpsci: same as committed
-  china: checks: 33, FAIL 0  (exit 0)
+  hpsci: control, a quotation altered on an excerpt: caught: pages/anthropic-20251118-nvidia-partnership.html (and 0 other copies), quotation "a deep technology partnership...": checks: 36, FAIL 2
+  china: checks: 38, FAIL 0  (exit 0)
   china: same as committed
+  china: control, a quotation altered on an excerpt: caught: pages/anthropic-20260721-pfa.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": checks: 38, FAIL 1
   banking: checks: 90, FAIL 0  (exit 0)
   banking: same as committed
-  all: checks: 23, FAIL 0  (exit 0)
-  all: differs: build/checks/checks_result.tsv
-  all: 1 files differ from the committed ones
+  banking: control, a quotation altered on an excerpt: caught: pages/anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 90, FAIL 1
+  all: checks: 53, FAIL 0  (exit 0)
+  all: same as committed
+  all: control, a quotation altered on an excerpt: caught: pages/banking--anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 53, FAIL 2
   build_changes: CHANGES.md is current
   make_evidence: docs/EVIDENCE.tsv is current
   build_readme: README.md is current
-build_all: FAIL; 1 files differ; 10s; log <scratch>/work/build_all.log
-exit=1
-
-The one difference: the combined set's committed check log (build/checks/checks_result.tsv) predates its current tools,
-because that set was being rebuilt in the project when it was imported; its tables and card pages are the same, and its checks
-pass (23, FAIL 0). See the status line of README.md.
+build_all: OK; 0 files differ; 22s; log <scratch>/work/build_all.log
+exit=0
 
 Every file the process tree opened successfully, outside the clone, grouped (from <scratch>/open.log, strace):
-  15478 successful opens; 12784 inside the clone and its scratch work folder; the rest:
-    1281  /usr/lib/python3.14
-     807  /usr/lib/x86_64-linux-gnu
-     226  /usr/lib/python3
-      70  /usr/share/poppler
-      66  /etc/ld.so.cache
-      52  /usr/local/lib
-      47  /usr/lib/locale
-      31  /usr/share/zoneinfo
-      26  /usr/bin/python3
-      26  /proc/sys/vm
-      26  /proc/self/maps
-      10  /usr/bin/pdftotext
-      10  /etc/gnutls/config
-       9  /usr/lib/ssl
+  22846 successful opens; 18594 inside the clone and its scratch work folder; the rest:
+    2165  /usr/lib/python3.14
+    1009  /usr/lib/x86_64-linux-gnu
+     412  /usr/lib/python3
+     150  /etc/ld.so.cache
+      88  /usr/local/lib
+      83  /usr/lib/locale
+      63  /usr/share/poppler
+      57  /proc/self/maps
+      48  /usr/share/zoneinfo
+      44  /usr/bin/python3
+      44  /proc/sys/vm
+      28  ~/.local/lib/python3.14
+      13  /proc/filesystems
+      13  /usr/share/coreutils
+      12  /usr/lib/ssl
+       9  /usr/bin/pdftotext
+       9  /etc/gnutls/config
        5  /etc/localtime
-       2  ~/.local/lib/python3.14
   (the interpreter and its standard library, shared libraries, poppler for pdftotext, locale and time-zone data;
    ~/.local/lib/python3.14 is the user site folder the outer python3 lists at start; the set tools run with -I and do not)
