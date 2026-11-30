@@ -1,0 +1,57 @@
+check	status	detail	control
+card count within 10	PASS	8 PNG, 8 text	failed as it must
+banking-1.png 1290 wide, height within 3300	PASS	1290x2160	failed as it must
+banking-2.png 1290 wide, height within 3300	PASS	1290x3195	failed as it must
+banking-3.png 1290 wide, height within 3300	PASS	1290x2706	failed as it must
+banking-4.png 1290 wide, height within 3300	PASS	1290x2658	failed as it must
+banking-5.png 1290 wide, height within 3300	PASS	1290x2907	failed as it must
+banking-6.png 1290 wide, height within 3300	PASS	1290x2523	failed as it must
+banking-7.png 1290 wide, height within 3300	PASS	1290x2157	failed as it must
+banking-8.png 1290 wide, height within 3300	PASS	1290x2010	failed as it must
+Scott $75,000 from 9 lines in the filing	PASS	75000.00 9	
+Warren $0: whole-word test finds 0 in her filings and 9 in the control	PASS	22 filings	failed as it must
+22.4% share printed (cards 3)	PASS	22.4	failed as it must
+all it sent on went to the NRSC ($141,440, Aug. 28)	PASS	141440.00 2	failed as it must
+receiver table: $0 own, $0 party, $75,000 in no report yet	PASS		
+card 2 headline: BLADE cosponsorship between the Aug. 4 and Aug. 10 gifts	PASS	2026-08-04 2026-08-05 2026-08-10	failed as it must
+card 4 headline: 5 named, Warren 4, Scott 1, none moved past referral	PASS		failed as it must
+card 4 row S. 1705: 5 reports, 2 own, 3 firm	PASS		
+card 4 row S. 3150: 1 reports, 0 own, 1 firm	PASS		
+card 4 row S. 4281: 4 reports, 1 own, 3 firm	PASS		
+card 4 row S. 4456: 2 reports, 0 own, 2 firm	PASS		
+card 4 row S. 5252: 1 reports, 1 own, 0 firm	PASS		
+rank #19 of 100; 38 senators with none	PASS		failed as it must
+card 7 row Neerav Kingsland $3,500	PASS		
+card 7 row Peter Lofgren $12,000	PASS		
+card 7 row Brian Chen $8,500	PASS		
+card 7 row Tao Lin $8,500	PASS		
+card 7 row Daniel Ziegler $8,500	PASS		
+card 7 row Scott Johnston $8,500	PASS		
+card 7 row Todor Markov $8,500	PASS		
+card 7 row Jacob Ehrlich $8,500	PASS		
+card 7 row Elizabeth Appell $8,500	PASS		
+card 7 headline: $3,500 to $12,000; five on July 13	PASS		failed as it must
+card 5 counts: Warren 5 of 178, Scott 2 of 79	PASS	{'S001184': [79, 2], 'W000817': [178, 5]}	failed as it must
+every money figure and share on the cards is logged with its source	PASS	{}	failed as it must
+logged numbers equal facts.tsv	PASS	[]	
+quotations word for word (16)	PASS	[]	failed as it must
+no street address, email or phone	PASS	{}	failed as it must
+card 1: at most 14 rows in a list or table	PASS	3	failed as it must
+card 1: fairness line and Built date	PASS		
+card 2: at most 14 rows in a list or table	PASS	9	failed as it must
+card 2: fairness line and Built date	PASS		
+card 3: at most 14 rows in a list or table	PASS	0	failed as it must
+card 3: fairness line and Built date	PASS		
+card 4: at most 14 rows in a list or table	PASS	5	failed as it must
+card 4: fairness line and Built date	PASS		
+card 5: at most 14 rows in a list or table	PASS	0	failed as it must
+card 5: fairness line and Built date	PASS		
+card 6: at most 14 rows in a list or table	PASS	7	failed as it must
+card 6: fairness line and Built date	PASS		
+card 7: at most 14 rows in a list or table	PASS	9	failed as it must
+card 7: fairness line and Built date	PASS		
+card 8: at most 14 rows in a list or table	PASS	0	failed as it must
+card 8: fairness line and Built date	PASS		
+card 2: distinct shapes with a text legend	PASS	4 shape kinds	
+"no ""this card cannot show"" sentences"	PASS		
+pair_summary.tsv has both members and the columns	PASS	set()	

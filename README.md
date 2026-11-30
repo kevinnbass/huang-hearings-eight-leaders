@@ -1,0 +1,227 @@
+# Jensen Huang before Congress: the eight committee leaders and the records that tie them to Anthropic
+
+<!-- This file is written by scripts/build_readme.py from docs/README.template.md: edit the template, not README.md. Every number below is filled from the sets' tables and card text. -->
+
+**Status: corrected after a cross-check and, for the combined set, one round of two independent readers (one for the numbers; one for the story and fairness).** The other sets' latest wording awaits its reader round. One counting change is pending and will change printed totals: a $7,000 reattribution to a person filed with Anthropic on Khanna's report (now disclosed on the cards as not counted) will be counted under a rule written on Nov. 30, 2026, raising Khanna to $55,800 and the eight leaders' total to $347,050, and moving some House ranks by one place; the next version applies it. Versions in this copy: House Foreign Affairs v5, House Intelligence v5, Select Committee on the CCP v5, Senate Banking v4, All eight v5. Every table and card page here is rebuilt from the records in
+[`data/`](data/) by one command, and checked: see [Rebuild everything](#rebuild-everything). A gift is the person's own money.
+A record shows dates, not a motive. A lobbying report names a bill, not a position.
+
+## The combined set: 16 cards on all eight leaders
+
+Jensen Huang, the head of Nvidia, faces four congressional committees: three House committees on Dec. 1, 2026 (a closed-door,
+transcribed interview) and the Senate Banking Committee on Dec. 3 (an open hearing). These cards are about the chair and the
+ranking member of each. Click a card to open it full size (1,290 pixels wide).
+
+<table>
+<tr><td width="25%" valign="top"><a href="cards/all/01.png"><img src="cards/all/01.png" width="200" alt="Card 1 of 16: Seven of the eight leaders of the committees Huang faces on Dec. 1 and 3 have received $340,050 since 2025 from people who list Anthropic as their employer; Warren none"></a><br><sub><b>1.</b> Seven of the eight leaders of the committees Huang faces on Dec. 1 and 3 have received $340,050 since 2025 from people who list Anthropic as their employer; Warren none</sub></td><td width="25%" valign="top"><a href="cards/all/02.png"><img src="cards/all/02.png" width="200" alt="Card 2 of 16: 65 gifts in 20 months, with the bills of theirs that Anthropic’s lobbying reports name, those reports and the letters to Huang"></a><br><sub><b>2.</b> 65 gifts in 20 months, with the bills of theirs that Anthropic’s lobbying reports name, those reports and the letters to Huang</sub></td><td width="25%" valign="top"><a href="cards/all/03.png"><img src="cards/all/03.png" width="200" alt="Card 3 of 16: On Nov. 12 the House chairs named four chip bills Congress “must immediately pass”; Anthropic’s lobbying reports name three, which six of the eight leaders back"></a><br><sub><b>3.</b> On Nov. 12 the House chairs named four chip bills Congress “must immediately pass”; Anthropic’s lobbying reports name three, which six of the eight leaders back</sub></td><td width="25%" valign="top"><a href="cards/all/04.png"><img src="cards/all/04.png" width="200" alt="Card 4 of 16: Anthropic’s lobbying reports name seven bills these leaders sponsor or cosponsor. Moolenaar and Warren are on five each; Warren received nothing from people who list Anthropic as their employer"></a><br><sub><b>4.</b> Anthropic’s lobbying reports name seven bills these leaders sponsor or cosponsor. Moolenaar and Warren are on five each; Warren received nothing from people who list Anthropic as their employer</sub></td></tr>
+<tr><td width="25%" valign="top"><a href="cards/all/05.png"><img src="cards/all/05.png" width="200" alt="Card 5 of 16: Before Huang, Anthropic itself: six of the eight have met, questioned, written to or spoken about the company, and by context a seventh; Warren three times, and Anthropic wrote to her once"></a><br><sub><b>5.</b> Before Huang, Anthropic itself: six of the eight have met, questioned, written to or spoken about the company, and by context a seventh; Warren three times, and Anthropic wrote to her once</sub></td><td width="25%" valign="top"><a href="cards/all/06.png"><img src="cards/all/06.png" width="200" alt="Card 6 of 16: Eight of the 29 givers gave to more than one of the eight; the three largest givers gave $134,500 of the $340,050 to these eight, 39.6%"></a><br><sub><b>6.</b> Eight of the 29 givers gave to more than one of the eight; the three largest givers gave $134,500 of the $340,050 to these eight, 39.6%</sub></td><td width="25%" valign="top"><a href="cards/all/07.png"><img src="cards/all/07.png" width="200" alt="Card 7 of 16: More people gave to Khanna, twelve, than to any other of the eight; eight of them gave to none of the others"></a><br><sub><b>7.</b> More people gave to Khanna, twelve, than to any other of the eight; eight of them gave to none of the others</sub></td><td width="25%" valign="top"><a href="cards/all/08.png"><img src="cards/all/08.png" width="200" alt="Card 8 of 16: Thirteen more people each gave to one of the other leaders only, $90,250 in all; the largest, $15,000, went to Mast"></a><br><sub><b>8.</b> Thirteen more people each gave to one of the other leaders only, $90,250 in all; the largest, $15,000, went to Mast</sub></td></tr>
+<tr><td width="25%" valign="top"><a href="cards/all/09.png"><img src="cards/all/09.png" width="200" alt="Card 9 of 16: $110,000 of the $340,050 went to two joint fundraising committees whose reports on file do not yet show where it went"></a><br><sub><b>9.</b> $110,000 of the $340,050 went to two joint fundraising committees whose reports on file do not yet show where it went</sub></td><td width="25%" valign="top"><a href="cards/all/10.png"><img src="cards/all/10.png" width="200" alt="Card 10 of 16: Separately, three people who gave to Scott also gave the National Republican Senatorial Committee, which he chairs, $118,600 directly or through WinRed (a Republican fundraising platform); Anthropic’s PAC gave it $15,000"></a><br><sub><b>10.</b> Separately, three people who gave to Scott also gave the National Republican Senatorial Committee, which he chairs, $118,600 directly or through WinRed (a Republican fundraising platform); Anthropic’s PAC gave it $15,000</sub></td><td width="25%" valign="top"><a href="cards/all/11.png"><img src="cards/all/11.png" width="200" alt="Card 11 of 16: On all three House committees Huang faces on Dec. 1, both the chair, a Republican, and the ranking member, a Democrat, received money from people who list Anthropic as their employer"></a><br><sub><b>11.</b> On all three House committees Huang faces on Dec. 1, both the chair, a Republican, and the ranking member, a Democrat, received money from people who list Anthropic as their employer</sub></td><td width="25%" valign="top"><a href="cards/all/12.png"><img src="cards/all/12.png" width="200" alt="Card 12 of 16: Of 433 House members, 283 received nothing from people who list Anthropic as their employer; four of the six House leaders are in the top 25"></a><br><sub><b>12.</b> Of 433 House members, 283 received nothing from people who list Anthropic as their employer; four of the six House leaders are in the top 25</sub></td></tr>
+<tr><td width="25%" valign="top"><a href="cards/all/13.png"><img src="cards/all/13.png" width="200" alt="Card 13 of 16: The three House chairs who called Huang in: “The American people need answers on Mr. Huang and Nvidia’s role …”"></a><br><sub><b>13.</b> The three House chairs who called Huang in: “The American people need answers on Mr. Huang and Nvidia’s role …”</sub></td><td width="25%" valign="top"><a href="cards/all/14.png"><img src="cards/all/14.png" width="200" alt="Card 14 of 16: Before Dec. 1, two ranking members: Meeks says the closed-door interview “should not replace a public hearing”; Khanna calls Huang “a symbol of elite impunity”"></a><br><sub><b>14.</b> Before Dec. 1, two ranking members: Meeks says the closed-door interview “should not replace a public hearing”; Khanna calls Huang “a symbol of elite impunity”</sub></td><td width="25%" valign="top"><a href="cards/all/15.png"><img src="cards/all/15.png" width="200" alt="Card 15 of 16: Before the open Dec. 3 hearing, in their posts: Scott on Nov. 12, “The American people deserve answers.” Warren on Nov. 23: “make sure NVIDIA does not lobby to kill” the export-control bills"></a><br><sub><b>15.</b> Before the open Dec. 3 hearing, in their posts: Scott on Nov. 12, “The American people deserve answers.” Warren on Nov. 23: “make sure NVIDIA does not lobby to kill” the export-control bills</sub></td><td width="25%" valign="top"><a href="cards/all/16.png"><img src="cards/all/16.png" width="200" alt="Card 16 of 16: Sources and method"></a><br><sub><b>16.</b> Sources and method</sub></td></tr>
+</table>
+
+## Each committee's own set
+
+### House Foreign Affairs: Brian Mast (chair) and Gregory Meeks (ranking member)
+
+<table>
+<tr><td width="25%" valign="top"><a href="cards/hfac/01.png"><img src="cards/hfac/01.png" width="200" alt="Card 1 of 8: The two leaders of House Foreign Affairs, set to question Jensen Huang in a closed-door, transcribed interview on Dec. 1, received $110,000 from Anthropic’s employees"></a><br><sub><b>1.</b> The two leaders of House Foreign Affairs, set to question Jensen Huang in a closed-door, transcribed interview on Dec. 1, received $110,000 from Anthropic’s employees</sub></td><td width="25%" valign="top"><a href="cards/hfac/02.png"><img src="cards/hfac/02.png" width="200" alt="Card 2 of 8: $52,000 of Mast’s $57,000 is dated April 29 to May 11, 2026; his committee’s invitation, reported by Axios on May 1, set a May 4 gathering with tech firms"></a><br><sub><b>2.</b> $52,000 of Mast’s $57,000 is dated April 29 to May 11, 2026; his committee’s invitation, reported by Axios on May 1, set a May 4 gathering with tech firms</sub></td><td width="25%" valign="top"><a href="cards/hfac/03.png"><img src="cards/hfac/03.png" width="200" alt="Card 3 of 8: Meeks’s gifts came in two waves: $28,000 in October 2025, then $25,000 on June 29, 2026, the day Anthropic’s PAC gave him $2,500"></a><br><sub><b>3.</b> Meeks’s gifts came in two waves: $28,000 in October 2025, then $25,000 on June 29, 2026, the day Anthropic’s PAC gave him $2,500</sub></td><td width="25%" valign="top"><a href="cards/hfac/04.png"><img src="cards/hfac/04.png" width="200" alt="Card 4 of 8: Anthropic’s lobbying reports name three bills their committee approved, led by Mast’s own, which Meeks cosponsors"></a><br><sub><b>4.</b> Anthropic’s lobbying reports name three bills their committee approved, led by Mast’s own, which Meeks cosponsors</sub></td></tr>
+<tr><td width="25%" valign="top"><a href="cards/hfac/05.png"><img src="cards/hfac/05.png" width="200" alt="Card 5 of 8: Huang’s Dec. 1 interview is behind closed doors; Meeks says it “should not replace a public hearing”"></a><br><sub><b>5.</b> Huang’s Dec. 1 interview is behind closed doors; Meeks says it “should not replace a public hearing”</sub></td><td width="25%" valign="top"><a href="cards/hfac/06.png"><img src="cards/hfac/06.png" width="200" alt="Card 6 of 8: Anthropic’s chief executive met Mast’s committee behind closed doors on March 11, 2025"></a><br><sub><b>6.</b> Anthropic’s chief executive met Mast’s committee behind closed doors on March 11, 2025</sub></td><td width="25%" valign="top"><a href="cards/hfac/07.png"><img src="cards/hfac/07.png" width="200" alt="Card 7 of 8: 8 of the 13 givers also gave to leaders of the other committees Huang faces"></a><br><sub><b>7.</b> 8 of the 13 givers also gave to leaders of the other committees Huang faces</sub></td><td width="25%" valign="top"><a href="cards/hfac/08.png"><img src="cards/hfac/08.png" width="200" alt="Card 8 of 8: Sources and method"></a><br><sub><b>8.</b> Sources and method</sub></td></tr>
+</table>
+
+### House Intelligence: Rick Crawford (chair) and Jim Himes (ranking member)
+
+<table>
+<tr><td width="25%" valign="top"><a href="cards/hpsci/01.png"><img src="cards/hpsci/01.png" width="200" alt="Card 1 of 7: $74,500 from 6 Anthropic employees to the committee’s two leaders"></a><br><sub><b>1.</b> $74,500 from 6 Anthropic employees to the committee’s two leaders</sub></td><td width="25%" valign="top"><a href="cards/hpsci/02.png"><img src="cards/hpsci/02.png" width="200" alt="Card 2 of 7: Ten days apart, Crawford and two other chairmen, then Anthropic, urged Congress to pass chip-export bills; Anthropic named three of the chairmen’s four"></a><br><sub><b>2.</b> Ten days apart, Crawford and two other chairmen, then Anthropic, urged Congress to pass chip-export bills; Anthropic named three of the chairmen’s four</sub></td><td width="25%" valign="top"><a href="cards/hpsci/03.png"><img src="cards/hpsci/03.png" width="200" alt="Card 3 of 7: Each of the 4 chip-export bills Crawford cosponsors is named in Anthropic’s lobbying reports, 10 reports in all; none of Himes’s is"></a><br><sub><b>3.</b> Each of the 4 chip-export bills Crawford cosponsors is named in Anthropic’s lobbying reports, 10 reports in all; none of Himes’s is</sub></td><td width="25%" valign="top"><a href="cards/hpsci/04.png"><img src="cards/hpsci/04.png" width="200" alt="Card 4 of 7: 81% of the $74,500 arrived from July 14 to Oct. 5, 2026; the other $14,000 came in Aug.–Sept. 2025"></a><br><sub><b>4.</b> 81% of the $74,500 arrived from July 14 to Oct. 5, 2026; the other $14,000 came in Aug.–Sept. 2025</sub></td></tr>
+<tr><td width="25%" valign="top"><a href="cards/hpsci/05.png"><img src="cards/hpsci/05.png" width="200" alt="Card 5 of 7: Together they asked Lutnick to appear; Crawford called blame “premature,” Himes said the reporting made Lutnick look like “the barrier”"></a><br><sub><b>5.</b> Together they asked Lutnick to appear; Crawford called blame “premature,” Himes said the reporting made Lutnick look like “the barrier”</sub></td><td width="25%" valign="top"><a href="cards/hpsci/06.png"><img src="cards/hpsci/06.png" width="200" alt="Card 6 of 7: 6 people gave; one, Peter Lofgren, gave $35,000 of the $74,500 (47%), in 2 gifts on one day, to Crawford’s joint committee"></a><br><sub><b>6.</b> 6 people gave; one, Peter Lofgren, gave $35,000 of the $74,500 (47%), in 2 gifts on one day, to Crawford’s joint committee</sub></td><td width="25%" valign="top"><a href="cards/hpsci/07.png"><img src="cards/hpsci/07.png" width="200" alt="Card 7 of 7: What was counted, and how"></a><br><sub><b>7.</b> What was counted, and how</sub></td></tr>
+</table>
+
+### House Select Committee on the Chinese Communist Party: John Moolenaar (chair) and Ro Khanna (ranking member)
+
+<table>
+<tr><td width="25%" valign="top"><a href="cards/china/01.png"><img src="cards/china/01.png" width="200" alt="Card 1 of 9: $80,550 from people who list Anthropic as their employer to the two leaders of the committee Jensen Huang faces on Dec. 1"></a><br><sub><b>1.</b> $80,550 from people who list Anthropic as their employer to the two leaders of the committee Jensen Huang faces on Dec. 1</sub></td><td width="25%" valign="top"><a href="cards/china/02.png"><img src="cards/china/02.png" width="200" alt="Card 2 of 9: Their two largest bursts of gifts from people who list Anthropic as their employer: $25,000 to Khanna on Sept. 15–16, 2025, and $21,000 to Moolenaar on May 16–20, 2026"></a><br><sub><b>2.</b> Their two largest bursts of gifts from people who list Anthropic as their employer: $25,000 to Khanna on Sept. 15–16, 2025, and $21,000 to Moolenaar on May 16–20, 2026</sub></td><td width="25%" valign="top"><a href="cards/china/03.png"><img src="cards/china/03.png" width="200" alt="Card 3 of 9: The chairmen’s Nov. 12 call for Huang named four chip bills; Anthropic’s lobbying reports name three of them"></a><br><sub><b>3.</b> The chairmen’s Nov. 12 call for Huang named four chip bills; Anthropic’s lobbying reports name three of them</sub></td><td width="25%" valign="top"><a href="cards/china/04.png"><img src="cards/china/04.png" width="200" alt="Card 4 of 9: Anthropic’s reports also name the GAIN AI Act, a chip bill Moolenaar sponsors, and one more he cosponsors"></a><br><sub><b>4.</b> Anthropic’s reports also name the GAIN AI Act, a chip bill Moolenaar sponsors, and one more he cosponsors</sub></td></tr>
+<tr><td width="25%" valign="top"><a href="cards/china/05.png"><img src="cards/china/05.png" width="200" alt="Card 5 of 9: Before Huang, Anthropic: both leaders questioned its co-founder at their committee’s June 2025 AI hearing"></a><br><sub><b>5.</b> Before Huang, Anthropic: both leaders questioned its co-founder at their committee’s June 2025 AI hearing</sub></td><td width="25%" valign="top"><a href="cards/china/06.png"><img src="cards/china/06.png" width="200" alt="Card 6 of 9: In their own words: Huang “has become a symbol of elite impunity” (Khanna); Nvidia cannot “be irresponsible” (Moolenaar)"></a><br><sub><b>6.</b> In their own words: Huang “has become a symbol of elite impunity” (Khanna); Nvidia cannot “be irresponsible” (Moolenaar)</sub></td><td width="25%" valign="top"><a href="cards/china/07.png"><img src="cards/china/07.png" width="200" alt="Card 7 of 9: Khanna has pressed Anthropic too: with 23 other members he asked it to “publicly release the logs”; on testimony he said “we will use all options to compel their appearance once we are in the majority”"></a><br><sub><b>7.</b> Khanna has pressed Anthropic too: with 23 other members he asked it to “publicly release the logs”; on testimony he said “we will use all options to compel their appearance once we are in the majority”</sub></td><td width="25%" valign="top"><a href="cards/china/08.png"><img src="cards/china/08.png" width="200" alt="Card 8 of 9: The three largest givers to Congress among people who list Anthropic as their employer all gave to these two"></a><br><sub><b>8.</b> The three largest givers to Congress among people who list Anthropic as their employer all gave to these two</sub></td></tr>
+<tr><td width="25%" valign="top"><a href="cards/china/09.png"><img src="cards/china/09.png" width="200" alt="Card 9 of 9: Sources and method"></a><br><sub><b>9.</b> Sources and method</sub></td></tr>
+</table>
+
+### Senate Banking: Tim Scott (chair) and Elizabeth Warren (ranking member)
+
+<table>
+<tr><td width="25%" valign="top"><a href="cards/banking/01.png"><img src="cards/banking/01.png" width="200" alt="Card 1 of 9: Huang comes before Scott and Warren on Dec. 3"></a><br><sub><b>1.</b> Huang comes before Scott and Warren on Dec. 3</sub></td><td width="25%" valign="top"><a href="cards/banking/02.png"><img src="cards/banking/02.png" width="200" alt="Card 2 of 9: June 10, Anthropic wrote to both leaders about “distillation attacks”; June 11, Scott cited the letter; Aug. 5, he was one of four senators of both parties behind a bill against them"></a><br><sub><b>2.</b> June 10, Anthropic wrote to both leaders about “distillation attacks”; June 11, Scott cited the letter; Aug. 5, he was one of four senators of both parties behind a bill against them</sub></td><td width="25%" valign="top"><a href="cards/banking/03.png"><img src="cards/banking/03.png" width="200" alt="Card 3 of 9: Anthropic employees gave 22.4% of his joint committee’s itemised gifts that quarter; no report yet shows where their $75,000 went"></a><br><sub><b>3.</b> Anthropic employees gave 22.4% of his joint committee’s itemised gifts that quarter; no report yet shows where their $75,000 went</sub></td><td width="25%" valign="top"><a href="cards/banking/04.png"><img src="cards/banking/04.png" width="200" alt="Card 4 of 9: Separately, three of the nine gave the NRSC, which Scott chairs, $118,600 directly or through WinRed, and Anthropic’s PAC gave it $15,000"></a><br><sub><b>4.</b> Separately, three of the nine gave the NRSC, which Scott chairs, $118,600 directly or through WinRed, and Anthropic’s PAC gave it $15,000</sub></td></tr>
+<tr><td width="25%" valign="top"><a href="cards/banking/05.png"><img src="cards/banking/05.png" width="200" alt="Card 5 of 9: Anthropic’s lobbying reports name 5 bills sent to their committee, or their House versions. Warren cosponsors 4, Scott 1; none has moved past referral"></a><br><sub><b>5.</b> Anthropic’s lobbying reports name 5 bills sent to their committee, or their House versions. Warren cosponsors 4, Scott 1; none has moved past referral</sub></td><td width="25%" valign="top"><a href="cards/banking/06.png"><img src="cards/banking/06.png" width="200" alt="Card 6 of 9: Scott: “The American people deserve answers.” Warren: Huang and Nvidia owe answers, and Nvidia must not “lobby to kill” the export-control bills"></a><br><sub><b>6.</b> Scott: “The American people deserve answers.” Warren: Huang and Nvidia owe answers, and Nvidia must not “lobby to kill” the export-control bills</sub></td><td width="25%" valign="top"><a href="cards/banking/07.png"><img src="cards/banking/07.png" width="200" alt="Card 7 of 9: Warren, with nothing from Anthropic’s employees, questioned the Pentagon’s label on Anthropic, then pressed Anthropic on its IPO"></a><br><sub><b>7.</b> Warren, with nothing from Anthropic’s employees, questioned the Pentagon’s label on Anthropic, then pressed Anthropic on its IPO</sub></td><td width="25%" valign="top"><a href="cards/banking/08.png"><img src="cards/banking/08.png" width="200" alt="Card 8 of 9: Nine people who filed Anthropic as employer gave $3,500 to $12,000 each; five gave on July 13"></a><br><sub><b>8.</b> Nine people who filed Anthropic as employer gave $3,500 to $12,000 each; five gave on July 13</sub></td></tr>
+<tr><td width="25%" valign="top"><a href="cards/banking/09.png"><img src="cards/banking/09.png" width="200" alt="Card 9 of 9: How these cards were made"></a><br><sub><b>9.</b> How these cards were made</sub></td></tr>
+</table>
+
+## What this is
+
+Five sets of cards, made for social media, about the eight people who lead the committees Huang faces, and the public records
+that tie each of them to Anthropic, the maker of the Claude AI models. The
+records are of four kinds: gifts from people who list Anthropic as their employer, as the members' committees reported them to the
+Federal Election Commission (FEC); gifts from Anthropic's political action committee (AnthroPAC); lobbying reports filed for
+Anthropic that name a bill one of the eight sponsors or cosponsors; and dated contacts, letters, hearings and posts.
+
+This repository holds the cards, the tables every number on them comes from, the primary records those tables are built from,
+the scripts that rebuild it all, and the audits the cards went through.
+
+## The short version
+
+| Committee | Post | Leader | From people who list Anthropic as employer | People | Rank in chamber | Their bills named in Anthropic’s lobbying reports |
+|---|---|---|---|---|---|---|
+| Foreign Affairs | Chair | Brian Mast (R-Fla.) | $57,000 | 7 | #10 of all 433 House members | 1 |
+| Foreign Affairs | Ranking Member | Gregory Meeks (D-N.Y.) | $53,000 | 7 | #12 of all 433 House members | 1 |
+| Intelligence | Chairman | Rick Crawford (R-Ark.) | $45,500 | 3 | #23 of all 433 House members | 4 |
+| Intelligence | Ranking Member | Jim Himes (D-Conn.) | $29,000 | 3 | #63 (tied) of all 433 House members | 0 |
+| China | Chairman | John Moolenaar (R-Mich.) | $31,750 | 6 | #51 of all 433 House members | 5 |
+| China | Ranking Member | Ro Khanna (D-Calif.) | $48,800 | 12 | #17 of all 433 House members | 1 |
+| Banking | Chairman | Tim Scott (R-S.C.) | $75,000 | 9 | #19 of all 100 senators | 1 |
+| Banking | Ranking Member | Elizabeth Warren (D-Mass.) | $0 | 0 | – | 5 |
+
+- Seven of the eight received gifts from people who list Anthropic as their employer: $340,050 in 65 gifts from 29 people, by
+  the FEC filings on file Nov. 26, 2026. Warren received none.
+- Anthropic's lobbying reports, through the third quarter of 2026, name 7 bills that one or more of the eight sponsor or
+  cosponsor, in 10 reports.
+- "Rank" is the member's place among every serving member of the same chamber, by the same count, members with nothing included.
+
+## Rebuild everything
+
+```
+python3 scripts/build_all.py --check     # rebuild every table and card page in a scratch copy and compare with the committed files
+python3 scripts/build_all.py             # rebuild in place, render the PNGs, copy the cards, rewrite this README and docs/EVIDENCE.tsv
+```
+
+It needs Python 3.12 or later (it was built and checked with Python 3.14.4), Pillow, and `pdftotext` (poppler-utils). The full
+build also needs Playwright with Chromium and the fonts Inter and Noto Serif: see [`requirements.txt`](requirements.txt). No
+network, database or key is used. `--check` runs, in order:
+
+1. `scripts/verify_data.py`: every file in `data/` against its sha256 and size in [`data/MANIFEST.tsv`](data/MANIFEST.tsv);
+2. for each set, its own tools (the order is in [`scripts/steps.tsv`](scripts/steps.tsv)): the tables, the card pages, then
+   `checks.py`, which recomputes each printed number a second way and runs a planted control for every check (a check whose
+   control passes is itself a failure);
+3. a byte-for-byte comparison of every rebuilt table, card page and check result with the committed one.
+
+It exits non-zero on any difference or any failed check. What is normalised before comparing (paths, the PNGs, file times) is
+listed in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md). A run from a fresh clone, with the owner's project folders
+hidden from the process, is recorded in [`docs/CLEAN_CLONE_CHECK.txt`](docs/CLEAN_CLONE_CHECK.txt). The checks at this version:
+
+| Set | Checks | Failed |
+|---|---|---|
+| All eight | 53 | 0 |
+| House Foreign Affairs | 26 | 0 |
+| House Intelligence | 36 | 0 |
+| Select Committee on the CCP | 38 | 0 |
+| Senate Banking | 90 | 0 |
+
+An AI agent that wants to verify or extend this should start with [`AGENTS.md`](AGENTS.md).
+
+## How every number is counted
+
+- **Gifts from people who list Anthropic as their employer.** A gift counts when the giver filed Anthropic as employer (on a
+  few lines the committee filed it in the occupation field; the cards say where), it went to the member's
+  campaign committee, leadership PAC or joint fundraising committee, and it is in the committee's own FEC report. Refunds are
+  netted. There is no start or end date: every report on file counts, through the filings on file Nov. 26, 2026. Each gift is dated
+  by the receiving committee's report.
+- **Joint fundraising committees.** A gift to a joint fundraising committee counts in full for the member whose committee it is
+  (the gross gift). Where the money ended up is shown apart, from the reports that split it; some joint committees have not yet
+  filed the report that shows where the money went.
+- **People.** One person is one name, joined across committees by the project's record. Givers are named as the filings print
+  them, with the employer and occupation as filed. Street addresses are never printed on a card.
+- **AnthroPAC.** A gift from Anthropic's PAC is dated by the day the PAC's own report says it sent it; the date the receiving
+  committee reported it is kept beside it. AnthroPAC's gifts and lobbyists' gifts are not added to these totals.
+- **Bills and lobbying reports.** A bill is "theirs" when the bill record (govinfo) lists the member as sponsor or cosponsor. A
+  lobbying report counts for a bill when it names the bill or its companion in the other chamber. Reports filed by Anthropic
+  itself and by firms it hired are both counted and shown apart. Reports that name a bill without its number are stated apart.
+- **Posts.** Posts on X come from the project's collection (Oct. 27 to Nov. 26, 2026); a post is matched by its text; reposts are labelled.
+- **Quotations.** Every quotation is checked word for word against a saved page or post.
+
+## What the records do not show, and what is still to come
+
+- Why anyone gave, wrote, lobbied or acted. A gift is not a vote. A lobbying report names a bill, not a position.
+- What was said at any meeting, or at the interviews and the hearing.
+- Where the money given to some joint fundraising committees ended up: their reports covering it are not yet on file.
+- Filings not yet on file when the cards were built. What the cards themselves say is still due:
+  - "Khanna’s post-general report is due Dec. 3" (All eight set)
+
+## Where each source came from
+
+Modes: *whole* = the file as saved; *fec lines* = only the lines the build reads; *grep* = only the lines naming a word the build looks for; *sqlite subset* = six tables of a 1.1 GB database; *scrub scratch* = the file with the owner’s scratch paths replaced.
+
+| Kind | Files | Kept | Size here |
+|---|---|---|---|
+| Bill status records (govinfo.gov) | 17 | 17 whole | 0.3 MB |
+| Tables of the project (built from the records above) | 31 | 2 grep, 1 sqlite subset, 28 whole | 8.5 MB |
+| FEC filings (docquery.fec.gov) | 163 | 38 fec lines, 125 whole | 79.2 MB |
+| Senate lobbying reports and contribution reports (lda.senate.gov) | 84 | 84 whole | 5.8 MB |
+| Posts on X by members of Congress (the project’s collection) | 1 | 1 scrub scratch | 27.7 MB |
+| Code: two stand-ins written by the import, one project script | 3 | 2 generated, 1 whole | 0.1 MB |
+| Files of the published three-chairmen repository | 11 | 1 version read by, 10 whole | 0.8 MB |
+| Tables of the owner’s Nvidia project | 5 | 5 whole | 0.8 MB |
+| Saved official pages of the sets (letters, releases, transcripts, filings), in each set’s `pages/` | 304 rows in the sets’ `pages/SOURCES.tsv` (all saved pages) | whole, with sha256 | |
+| News reports and organisations’ pages, in the sets’ `pages/` | 39 | excerpts (see below) | 0.12 MB |
+
+Public records are kept as filed, names and all. Where a build needs a whole FEC filing (because a table records its sha256, its
+line count or a line number), the filing is kept whole, and it carries the street addresses of individual givers as the FEC
+publishes them; so do the lobbyists' contribution reports (LD-203) that one set copies with their sha256, and the text the
+combined set extracts from one whole filing. Where the build reads only some lines of a filing, only those lines are kept, and the street-address fields of
+individuals are emptied (the build never reads them). [`data/MANIFEST.tsv`](data/MANIFEST.tsv) says which, file by file, with
+the original's sha256 and size so that the whole filing can be fetched from the FEC and compared. Official records (FEC, Senate lobbying and govinfo records, committee pages, letters, releases and hearing transcripts
+published by Congress or its members, members' own posts on X) are kept whole in each set's `pages/` folder, with their sha256
+in `pages/SOURCES.tsv`.
+
+**News reports and organisations' pages are not kept whole.** 39 saved pages in the five sets are kept as excerpts (19 news report, 8 organisation page, 5 Anthropic's page, 3 a post by a person who is not a member of Congress, 2 third-party transcript of a Senate hearing, 1 Anthropic's letter, 1 Anthropic's letter, as hosted by a news site), with 185 passages in all; whole, they were 6.9 MB. For each, the set's `EXCERPTS.tsv` gives the page's
+address, when it was read, and the sha256 and size of the whole saved page; the file under the page's own name in `pages/` is an
+excerpt: each passage a card quotes or relies on, with about one sentence of context on each side. The sets' quotation checks
+read these excerpts, and `--check` proves on each set that a quotation altered by one letter in an excerpt fails them. To see a
+whole page, open its address (or a web archive's copy of it) and compare its sha256 with `full_sha256` (a live page may have
+changed since it was read).
+
+## The audits and the cross-check
+
+Each set was read element by element by an auditor that did not build it, working from the cards and the saved records, and each finding that was not a plain confirmation got one written disposition. On Nov. 30, 2026 the sets were also
+cross-checked against each other and against the published three-chairmen repository.
+
+| Set | Audit | Findings | Confirmed | Wording | Wrong | Other | Dispositions |
+|---|---|---|---|---|---|---|---|
+| All eight | audit | 96 | 83 | 11 | 1 | 1 | 13 |
+| All eight | audit-v2 | 43 | 33 | 8 | 2 | 0 | 10 |
+| All eight | audit-v4 | – | – | – | – | – | 41 |
+| All eight | audit-xcheck | – | – | – | – | – | 10 |
+| House Foreign Affairs | audit | 96 | 79 | 14 | 1 | 2 | 17 |
+| House Foreign Affairs | audit-v2 | 33 | 29 | 4 | 0 | 0 | 6 |
+| House Foreign Affairs | audit-xcheck | – | – | – | – | – | 4 |
+| House Intelligence | audit | 34 | 25 | 7 | 0 | 2 | 9 |
+| House Intelligence | audit-v2 | 26 | 23 | 3 | 0 | 0 | 3 |
+| House Intelligence | audit-xcheck | 59 | 58 | 1 | 0 | 0 | 7 |
+| Select Committee on the CCP | audit | 70 | 55 | 11 | 0 | 4 | 16 |
+| Select Committee on the CCP | audit-v2 | 58 | 49 | 7 | 2 | 0 | 10 |
+| Select Committee on the CCP | audit-v3 | 23 | 21 | 1 | 0 | 1 | 2 |
+| Select Committee on the CCP | audit-xcheck | – | – | – | – | – | 14 |
+| Senate Banking | audit | 52 | 39 | 12 | 1 | 0 | 13 |
+| Senate Banking | audit-v2 | 22 | 19 | 2 | 0 | 1 | 5 |
+| Senate Banking | audit-v3 | 29 | 23 | 5 | 0 | 1 | 7 |
+
+The cross-check of Nov. 30, 2026 set 22 statements of the sets beside what another set or the three-chairmen repository says about the same thing, and read the primary record for each: 8 agree; 7 are both right on different bases; 5 found the set wrong and the other record right (each set corrects these in its next version); 2 could not be decided from the records. Rows per set: All eight 8, Senate Banking 2, Select Committee on the CCP 10, House Foreign Affairs 7, House Intelligence 10. Each row and what the set did about it is in `data/congress/research/money-trace-20261126/special/huang-hearings/xcheck-20261130/xcheck.tsv` and the sets’ `audit-xcheck/dispositions.tsv`.
+
+Every error found and how it was fixed, version by version: [`CHANGES.md`](CHANGES.md).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `cards/<set>/NN.png`, `NN.html` | the cards, numbered as in the set |
+| `data/congress/research/money-trace-20261126/special/huang-hearings/<set>/` | each set: `tools/` (its builders and checks), `pages/` (saved sources), `tables/`, `build/`, `story.tsv` (one line per card: its point and why it follows), `DATA.md`, `ROUNDS.md`, `audit*/` |
+| `data/congress/...`, `data/nvidia/...`, `data/huang-three-chairmen-ties/...` | the inputs the tools read, at the same relative paths as on the owner's machine |
+| `data/MANIFEST.tsv` | every input: sha256, size, how it was kept, its original's sha256 and size, its source address |
+| `IMPORT_MANIFEST.tsv` | every set file imported, with its version and sha256 |
+| `scripts/` | `build_all.py` (rebuild and check), `import_from_project.py` (the owner's import), `build_readme.py`, `make_evidence.py`, `build_changes.py`, `render_png.py` |
+| `docs/` | `EVIDENCE.tsv` (where each printed number comes from), `REPRODUCIBILITY.md`, `CLEAN_CLONE_CHECK.txt`, `ROUNDS.md` |
+
+## Who made this
+
+The cards, the tables, the scripts and this file were drafted with Claude, a model made by Anthropic, working at the direction
+of the repository's owner. Anthropic is a subject of the cards. For that reason every number is tied to a record a reader can
+open, the records are in this repository with the code that rebuilds every number from them, each set was audited element by
+element, and the corrections made on the way are listed in [`CHANGES.md`](CHANGES.md).
+
+## Licence
+
+The scripts are under the MIT License; the cards, the tables and the text written for this repository under CC BY 4.0. Copies
+of public records are reproduced as published; quoted passages belong to their authors. See [`LICENSE.md`](LICENSE.md).

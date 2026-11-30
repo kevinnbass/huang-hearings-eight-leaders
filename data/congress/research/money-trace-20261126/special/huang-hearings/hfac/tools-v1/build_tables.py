@@ -1,0 +1,218 @@
+"""Build the hfac pair's tables from the project's checked record (read-only) and the saved pages in pages/.
+Run: python3 -I tools/build_tables.py   (from anywhere; writes only to this folder's tables/ and pages/txt/)
+
+Reads (never writes): M/members.sqlite (gifts_card, pac_gifts_pack, donor_member), M/rankings.tsv, M/jfc_all/jfc_member_shares.tsv,
+M/bills/committee_approved_chip_bills.tsv, M/bills/member_named_bills.tsv, M/bills/member_subject_bills.tsv,
+research/posts-study-20261126/posts_all.tsv, M/lanes/mt6-{mast,meeks}/rows.tsv, pages/cl-committee-membership-current.html.
+Writes tables/*.tsv (see DATA.md) and pages/txt/<page>.txt (plain text of each saved page, for the quotation check)."""
+import csv, hashlib, html, json, re, sqlite3, subprocess, sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parents[1]; T = HERE / 'tables'; PG = HERE / 'pages'; TX = PG / 'txt'
+T.mkdir(exist_ok=True); TX.mkdir(exist_ok=True)
+ROOT = HERE.parents[4]            # .../congress
+M = ROOT / 'research' / 'money-trace-20261126'
+POSTS = ROOT / 'research' / 'posts-study-20261126' / 'posts_all.tsv'
+csv.field_size_limit(10 ** 9)
+PAIR = [('mast', 'M001199'), ('meeks', 'M001137')]
+LEADERS = ['mast', 'meeks', 'crawford', 'himes', 'moolenaar', 'khanna', 'scott', 'warren']   # the eight hearing leaders (brief)
+LEADER_NAME = {'mast': 'Mast', 'meeks': 'Meeks', 'crawford': 'Crawford', 'himes': 'Himes', 'moolenaar': 'Moolenaar', 'khanna': 'Khanna',
+               'scott': 'Tim Scott', 'warren': 'Warren'}
+
+def w(name, hdr, rows):
+    with open(T / name, 'w', newline='') as f:
+        x = csv.writer(f, delimiter='\t', lineterminator='\n'); x.writerow(hdr); x.writerows(rows)
+    print(name, len(rows))
+
+def rd(p):
+    return list(csv.DictReader(open(p, newline='', encoding='utf-8'), delimiter='\t'))
+
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+# ------------------------------------------------------------------ inputs fingerprint
+inputs = [M / 'members.sqlite', M / 'rankings.tsv', M / 'jfc_all' / 'jfc_member_shares.tsv', M / 'bills' / 'committee_approved_chip_bills.tsv',
+          M / 'bills' / 'member_named_bills.tsv', M / 'bills' / 'member_subject_bills.tsv', POSTS,
+          M / 'lanes' / 'mt6-mast' / 'rows.tsv', M / 'lanes' / 'mt6-meeks' / 'rows.tsv', M / 'members.sqlite.buildinfo']
+w('inputs.tsv', ['path', 'sha256', 'bytes'], [(str(p), sha(p), p.stat().st_size) for p in inputs])
+
+db = sqlite3.connect(f'file:{M / "members.sqlite"}?mode=ro', uri=True); db.row_factory = sqlite3.Row
+
+# ------------------------------------------------------------------ gifts (as counted on the project's cards)
+gifts = []
+for k, bg in PAIR:
+    for r in db.execute('select * from gifts_card where member_key=? order by seq', (k,)):
+        gifts.append([k, r['seq'], r['date'], f"{float(r['usd']):.2f}", r['person'], r['person_key'], r['occupation'], r['kind'], r['committee'],
+                      int(r['joint']), r['filing_committee_id'], r['filing_file'], r['filing_line_no'], r['filing_tran'], r['pack_row_id']])
+w('gifts.tsv', ['member', 'seq', 'date', 'usd', 'person_as_filed', 'person_key', 'occupation_as_filed', 'kind', 'committee', 'joint',
+                'filing_committee_id', 'filing_file', 'filing_line_no', 'filing_tran', 'pack_row_id'], gifts)
+
+pac = []
+for k, bg in PAIR:
+    for r in db.execute('select * from pac_gifts_pack where member_key=?', (k,)):
+        d = dict(r); pac.append([k, d.get('date'), f"{float(d.get('usd')):.2f}", d.get('recipient'), d.get('row_id')])
+w('anthropac.tsv', ['member', 'date', 'usd', 'recipient', 'pack_row_id'], pac)
+
+# ------------------------------------------------------------------ where the joint-committee gifts ended up (recipients' own memo lines)
+CNAME = {'C00632257': ('Mast for Congress', 'his campaign'), 'C00583153': ('Valor PAC', 'his leadership PAC'),
+         'C00430991': ('Friends for Gregory Meeks', 'his campaign'), 'C00377143': ('Build America PAC', 'his leadership PAC')}
+ended = []
+for r in rd(M / 'jfc_all' / 'jfc_member_shares.tsv'):
+    if r['member_key'] in ('mast', 'meeks'):
+        given = float(r['given_to_cutoff']) + float(r['given_after_cutoff'] or 0)
+        reached = 0.0
+        for part in r['committees'].split(';'):
+            cid, amt = part.split(':'); reached += float(amt)
+            ended.append([r['member_key'], r['surname'], r['first'], r['jfc_id'], r['jfc_name'], cid, CNAME[cid][0], CNAME[cid][1], f'{float(amt):.2f}', 'memo line of the recipient', r['memo_lines']])
+        if given - reached > 0.005:
+            ended.append([r['member_key'], r['surname'], r['first'], r['jfc_id'], r['jfc_name'], '', 'NRCC' if r['member_key'] == 'mast' else '?', 'party or other committee',
+                          f'{given - reached:.2f}', 'given less the shares his committees report (rankings.tsv party_other_named)', ''])
+w('jfc_shares.tsv', ['member', 'surname', 'first', 'jfc_id', 'jfc_name', 'recipient_id', 'recipient', 'recipient_kind', 'usd', 'basis', 'memo_lines'], ended)
+
+# summary of where each member's counted dollars ended up
+where = []
+for k, _ in PAIR:
+    direct = {}
+    for g in gifts:
+        if g[0] == k and not g[9]:
+            cid = g[10]; direct[cid] = direct.get(cid, 0) + float(g[3])
+    tot = dict(direct)
+    for e in ended:
+        if e[0] == k:
+            key = e[5] or 'party'; tot[key] = tot.get(key, 0) + float(e[8])
+    for cid, v in sorted(tot.items(), key=lambda x: -x[1]):
+        nm, kind = CNAME.get(cid, ('NRCC', 'party committee'))
+        where.append([k, cid, nm, kind, f'{v:.2f}'])
+w('where_ended.tsv', ['member', 'recipient_id', 'recipient', 'recipient_kind', 'usd'], where)
+
+# ------------------------------------------------------------------ ranks (rankings.tsv, counted basis)
+rk = {r['key']: r for r in rd(M / 'rankings.tsv')}
+w('ranks.tsv', ['member', 'name', 'counted', 'rank_counted', 'printed_rank_text', 'people', 'gifts', 'largest_gift', 'own_doc', 'party_other_named', 'party_doc'],
+  [[k, rk[k]['name'], rk[k]['counted'], rk[k]['rank_counted'], rk[k]['printed_rank_text'], rk[k]['people'], rk[k]['gifts'], rk[k]['largest_gift'],
+    rk[k]['own_doc'], rk[k]['party_other_named'], rk[k]['party_doc']] for k, _ in PAIR])
+
+# ------------------------------------------------------------------ givers and their gifts to the other hearing leaders (donor_member)
+people = sorted({g[5] for g in gifts})
+giv = []
+for p in people:
+    rows = {r['member_key']: r for r in db.execute('select * from donor_member where person_key=?', (p,))}
+    n_sets = len(rows)
+    others = [m for m in LEADERS if m in rows and m not in ('mast', 'meeks')]
+    occ = sorted({g[6] for g in gifts if g[5] == p})
+    giv.append([p, ' / '.join(occ), f"{float(rows['mast']['dollars']) if 'mast' in rows else 0:.2f}", f"{float(rows['meeks']['dollars']) if 'meeks' in rows else 0:.2f}",
+                ';'.join(others), ';'.join(f"{m}:{float(rows[m]['dollars']):.2f}:{rows[m]['first_date']}" for m in others), len(others), n_sets])
+w('givers.tsv', ['person_key', 'occupation_as_filed', 'to_mast', 'to_meeks', 'other_leaders', 'other_leaders_detail', 'other_leaders_n', 'sets_given_to_n'], giv)
+
+# ------------------------------------------------------------------ committee posts (congress-legislators YAML, saved page)
+y = (PG / 'cl-committee-membership-current.html').read_text(encoding='utf-8', errors='replace')
+blk = y[y.find('HSFA:'):]; blk = blk[:blk.find('\nHSFA', 5)] if '\nHSFA' in blk[5:] else blk[:3000]
+posts = []
+for k, bg in PAIR:
+    m = re.search(r'- name: ([^\n]+)\n  party: (\w+)\n  rank: 1\n  title: ([^\n]+)\n  bioguide: ' + bg, blk)
+    posts.append([k, bg, 'HSFA', 'House Foreign Affairs Committee', m.group(1), m.group(3), 'pages/cl-committee-membership-current.html'])
+w('committee_posts.tsv', ['member', 'bioguide', 'thomas_id', 'committee', 'name_as_listed', 'title', 'source'], posts)
+
+# ------------------------------------------------------------------ bills
+cab = rd(M / 'bills' / 'committee_approved_chip_bills.tsv')
+named = rd(M / 'bills' / 'member_named_bills.tsv'); subj = rd(M / 'bills' / 'member_subject_bills.tsv')
+for r in named: r['member_key'] = r['key']   # member_named_bills.tsv names the member 'key'
+bills = []
+for r in cab:
+    if r['key'] != 'mast': continue
+    b = r['bill']
+    bills.append([b, r['name'], r['action'], r['date'], r['vote'], r['anthropic_reports'], r['nvidia_reports'],
+                  next((x['role'] for x in subj + named if x['member_key'] == 'mast' and x['bill'] == b), ''),
+                  next((x['role'] for x in subj + named if x['member_key'] == 'meeks' and x['bill'] == b), ''), 'committee approved', r['source']])
+# Meeks's own chip bills that his subject table lists (sponsor), with their Anthropic report counts
+for x in subj:
+    if x['member_key'] == 'meeks' and x['role'] == 'sponsor' and 'chip' in x['rules']:
+        bills.append([x['bill'], x['chip_exports_phrase'] if x['chip_exports_field'] == 'BILLSTATUS short title' else x['ai_phrase'], 'introduced', x['introduced'], '',
+                      str(int(x['in_house_reports'] or 0) + int(x['outside_reports'] or 0)), '', '', 'sponsor', 'his own bill', x['status_source']])
+w('bills.tsv', ['bill', 'name', 'action', 'date', 'vote', 'anthropic_reports', 'nvidia_reports', 'mast_role', 'meeks_role', 'row_kind', 'source'], bills)
+
+lob = []
+for x in named:
+    if x['member_key'] == 'mast' and x['bill'] == 'H.R. 6875':
+        for u in x['uuids'].split(';'): lob.append([x['bill'], u])
+w('hr6875_reports.tsv', ['bill', 'lda_uuid'], lob)
+nm = {x['member_key']: x for x in named if x['bill'] == 'H.R. 6875'}
+w('hr6875_roles.tsv', ['member', 'role', 'role_date', 'introduced', 'reports', 'in_house', 'outside', 'quarters', 'first_posted'],
+  [[k, nm[k]['role'], nm[k]['role_date'], nm[k]['introduced'], nm[k]['reports'], nm[k]['in_house'], nm[k]['outside'], nm[k]['quarters'], nm[k]['first_posted']] for k in ('mast', 'meeks')])
+
+# ------------------------------------------------------------------ posts naming Huang / Nvidia / chips (text read; the stance column is never used)
+RX = re.compile(r'\bhuang\b|\bjensen\b|nvidia|\bchips?\b|semiconductor', re.I)
+NEG = re.compile(r'jensen beach', re.I)   # a place name in Mast's district (control: it must be excluded)
+pp = []
+for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t'):
+    if r['bioguide'] not in ('M001199', 'M001137'): continue
+    t = r['text'] + ' ' + (r['quoted_text'] or '')
+    hit = bool(RX.search(NEG.sub(' ', t)))
+    if RX.search(t):
+        pp.append([{'M001199': 'mast', 'M001137': 'meeks'}[r['bioguide']], r['date'], r['time_utc'], r['handle'], r['account_type'], r['is_repost'], r['url'],
+                   'yes' if hit else 'no (place name Jensen Beach only)', re.sub(r'\s+', ' ', r['text'])])
+w('posts_huang.tsv', ['member', 'date', 'time_utc', 'handle', 'account_type', 'is_repost', 'url', 'counted', 'text'], pp)
+span = {}
+for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t'):
+    if r['bioguide'] in ('M001199', 'M001137'):
+        s = span.setdefault(r['bioguide'], [r['date'], r['date'], 0]); s[0] = min(s[0], r['date']); s[1] = max(s[1], r['date']); s[2] += 1
+w('posts_span.tsv', ['bioguide', 'first', 'last', 'posts'], [[k] + v for k, v in sorted(span.items())])
+
+# ------------------------------------------------------------------ plain text of every saved page (quotation check reads these)
+for p in sorted(PG.iterdir()):
+    if p.is_dir() or p.name in ('SOURCES.tsv',) or p.suffix == '.log': continue
+    out = TX / (p.name + '.txt')
+    if p.suffix == '.pdf':
+        subprocess.run(['pdftotext', '-layout', str(p), str(out)], check=True)
+    else:
+        t = p.read_text(encoding='utf-8', errors='replace')
+        if p.suffix in ('.html', '.xml'):
+            t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', t, flags=re.S | re.I)
+            t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
+        out.write_text(t)
+print('pages', len(list(TX.iterdir())))
+
+# ------------------------------------------------------------------ committee votes, read from the saved BILLSTATUS files
+votes = []
+for b in ('hr6875', 'hr3447', 'hr8170', 'hr2683'):
+    x = (PG / f'BILLSTATUS-119{b}.xml').read_text(encoding='utf-8')
+    for t in re.finditer(r'<text>([^<]*Ordered to be Reported[^<]*Yeas and Nays: (\d+) - (\d+)[^<]*)</text>', x):
+        d = re.findall(r'<actionDate>([^<]+)</actionDate>', x[:t.start()])   # the nearest action date before the text
+        votes.append([b, d[-1], t.group(2) + '-' + t.group(3), t.group(1)])
+votes = [list(v) for v in dict.fromkeys(tuple(v) for v in votes)]
+w('committee_votes.tsv', ['code', 'date', 'vote', 'action_text'], votes)
+
+# ------------------------------------------------------------------ lobbying reports that name each bill (own number), Anthropic and Nvidia (nvidia project's table, read-only)
+LBR = Path('/home/kevin/nvidia/research/lobbying_bill_reports.csv')
+lr = {}
+for r in csv.DictReader(open(LBR, newline='', encoding='utf-8')):
+    lr[(r['side'], r['bill'])] = r
+rep = []
+for b in ('H.R. 6875', 'H.R. 3447', 'H.R. 8170', 'H.R. 2683', 'H.R. 6879'):
+    for side in ('anthropic', 'nvidia'):
+        r = lr.get((side, b))
+        rep.append([b, side, r['reports'] if r else '0', r['in_house_reports'] if r else '0', r['outside_firm_reports'] if r else '0',
+                    r['first_quarter'] if r else '', r['last_quarter'] if r else '', r['uuids'] if r else ''])
+w('bill_reports.tsv', ['bill', 'side', 'reports', 'in_house', 'outside', 'first_quarter', 'last_quarter', 'uuids'], rep)
+w('bill_reports_input.tsv', ['path', 'sha256', 'rows_total'], [[str(LBR), sha(LBR), len(lr)]])
+# filing dates of the Anthropic reports naming H.R. 6875 (project table, own number)
+ARB = M / 'bills' / 'anthropic_report_bills.tsv'
+w('hr6875_report_dates.tsv', ['uuid', 'registrant', 'in_house', 'quarter', 'posted'],
+  sorted([[r['uuid'], r['registrant'], r['in_house'], f"{r['year']} {r['quarter']}", r['posted']] for r in rd(ARB) if r['bill'] == 'H.R. 6875'], key=lambda x: x[4]))
+
+
+# ------------------------------------------------------------------ the three-chairmen repository (read-only copies in pages/): Mast's Google ad, and a reconciliation of its money figure
+ads = [r for r in csv.DictReader(open(PG / 'repo-google-political-ads-pfa-20260916.csv', newline='', encoding='utf-8'))
+       if '33403,Florida' in r['Geo_Targeting_Included']]   # the entry aimed at FL-21 zip codes (the repository's reading: its README, "The ads as they ran")
+assert len(ads) == 1
+a = ads[0]; zips = [z for z in re.findall(r'(\d{5}),Florida', a['Geo_Targeting_Included'])]
+w('pfa_ad_mast.tsv', ['ad_id', 'advertiser', 'start', 'end', 'days', 'impressions', 'spend_min_usd', 'spend_max_usd', 'zip_codes_n', 'source'],
+  [[a['Ad_ID'], a['Advertiser_Name'], a['Date_Range_Start'], a['Date_Range_End'], a['Num_of_Days'], a['Impressions'], a['Spend_Range_Min_USD'], a['Spend_Range_Max_USD'],
+    len(zips), 'pages/repo-google-political-ads-pfa-20260916.csv']])
+repo = [r for r in csv.DictReader(open(PG / 'repo-employee_gifts.csv', newline='', encoding='utf-8')) if r['side'] == 'anthropic' and r['member'] == 'mast']
+rt = {r['tran_id'] for r in repo}
+rec = [['mast', 'repository', f"{sum(float(r['usd']) for r in repo):.2f}", len(repo), len({r['donor_id'] for r in repo}), 'FEC bulk file of Nov. 13, 2026, employer field naming Anthropic', '']]
+rec.append(['mast', 'this set', f"{sum(float(g[3]) for g in gifts if g[0] == 'mast'):.2f}", sum(1 for g in gifts if g[0] == 'mast'), len({g[5] for g in gifts if g[0] == 'mast'}),
+            'the project ledger: Anthropic in the employer or occupation field (RUNBOOK section 7)', ''])
+for g in gifts:
+    if g[0] == 'mast' and g[13] not in rt:
+        emp = db.execute('select employer_as_filed, occupation_as_filed from donor_gifts where member_key=? and filing_tran=?', ('mast', g[13])).fetchone()
+        rec.append(['mast', 'line in this set only', f'{float(g[3]):.2f}', 1, g[5], f'filed with employer "{emp[0]}" and occupation "{emp[1]}" (fields swapped)', g[13]])
+w('reconcile_repo.tsv', ['member', 'basis', 'usd', 'lines', 'people_or_person', 'rule', 'filing_tran'], rec)

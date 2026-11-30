@@ -1,0 +1,143 @@
+key	value	how
+mast_usd	57000.0	sum gifts.tsv usd, member=mast
+mast_gifts	10	rows gifts.tsv member=mast
+mast_people	7	distinct person_key gifts.tsv member=mast
+mast_rank	10	ranks.tsv rank_counted
+mast_jfc_usd	17000.0	gifts to his joint fundraising committee
+mast_first	2025-10-06	first gift date
+mast_last	2026-05-11	last gift date
+mast_largest	15000.0	largest gift
+mast_to_campaign	49000.0	where_ended.tsv Mast for Congress
+mast_to_lpac	5000.0	where_ended.tsv Valor PAC
+mast_to_party	3000.0	where_ended.tsv NRCC
+mast_pac	2500.0	anthropac.tsv
+mast_pac_date	2026-07-07	anthropac.tsv
+meeks_usd	53000.0	sum gifts.tsv usd, member=meeks
+meeks_gifts	11	rows gifts.tsv member=meeks
+meeks_people	7	distinct person_key gifts.tsv member=meeks
+meeks_rank	12	ranks.tsv rank_counted
+meeks_jfc_usd	25000.0	gifts to his joint fundraising committee
+meeks_first	2025-10-10	first gift date
+meeks_last	2026-06-29	last gift date
+meeks_largest	8500.0	largest gift
+meeks_to_campaign	38500.0	where_ended.tsv Friends for Gregory Meeks
+meeks_to_lpac	14500.0	where_ended.tsv Build America PAC
+meeks_pac	2500.0	anthropac.tsv
+meeks_pac_date	2026-06-29	anthropac.tsv
+house_n	433	ranks.tsv printed_rank_text
+pair_usd	110000.0	sum of both
+pair_gifts	21	sum of both
+pair_people	13	distinct person_key over both
+both_people	1	gave to both
+mast_win_usd	52000.0	Mast gifts 2026-04-29..2026-05-11
+mast_win_gifts	9	count
+mast_win_people	7	people
+mast_win_days	13	days, both ends counted
+mast_may4_usd	24000.0	Mast gifts dated 2026-05-04
+mast_may4_gifts	3	count
+mast_before_win_usd	5000.0	Mast gifts before the run
+meeks_oct_usd	28000.0	Meeks gifts dated 2025-10
+meeks_jun_usd	25000.0	Meeks gifts dated 2026-06
+meeks_oct_gifts	8	count
+meeks_jun_gifts	3	count
+pair_first	2025-10-06	first gift to either
+roundtable_days	209	days from the Amodei roundtable to the first gift
+givers_other_n	8	givers.tsv other_leaders_n > 0
+ziegler_leaders	6	Ziegler: other leaders + Mast + Meeks
+other_to_himes	20500.0	givers.tsv other_leaders_detail
+other_to_khanna	21500.0	givers.tsv other_leaders_detail
+other_to_moolenaar	28000.0	givers.tsv other_leaders_detail
+other_to_scott	46000.0	givers.tsv other_leaders_detail
+other_to_crawford	42000.0	givers.tsv other_leaders_detail
+hr6875_anthropic	8	bill_reports.tsv
+hr6875_anthropic_inhouse	3	bill_reports.tsv
+hr6875_anthropic_outside	5	bill_reports.tsv
+hr6875_nvidia	6	bill_reports.tsv
+hr6875_nvidia_inhouse	3	bill_reports.tsv
+hr6875_nvidia_outside	3	bill_reports.tsv
+hr3447_anthropic	3	bill_reports.tsv
+hr3447_anthropic_inhouse	0	bill_reports.tsv
+hr3447_anthropic_outside	3	bill_reports.tsv
+hr3447_nvidia	11	bill_reports.tsv
+hr3447_nvidia_inhouse	6	bill_reports.tsv
+hr3447_nvidia_outside	5	bill_reports.tsv
+hr8170_anthropic	5	bill_reports.tsv
+hr8170_anthropic_inhouse	2	bill_reports.tsv
+hr8170_anthropic_outside	3	bill_reports.tsv
+hr8170_nvidia	0	bill_reports.tsv
+hr8170_nvidia_inhouse	0	bill_reports.tsv
+hr8170_nvidia_outside	0	bill_reports.tsv
+hr2683_anthropic	0	bill_reports.tsv
+hr2683_anthropic_inhouse	0	bill_reports.tsv
+hr2683_anthropic_outside	0	bill_reports.tsv
+hr2683_nvidia	5	bill_reports.tsv
+hr2683_nvidia_inhouse	3	bill_reports.tsv
+hr2683_nvidia_outside	2	bill_reports.tsv
+hr6879_anthropic	0	bill_reports.tsv
+hr6879_anthropic_inhouse	0	bill_reports.tsv
+hr6879_anthropic_outside	0	bill_reports.tsv
+hr6879_nvidia	0	bill_reports.tsv
+hr6879_nvidia_inhouse	0	bill_reports.tsv
+hr6879_nvidia_outside	0	bill_reports.tsv
+three_anthropic	8	distinct reports naming any of H.R. 6875, 3447, 8170
+three_nvidia	11	distinct reports naming any of H.R. 6875, 3447, 8170
+approved_n	4	committee_votes.tsv rows
+approved_named_n	3	approved bills named, companion rule
+hr6875_vote	42–2	committee_votes.tsv
+hr6875_date	2026-01-21	committee_votes.tsv
+hr3447_vote	42–0	committee_votes.tsv
+hr3447_date	2026-03-26	committee_votes.tsv
+hr8170_vote	36–8	committee_votes.tsv
+hr8170_date	2026-04-22	committee_votes.tsv
+hr2683_vote	51–0	committee_votes.tsv
+hr2683_date	2025-04-09	committee_votes.tsv
+mast_posts_huang	2	posts_huang.tsv counted=yes
+meeks_posts_huang	3	posts_huang.tsv counted=yes
+posts_first	2026-10-27	posts_span.tsv
+posts_last	2026-11-26	posts_span.tsv
+landmarks_n	14	landmarks.tsv rows
+hr6875_report_dates_n	8	hr6875_report_dates.tsv rows
+ad_start	2026-08-19	pfa_ad_mast.tsv
+ad_end	2026-09-02	pfa_ad_mast.tsv
+ad_days	15	pfa_ad_mast.tsv (Google count)
+ad_min	20000.0	pfa_ad_mast.tsv
+ad_max	25000.0	pfa_ad_mast.tsv
+ad_zips	38	pfa_ad_mast.tsv
+tv_stations_n	5	pfa_tv_mast.tsv stations with an order
+tv_ordered_n	6	pfa_tv_mast.tsv orders, spots
+tv_ordered_usd	7325.0	orders, gross
+tv_aired_n	5	pfa_tv_mast.tsv invoices, spot lines
+tv_aired_usd	5725.0	invoices, gross
+tv_first_air	2026-08-23	earliest invoice airing
+tv_last_air	2026-08-30	latest invoice airing
+repo_mast_usd	43000.0	reconcile_repo.tsv repository
+repo_mast_people	5	reconcile_repo.tsv
+swap_lines	4	lines in this set only
+swap_usd	14000.0	their dollars
+win_members_n	33	window_members.tsv rows
+win_next_usd	29000.0	window_members.tsv second row
+win_next_name	Adam Smith	window_members.tsv second row
+pac_first_date	2026-06-29	anthropac_dates_census.tsv
+pac_first_n	7	anthropac_first_day.tsv rows
+pac_first_names	Tom Barrett, Bill Huizenga, Gregory W. Meeks, Blake D. Moore, Patty Murray, Jay Obernolte, Rudy Yakym III	anthropac_first_day.tsv names
+hr6875_a_either	8	bill_reports_companion.tsv either
+hr6875_a_inhouse	3	companion rule, in-house
+hr6875_a_outside	5	companion rule, outside
+hr6875_a_componly	0	reports naming only the companion
+hr3447_a_either	5	bill_reports_companion.tsv either
+hr3447_a_inhouse	2	companion rule, in-house
+hr3447_a_outside	3	companion rule, outside
+hr3447_a_componly	2	reports naming only the companion
+hr8170_a_either	5	bill_reports_companion.tsv either
+hr8170_a_inhouse	2	companion rule, in-house
+hr8170_a_outside	3	companion rule, outside
+hr8170_a_componly	0	reports naming only the companion
+hr2683_a_either	0	bill_reports_companion.tsv either
+hr2683_a_inhouse	0	companion rule, in-house
+hr2683_a_outside	0	companion rule, outside
+hr2683_a_componly	0	reports naming only the companion
+hr6879_a_either	0	bill_reports_companion.tsv either
+hr6879_a_inhouse	0	companion rule, in-house
+hr6879_a_outside	0	companion rule, outside
+hr6879_a_componly	0	reports naming only the companion
+three_a_either	8	distinct reports naming any of the three or its companion

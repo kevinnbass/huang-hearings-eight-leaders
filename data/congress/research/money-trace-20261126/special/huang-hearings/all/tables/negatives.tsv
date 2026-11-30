@@ -1,0 +1,7 @@
+finding	measure	n	pages
+N8	pages read	249	
+N8	pages where a ranking member is said to take part in the Dec. 1 interview	2	hfac/pages/hfacdem-meeks-public-hearing-20261124.html; hfac/pages/txt/hfacdem-meeks-public-hearing-20261124.html.txt
+N8	control: Meeks page found	1	
+N8	Himes or Khanna said to take part	0	
+N9	pages naming Crawford within 400 characters of Anthropic	6	china/pages/repo-nv13_numbers.csv; china/pages/xc-cm26_selected.txt; hfac/pages/repo-employee_gifts.csv; hfac/pages/txt/repo-employee_gifts.csv.txt; hpsci/pages/SOURCES.tsv; hpsci/pages/SOURCES_v4.tsv.txt
+N9	control: Himes MeriTalk page (counted contact) found by the same kind of search	1	hpsci/pages/meritalk-20260512-himes.html

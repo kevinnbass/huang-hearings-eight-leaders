@@ -1,0 +1,793 @@
+ 
+ 
+   3.0.0 
+   
+     6875 
+     2026-10-10T08:05:44Z 
+     2026-10-10T08:05:44Z 
+     House 
+     H 
+     HR 
+     2025-12-18 
+     119 
+     https://www.congress.gov/bill/119th-congress/house-bill/6875 
+      [Congressional Record Volume 171, Number 214 (Thursday, December 18, 2025)][House]From the Congressional Record Online through the Government Publishing Office [ www.gpo.gov ]By Mr. MAST:H.R. 6875.Congress has the power to enact this legislation pursuantto the following:Article I, Section 8, Clause 3.[Page H6117] ]]> 
+     
+       
+         hsfa00 
+         Foreign Affairs Committee 
+         House 
+         Standing 
+         
+           
+             Markup By 
+             2026-01-21T16:20:00Z 
+           
+           
+             Referred To 
+             2025-12-18T14:09:25Z 
+           
+         
+       
+     
+     
+       
+         2026-01-21 
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+         
+           1 
+           House committee actions 
+         
+         Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 2. 
+         Committee 
+       
+       
+         2026-01-21 
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+         
+           1 
+           House committee actions 
+         
+         Committee Consideration and Mark-up Session Held 
+         Committee 
+       
+       
+         2025-12-18 
+         Referred to the House Committee on Foreign Affairs. 
+         IntroReferral 
+         H11100 
+         
+           2 
+           House floor actions 
+         
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+       
+       
+         2025-12-18 
+         Introduced in House 
+         IntroReferral 
+         Intro-H 
+         
+           9 
+           Library of Congress 
+         
+       
+       
+         2025-12-18 
+         Introduced in House 
+         IntroReferral 
+         1000 
+         
+           9 
+           Library of Congress 
+         
+       
+     
+     
+       
+         M001199 
+         Rep. Mast, Brian J. [R-FL-21] 
+         Brian 
+         Mast 
+         R 
+         FL 
+         J. 
+         21 
+         N 
+       
+     
+     
+       
+         H001058 
+         Rep. Huizenga, Bill [R-MI-4] 
+         Bill 
+         Huizenga 
+         R 
+         MI 
+         4 
+         2025-12-18 
+         True 
+       
+       
+         M001194 
+         Rep. Moolenaar, John R. [R-MI-2] 
+         John 
+         Moolenaar 
+         R 
+         MI 
+         R. 
+         2 
+         2025-12-18 
+         True 
+       
+       
+         K000397 
+         Rep. Kim, Young [R-CA-40] 
+         Young 
+         Kim 
+         R 
+         CA 
+         40 
+         2025-12-18 
+         True 
+       
+       
+         S001224 
+         Rep. Self, Keith [R-TX-3] 
+         Keith 
+         Self 
+         R 
+         TX 
+         3 
+         2025-12-18 
+         True 
+       
+       
+         C001087 
+         Rep. Crawford, Eric A. "Rick" [R-AR-1] 
+         Eric 
+         Crawford 
+         R 
+         AR 
+         A. "Rick" 
+         1 
+         2025-12-18 
+         True 
+       
+       
+         L000585 
+         Rep. LaHood, Darin [R-IL-16] 
+         Darin 
+         LaHood 
+         R 
+         IL 
+         16 
+         2025-12-18 
+         True 
+       
+       
+         M001157 
+         Rep. McCaul, Michael T. [R-TX-10] 
+         Michael 
+         McCaul 
+         R 
+         TX 
+         T. 
+         10 
+         2026-01-07 
+         False 
+       
+       
+         D000626 
+         Rep. Davidson, Warren [R-OH-8] 
+         Warren 
+         Davidson 
+         R 
+         OH 
+         8 
+         2026-01-08 
+         False 
+       
+       
+         K000398 
+         Rep. Kean, Thomas H. [R-NJ-7] 
+         Thomas 
+         Kean 
+         R 
+         NJ 
+         H. 
+         7 
+         2026-01-08 
+         False 
+       
+       
+         M001219 
+         Del. Moylan, James C. [R-GU-At Large] 
+         James 
+         Moylan 
+         R 
+         GU 
+         C. 
+         0 
+         2026-01-16 
+         False 
+       
+       
+         B001307 
+         Rep. Baird, James R. [R-IN-4] 
+         James 
+         Baird 
+         R 
+         IN 
+         R. 
+         4 
+         2026-01-16 
+         False 
+       
+       
+         F000484 
+         Rep. Fine, Randy [R-FL-6] 
+         Randy 
+         Fine 
+         R 
+         FL 
+         6 
+         2026-01-16 
+         False 
+       
+       
+         M001224 
+         Rep. Moran, Nathaniel [R-TX-1] 
+         Nathaniel 
+         Moran 
+         R 
+         TX 
+         1 
+         2026-01-20 
+         False 
+       
+       
+         L000599 
+         Rep. Lawler, Michael [R-NY-17] 
+         Michael 
+         Lawler 
+         R 
+         NY 
+         17 
+         2026-01-20 
+         False 
+       
+       
+         M001222 
+         Rep. Miller, Max L. [R-OH-7] 
+         Max 
+         Miller 
+         R 
+         OH 
+         L. 
+         7 
+         2026-01-20 
+         False 
+       
+       
+         M001137 
+         Rep. Meeks, Gregory W. [D-NY-5] 
+         Gregory 
+         Meeks 
+         D 
+         NY 
+         W. 
+         5 
+         2026-01-21 
+         False 
+       
+       
+         N000189 
+         Rep. Newhouse, Dan [R-WA-4] 
+         Dan 
+         Newhouse 
+         R 
+         WA 
+         4 
+         2026-01-22 
+         False 
+       
+       
+         K000400 
+         Rep. Kamlager-Dove, Sydney [D-CA-37] 
+         Sydney 
+         Kamlager-Dove 
+         D 
+         CA 
+         37 
+         2026-01-22 
+         False 
+       
+       
+         S000344 
+         Rep. Sherman, Brad [D-CA-32] 
+         Brad 
+         Sherman 
+         D 
+         CA 
+         32 
+         2026-01-22 
+         False 
+       
+       
+         S000168 
+         Rep. Salazar, Maria Elvira [R-FL-27] 
+         Maria 
+         Salazar 
+         R 
+         FL 
+         Elvira 
+         27 
+         2026-02-02 
+         False 
+       
+       
+         R000600 
+         Del. Radewagen, Aumua Amata Coleman [R-AS-At Large] 
+         Aumua Amata 
+         Radewagen 
+         R 
+         AS 
+         Coleman 
+         0 
+         2026-02-02 
+         False 
+       
+       
+         B001325 
+         Rep. Biggs, Sheri [R-SC-3] 
+         Sheri 
+         Biggs 
+         R 
+         SC 
+         3 
+         2026-02-02 
+         False 
+       
+       
+         N000193 
+         Rep. Nunn, Zachary [R-IA-3] 
+         Zachary 
+         Nunn 
+         R 
+         IA 
+         3 
+         2026-02-03 
+         False 
+       
+       
+         T000490 
+         Rep. Taylor, David J. [R-OH-2] 
+         David 
+         Taylor 
+         R 
+         OH 
+         J. 
+         2 
+         2026-03-04 
+         False 
+       
+       
+         F000466 
+         Rep. Fitzpatrick, Brian K. [R-PA-1] 
+         Brian 
+         Fitzpatrick 
+         R 
+         PA 
+         K. 
+         1 
+         2026-03-16 
+         False 
+       
+       
+         H001099 
+         Rep. Haridopolos, Mike [R-FL-8] 
+         Mike 
+         Haridopolos 
+         R 
+         FL 
+         8 
+         2026-03-18 
+         False 
+       
+       
+         H001101 
+         Rep. Harrigan, Pat [R-NC-10] 
+         Pat 
+         Harrigan 
+         R 
+         NC 
+         10 
+         2026-03-18 
+         False 
+       
+       
+         O000019 
+         Rep. Obernolte, Jay [R-CA-23] 
+         Jay 
+         Obernolte 
+         R 
+         CA 
+         23 
+         2026-03-20 
+         False 
+       
+       
+         K000399 
+         Rep. Kiggans, Jennifer A. [R-VA-2] 
+         Jennifer 
+         Kiggans 
+         R 
+         VA 
+         A. 
+         2 
+         2026-03-24 
+         False 
+       
+       
+         C001118 
+         Rep. Cline, Ben [R-VA-6] 
+         Ben 
+         Cline 
+         R 
+         VA 
+         6 
+         2026-03-26 
+         False 
+       
+       
+         M001223 
+         Rep. Magaziner, Seth [D-RI-2] 
+         Seth 
+         Magaziner 
+         D 
+         RI 
+         2 
+         2026-04-29 
+         False 
+       
+       
+         S001212 
+         Rep. Stauber, Pete [R-MN-8] 
+         Pete 
+         Stauber 
+         R 
+         MN 
+         8 
+         2026-05-11 
+         False 
+       
+       
+         D000628 
+         Rep. Dunn, Neal P. [R-FL-2] 
+         Neal 
+         Dunn 
+         R 
+         FL 
+         P. 
+         2 
+         2026-05-13 
+         False 
+       
+       
+         B001298 
+         Rep. Bacon, Don [R-NE-2] 
+         Don 
+         Bacon 
+         R 
+         NE 
+         2 
+         2026-05-14 
+         False 
+       
+       
+         W000814 
+         Rep. Weber, Randy K. Sr. [R-TX-14] 
+         Randy 
+         Weber 
+         R 
+         TX 
+         K. 
+         14 
+         2026-05-20 
+         False 
+       
+       
+         C001132 
+         Rep. Crane, Elijah [R-AZ-2] 
+         Elijah 
+         Crane 
+         R 
+         AZ 
+         2 
+         2026-06-11 
+         False 
+       
+       
+         P000609 
+         Rep. Palmer, Gary J. [R-AL-6] 
+         Gary 
+         Palmer 
+         R 
+         AL 
+         J. 
+         6 
+         2026-07-06 
+         False 
+       
+       
+         B001257 
+         Rep. Bilirakis, Gus M. [R-FL-12] 
+         Gus 
+         Bilirakis 
+         R 
+         FL 
+         M. 
+         12 
+         2026-07-16 
+         False 
+       
+       
+         V000135 
+         Rep. Van Orden, Derrick [R-WI-3] 
+         Derrick 
+         Van Orden 
+         R 
+         WI 
+         3 
+         2026-07-21 
+         False 
+       
+       
+         G000589 
+         Rep. Gooden, Lance [R-TX-5] 
+         Lance 
+         Gooden 
+         R 
+         TX 
+         5 
+         2026-07-22 
+         False 
+       
+       
+         F000459 
+         Rep. Fleischmann, Charles J. "Chuck" [R-TN-3] 
+         Charles 
+         Fleischmann 
+         R 
+         TN 
+         J. "Chuck" 
+         3 
+         2026-07-27 
+         False 
+       
+       
+         L000566 
+         Rep. Latta, Robert E. [R-OH-5] 
+         Robert 
+         Latta 
+         R 
+         OH 
+         E. 
+         5 
+         2026-08-03 
+         False 
+       
+       
+         T000480 
+         Rep. Timmons, William R. [R-SC-4] 
+         William 
+         Timmons 
+         R 
+         SC 
+         R. 
+         4 
+         2026-08-31 
+         False 
+       
+       
+         V000139 
+         Rep. Van Epps, Matt [R-TN-7] 
+         Matt 
+         Van Epps 
+         R 
+         TN 
+         7 
+         2026-10-01 
+         False 
+       
+       
+         F000472 
+         Rep. Franklin, Scott [R-FL-18] 
+         Scott 
+         Franklin 
+         R 
+         FL 
+         18 
+         2026-10-01 
+         False 
+       
+       
+         G000604 
+         Rep. Goodlander, Maggie [D-NH-2] 
+         Maggie 
+         Goodlander 
+         D 
+         NH 
+         2 
+         2026-10-09 
+         False 
+       
+     
+     
+       
+         2026-02-02T19:27:00Z 
+         H.R. 6875, Artificial Intelligence Oversight of Verified Exports and Restrictions on Weaponizable Advanced Technology to Covered High-Risk Actors Act 
+         https://www.cbo.gov/publication/62045 
+         As ordered reported by the House Committee on Foreign Affairs on January 21, 2026 
+       
+     
+     
+       International Affairs 
+     
+     
+       
+         
+           Administrative law and regulatory procedures 
+           2026-09-01T14:23:08Z 
+         
+         
+           Advanced technology and technological innovations 
+           2026-09-01T14:21:30Z 
+         
+         
+           Asia 
+           2026-09-01T14:21:50Z 
+         
+         
+           Caribbean area 
+           2026-09-01T14:22:09Z 
+         
+         
+           China 
+           2026-09-01T14:21:44Z 
+         
+         
+           Computers and information technology 
+           2026-09-01T14:21:25Z 
+         
+         
+           Congressional oversight 
+           2026-09-01T14:22:54Z 
+         
+         
+           Cuba 
+           2026-09-01T14:21:55Z 
+         
+         
+           Department of Commerce 
+           2026-09-01T14:23:17Z 
+         
+         
+           Europe 
+           2026-09-01T14:22:32Z 
+         
+         
+           Iran 
+           2026-09-01T14:22:16Z 
+         
+         
+           Latin America 
+           2026-09-01T14:22:03Z 
+         
+         
+           Legislative rules and procedure 
+           2026-09-01T14:23:01Z 
+         
+         
+           Licensing and registrations 
+           2026-09-01T14:21:20Z 
+         
+         
+           Middle East 
+           2026-09-01T14:22:21Z 
+         
+         
+           North Korea 
+           2026-09-01T14:22:41Z 
+         
+         
+           Russia 
+           2026-09-01T14:22:27Z 
+         
+         
+           Trade restrictions 
+           2026-09-01T14:21:37Z 
+         
+         
+           Venezuela 
+           2026-09-01T14:22:47Z 
+         
+       
+       
+         International Affairs 
+         2025-12-19T20:32:49Z 
+       
+     
+     AI OVERWATCH Act 
+     
+       
+         Display Title 
+         45 
+         AI OVERWATCH Act 
+         2026-09-19T23:37:29Z 
+       
+       
+         Official Title as Introduced 
+         6 
+         To require the Under Secretary of Commerce for Industry and Security to require a license for the export, reexport, or in-country transfer of certain integrated circuits, and for other purposes. 
+         2025-12-19T12:39:56Z 
+         Introduced in House 
+         IH 
+       
+       
+         Short Title(s) as Introduced 
+         101 
+         AI OVERWATCH Act 
+         2025-12-19T12:23:18Z 
+         Introduced in House 
+         IH 
+       
+       
+         Short Title(s) as Introduced 
+         101 
+         Artificial Intelligence Oversight of Verified Exports and Restrictions on Weaponizable Advanced Technology to Covered High-Risk Actors Act 
+         2025-12-19T12:23:18Z 
+         Introduced in House 
+         IH 
+       
+     
+     
+       
+         Introduced in House 
+         2025-12-18T05:00:00Z 
+         
+           
+             https://www.govinfo.gov/content/pkg/BILLS-119hr6875ih/xml/BILLS-119hr6875ih.xml 
+           
+         
+       
+     
+     
+       2026-01-21 
+       Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 2. 
+     
+   
+   
+     text/xml 
+     EN 
+     Pursuant to Title 17 Section 105 of the United States Code, this file is not subject to copyright protection and is in the public domain. 
+     Congressional Research Service, Library of Congress 
+     This file contains bill summaries and statuses for federal legislation. A bill summary describes the most significant provisions of a piece of legislation and details the effects the legislative text may have on current law and federal programs. Bill summaries are authored by the Congressional Research Service (CRS) of the Library of Congress. As stated in Public Law 91-510 (2 USC 166 (d)(6)), one of the duties of CRS is "to prepare summaries and digests of bills and resolutions of a public general nature introduced in the Senate or House of Representatives". For more information, refer to the User Guide that accompanies this file. 
+   
+ 

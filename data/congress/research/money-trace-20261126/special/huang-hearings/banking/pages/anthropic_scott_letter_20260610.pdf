@@ -1,0 +1,15 @@
+EXCERPT, not the whole page. Address: https://www.musicbusinessworldwide.com/files/2026/06/Anthropic-letter.pdf. Read: 2026-11-30T04:03:18Z. Whole saved page: sha256 3861b7ac81055bd161927f32b101d02cba6dc868a8ff2820b9feedd668d57113, 143295 bytes. Below: each passage a card quotes or relies on, with about one sentence of context on each side.
+
+June 10, 2026 The Honorable Tim Scott The Honorable Elizabeth Warren Chairman Ranking Member Committee on Banking, Housing, and Urban Committee on Banking, Housing, and Urban Affairs Affairs 534 Dirksen Senate Office Building 534 Dirksen Senate Office Building Washington, DC 20510 Washington, DC 20510 RE: Illicit access to American AI models by Alibaba-affiliated operators Dear Chairman Scott and Ranking Member Warren: Alibaba executed the largest known distillation attack on Anthropic to date. We write ahead of the Committee’s June 11 hearing, “AI and the American Dream,” with new, confidential evidence of the largest campaign to illicitly extract Claude’s capabilities we have ever measured, conducted by operators affiliated with Alibaba and Alibaba Qwen, Alibaba’s AI lab. Between April 22 and June 5, 2026, this campaign generated more than 28.8 million exchanges with Claude through almost 25,000 fraudulent accounts, in violation of our terms of service and access
+
+[…]
+
+Alibaba’s campaign targeted some of Claude’s most valuable capabilities, such as agentic reasoning, software engineering, and long-horizon tasks. Congress should advance measures that facilitate threat information sharing between US AI labs, close loopholes allowing PRC AI labs to access advanced US chips, and penalize PRC labs responsible for distillation attacks. Distillation attacks harvest American IP to advance our competitors.
+
+[…]
+
+Congress should clarify antitrust guidelines to allow AI labs to share information about tactics used by PRC AI labs that engage in distillation attacks, enabling more effective detection and prevention of these activities. Export controls on advanced American compute are critically important to curbing PRC distillation attacks. Second, Congress should codify efforts to limit the PRC’s ability to access advanced US compute, a critical input to the training of AI models.
+
+[…]
+
+Accordingly, Anthropic supports efforts that would leverage the US economic security toolkit to penalize PRC AI labs responsible for conducting distillation campaigns in order to deter this behavior, including measures that would limit those actors’ ability to use US AI models, acquire advanced US chips, and access data centers located outside China. Sincerely, Sarah Heck Head of Policy, Anthropic

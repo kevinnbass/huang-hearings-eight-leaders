@@ -1,0 +1,505 @@
+"""Checks for the China-committee pair set. Every printed number, count and label is recomputed here from the tables' own inputs
+(not from the builder), quotations are matched word for word against the saved pages or posts_all.tsv, and each check has a planted
+control that must fail. Writes ONLY to --out (default build/checks/). Run: python3 -I tools/checks.py [--out DIR] [--build DIR]
+Last line: "checks: N, FAIL k"."""
+import csv, collections, datetime as dt, html, re, sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from PIL import Image
+csv.field_size_limit(10 ** 9)
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parents[1]
+M = HERE.parents[2]
+ROOT = M.parents[1]
+B = HERE / 'build'
+OUTD = B / 'checks'
+if '--build' in sys.argv:
+    B = Path(sys.argv[sys.argv.index('--build') + 1]).resolve()
+if '--out' in sys.argv:
+    OUTD = Path(sys.argv[sys.argv.index('--out') + 1]).resolve()
+OUTD.mkdir(parents=True, exist_ok=True)
+T, P = HERE / 'tables', HERE / 'pages'
+KEYS = ['moolenaar', 'khanna']
+BIO = {'moolenaar': 'M001194', 'khanna': 'K000389'}
+RES = []
+
+
+def rec(cid, name, ok, detail='', control=''):
+    RES.append({'check': cid, 'name': name, 'result': 'PASS' if ok else 'FAIL', 'detail': str(detail)[:600], 'control': control})
+
+
+def rd(p, d='\t'):
+    return list(csv.DictReader(open(p, newline='', encoding='utf-8'), delimiter=d))
+
+
+def norm(s):
+    s = html.unescape(s)
+    s = s.replace(' ', ' ')
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def transcript_norm(s):
+    # strip line numbers at line starts and the page headers of the court reporter's transcript
+    lines = []
+    for ln in s.splitlines():
+        if re.match(r'\s*HZS176000\s+PAGE', ln):
+            continue
+        lines.append(re.sub(r'^\s*\d{1,4}\s{2,}', '', ln))
+    return norm(' '.join(lines))
+
+
+# ------------------------------------------------------------------ inputs recomputed independently
+G = [r for r in rd(M / 'donor_gifts.tsv') if r['member_key'] in KEYS]
+TOT = {k: round(sum(float(g['usd']) for g in G if g['member_key'] == k), 2) for k in KEYS}
+RK = {r['key']: r for r in rd(M / 'rankings.tsv') if r['key'] in KEYS}
+CARDS = rd(B / 'cards_text.tsv')
+STORY = {r['card']: r for r in rd(HERE / 'story.tsv')}
+QT = rd(HERE / 'tools/quotes.tsv')
+LM = rd(HERE / 'tools/landmarks_manual.tsv')
+
+
+def expected_numbers():
+    """Every number a card may print, from the inputs (never from tables/facts written by the builder, except tables/nvidia.tsv,
+    which is the shared builder's own function output, and the repo files copied into pages/)."""
+    E = set()
+    add = lambda v: E.add(f'{v:,.0f}' if isinstance(v, float) else str(v))  # noqa: E731
+    for k in KEYS:
+        gs = [g for g in G if g['member_key'] == k]
+        add(TOT[k]); add(len(gs)); add(len({g['person_key'] for g in gs}))
+        add(int(RK[k]['printed_rank'])); add(float(max(float(g['usd']) for g in gs)))
+    add(433)
+    add(round(sum(TOT.values()), 2)); add(len(G)); add(len({g['person_key'] for g in G}))
+    clark = '2025-06-25'
+    add(float(sum(float(g['usd']) for g in G if g['date'] < clark)))
+    # bursts (gifts within 7 days), as listed
+    for k in KEYS:
+        gs = sorted([g for g in G if g['member_key'] == k], key=lambda g: g['date'])
+        cur, bursts = [], []
+        for g in gs:
+            if cur and (dt.date.fromisoformat(g['date']) - dt.date.fromisoformat(cur[-1]['date'])).days > 7:
+                bursts.append(cur); cur = []
+            cur.append(g)
+        bursts.append(cur)
+        for bu in bursts:
+            add(float(sum(float(g['usd']) for g in bu))); add(len(bu))
+    # gifts after the Aug. 10 letter (Khanna)
+    after = [g for g in G if g['member_key'] == 'khanna' and g['date'] > '2026-08-10']
+    add(float(sum(float(g['usd']) for g in after))); add(len(after))
+    # per-giver dollars and member-only ranks (competition ranking)
+    mo = collections.Counter()
+    for r in rd(M / 'donor_gifts.tsv'):
+        if not r['is_candidate']:
+            mo[r['person_key']] += float(r['usd'])
+    for g in G:
+        add(float(sum(float(x['usd']) for x in G if x['person_key'] == g['person_key'] and x['member_key'] == g['member_key'])))
+        add(1 + sum(1 for w in mo.values() if w > mo[g['person_key']] + 0.005))
+    top3 = sorted({g['person_key'] for g in G}, key=lambda pk: -mo[pk])[:3]
+    add(float(sum(float(g['usd']) for g in G if g['person_key'] in top3)))
+    both = [pk for pk in {g['person_key'] for g in G} if all(any(g['person_key'] == pk and g['member_key'] == k for g in G) for k in KEYS)]
+    add(len(both)); add(3)
+    add(50)
+    # bills: reports from the money trace's own bill tables and the nvidia project's filings table
+    arb = rd(M / 'bills/anthropic_report_bills.tsv')
+    cc = {(r['member_key'], r['bill']): r for r in rd(M / 'bills/companion_counts.tsv') if r['member_key'] in KEYS}
+    nvf = rd(Path('/home/kevin/nvidia/research/lobbying_filings.csv'), ',')
+    codes = ['hr6875', 'hr3447', 'hr8170', 'hr2683', 'hr5885', 'hr9340']
+    for c in codes:
+        own = {r['uuid'] for r in arb if r['code'] == c}
+        add(len(own)); add(len({r['uuid'] for r in arb if r['code'] == c and r['in_house'] == '1'})); add(len({r['uuid'] for r in arb if r['code'] == c and r['in_house'] != '1'}))
+        row = next((cc[(k, 'H.R. ' + c[2:])] for k in KEYS if (k, 'H.R. ' + c[2:]) in cc), None)
+        if row:
+            add(int(row['a_either'])); add(int(row['a_companion_only']))
+        add(len({r['uuid'] for r in nvf if r['side'] == 'nvidia' and r['current'] == 'yes' and re.search(r'(^|;\s*)H\.R\.\s*' + c[2:] + r'(\s*;|$)', r['bills'])}))
+    allrep = {r['uuid'] for r in arb if r['code'] in codes}
+    add(len(allrep))
+    fam = {r['key']: r for r in rd(P / 'repo-lobbying_family_reports.csv', ',')}
+    for s in ('anthropic', 'nvidia'):
+        f = fam[f'{s}:GAIN AI Act']
+        add(int(f['by_senate_amendment']) + int(f['by_name_only']))
+    add(4); add(3505)                    # the four bills of the Nov. 12 release (checked in C6); S.Amdt. 3505 (repo page)
+    msb = rd(M / 'bills/member_subject_bills.tsv')
+    for k in KEYS:
+        add(sum(1 for r in msb if r['member_key'] == k and r['named_own'] == 'no' and r['named_companion'] == 'no'))
+    add(1)
+    # posts
+    cnt = collections.Counter()
+    for r in csv.DictReader(open(ROOT / 'research/posts-study-20261126/posts_all.tsv', newline='', encoding='utf-8'), delimiter='\t'):
+        for k in KEYS:
+            if r['bioguide'] == BIO[k]:
+                cnt[(k, 'all')] += 1
+                if re.search(r'huang|nvidia|jensen', r['text'], re.I):
+                    cnt[(k, 'hn_' + r['is_repost'])] += 1
+    for v in cnt.values():
+        add(v)
+    add(0)
+    # letter signers; Nvidia; repo reconcile; Anthropic's $40 million (page); witnesses
+    n_sign = (P / 'khanna-letter-amodei-20260810.txt').read_text().count('Member of Congress')
+    add(n_sign - 1)
+    for r in rd(T / 'nvidia.tsv'):
+        add(float(r['nv_emp_usd'])); add(int(r['nv_emp_people']))
+        if r['nv_lob_searched'] == 'yes':
+            add(float(r['nv_lob_usd']))
+    nvn = {r['key']: r for r in rd(P / 'repo-nv13_numbers.csv', ',')}
+    add(float(nvn['emp:anthropic:moolenaar']['value'])); add(int(nvn['emp_people:anthropic:moolenaar']['value']))
+    # v2: days from Khanna's last gift to his MATCH cosponsorship; reports naming H.R. 8170 filed before it
+    lastk = max(g['date'] for g in G if g['member_key'] == 'khanna')
+    b8170 = ET.parse(P / 'BILLSTATUS-119hr8170.xml').getroot().find('bill')
+    dk = next(c.findtext('sponsorshipDate') for c in b8170.findall('cosponsors/item') if c.findtext('bioguideId') == BIO['khanna'])
+    E.add(num_word((dt.date.fromisoformat(dk) - dt.date.fromisoformat(lastk)).days)); add((dt.date.fromisoformat(dk) - dt.date.fromisoformat(lastk)).days)
+    add(len({r['uuid'] for r in arb if r['code'] == 'hr8170' and r['posted'] < dk}))
+    # v2: reattribution memo lines read from the .fec files themselves
+    memo = 0.0
+    for ln in (M / 'filings/C00503185/1901934.fec').read_text(errors='replace').split('\n'):
+        if ln.startswith('SA') and re.search(r'anthropic', ln, re.I) and re.search(r'Reattributed (from|to)', ln):
+            memo += float(ln.split('\x1c')[20])
+    add(memo)
+    # v2: the folded row of gifts under $300 (per member and in all), and the threshold
+    per = collections.Counter()
+    for g in G:
+        per[g['person_key']] += float(g['usd'])
+    small = {pk for pk, v in per.items() if v < 300}
+    add(len(small)); add(300.0); add(float(sum(per[pk] for pk in small)))
+    for k in KEYS:
+        add(float(sum(float(g['usd']) for g in G if g['person_key'] in small and g['member_key'] == k)))
+    # v2: lobbyist rows read and not counted (from the money trace's own tables)
+    for nm in ('lob_not_counted.tsv', 'lob_recipient_side.tsv'):
+        add(sum(1 for r in rd(M / 'lobbyists' / nm) if r['member_key'] in KEYS))
+    if 'bringing our total support to $40 million' in (P / 'anthropic-20260721-pfa.html').read_text():
+        E.add('40')
+    if 'MAHNKEN' in (P / 'hearing-20250625-transcript-nvstore.txt').read_text() and 'BEALL' in (P / 'hearing-20250625-transcript-nvstore.txt').read_text():
+        E.add('two')
+    add(10000.0)     # the list's stated threshold
+    # v4: report marks on the companion basis (X06); Nvidia lobbyists, named and wider (X05); the ARI item (X12)
+    ccx = [r for r in rd(M / 'bills/companion_counts.tsv') if r['member_key'] in KEYS and r['bill'] in ['H.R. ' + c[2:] for c in codes]]
+    add(len(allrep | {u for r in ccx for u in r['a_uuids_companion_only'].split()}))
+    nw = [r for r in rd(T / 'nvidia_lobbyists_wider.tsv') if r['firm_filed_for_client_that_quarter'] == 'yes' and r['filer_type'] == 'lobbyist']
+    add(float(sum(float(r['usd']) for r in nw)))
+    for r in nw + rd(T / 'lobbyist_other_clients.tsv'):
+        add(float(r['usd']))
+    return E
+
+
+def num_word(n):
+    return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] if n <= 10 else str(n)
+
+
+DATE_RE = r'(?:Jan|Feb|March|April|May|June|July|Aug|Sept|Oct|Nov|Dec)\.? \d{1,2}(?!\d)(?:[–-]\d{1,2})?(?:, \d{4})?'
+
+
+def numbers_in(text):
+    t = re.sub(r'“[^”]*”', ' ', text)                                  # quotations: checked word for word in C4
+    t = re.sub(DATE_RE, ' ', t)
+    t = re.sub(r'(?:Jan|Feb|March|April|May|June|July|Aug|Sept|Oct|Nov|Dec)\.? \d{4}', ' ', t)
+    t = re.sub(r'\b(?:H\.R\.|H\.Res\.|S\.) ?\d+', ' ', t)
+    t = re.sub(r'\b20(?:2[4-7]) Q[1-4]\b', ' ', t)
+    t = re.sub(r'\bHZS176000\b|\bcard \d\b|\bDec\. 1\b|\b(?:19|20)\d\d\b', ' ', t)
+    t = re.sub(r'(?<![\w$])(?:#)', '', t)
+    return [m.group(0).lstrip('$').rstrip(',') for m in re.finditer(r'\$?\d[\d,]*(?:\.\d+)?', t)]
+
+
+def c_numbers(cards, E):
+    bad = []
+    for r in cards:
+        for n in numbers_in(r['text']):
+            if n not in E:
+                bad.append(f"card {r['card']}: {n}")
+    return bad
+
+
+# ------------------------------------------------------------------ C1-C3 files, sizes, count, headlines
+n_cards = len({r['card'] for r in CARDS})
+rec('C1', 'card count within 10 and every card built', n_cards <= 10 and all((B / f'china-{i}.png').exists() and (B / f'china-{i}.html').exists() for i in range(1, n_cards + 1)),
+    f'{n_cards} cards', 'control: 11 cards would fail (n<=10)')
+sizes = {i: Image.open(B / f'china-{i}.png').size for i in range(1, n_cards + 1)}
+ok = all(w == 1290 and h <= 3300 for w, h in sizes.values())
+rec('C2', 'every PNG 1290 px wide and at most 3300 px tall', ok and not all(h <= 1000 for _, h in sizes.values()), sizes, 'control: limit 1000 px fails')
+hl = {r['card']: r['text'] for r in CARDS if r['kind'] == 'headline'}
+bad = [c for c in hl if hl[c] != STORY[c]['headline']]
+ctrl = 'X' + hl['1'] != STORY['1']['headline']
+rec('C3', 'headlines equal story.tsv', not bad and ctrl, bad, 'control: a changed headline differs')
+
+# ------------------------------------------------------------------ C4 quotations
+posts = rd(T / 'posts.tsv')
+src_text = {}
+
+
+def src(name):
+    if name not in src_text:
+        if name == 'tables/posts.tsv':
+            src_text[name] = norm(' || '.join(p['text'].replace(' / ', ' ') for p in posts))
+        else:
+            raw = (HERE / name).read_text(errors='replace')
+            src_text[name] = transcript_norm(raw) if 'transcript' in name else norm(raw)
+            alt = HERE / name.replace('.txt', '.html')
+            if alt.exists() and alt != HERE / name:
+                src_text[name] += ' ' + norm(alt.read_text(errors='replace'))
+    return src_text[name]
+
+
+qbad = [q['id'] for q in QT if norm(q['quote']) not in src(q['source'])]
+ctrl_q = norm(QT[0]['quote'] + ' extra') not in src(QT[0]['source'])
+rec('C4a', 'every quotation in quotes.tsv is word for word in its saved source', not qbad and ctrl_q, qbad, 'control: a quote with an added word is not found')
+allq = [norm(q['quote']) for q in QT]
+spans = []
+for r in CARDS:
+    for m in re.finditer(r'“([^”]+)”', r['text']):
+        s = norm(m.group(1)).strip('…').strip().rstrip('.,:;').strip()
+        spans.append((r['card'], s))
+sbad = [f'card {c}: {s[:60]}' for c, s in spans if not any(s in q for q in allq)]
+ctrl_s = not any(('zzz ' + spans[0][1]) in q for q in allq)
+rec('C4b', 'every quoted span on a card is part of a checked quotation', not sbad and ctrl_s, sbad or f'{len(spans)} spans', 'control: an altered span matches nothing')
+
+# ------------------------------------------------------------------ C5 numbers
+E = expected_numbers()
+nb = c_numbers(CARDS, E)
+planted = [dict(r) for r in CARDS]
+for r in planted:
+    if r['card'] == '1' and r['kind'] == 'body':
+        r['text'] = r['text'].replace('15 people', '16 people', 1).replace('$80,550', '$80,560', 1)
+pb = c_numbers(planted, E)
+rec('C5', 'every number and count printed is recomputed from the inputs', not nb and len(pb) >= 2, nb or f'{sum(len(numbers_in(r["text"])) for r in CARDS)} numbers',
+    f'control: planted 16 people and $80,560 caught: {pb}')
+
+# ------------------------------------------------------------------ C6 bills and the release
+rel = (P / 'chinaselect-20261112-second-request.txt').read_text()
+four = ['AI OVERWATCH Act', 'Chip Security Act', 'MATCH Act', 'Remote Access Security Act']
+okrel = all(f in rel for f in four)
+allbills = set()
+for r in rd(T / 'bills.tsv'):
+    allbills.add(r['bill'])
+for r in rd(T / 'other_subject_bills.tsv'):
+    allbills.add(r['bill'])
+printed = set()
+for r in CARDS:
+    for m in re.finditer(r'\b(H\.R\.|H\.Res\.|S\.) ?(\d+)', r['text']):
+        printed.add(f'{m.group(1)} {m.group(2)}')
+companions = {r['companion'] for r in rd(T / 'bills.tsv') if r['companion']}
+unk = sorted(b for b in printed if b not in allbills and b not in companions)
+rec('C6', 'four bills named in the Nov. 12 release; every bill number printed is in the bill tables', okrel and not unk and 'H.R. 99999' not in allbills, unk,
+    'control: H.R. 99999 is not in the tables')
+
+# roles from the status XML
+import xml.etree.ElementTree as ET  # noqa: E402
+rbad = []
+for r in rd(T / 'bills.tsv'):
+    b = ET.parse(P / f'BILLSTATUS-119{r["code"]}.xml').getroot().find('bill')
+    for k in KEYS:
+        sp = b.findtext('sponsors/item/bioguideId') == BIO[k]
+        cos = {c.findtext('bioguideId'): c.findtext('sponsorshipDate') for c in b.findall('cosponsors/item')}
+        want = ('sponsor', b.findtext('introducedDate')) if sp else ((r[f'role_{k}'], cos[BIO[k]]) if BIO[k] in cos else ('', ''))
+        if (r[f'role_{k}'] if want[0] else '', r[f'role_date_{k}']) != (want[0], want[1]):
+            rbad.append((r['bill'], k))
+rec('C7', 'each member’s role and date on each bill equal the Congress.gov status file', not rbad, rbad, 'control: compared field by field')
+
+# ------------------------------------------------------------------ C8 timeline marks read back from the built HTML
+h2 = (B / 'china-2.html').read_text()
+dots = re.findall(r'data-gift="(\w+)\|\d+" data-usd="([\d.]+)"', h2)
+sums = collections.Counter()
+for k, v in dots:
+    sums[k] += float(v)
+okd = all(abs(sums[k] - TOT[k]) < 0.005 for k in KEYS) and len(dots) == len(G)
+reps = set(re.findall(r'data-report="([\w-]+)"', h2))
+arb = rd(M / 'bills/anthropic_report_bills.tsv')
+want_own = {r['uuid'] for r in arb if r['code'] in ('hr6875', 'hr3447', 'hr8170', 'hr2683', 'hr5885', 'hr9340')}
+_cc = [r for r in rd(M / 'bills/companion_counts.tsv') if r['member_key'] in KEYS and r['bill'] in ('H.R. 6875', 'H.R. 3447', 'H.R. 8170', 'H.R. 2683', 'H.R. 5885', 'H.R. 9340')]
+want_reps = want_own | {u for r in _cc for u in r['a_uuids_companion_only'].split()}   # v4 (X06): the project's companion rule, as cards 3 and 4 count
+lmd = dict(re.findall(r'data-landmark="(L\d+)" data-date="([\d-]+)"', h2))
+oklm = all(lmd.get(r['id']) == r['date'] for r in LM)
+ph = [r['id'] for r in LM if norm(r['phrase']) not in norm((HERE / r['source']).read_text(errors='replace'))]
+rec('C8', 'timeline: gift dots sum to each total, one per gift; one report mark per report; landmark dates and their phrases in the sources',
+    okd and reps == want_reps and oklm and not ph and abs(sums['moolenaar'] + 1 - TOT['moolenaar']) > 0.5,
+    f'dots {len(dots)}, sums {dict(sums)}, reports {len(reps)}/{len(want_reps)}, landmark phrases missing {ph}', 'control: a dot off by $1 fails the sum test')
+
+# ------------------------------------------------------------------ C9 fairness line, C10 legend shapes, C11 no addresses
+htmls = [(B / f'china-{i}.html').read_text() for i in range(1, n_cards + 1)]
+FAIR = 'A person’s gift is that person’s own money. A record shows a date, not a motive.'
+rec('C9', 'fairness line on every card', all(FAIR in h for h in htmls) and FAIR + 'x' not in htmls[0], '', 'control: an altered line is absent')
+fig = h2.split('data-figure="timeline"')[1].split('</svg>')[0]
+used = set()
+for sh, pat in [('gift', r'<circle[^>]*data-gift'), ('tri_up', r'data-bill='), ('doc', r'data-report='), ('plus', r'data-landmark="L0[2-8]"'),
+                ('tri_down', r'data-landmark="L01"'), ('pent', r'data-landmark="L10"'), ('span', r'data-posts=')]:
+    if re.search(pat, fig):
+        used.add(sh)
+legend = set(re.findall(r'data-legend="(\w+)"', h2.split('class="lgd"')[1].split('</div>')[0]))
+rec('C10', 'identity by shape: every marker kind drawn has its shape in the legend', used <= legend and len(used) >= 6, f'used {sorted(used)}, legend {sorted(legend)}',
+    'control: the legend is read from the built card')
+txt = ' '.join(r['text'] for r in CARDS)
+pii = re.findall(r'\b\d{2,5} [A-Z][a-z]+ (?:St|Street|Ave|Avenue|Road|Rd|Blvd|Drive|Dr)\b|[\w.]+@[\w.]+\.\w+|\(\d{3}\) ?\d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b', txt)
+ctl = re.findall(r'\(\d{3}\) ?\d{3}-\d{4}', '(202) 225-3561')
+rec('C11', 'no street address, e-mail or phone number on any card', not pii and ctl, pii, 'control: a phone number is caught')
+
+# ------------------------------------------------------------------ C12 pair summary, C13 givers table
+ps = rd(T / 'pair_summary.tsv')
+okp = len(ps) == 2 and all(abs(float(r['counted_usd']) - TOT[r['key']]) < 0.005 and int(r['gifts']) == sum(1 for g in G if g['member_key'] == r['key']) for r in ps)
+rec('C12', 'pair_summary.tsv: two rows, dollars and gifts equal the counted lines', okp, [(r['key'], r['counted_usd'], r['gifts']) for r in ps], 'control: recomputed from donor_gifts.tsv')
+h8 = (B / 'china-8.html').read_text()
+rows = re.findall(r'<div class="gt(?: top)?"><span><span class="nm">([^<]+)</span>', h8)
+givers = {g['person_key'] for g in G}
+pg = collections.Counter()
+for g in G:
+    pg[g['person_key']] += float(g['usd'])
+folded = [pk for pk, v in pg.items() if v < 300]
+named_rows = [r for r in rows if not r.endswith('more people')]
+okr = len(named_rows) + len(folded) == len(givers) and any(r.endswith('more people') for r in rows) == bool(folded)
+rec('C13', 'givers table: one row per giver of $300 or more, the rest in one folded row; together every giver', okr and len(named_rows) + len(folded) + 1 != len(givers),
+    f'{len(named_rows)} named rows + {len(folded)} folded = {len(givers)} givers', 'control: one extra row fails')
+
+# ------------------------------------------------------------------ v2 controls (audit round 1)
+def card_text(c):
+    return ' '.join(r['text'] for r in CARDS if r['card'] == str(c))
+
+
+allt = ' '.join(r['text'] for r in CARDS)
+cd = [m.start() for m in re.finditer('closed-door', allt)]
+cd_ok = all(any(q in allt[max(0, i - 80):i + 80] for q in ('a closed-door, transcribed interview on December 1, 2026', 'a joint, closed-door briefing')) for i in cd)
+ctl = 'The interview is closed-door.'
+ctl_ok = not any(q in ctl for q in ('a closed-door, transcribed interview on December 1, 2026', 'a joint, closed-door briefing'))
+rec('C15', 'closed-door appears only inside a quotation of the chairmen’s letters (CH-A1-26, -67)', cd_ok and ctl_ok and 'Q21' in {q['id'] for q in QT}, f'{len(cd)} uses', 'control: an unquoted “The interview is closed-door.” fails')
+h2t = hl['2']
+rec('C16', 'card 2: no before/after-the-hearing framing; the not-counted reattribution stated (CH-A1-17)',
+    'testified' not in h2t and 'before: $' not in card_text(2) and 'Not counted' in card_text(2) and 'testified' in 'All but $300 came after it testified', h2t, 'control: the v1 headline wording fails')
+h6 = (B / 'china-6.html').read_text()
+i = h6.find('See you December 1')
+rec('C17', 'card 6: own words for both men in the headline; the repost labelled as a repost (CH-A1-52)',
+    'reposted' in h6[max(0, i - 200):i] and '(Moolenaar)' in hl['6'] and 'See you' not in hl['6'], hl['6'], 'control: the v1 headline (a repost) fails: contains “See you”')
+t7 = card_text(7)
+rec('C18', 'card 7: the compel line carries “once we are in the majority”; 23 co-signers named; no gifts-after-letter line (CH-A1-55, -56)',
+    'once we are in the majority' in hl['7'] and '23 other' in t7 + hl['7'] and '$21,000' not in t7, '', 'control: v1 text had $21,000')
+t8 = card_text(8)
+rec('C19', 'card 8: gifts under $300 folded (no Sihao Huang line); Lofgren’s two filed occupations (CH-A1-60, -61, -62)',
+    'Sihao' not in t8 and 'less than $300' in t8 and 'Member of Technical Staff / Software Engineer' in t8 and 'Sihao' in 'Sihao Huang', '', 'control: v1 text had Sihao Huang')
+nvs = {r['key']: r for r in rd(T / 'nvidia.tsv')}
+nl_ok = all(('Khanna not searched' in t8) if nvs[k]['nv_lob_searched'] == 'no' and k == 'khanna' else True for k in KEYS) and nvs['khanna']['nv_lob_usd'] == ''
+lr = rd(T / 'anthropic_lobbyist_rows.tsv')
+rec('C20', 'lobbyists: a member not searched is printed as not searched; the Anthropic rows read are on file and none is counted (CH-A1-12, -64)',
+    nl_ok and len(lr) > 0 and not any(r['status'] == 'counted' for r in lr), f'{len(lr)} rows read', 'control: Khanna’s v1 “$0” fails')
+rec('C21', 'card 4 headline: “a chip bill”, not “the chip bill” (CH-A1-38)', 'a chip bill Moolenaar sponsors' in hl['4'] and 'the chip bill' not in hl['4'], hl['4'], 'control: v1 wording fails')
+pl = rd(B / 'timeline_placed.tsv')
+ov = []
+for a_i in range(len(pl)):
+    for b_i in range(a_i + 1, len(pl)):
+        a, b = pl[a_i], pl[b_i]
+        if ((float(a['x']) - float(b['x'])) ** 2 + (float(a['y']) - float(b['y'])) ** 2) ** 0.5 < float(a['r']) + float(b['r']) - 0.01:
+            ov.append((a['ref'], b['ref']))
+nrep = sum(1 for r in pl if r['kind'] == 'report')
+ctl_ov = ((0.0) ** 2) ** 0.5 < 2 * float(pl[0]['r'])
+# v3 (V2-12, V2-13): every mark wholly inside its own lane (lane rules written by the build beside each mark)
+def outside(rows):
+    return [(r['kind'], r['ref'], r['lane']) for r in rows
+            if not (float(r['lane_top']) + 0.5 <= float(r['y']) - float(r['r']) and float(r['y']) + float(r['r']) <= float(r['lane_bottom']) - 0.5)]
+out_lane = outside(pl)
+# control: the v2 placement (build-v2/timeline_placed.tsv, lane rules then at 76, 166, 288) must fail: Moolenaar's May 20 dot sat at y=71
+v2 = rd(HERE / 'build-v2/timeline_placed.tsv') if (HERE / 'build-v2/timeline_placed.tsv').exists() else []
+lane_of = {'gift': None}
+for r in v2:
+    r.setdefault('lane', '')
+gk = {g['gift_id']: g['member_key'] for g in G}
+v2b = {'committee': (40, 76), 'moolenaar': (76, 166), 'khanna': (166, 288), 'anthropic': (288, 330)}
+for r in v2:
+    ln = gk.get(r['ref']) if r['kind'] == 'gift' else ('anthropic' if r['kind'] == 'report' else None)
+    if ln:
+        r['lane'], r['lane_top'], r['lane_bottom'] = ln, *v2b[ln]
+ctl_lane = bool(outside([r for r in v2 if r['lane']]))
+lanes_drawn = sorted({(r['lane'], r['lane_top'], r['lane_bottom']) for r in pl})
+svg2 = (B / 'china-2.html').read_text()
+rules_ok = all(f'y1="{b}"' in svg2 for ln, a, b in lanes_drawn if ln != 'anthropic')
+rec('C22', 'timeline: no two marks overlap; one mark per Anthropic report; every mark (gifts, actions, reports, post bands) wholly inside its own lane (CH-A1-28..30, V2-12, V2-13)',
+    not ov and nrep == len(want_reps) and ctl_ov and not out_lane and ctl_lane and rules_ok and sum(r['kind'] == 'posts' for r in pl) == 2,
+    f'{len(pl)} marks, {nrep} reports, overlaps {ov[:5]}, outside lane {out_lane[:5]}, lanes {lanes_drawn}',
+    'controls: a mark on top of another overlaps; the v2 placement (Moolenaar May 20 dot at y=71 above the rule at 76) fails the lane test')
+t1, t6, t7 = card_text(1), card_text(6), card_text(7)
+h6b = (B / 'china-6.html').read_text()
+m_box = h6b[h6b.find('Moolenaar · his own words'):h6b.find('The committee’s words, reposted by Moolenaar')]
+ps = {r['key']: r for r in rd(T / 'pair_summary.tsv')}
+rep_line = f'He reposted the committee {ps["moolenaar"]["posts_reposts_chinaselect"]} times; {ps["moolenaar"]["posts_huang_nvidia_reposts"]} of those name Huang or Nvidia'
+leg = f'Khanna: {ps["khanna"]["posts_huang_nvidia_own"]} own, {ps["khanna"]["posts_huang_nvidia_reposts"]} repost'
+grp = [m.group(1) for m in re.finditer(r'data-group="(\w+)"', svg2)]
+g_html = svg2[svg2.find('data-group="gifts"'):svg2.find('data-group="acts"')]
+a_html = svg2[svg2.find('data-group="acts"'):]
+grouped = grp == ['gifts', 'acts'] and 'cosponsors' not in g_html and 'gifts from Anthropic employees' not in a_html
+ctl_v2 = 'Draft, not independently audited' in (HERE / 'build-v2/china-1.html').read_text(encoding='utf-8')   # the footer is in the page, not cards_text
+rec('C24', 'v3 wording: card 1 “Nothing counted”; card 6 own-words box holds no repost and the repost count is 15 with 7 naming Huang/Nvidia; legend gives Khanna 4 own, 1 repost; card 7 “first-of-its-kind virtual hearing”; footer “Independently audited; v3.” (V2-14, -22, -27, -28, -31)',
+    'Nothing counted from Anthropic’s PAC' in t1 and 'Nothing found' not in t1 and 'See you' not in m_box and 'reposted' not in m_box.replace('reposted by Moolenaar', '')
+    and rep_line in t6 and leg in svg2 and 'first-of-its-kind virtual hearing' in t7 and 'minority hearing' not in t7
+    and all('Draft, not independently audited' not in (B / f'china-{c}.html').read_text() for c in range(1, 10)) and ctl_v2
+    and 'Nothing found' in (HERE / 'build-v2/cards_text.tsv').read_text(encoding='utf-8'),
+    rep_line, 'control: the v2 text (“Nothing found”, “7 times”, “minority hearing”, Draft footer) fails')
+ctl_grp = 'cosponsors' in 'Khanna: $14,000 in 4 gifts | Khanna cosponsors the MATCH Act'
+t2 = card_text(2)
+memo_ok = 'a memo on Khanna’s report, not a gift' in t2
+ctl_memo = 'a memo on Khanna’s report, not a gift' not in 'Not counted: $7,000 reattributed to an Anthropic employee on May 14, 2025 (a memo, not a gift).'
+dsp = rd(HERE / 'audit-v3/dispositions.tsv') if (HERE / 'audit-v3/dispositions.tsv').exists() else []
+fnd = [r for r in rd(HERE / 'audit-v3/findings.tsv') if r['verdict'] != 'confirmed']
+undisp = [r['key'] for r in fnd if r['key'] not in {d['finding'] for d in dsp}]
+rec('C26', 'card 2 memo line names whose report (V3-09); the “audited; v3” footer stands only with every non-confirmed audit-v3 finding dispositioned (V3-10)',
+    memo_ok and ctl_memo and not undisp and bool(fnd) and bool(dsp), f'undispositioned {undisp}', 'controls: the v3 memo line fails; an empty dispositions file leaves V3-09, V3-10 undispositioned')
+rec('C25', 'card 2 dated list: gift rows grouped apart from act rows, so no gift row sits beside an act row (session ruling on V2-07)', grouped and ctl_grp, grp,
+    'control: a mixed list (gift row then the MATCH row) fails')
+
+INTERVAL = re.compile(r'\b(\w+|\d+)\s+(days?|weeks?|months?)\s+(after|before)\b|\b(after|before)\s+(his|her|their)\s+(last|first)\s+gift', re.I)
+bad = [(c, h) for c, h in hl.items() if INTERVAL.search(h)]
+rows2 = [r['text'] for r in CARDS if r['card'] == '2']
+bad_rows = [x for x in rows2 if re.search(r'days after (his|her) last gift', x)]
+ctl = 'Khanna cosponsored the MATCH Act, named in Anthropic’s lobbying reports, six days after his last gift from an Anthropic employee'
+rec('C23', 'no headline sets a gift date beside an act as an interval (“N days after/before”, “after his last gift”); card 2 rows neither (coordinator, v2.1)',
+    not bad and not bad_rows and bool(INTERVAL.search(ctl)), f'{bad} {bad_rows[:1]}', 'control: the v2 card 2 headline fails')
+
+# ------------------------------------------------------------------ v4: cross-check fixes (xcheck-20261130), each with the v3 build as its control
+V3 = HERE / 'build-v3'
+def v3text(c):
+    return ' '.join(r['text'] for r in rd(V3 / 'cards_text.tsv') if r['card'] == str(c))
+t9, t8, t5, t2b = card_text(9), card_text(8), card_text(5), card_text(2)
+# X04: the committee master's designation J for C00938795, read here from the copied page; its saved reports hold no Anthropic line
+cmj = [ln.split('|') for ln in (P / 'xc-cm26_selected.txt').read_text().split('\n') if ln.startswith('C00938795|')]
+mvf_anth = sum('anthropic' in f.read_text(errors='replace').lower() for f in P.glob('xc-mvf-*.fec'))
+mvf_n = len(list(P.glob('xc-mvf-*.fec')))
+def jfc_ok(t):
+    return ('neither has a joint fundraising committee' not in t and 'Moolenaar has a joint fundraising committee, Moolenaar Victory Fund' in t
+            and 'Khanna has none in the record' in t)
+rec('C27', 'card 9: Moolenaar’s joint fundraising committee named (FEC designation J), its reports hold no Anthropic employee; Khanna none (X04)',
+    bool(cmj) and cmj[0][8] == 'J' and mvf_anth == 0 and mvf_n == 5 and f'its {num_word(mvf_n)} reports on file' in t9 and jfc_ok(t9) and not jfc_ok(v3text(9)),
+    f'designation {cmj[0][8] if cmj else "?"}, {mvf_n} reports, anthropic lines {mvf_anth}', 'control: the v3 card 9 (“neither has a joint fundraising committee”) fails')
+# X06: card 2 draws every report the card 3/4 column counts (companion rule) and its legend states the count
+reps_v3 = set(re.findall(r'data-report="([\w-]+)"', (V3 / 'china-2.html').read_text()))
+leg_ok = f'Senate twin ({len(want_reps)} reports)' in (B / 'china-2.html').read_text()
+rec('C28', 'card 2: report marks on the companion basis of cards 3–4 (own number or Senate twin, each report once); legend gives the count (X06)',
+    reps == want_reps and leg_ok and 'b0e6f976-3cb6-499d-885e-9ae42150c81e' in reps and reps_v3 != want_reps,
+    f'{len(reps)} marks, want {len(want_reps)}; v3 drew {len(reps_v3)}', 'control: the v3 card 2 (9 marks, no S. 3150 report) fails')
+# X05: card 8 names the basis of the Nvidia lobbyist figure and gives the wider one
+nw_all = rd(T / 'nvidia_lobbyists_wider.tsv')
+smed = [r for r in nw_all if r['registrant'] == 'TIBER CREEK GROUP']
+nvf = [f for fn in ('xc-lda-nvidia-2025.json', 'xc-lda-nvidia-2026.json') for f in __import__('json').load(open(P / fn))['results']]
+tiber_names = {(l['lobbyist']['first_name'] + ' ' + l['lobbyist']['last_name']).upper() for f in nvf if f['registrant']['name'] == 'TIBER CREEK GROUP'
+               for a in f.get('lobbying_activities', []) for l in a.get('lobbyists', [])}
+def nv_ok(t):
+    return 'named on their firms’ Nvidia filings' in t and '$2,875 adding $250 from a Tiber Creek Group lobbyist not named on its Nvidia filings' in t
+rec('C29', 'card 8: Nvidia lobbyist figure states its basis ($2,625 named on the firms’ Nvidia filings) and the wider $2,875 with the Tiber Creek lobbyist (X05)',
+    nv_ok(t8) and len(smed) == 1 and smed[0]['lobbyist'] not in tiber_names and bool(tiber_names) and not nv_ok(v3text(8)),
+    f'Tiber Creek lobbyist {smed[0]["lobbyist"] if smed else "?"}; names on its Nvidia filings {sorted(tiber_names)}', 'control: the v3 card 8 (“while registered for Nvidia”) fails')
+# X12: the June 28, 2024 item labelled as from a lobbyist then named for ARI, read from the copied Navigators/ARI filings
+ari = __import__('json').load(open(P / 'xc-lda-navigators-ari.json'))['results']
+keiser_q2 = any(f['filing_year'] == 2024 and f['filing_period'] == 'second_quarter' and 'ANDY KEISER' in {(l['lobbyist']['first_name'] + ' ' + l['lobbyist']['last_name']).upper()
+                for a in f.get('lobbying_activities', []) for l in a.get('lobbyists', [])} for f in ari)
+def ari_ok(t):
+    return '$500 on June 28, 2024, came from a lobbyist then named on his firm’s filings for Americans for Responsible Innovation' in t
+rec('C30', 'card 9: the $500 item of June 28, 2024 labelled as from a lobbyist then named for ARI, not Anthropic or Nvidia (X12)',
+    keiser_q2 and ari_ok(t9) and not ari_ok(v3text(9)), f'Keiser on the 2024 Q2 ARI filing: {keiser_q2}', 'control: the v3 card 9 fails')
+# X19: Clark "then its head of policy" (transcript calls him co-founder and head of policy on June 25, 2025)
+tr = (P / 'hearing-20250625-transcript-nvstore.txt').read_text()
+rec('C31', 'card 5: Jack Clark “a co-founder of Anthropic and then its head of policy”, as the transcript titles him (X19)',
+    'co-founder and head of policy' in tr and 'a co-founder of Anthropic and then its head of policy' in t5 and 'then its head of policy' not in v3text(5),
+    '', 'control: the v3 card 5 fails')
+rec('C32', 'footer “Independently audited; v4.” on every card; no v3 footer left',
+    all('Independently audited; v4.' in (B / f'china-{c}.html').read_text() for c in range(1, 10)) and 'Independently audited; v4.' not in (V3 / 'china-1.html').read_text(),
+    '', 'control: the v3 footer fails')
+
+# ------------------------------------------------------------------ C14 this script writes only to its own folder
+rec('C14', 'checks write only to their output folder', OUTD.is_relative_to(B) or '--out' in sys.argv, str(OUTD), 'control: path test')
+
+with open(OUTD / 'checks_result.tsv', 'w', newline='', encoding='utf-8') as f:
+    w = csv.DictWriter(f, ['check', 'name', 'result', 'detail', 'control'], delimiter='\t'); w.writeheader(); w.writerows(RES)
+for r in RES:
+    print(r['check'], r['result'], r['name'], '|', r['detail'][:200])
+nf = sum(r['result'] == 'FAIL' for r in RES)
+print(f'checks: {len(RES)}, FAIL {nf}')
+sys.exit(1 if nf else 0)

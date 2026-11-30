@@ -1,0 +1,11 @@
+lid	date	row	kind	label	page	passage
+H1	2026-11-04	huang	letter	First letter to Huang (dated Nov. 4)	china--chairmen-letter-20261104.txt	November 4, 2026
+H2	2026-11-12	huang	letter	Second letter; Scott asks Huang to testify	hpsci--chinaselect-20261112-letter-reading.txt	we request that you appear for a closed-door, transcribed interview on December 1, 2026
+H3	2026-11-17	huang	letter	Huang agrees to appear (committee release)	hpsci--hpsci-20261117-huang-agree.html	Jensen Huang will appear before the committees on December 1st
+H4	2026-11-23	huang	letter	The chairmen: Huang has confirmed	hpsci--hpsci-20261123-reinstatement.html	Jensen Huang and Tim Teter have confirmed they will appear for their transcribed interviews on December 1 and December 2
+H5	2026-12-01	huang	hearing	Closed-door transcribed interview (House)	hpsci--hpsci-20261117-huang-agree.html	both for transcribed interviews
+H6	2026-12-03	huang	hearing	Senate Banking hearing, open session	banking--banking_huang_scheduled.html	will meet in OPEN SESSION
+A1	2025-03-11	anthropic	contact	Amodei at Mast’s closed-door roundtable	hfac--majorityleader-20250311-amodei.html	closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei
+A2	2025-06-25	anthropic	contact	Clark testifies to the China committee	china--hearing-20250625-transcript-nvstore.txt	Wednesday, June 25, 2025
+A3	2026-06-10	anthropic	contact	Anthropic’s letter to Scott and Warren	banking--ai_hearing_transcript.html	we received a letter just recently today from Anthropic
+E1	2026-11-03	huang	election	Election day		

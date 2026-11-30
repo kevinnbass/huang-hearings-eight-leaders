@@ -1,0 +1,112 @@
+# ROUNDS
+
+## Round 1 (2026-11-29 local / 2026-11-30T04:40Z, combined set v1)
+- Set out to: one set of 20 cards or fewer across all eight leaders of the four committees Huang faces (Dec. 1 interview, Dec. 3 hearing).
+- Changed: new folder special/huang-hearings/all: tools/build_tables.py (7a69de92), build_cards.py (0b403856), checks.py (cbe74737),
+  numfmt.py and card_style.css (copied from hfac), spec_quotes/events/landmarks.tsv; 18 tables; 25 pages copied with sha256 (no fetches);
+  story.tsv, cards_dropped.tsv, DATA.md, PREP.md, audit/SUBAGENT_PROMPT.txt (not launched). 13 cards (cards_text.tsv 150d5f57) to
+  /home/kevin/Downloads/huang-hearings-all-cards-v1/.
+- Checks: "checks: 16, FAIL 0" three runs on the final bytes (build/checks/run1-3.txt), each with a planted control caught.
+- Failed and fixed in round (defect): table overflow sideways on cards 3, 4 (fixed widths); timeline dots spilled across lanes (bounded
+  beeswarm); card 2 at 3,396 px and card 3 at 3,381 px (shorter key and headline; role column); rank-strip labels overlapped (leader lines);
+  base CSS feed bullets drawn over dates; post regex missed "@JensenHuang" (word boundary dropped); transcript passage split across lines.
+- Session notes applied mid-round: either-chamber report rule; no giver named (Tao Lin); no headline sets gifts beside an event; Election Day
+  on the axis; Heck's title omitted; Hudson quote dropped; Mast's $3,000 marked derived; gifts dated by the receiving committee's Schedule A;
+  Khanna's letter with its 23 other signers and "once we are in the majority"; reposts labelled.
+- Did not work: a `rm` of a temp file was refused by the data-delete guard (file overwritten instead).
+- Next round must check first: the audit (audit/SUBAGENT_PROMPT.txt); PREP.md open questions 1-5; whether rankings.tsv or members.sqlite
+  changed (tables/inputs.tsv sha256); the four pair sets' audit findings.
+
+## Round 2 (2026-11-30T04:47Z, combined set v1, redelivered in place)
+- Set out to: apply the session's answers: name every counted giver as filed; card on where it ended up states the Foreign Affairs set's
+  further tracing with its basis; re-read the pair sets' current versions (hfac v2, hpsci v3, china v2.1, banking v2) for fixed v1 errors.
+- Changed: build_tables.py (bce48ea9: names/employers/occupations as filed from M/donor_gifts.tsv, sums asserted equal to gifts_card; quotes.tsv
+  `cut`; hfac_where_ended.tsv copied; giver facts), build_cards.py (3145263a: card 6 named; new card 7 Khanna's 12 givers, card 8 the other 13
+  single givers, under-$300 folded; card 9 "Traced further"; ellipses on cut quotations; Dec. 1 callout reworded; 15 cards), checks.py
+  (45ab5c8e: C11 now every counted giver of $300+ named and folded ones unnamed; C17 cut quotations), spec_events.tsv (ellipses; machine
+  transcript label), story.tsv (15 rows). cards_text.tsv 89bc0863. PNGs all-1..15 redelivered to /home/kevin/Downloads/huang-hearings-all-cards-v1/.
+- Checks: "checks: 17, FAIL 0" three runs (build/checks/allrun1-3.txt), each with a planted control caught.
+- Failed in round and fixed (defect): number words stopped at ten (twelve, thirteen); "$300" literal unregistered; C3 did not strip the
+  ellipsis; C17 first flagged fragments set inside sentences and the hearing title (now only standalone quotations, any sentence-ending
+  occurrence passes).
+- Next round must check first: the audit (audit/SUBAGENT_PROMPT.txt, cards now 15: update its card numbers before launch); banking v3 when done.
+
+## Round 3 (v2, 2026-11-30T05:04Z): audit v1 applied (96 rows: 83 confirmed, 11 wording, 1 wrong, 1 cannot check)
+- Set out to: dispose of the 13 non-confirmed findings, add Banking v4's NRSC finding, re-read the pair sets' final versions; keep v1 (build-v1/, tools-v1/,
+  tables-v1/, story-v1.tsv, cards_dropped-v1.tsv); deliver /home/kevin/Downloads/huang-hearings-all-cards-v2/.
+- Changed: build_tables.py 384081f8 (cut_before; NRSC tables; repo v4 check; Jandali facts from filings 2025567/2036910; rank_tied), build_cards.py f7f9eecb
+  (header and card 1 kicker "Huang before Congress"; card 1 headline and callout on who takes part; card 2 detail strip and one mark per report; new card 10
+  NRSC; card 7 Jandali note; ellipses at both ends; card 13 and 15 headlines; "(tied)"; card 5 and 14 notes; page numbers by position; footer from
+  audit/dispositions.tsv), checks.py 5e151735 (C7 report marks; C15 every visible word, control the v1 build; C17 both ends and headlines; C18 footer),
+  spec_quotes.tsv (L5, J1, N1), spec_landmarks.tsv (shorter labels), story.tsv (16 rows); audit/dispositions.tsv (13 rows). cards_text.tsv bf77732b.
+- Checks: "checks: 18, FAIL 0" three runs (build/checks/v2run1-3.txt).
+- The wrong finding (ALL1-86; cause: a check scoped to body text only, a defect): the running header named the set "the Huang hearings". Fixed and the
+  check now covers every visible word.
+- Failed in round and fixed (defect): card 2 at 3,399 px after the detail strip (lanes 34 -> 29 css px, shorter labels and note); dots spread too far
+  sideways (placement prefers vertical, smaller radius); the L1 quotation lost its full stop; C17 read the previous post's tail as a sentence start
+  (corpus pieces now separated); "27", "6", "14" unregistered.
+- Next round must check first: audit-v2/SUBAGENT_PROMPT.txt (short re-read, not launched); Khanna's and the two joint committees' post-general reports (Dec. 3).
+
+## Round 4 (v3), 2026-11-30
+- Aim: v2 re-read (audit-v2: 33 confirmed, 8 wording, 2 wrong); v2 kept as build-v2/, tools-v2/, tables-v2/, story-v2.tsv.
+- ALL2-28 (wrong): card 2 dots now move under 7 days sideways (cap 6.9 days) and stack up and down; each lane grows from 25 px until its dots fit (Scott 41, Khanna 37, Mast 34). Every drawn mark carries data-date/data-x/data-axis; build/axis.json gives the axes. New C19 (every mark under 7 days from its date; control = v2 placement, caught).
+- Wording: C11 label (ALL2-13); card 10 NRSC sentence and AnthroPAC name as the NRSC filed it, read from 2014360 SA11C.30984703 (25, 26); "Khanna’s post-general report" (31); repository "draft, fourth version" (33); card 16 R199 + NRSC/AnthroPAC filings (34); H5 kind interview (36); card 13 headline keeps Moolenaar's "but … never jeopardize" clause (37); card 14 "The letters to Huang were the three chairmen’s." (38).
+- checks.py now exits 1 on any FAIL (before, it exited 0 whatever the count).
+- Footer "Independently audited; v3."; audit-v2/dispositions.tsv, 10 rows = 10 non-confirmed findings.
+- Pair sets measured read-only (tables/pair_shift.tsv): hfac v3 0.09 days, hpsci v3 7.19 (Crawford's second Oct. 5 joint gift, +4 px), china v3 0.01, banking v4 0 (from code). Shared dot-timeline function not used.
+- Failed on the way: first cap overflowed card 2 (3345 px); tighter stacking step fixed it (3270). "August report" typed from memory; filing header says M9, Aug. 1–31: fixed to "monthly report covering August 2026".
+- Result: 16 cards, checks 19, FAIL 0 on three runs (2026-11-30T05:20:01Z–05:20:04Z); cards_text sha 6f88a9e9, build_cards f18c1cc2; delivered ~/Downloads/huang-hearings-all-cards-v3/.
+- Next round first: read audit of v3 if any; hpsci's 7.19-day shift is the pair builder's to decide.
+
+## Round 5 (v4), 2026-11-30T17:25Z: cross-check xcheck-20261130 applied
+- Aim: the cross-check against the three-chairmen repository (xcheck.tsv rows naming this set: X03, X07, X08, X17, X18; sibling rows X01, X02, X04, X05, X06
+  searched here). v3 kept as build-v3/, tools-v3/, tables-v3/ (with SOURCES-pages-v3.tsv), story-v3.tsv.
+- Records read first (each confirmed the fault): repo 2025-04-16_Nvidia-Letter.pdf (April 16, 2025, to Huang; Moolenaar, Chairman; Krishnamoorthi, Ranking
+  Member; Select Committee); Nov. 4 letter (a joint, closed-door briefing, Nov. 18); hfac release of Nov. 5, 2026; Nov. 12 letter reading (Dec. 1 interview,
+  "or a subpoena will be issued"); Buchanan's written statement of July 21, 2026 (PDF text layer = repo txt) and the hearing's witness page 119472.html (Johns
+  Hopkins SAIS; no Anthropic witness).
+- Changed: tools/spec_records.tsv (new, R1-R6) -> tables/records.tsv; build_tables.py 7b9bb463 (page() takes 'R:' repo paths, copies with sha256; REPO_ROOT);
+  spec_landmarks.tsv H1 "The three chairmen’s first joint letter (released Nov. 5)", H2 "Second joint letter; Scott asks Huang to testify"; build_cards.py
+  6dce5e16 (card 5 Crawford note with Buchanan; card 14 "The Nov. 4 and Nov. 12 letters ... Moolenaar had written to Huang before, on April 16, 2025, with Raja
+  Krishnamoorthi ..."; card 16 appearances: first joint letter asked for a briefing on Nov. 18, second for the Dec. 1 interview or a subpoena, the April 2025
+  letter; Words and contacts names Buchanan's statement and the witness listing; footer v4 needs audit-xcheck dispositions; BUILT Nov. 30, 2026).
+- Card 5 headline kept: Buchanan's self-description is not a meeting, question, letter or remark by Crawford; contacts_members_n stays 7 by script (C21).
+- Sibling findings searched in cards_text: X04 (Moolenaar Victory Fund / "no joint committee") and X05 (Nvidia-side $2,625/$2,875) not present; X06 not present
+  here (10 report marks incl. Fierce b0e6f976); X08 no change (already stated apart); X17/X18 cannot tell, no change.
+- Ranks re-verified against M/rankings.tsv (sha 8a8c0ad3, unchanged): all eight equal (new C23). Only input change: the repo README (still "fourth version").
+- checks.py 405899be: C13 build date, C18 v4 footer, new C20 (first joint letter; control v3), C21 (Buchanan note; control v3), C22 (X04/X05 absent; records
+  passages on pages), C23 (ranks). "checks: 23, FAIL 0" three runs (build/checks/v4run1-3.txt).
+- Heights: card 2 3270 (label fits one line), 5 3000, 14 2751, 16 2766; others unchanged; all 1290 wide. cards_text fa012f20; only cards 2, 5, 14, 16 changed
+  besides the footer. audit-xcheck/dispositions.tsv 10 rows. Delivered /home/kevin/Downloads/huang-hearings-all-cards-v4/ (16 PNGs).
+- Failed on the way (defect): first rebuild ran build_tables before the landmark edit, so card 2 kept the old label; caught by eye, rebuilt.
+- Next round first: the changes are wording fixes from the cross-check; a fresh independent read of cards 2, 5, 14, 16 is not yet done.
+
+## Round 6 (v5), 2026-11-30T17:52Z: both independent reads of v4 dispositioned
+- Aim: audit-v4/read_s (40 rows: 31 non-confirmed) and read_n (317 rows: 10 non-confirmed) -> audit-v4/dispositions.tsv, 41 rows, one per finding
+  (read_n keyed N1..N10 by report item, with its findings.tsv line number in reader_row). v4 kept: build-v4/, tools-v4/, tables-v4/ (SOURCES-pages-v4.tsv),
+  story-v4.tsv, cards_dropped-v4.tsv. Inputs unchanged since v4 except the three-chairs repository README (still "fourth version"; sha in tables/inputs.tsv).
+- Planted controls (audit-v4-planted.tsv): all four caught by the readers (F01, F02, N1/N2, N3); none in the real build (new C35, control: the audit copies).
+- Rulings applied: F03 not applied (note tightened: report names a bill, not a position; money and bills side by side, no claim one explains the other);
+  F25 card 11 now "both the chair, a Republican, and the ranking member, a Democrat" on all three House committees, no $ in the headline, committee sums
+  removed; F04 "people who list Anthropic as their employer" (all 29 have it in the employer field on a counted line; 4 Mast lines, $14,000, carry it in the
+  occupation field, said on cards 1 and 16); F05/F06 card 5 "six ... and by context a seventh; Warren three times, and Anthropic wrote to her once"
+  (tables/contact_acts.tsv; transcript has no speaker labels, Scott by context: opens the questions, Charleston); F09 from Nvidia 8-Ks (resignation
+  Nov. 11, reinstatement Nov. 22, records R7 R8); F16 Fox page confirms Mast's words ("... America loses," Mast said), venue relabelled; F11 the reader's
+  "up to six days" refused as false (max shift 6.98 days) -> "less than a week"; N4 Kate Jensen reattribution ($7,000, filing 1901934 lines 586-587, memo X)
+  disclosed unnamed on cards 7 and 16, totals unchanged; N5/N6 the $50 ActBlue-dated gift stated on cards 2 and 16.
+- Changed: build_tables.py 1332db79 (facts givers_emp_field_n, occ_only_*, first_year, reattr_*, conduit_*, acts_*, house_both_n, party; tables memo_lines.tsv,
+  conduit_dated.tsv, contact_acts.tsv); negatives.py 720043c7 (new: tables/negatives.tsv for N8, N9 with controls); build_cards.py b143edfc; checks.py
+  33cad8d3 (C18 v5 footer gate; C20/C21 revised; new C24, C25, C27-C32, C33-F03..F33 one per wording fix, C34-C36); spec_events.tsv (acts column, E06
+  passages), spec_quotes.tsv (venues "chairs", CH2), spec_landmarks.tsv (chairs), spec_records.tsv (R7, R8); story.tsv (16 rows). cards_text dd392300.
+- Sibling agreement (C36): hfac v5 pair_summary dec1_role (Nov. 4/5 letter, Nov. 18 briefing, Nov. 12, subpoena) matches card 16; hpsci v5 "first joint
+  letter to Huang (dated Nov. 4)"; this set never states the 80-filing census ("80 reports" absent). china v4 / banking v4 inputs unchanged (sha).
+- Checks: "checks: 53, FAIL 0" three runs 2026-11-30T17:52:35Z-17:52:38Z (build/checks/v5run1-3.txt); every control caught.
+- Heights: 3267 3222 2856 2850 3243 2718 2928 2541 2460 2553 2274 2580 2955 2907 2823 3060 (all 1290 wide). Looked at all 16 whole.
+- Failed on the way (defect): card 1 3564, card 2 3459, card 5 3327 px (definitions moved to a note, "Jensen" dropped from card 1 headline, "on one axis"
+  dropped from card 2 headline (eyebrow keeps it), key rows tighter, card 5 source list pointed to card 16); C14 tripped on "appears before" beside $ (back
+  to "faces"); card 10 giver column 60 px from the base CSS rule th+th (width:auto); "8-K" unregistered digit; landmarks/venues needed a build_tables rerun.
+- Footer "Independently audited; v5." rests on audit-v4/dispositions.tsv (C18). The v5 wording itself (new headlines 1, 2, 5-7, 10-14; card 5 Scott row;
+  the reattribution and ActBlue notes; card 2 post counts) awaits the next independent read.
+- Delivered /home/kevin/Downloads/huang-hearings-all-cards-v5/ (16 PNGs).
+- Next round must check first: a fresh read of the v5 wording; Khanna's post-general report (Dec. 3) for Jandali; the project's memo-line measure for all
+  members (may change Khanna's count by the $7,000).

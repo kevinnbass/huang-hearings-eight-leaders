@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset="utf-8"><style>/* copied 2026-11-29 from special/kreiss-tomkins/tools/card_style.css (itself from the project card files); not edited there */
+@font-face{font-family:'Inter';font-weight:400;font-style:normal;src:url('file:///usr/share/fonts/opentype/inter/Inter-Regular.otf');}@font-face{font-family:'Inter';font-weight:500;font-style:normal;src:url('file:///usr/share/fonts/opentype/inter/Inter-Medium.otf');}@font-face{font-family:'Inter';font-weight:600;font-style:normal;src:url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf');}@font-face{font-family:'Inter';font-weight:700;font-style:normal;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf');}@font-face{font-family:'Noto Serif';font-weight:400;font-style:normal;src:url('file:///usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf');}@font-face{font-family:'Noto Serif';font-weight:700;font-style:normal;src:url('file:///usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf');}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:430px;background:#FAF9F5;color:#141413;font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+body{padding:17px 20px 15px;display:flex;flex-direction:column}
+body.card{min-height:538px}
+body.lead{height:538px}
+body.lead .foot{margin-top:auto}
+svg{display:block}
+b{font-weight:700}
+.mast{display:flex;justify-content:space-between;align-items:baseline;font-size:8.8px;letter-spacing:1.5px;font-weight:700;color:#77736A;text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid #E1DCD0}
+.mast .pg{letter-spacing:0.6px;color:#4A4843}
+.who{margin-top:15px}
+.name{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:28px;letter-spacing:-0.5px;line-height:1.1}
+.role{font-size:11.5px;color:#4A4843;margin-top:6px;line-height:1.35;font-weight:500}
+.hero{margin-top:22px;padding-left:13px;border-left:3px solid #C96442}
+.hero .n{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:66px;letter-spacing:-2px;line-height:0.98}
+.hero .l{font-size:15.5px;font-weight:600;margin-top:8px;line-height:1.28}
+.hero .l em{font-style:normal;color:#9A3E20}
+.hero .s{font-size:11px;color:#4A4843;margin-top:6px;line-height:1.4}
+.rk{margin-top:9px}
+.rkh{display:flex;justify-content:space-between;align-items:baseline;font-size:8.4px;letter-spacing:1.2px;font-weight:700;color:#77736A;text-transform:uppercase;padding-bottom:3px}
+.rkh .rks{letter-spacing:0;text-transform:none;font-weight:500;font-size:9.4px}
+.rkg{display:grid;grid-template-columns:0.9fr auto 1.2fr auto 1.2fr;align-items:start;border-top:1px solid #E1DCD0;border-bottom:1px solid #E1DCD0}
+.rkc{padding:3px 0}
+.rko{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:16px;line-height:1.1;color:#77736A;padding:4px 8px 0}
+.rkn{white-space:nowrap;line-height:1.1}
+.rkr{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:18px;letter-spacing:-0.4px;color:#141413}
+.rkt{font-family:'Inter',system-ui,sans-serif;font-size:9px;font-weight:600;letter-spacing:0;color:#77736A}
+.rkv{font-size:11.5px;font-weight:700;color:#9A3E20}
+.rkl{font-size:9.4px;line-height:1.25;color:#4A4843;margin-top:1px}
+.rkx{color:#77736A}
+.rk+.pts{margin-top:1px;border-top:0}
+.pts{list-style:none;margin-top:18px;border-top:1px solid #E1DCD0;padding-top:4px}
+.pts li{position:relative;padding:9px 0 9px 15px;font-size:12.8px;line-height:1.42;color:#141413;border-bottom:1px solid #EEEBE2}
+.pts li:last-child{border-bottom:0}
+.pts li:before{content:"";position:absolute;left:0;top:15px;width:5.5px;height:5.5px;background:#C96442;border-radius:1px}
+.foot{margin-top:12px;padding-top:9px;border-top:1px solid #E1DCD0;font-size:9.4px;line-height:1.45;color:#77736A}
+.foot b{color:#4A4843;font-weight:600}
+.ph{margin-top:12px}
+.ph .k{font-size:9.2px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:#9A3E20}
+.ph h2{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:20.5px;line-height:1.18;letter-spacing:-0.3px;margin-top:5px}
+.box{background:#FFFFFF;border:1px solid #E1DCD0;border-radius:9px;padding:12px 13px 10px;margin-top:11px}
+.box.chart{padding:9px 0 5px}
+.sec{font-size:9.2px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:#77736A;margin-bottom:7px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding-top:8px}
+.row:first-of-type{padding-top:0}
+.row .l{font-size:13px;font-weight:600;line-height:1.3}
+.row .v{font-size:13.2px;font-weight:700;white-space:nowrap}
+.row.zero .l,.row.zero .v{color:#77736A;font-weight:500}
+.det{font-size:11.4px;color:#4A4843;line-height:1.44;padding:3px 0 9px;border-bottom:1px solid #EEEBE2}
+.det:last-child{border-bottom:0;padding-bottom:1px}
+.split{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:6px 0 4px;background:#EEEBE2}
+.split i{display:block;height:100%;background:#C96442}
+.split i.j{background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+.mo{display:grid;grid-template-columns:58px 1fr auto;gap:0 7px;align-items:center;font-size:11px;line-height:1.9}
+.mo.wide{grid-template-columns:78px 1fr 70px;font-size:11.6px}
+.mo2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+.mo.g{grid-template-columns:auto 1fr auto;font-size:11.2px}
+.mo .b i.j{background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+tr.tot td{border-top:1.5px solid #E1DCD0;font-size:11.2px;color:#4A4843;padding-top:8px} tr.tot td.a{color:#9A3E20;font-size:12.6px} tr.tot td.nv{color:#6F7B62;font-size:12.6px}
+.sec.in,.note.in{padding:0 13px}
+.under{margin:9px 13px 5px;padding-top:10px;border-top:1px solid #EEEBE2} .note.in{margin-top:2px;padding-bottom:4px}
+td .hw{display:block;color:#77736A;font-size:10.2px;margin-top:2px;line-height:1.3;font-weight:400}
+.mo .m{color:#4A4843;font-weight:500}
+.mo .b{height:7px;background:#EEEBE2;border-radius:2px;overflow:hidden}
+.mo .b i{display:block;height:100%;background:#C96442;border-radius:2px}
+.mo .a{text-align:right;font-weight:600}
+.mo .a span{color:#77736A;font-weight:400}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+table.txt th+th{width:104px}
+th{font-size:8.6px;letter-spacing:0.8px;text-transform:uppercase;color:#77736A;font-weight:700;text-align:right;padding:0 0 5px 6px;vertical-align:bottom;line-height:1.25}
+th:first-child{text-align:left;padding-left:0}
+th+th{width:60px}
+td{font-size:12.2px;padding:8px 0 8px 6px;border-top:1px solid #EEEBE2;vertical-align:top;text-align:right;font-weight:700}
+td:first-child{text-align:left;padding-left:0;font-weight:400}
+td .bn{font-weight:700;font-size:12.6px}
+td .nm{color:#4A4843;font-size:11.2px;display:block;margin-top:2px;line-height:1.3}
+td.a{color:#9A3E20} td.z{color:#77736A;font-weight:400} td.nv{color:#6F7B62}
+.pill{display:inline-block;font-size:7.8px;letter-spacing:0.7px;font-weight:700;text-transform:uppercase;padding:1.5px 5px;border-radius:3px;margin-right:6px;vertical-align:1.5px;border:1px solid #E1DCD0;color:#4A4843;background:#FAF9F5}
+.pill.s{background:#C96442;border-color:#C96442;color:#fff}
+.feed{list-style:none;position:relative;margin-left:4px}
+.feed:before{content:"";position:absolute;left:3.5px;top:8px;bottom:10px;width:1.2px;background:#E1DCD0}
+.feed li{position:relative;padding:0 0 9px 17px;display:grid;grid-template-columns:90px 1fr;gap:0 6px;align-items:baseline}
+.feed li:last-child{padding-bottom:0}
+.feed li:before{content:"";position:absolute;left:0;top:3px;width:8px;height:8px;border-radius:50%;background:#FFFFFF;border:1.8px solid #3B4A5E}
+.feed li.money:before{background:#C96442;border-color:#C96442}
+.feed li.pfa:before{border-color:#9A3E20;background:#F8ECE6}
+.feed li.anth:before{border-color:#C96442}
+.feed .d{font-size:10.4px;font-weight:700;color:#4A4843;line-height:1.4}
+.feed .tg{font-size:7.4px;letter-spacing:0.6px;font-weight:700;padding:1.2px 4px;border-radius:3px;margin-right:5px;vertical-align:1.2px;background:#EEF1F4;color:#3B4A5E}
+.feed li.money .tg,.feed li.pfa .tg,.feed li.anth .tg{background:#F8ECE6;color:#9A3E20}
+.feed .x{font-size:11.8px;line-height:1.38}
+.note{font-size:10.8px;line-height:1.45;color:#4A4843;margin-top:8px}
+.lim{font-size:10.8px;line-height:1.48;color:#4A4843}
+.lim b{color:#141413}
+.gl{display:grid;grid-template-columns:54px 1fr auto;gap:0 8px;align-items:baseline;padding:4.5px 0;border-bottom:1px solid #EEEBE2}
+.gl:last-of-type{border-bottom:0}
+.gl .gd{font-size:10.4px;font-weight:700;color:#4A4843}
+.gl .gn{font-size:12.2px;font-weight:600;line-height:1.3}
+.gl .gn i{font-style:normal;font-weight:400;color:#4A4843;font-size:11.2px}
+.gl .gv{font-size:12.6px;font-weight:700;white-space:nowrap}
+.gl.a .gn,.gl.a .gv{color:#9A3E20}
+.gl.t{border-top:1.5px solid #E1DCD0;border-bottom:0;padding-top:6px;margin-top:2px}
+.gl.t .gn,.gl.t .gv{font-weight:700}
+.qb{display:grid;grid-template-columns:88px 1fr 128px;gap:0 8px;align-items:center;padding:3px 0}
+.qb .ql{font-size:10.6px;color:#4A4843;font-weight:600}
+.qb .qt{height:9px;background:#EEEBE2;border-radius:2px;position:relative;overflow:hidden}
+.qb .qt b{position:absolute;left:0;top:0;bottom:0;background:#3B4A5E;opacity:.38;border-radius:2px}
+.qb .qt i{position:absolute;left:0;top:0;bottom:0;background:#C96442;border-radius:2px}
+.qb .qv{font-size:10.6px;font-weight:700;text-align:right;white-space:nowrap}
+.qb .qv.z{color:#77736A;font-weight:500}
+.node{border:1px solid #E1DCD0;border-radius:8px;padding:8px 11px;background:#FAF9F5}
+.node.a{border-color:#C96442;background:#F8ECE6}
+.node .nn{font-size:13.6px;font-weight:700;line-height:1.25}
+.node .nd{font-size:11.2px;color:#4A4843;line-height:1.44;margin-top:3px}
+.node .nd b{color:#141413}
+.arr{position:relative;padding:8px 0 11px 34px}
+.arr:before{content:"";position:absolute;left:15px;top:0;bottom:6px;width:2px;background:#77736A}
+.arr:after{content:"";position:absolute;left:10.5px;bottom:0;border-left:5.5px solid transparent;border-right:5.5px solid transparent;border-top:7px solid #77736A}
+.arr.a:before{background:#C96442} .arr.a:after{border-top-color:#C96442}
+.arr.end{padding-bottom:2px} .arr.end:after{display:none} .arr.end:before{bottom:auto;height:14px}
+.arr .amt{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:19px;letter-spacing:-0.4px;line-height:1.1}
+.arr.a .amt{color:#9A3E20}
+.arr .how{font-size:10.8px;color:#4A4843;line-height:1.4;margin-top:2px}
+.split3{display:flex;gap:2px;height:9px;border-radius:3px;overflow:hidden;margin:1px 0 7px}
+.split3 i{display:block;height:100%}
+.lg{display:grid;grid-template-columns:10px 1fr auto;gap:0 7px;align-items:center;font-size:11.6px;line-height:1.75}
+.lg .sw{width:9px;height:9px;border-radius:2px}
+.lg .lv{font-weight:700}
+.bl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 0 5px;border-top:1px solid #EEEBE2;align-items:baseline}
+.sec+.bl{border-top:0;padding-top:0}
+.bl .bn2{font-size:12.2px;font-weight:600}
+.bl .bv{font-size:12.4px;font-weight:700}
+.bl .bb{grid-column:1 / 3;height:6px;background:#EEEBE2;border-radius:3px;overflow:hidden}
+.bl .bb i{display:block;height:100%;border-radius:3px;background:#3B4A5E}
+.bl .bb i.a{background:#C96442}
+.bl .bq{grid-column:1 / 3;font-size:10.6px;color:#4A4843;line-height:1.35}
+.bl.ref .bn2,.bl.ref .bv{font-weight:500;color:#4A4843} .bl.ref .bb i{background:#77736A}
+.rg{display:flex;gap:2px;height:15px;border-radius:4px;overflow:hidden;background:#EEEBE2;margin:2px 0 7px}
+.rg i{display:block;height:100%} .rg i.d{background:#9A3E20} .rg i.m{background:#C96442}
+.rg i.p{background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+.rgk{display:flex;flex-wrap:wrap;gap:3px 13px;font-size:10.4px;color:#4A4843;margin-bottom:9px}
+.rgk .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:#EEEBE2}
+.rgk .sw.d{background:#9A3E20} .rgk .sw.m{background:#C96442} .rgk .sw.p{background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+.sp{flex:1 1 auto}
+.stack{display:block;padding:0;background:#FAF9F5}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:16px}
+.duo .m{padding-left:11px;border-left:3px solid #C96442}
+.duo .m.z{border-left:3px dashed #77736A}
+.duo .who2{font-size:11px;font-weight:600;color:#4A4843;line-height:1.3}
+.duo .big{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:46px;letter-spacing:-1.5px;line-height:1.02;margin-top:4px}
+.duo .z .big{color:#4A4843}
+.duo .l2{font-size:11.6px;font-weight:600;line-height:1.3;margin-top:5px}
+.duo .l2 em{font-style:normal;color:#9A3E20}
+.duo .s2{font-size:10.2px;color:#4A4843;line-height:1.38;margin-top:4px}
+.ttl{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:22px;line-height:1.18;letter-spacing:-0.3px;margin-top:14px}
+.sub{font-size:11.2px;color:#4A4843;margin-top:5px;line-height:1.4}
+.lg2{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10px;color:#4A4843;margin:4px 13px 0}
+.lg2 span{display:inline-flex;align-items:center;gap:4px}
+.q{font-size:12px;line-height:1.45;padding:7px 0 7px 11px;border-left:2px solid #E1DCD0;margin-top:7px}
+.q.w{border-left-color:#3D4F6B}
+.q.s{border-left-color:#C96442}
+.q .by{display:block;font-size:9.6px;color:#77736A;margin-top:3px}
+.cnt{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #E1DCD0;border-bottom:1px solid #E1DCD0;margin-top:12px}
+.cnt .c{padding:6px 8px 7px 0}
+.cnt .c+.c{padding-left:10px;border-left:1px solid #EEEBE2}
+.cnt .sv{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:19px;line-height:1.1;color:#141413}
+.cnt .st{font-size:9.6px;color:#4A4843;line-height:1.3;margin-top:2px}
+table.bt td{font-size:11px;padding:6px 0 6px 4px}
+table.bt td:first-child{font-weight:400}
+table.bt th{padding-left:4px}
+table.bt .bn{font-size:11.6px}
+table.bt td .nm{font-size:10px}
+table.bt td.r{font-weight:600;font-size:10.4px;line-height:1.3}
+table.bt td.r i{font-style:normal;display:block;font-weight:400;color:#77736A;font-size:9.4px}
+table.bt td.no{color:#77736A;font-weight:400}
+tr.ctl td{background:#FAF9F5}
+.gv{display:grid;grid-template-columns:1fr 64px 100px 54px;gap:0 6px;align-items:center;font-size:11.2px;padding:5px 0;border-top:1px solid #EEEBE2}
+.gv .gn{font-weight:600;line-height:1.25}
+.gv .gn i{display:block;font-style:normal;font-weight:400;color:#77736A;font-size:9.6px}
+.gv .gd{color:#4A4843;font-size:10.4px}
+.gv .gb{height:9px;background:#EEEBE2;border-radius:2px;overflow:hidden}
+.gv .gb i{display:block;height:100%;background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+.gv .ga{text-align:right;font-weight:700}
+.gv.t{border-top:1.5px solid #E1DCD0;font-weight:700}
+.rb{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #E1DCD0;border-bottom:1px solid #E1DCD0;margin-top:8px}
+.rb .c{padding:6px 6px 7px 0}
+.rb .c+.c{padding-left:7px;border-left:1px solid #EEEBE2}
+.rb .sv{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:16px;line-height:1.1}
+.rb .c.h .sv{color:#9A3E20}
+.rb .st{font-size:9.2px;color:#4A4843;line-height:1.28;margin-top:2px}
+.sbar{display:flex;height:12px;border-radius:3px;overflow:hidden;margin:6px 0 3px;background:#E7E3D9}
+.sbar i{display:block;height:100%;background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+.sbk{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:9.8px;color:#4A4843}
+.sbk .sw{display:inline-block;width:10px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.feed li.sc:before{border-color:#C96442;background:#F8ECE6;border-radius:1px}
+.feed li.wa:before{border-color:#3D4F6B;background:#DCE2EA;border-radius:1px;transform:rotate(45deg)}
+.feed li.an:before{border-color:#9A3E20;background:#9A3E20}
+.feed .who3{font-weight:700}
+.src{font-size:10.4px;line-height:1.45;color:#4A4843;padding:6px 0;border-top:1px solid #EEEBE2}
+.src b{color:#141413}
+.tl{display:grid;grid-template-columns:16px 64px 1fr;gap:0 6px;align-items:baseline}
+.tl .i{padding-top:1px}
+.tl .d{font-size:10.4px;font-weight:700;color:#4A4843;line-height:1.4;padding:0 0 6px}
+.tl .x{font-size:11.4px;line-height:1.36;padding:0 0 6px}
+</style></head><body class="card"><div class="mast"><span>Senate Banking · Huang hearing, Dec. 3</span><span class="pg">2 / 8</span></div><div class="ph"><div class="k">On one axis</div><h2>June 10, Anthropic wrote to both leaders about “distillation attacks”; June 11, Scott cited the letter; Aug. 5, he was one of four senators of both parties behind a bill against them</h2></div><div class="box chart"><div class="sec in">Gifts and landmarks, Oct. 2025 to Dec. 2026, one row each</div><svg width="390" height="194" viewBox="0 0 390 194"><line x1="58.0" y1="4" x2="58.0" y2="178" stroke="#EEEBE2" stroke-width="1"/><text x="58.0" y="190" font-size="8.6" fill="#77736A" text-anchor="middle">Oct. 2025</text><line x1="125.0" y1="4" x2="125.0" y2="178" stroke="#EEEBE2" stroke-width="1"/><text x="125.0" y="190" font-size="8.6" fill="#77736A" text-anchor="middle">Jan. 2026</text><line x1="190.5" y1="4" x2="190.5" y2="178" stroke="#EEEBE2" stroke-width="1"/><text x="190.5" y="190" font-size="8.6" fill="#77736A" text-anchor="middle">April</text><line x1="256.8" y1="4" x2="256.8" y2="178" stroke="#EEEBE2" stroke-width="1"/><text x="256.8" y="190" font-size="8.6" fill="#77736A" text-anchor="middle">July</text><line x1="323.8" y1="4" x2="323.8" y2="178" stroke="#EEEBE2" stroke-width="1"/><text x="323.8" y="190" font-size="8.6" fill="#77736A" text-anchor="middle">Oct.</text><line x1="369.6" y1="4" x2="369.6" y2="178" stroke="#141413" stroke-width="1" stroke-dasharray="2 2"/><line x1="58" y1="16" x2="382" y2="16" stroke="#E1DCD0" stroke-width="1"/><text x="0" y="19" font-size="9.4" font-weight="700" fill="#141413">Anthropic</text><line x1="58" y1="98" x2="382" y2="98" stroke="#E1DCD0" stroke-width="1"/><text x="0" y="101" font-size="9.4" font-weight="700" fill="#141413">Scott</text><line x1="58" y1="162" x2="382" y2="162" stroke="#E1DCD0" stroke-width="1"/><text x="0" y="165" font-size="9.4" font-weight="700" fill="#141413">Warren</text><circle cx="265.5" cy="89.0" r="4.9" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/><circle cx="265.5" cy="78.8" r="4.9" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/><circle cx="265.5" cy="68.6" r="4.9" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/><circle cx="265.5" cy="58.4" r="4.9" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/><circle cx="265.5" cy="48.2" r="4.9" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/><circle cx="266.2" cy="38.0" r="4.9" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/><circle cx="268.4" cy="27.8" r="4.9" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/><circle cx="281.5" cy="89.0" r="3.9" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/><circle cx="285.9" cy="78.8" r="5.4" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/><rect x="79.8" y="157.6" width="8.8" height="8.8" fill="#141413" stroke="#fff" stroke-width="0.7"/><path d="M138.8,10.5 L144.3,16.0 L138.8,21.5 L133.3,16.0 Z" fill="#3D4F6B" stroke="#fff" stroke-width="0.7"/><path d="M154.1,146.2 L158.9,155.0 L149.3,155.0 Z" fill="#6F7B62" stroke="#fff" stroke-width="0.7"/><rect x="151.2" y="157.6" width="8.8" height="8.8" fill="#141413" stroke="#fff" stroke-width="0.7"/><path d="M184.0,146.2 L188.8,155.0 L179.1,155.0 Z" fill="#6F7B62" stroke="#fff" stroke-width="0.7"/><path d="M203.6,10.5 L209.1,16.0 L203.6,21.5 L198.1,16.0 Z" fill="#3D4F6B" stroke="#fff" stroke-width="0.7"/><path d="M204.3,10.5 L209.8,16.0 L204.3,21.5 L198.8,16.0 Z" fill="#3D4F6B" stroke="#fff" stroke-width="0.7"/><rect x="207.2" y="157.6" width="8.8" height="8.8" fill="#141413" stroke="#fff" stroke-width="0.7"/><rect x="220.3" y="157.6" width="8.8" height="8.8" fill="#141413" stroke="#fff" stroke-width="0.7"/><polygon points="241.5,10.1 243.0,13.9 247.1,14.2 243.9,16.8 245.0,20.8 241.5,18.6 238.0,20.8 239.1,16.8 235.8,14.2 240.0,13.9" fill="#9A3E20"/><path d="M242.2,113.7 L242.2,102.3" stroke="#141413" stroke-width="1.4"/><path d="M242.2,102.3 L248.8,104.7 L242.2,107.1 Z" fill="#141413"/><path d="M269.9,10.5 L275.4,16.0 L269.9,21.5 L264.4,16.0 Z" fill="#3D4F6B" stroke="#fff" stroke-width="0.7"/><path d="M270.6,10.5 L276.1,16.0 L270.6,21.5 L265.1,16.0 Z" fill="#3D4F6B" stroke="#fff" stroke-width="0.7"/><rect x="277.9" y="103.6" width="8.8" height="8.8" fill="#141413" stroke="#fff" stroke-width="0.7"/><path d="M336.1,10.5 L341.6,16.0 L336.1,21.5 L330.6,16.0 Z" fill="#3D4F6B" stroke="#fff" stroke-width="0.7"/><path d="M337.6,10.5 L343.1,16.0 L337.6,21.5 L332.1,16.0 Z" fill="#3D4F6B" stroke="#fff" stroke-width="0.7"/><path d="M342.7,146.2 L347.5,155.0 L337.8,155.0 Z" fill="#6F7B62" stroke="#fff" stroke-width="0.7"/><path d="M354.3,103.2 L359.2,112.0 L349.5,112.0 Z" fill="#6F7B62" stroke="#fff" stroke-width="0.7"/><path d="M369.6,104.0 L369.6,92.0" stroke="#141413" stroke-width="1.4"/><path d="M369.6,92.0 L376.5,94.5 L369.6,97.1 Z" fill="#141413"/><path d="M369.6,168.0 L369.6,156.0" stroke="#141413" stroke-width="1.4"/><path d="M369.6,156.0 L376.5,158.6 L369.6,161.1 Z" fill="#141413"/><text x="235.5" y="34.0" font-size="8.8" font-weight="600" fill="#9A3E20" text-anchor="end">June 10 letter</text><text x="286.3" y="124.0" font-size="8.8" font-weight="600" fill="#141413" text-anchor="middle">Aug. 5: BLADE Act</text><text x="257.5" y="66.0" font-size="8.8" font-weight="600" fill="#9A3E20" text-anchor="end">9 gifts,</text><text x="257.5" y="76.0" font-size="8.8" font-weight="600" fill="#9A3E20" text-anchor="end">July 13–Aug. 10</text><text x="366.6" y="180.0" font-size="8.8" font-weight="600" fill="#141413" text-anchor="end">Dec. 3</text><text x="333.6" y="34.0" font-size="8.8" font-weight="600" fill="#3D4F6B" text-anchor="middle">Oct. 20 report</text><text x="0" y="175" font-size="8.2" fill="#77736A">no gift on file</text></svg><div class="lg2"><span><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><circle cx="7.0" cy="7.0" r="4.2" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/></svg>gift to his joint fundraising committee, sized by dollars</span><span><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><rect x="2.8" y="2.8" width="8.4" height="8.4" fill="#141413" stroke="#fff" stroke-width="0.7"/></svg>cosponsors a bill Anthropic’s reports name (or its House version)</span><span><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><path d="M7.0,1.8 L12.2,7.0 L7.0,12.2 L1.8,7.0 Z" fill="#3D4F6B" stroke="#fff" stroke-width="0.7"/></svg>lobbying report for Anthropic names their bill or its House version</span><span><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><polygon points="7.0,1.3 8.4,5.0 12.4,5.2 9.3,7.8 10.3,11.6 7.0,9.4 3.7,11.6 4.7,7.8 1.6,5.2 5.6,5.0" fill="#9A3E20"/></svg>Anthropic’s letter to both</span><span><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><path d="M7.0,2.4 L11.6,10.8 L2.4,10.8 Z" fill="#6F7B62" stroke="#fff" stroke-width="0.7"/></svg>meeting, letter or request</span><span><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><path d="M7.0,12.5 L7.0,1.5" stroke="#141413" stroke-width="1.4"/><path d="M7.0,1.5 L13.3,3.8 L7.0,6.2 Z" fill="#141413"/></svg>hearing</span></div></div><div class="box"><div class="sec">The record, by date (2026) · shapes as in the chart</div><div class="tl"><span class="i"><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><polygon points="7.0,1.3 8.4,5.0 12.4,5.2 9.3,7.8 10.3,11.6 7.0,9.4 3.7,11.6 4.7,7.8 1.6,5.2 5.6,5.0" fill="#9A3E20"/></svg></span><span class="d">June 10</span><span class="x">Anthropic writes to Scott and Warren: Congress should “penalize PRC labs responsible for distillation attacks.”</span><span class="i"><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><path d="M7.0,12.5 L7.0,1.5" stroke="#141413" stroke-width="1.4"/><path d="M7.0,1.5 L13.3,3.8 L7.0,6.2 Z" fill="#141413"/></svg></span><span class="d">June 11</span><span class="x">The chair, at the AI hearing: “we received a letter just recently today from Anthropic …” (machine transcript; speaker by context)</span><span class="i"><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><circle cx="7.0" cy="7.0" r="4.2" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/></svg></span><span class="d">July 13–17</span><span class="x">7 of the 9 gifts, $59,500, to his joint fundraising committee</span><span class="i"><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><circle cx="7.0" cy="7.0" r="4.2" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/></svg></span><span class="d">Aug. 4</span><span class="x">One gift, $3,500</span><span class="i"><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><rect x="2.8" y="2.8" width="8.4" height="8.4" fill="#141413" stroke="#fff" stroke-width="0.7"/></svg></span><span class="d">Aug. 5</span><span class="x">Hagerty (R) introduces the BLADE Act with Kim (D), Scott (R) and Cortez Masto (D) as original cosponsors; it goes to Banking</span><span class="i"><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><circle cx="7.0" cy="7.0" r="4.2" fill="#F8ECE6" fill-opacity="0.85" stroke="#C96442" stroke-width="1.6"/></svg></span><span class="d">Aug. 10</span><span class="x">One gift, $12,000</span><span class="i"><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><path d="M7.0,1.8 L12.2,7.0 L7.0,12.2 L1.8,7.0 Z" fill="#3D4F6B" stroke="#fff" stroke-width="0.7"/></svg></span><span class="d">Oct. 20</span><span class="x">Anthropic’s own lobbying report names the BLADE Act</span><span class="i"><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline-block;vertical-align:-2px"><path d="M7.0,2.4 L11.6,10.8 L2.4,10.8 Z" fill="#6F7B62" stroke="#fff" stroke-width="0.7"/></svg></span><span class="d">Nov. 12</span><span class="x">Scott asks Huang to appear on Dec. 3 (the hearing) and Lutnick on Dec. 10</span></div><div class="note">BLADE: the Blocking Large-scale Adversarial Distillation Efforts Act of 2026 (S. 5252). A record shows dates, not a motive.</div></div><div class="foot"><b>A person’s gift is that person’s own money; employer and occupation as filed. A record shows dates, not a motive. A lobbying report names a bill, not a position.</b><br>Sources: FEC report of the Tim Scott Victory Fund, July–Sept. 2026; Anthropic’s letter of June 10, 2026; machine transcript of the June 11, 2026 hearing video; bill status files; Senate lobbying filings; committee notice. Built Nov. 29, 2026. Draft v2: audited Nov. 29, 2026; the audit’s findings applied.</div></body></html>

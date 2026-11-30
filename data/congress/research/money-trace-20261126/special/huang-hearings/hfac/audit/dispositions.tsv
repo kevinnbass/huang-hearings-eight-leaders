@@ -1,0 +1,18 @@
+finding	verdict	disposition	change	check
+A001	wording	applied	card 1 headline: "The two leaders of House Foreign Affairs, set to question Jensen Huang in a closed-door, transcribed interview on Dec. 1, received $110,000 from Anthropic's employees"; Meeks's office's wording kept in the box	C12 (fails on "hearing" for Dec. 1; control planted)
+A002	wording	applied	kicker "The Huang inquiry · House Foreign Affairs"	C12
+A008	wording	applied	card 1 bar: "not reported by his committees; attributed to the NRCC"; card 8 says no line names the gift and the joint committee transfers lump sums	C17
+A012	wording	applied per ruling R199	PAC gifts dated the day the PAC reported sending them (Mast July 7, Meeks June 29, 2026); card 1 "reported sent"; rule stated on cards 3 and 8; receipt dates kept in anthropac.tsv	C14
+A013	wording	applied	"asking him to confirm by Nov. 13 'or a subpoena will be issued.'"	C17
+A020	wording	applied	card 2 headline states the dates as dates; gathering "as Axios reported", invited; note: who attended is not shown	C17
+A034	wording	applied per ruling R199	headline keeps "the day Anthropic's PAC gave him $2,500" as dates only (PAC dated by its own report, June 29; campaign's receipt July 14 printed beside it); note adds "A record shows dates, not a motive."	C14
+A051	wording	applied	card 3 joint note: $3,000 not reported by his committees, attributed to the NRCC	C17
+A053	wording	applied per ruling R199	Meeks PAC row: "Anthropic's PAC, the day it reported sending it (his campaign reported receiving it July 14, 2026)"	C14
+A060	cannot check	applied	Nvidia column and Nvidia counts dropped from card 4 and card 8	C13
+A072	wording	applied	card 6 headline: "...met Mast's committee behind closed doors on March 11, 2025"; body: "first Anthropic employee's gift to either man"	C16
+A076	wording	applied	Hudson quote now ends "so we won that." followed by "We didn't win.", introduced as a view he voices and rejects	C16
+A079	wording	applied	Anthropic's line "cannot be used to influence the election of any candidate for federal, state, or local office" beside the ad	C16
+A086	wording	applied	card 7: "Anthropic in the employer or occupation field, as filed"; footer "employer or occupation as filed"	C17
+A087	cannot check	applied	Senate Banking notice copied to pages/banking-huang-hearing-notice.html (sha256 in SOURCES.tsv): hearing with Huang, Dec. 3, 2026; card 7 and card 8 cite it	C18
+A089	wrong	applied	repository paragraph dropped (its v4 gives $57,000 / 7 people); card 8 now states only the 4 swapped lines; reconcile_repo.tsv and pages/repo-employee_gifts.csv kept as the superseded version's record	C15
+A090	wording	applied	card 8: the Nov. 12 scan's quoted words were checked against its image by the independent audit	C17 (text); audit A013

@@ -1,0 +1,7 @@
+finding	verdict	disposition	change	check
+V14	wording	applied	card 7 column head "Giver, job title as filed"; card 8 "Names and job titles as filed (on four of Mast's lines the title is in the employer field)"	C22
+V24	wording	applied	card 2 headline: "...; his committee's invitation, reported by Axios on May 1, set a May 4 gathering with tech firms"; note adds, by script from gifts_card: of the 33 members with Anthropic-employee gifts dated April 29 to May 11, 2026, Mast's $52,000 is the most; next, Adam Smith, $29,000 (tables/window_members.tsv)	C17, C20
+V25	wording	applied (headline kept, R199)	card 3 note adds: June 29, 2026 is the first date AnthroPAC reported sending any gift; it reported seven that day, to Tom Barrett, Bill Huizenga, Gregory W. Meeks, Blake D. Moore, Patty Murray, Jay Obernolte, Rudy Yakym III (tables/anthropac_first_day.tsv; 4 rows of anthropac_two_sides have no PAC date and are left out, anthropac_dates_census.tsv)	C23
+V26	wording	applied	"A record shows dates, not a motive" now once per card (the footer); dropped from card 3's note	C19
+V33	(PNG note)	applied	card 2: the two PAC markers offset (Meeks above, Mast below)	C21
+-	session	applied	footer: "Independently audited; v3."	C23

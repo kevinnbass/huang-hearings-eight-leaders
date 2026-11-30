@@ -1,0 +1,31 @@
+# hfac: Mast and Meeks (House Foreign Affairs), Huang's Dec. 1 interview: tables
+
+Built 2026-11-29 by tools/build_tables.py, tools/landmarks.py, tools/facts.py (all read-only on the project; inputs and sha256 in tables/inputs.tsv).
+
+| table | one row is | from |
+|---|---|---|
+| gifts.tsv | one counted gift (21) | members.sqlite gifts_card |
+| anthropac.tsv | AnthroPAC payment (2) | members.sqlite pac_gifts_pack |
+| jfc_shares.tsv | one recipient's share of a joint-committee gift | M/jfc_all/jfc_member_shares.tsv (memo lines) |
+| where_ended.tsv | member x recipient committee, dollars | gifts.tsv + jfc_shares.tsv |
+| ranks.tsv | member's counted total and rank | M/rankings.tsv |
+| givers.tsv | one giver (13): to Mast, to Meeks, other hearing leaders given to | members.sqlite donor_member |
+| committee_posts.tsv | member's HFAC post | pages/cl-committee-membership-current.html |
+| bills.tsv | bill approved by HFAC or Meeks's own chip bill | M/bills/committee_approved_chip_bills.tsv, member_subject_bills.tsv |
+| committee_votes.tsv | committee's recorded vote | pages/BILLSTATUS-119<code>.xml |
+| bill_reports.tsv | bill x company: lobbying reports listing it by own number | /home/kevin/nvidia/research/lobbying_bill_reports.csv |
+| hr6875_report_dates.tsv | Anthropic report naming H.R. 6875 (8) | M/bills/anthropic_report_bills.tsv |
+| hr6875_roles.tsv / hr6875_reports.tsv | member's role; report uuids | M/bills/member_named_bills.tsv |
+| posts_huang.tsv | post naming Huang/Nvidia/chips (text match; "Jensen Beach" is the control and is excluded) | posts_all.tsv |
+| posts_span.tsv | first/last date of each member's posts in the collection | posts_all.tsv |
+| landmarks.tsv | dated landmark with page and passage (13) | pages/ |
+| quotes.tsv | quotation printed on a card | pages/, posts_all.tsv |
+| pfa_ad_mast.tsv | Public First Action's Google ad aimed at FL-21 zip codes | pages/repo-google-political-ads-pfa-20260916.csv (three-chairmen repository) |
+| pfa_tv_mast.tsv | Public First Action's broadcast TV orders and aired spots in Mast's market (v5) | pages/fcc-*.txt (stations' FCC political files, via the three-chairmen repository) |
+| reconcile_repo.tsv | Mast total: repository vs this set, and the 4 lines only here (fields swapped) | pages/repo-employee_gifts.csv, members.sqlite donor_gifts |
+| anthropac.tsv (v2) | date = the day AnthroPAC reported sending it (ruling R199); receipt_date = the campaign's Schedule A date | members.sqlite anthropac_two_sides |
+| facts.tsv | every number the cards print, with how | tools/facts.py |
+| pair_summary.tsv | one row per member for the combined four-pair set | facts |
+
+Date rule (ruling R199, Kevin, 2026-11-30): PAC gifts are dated the day the PAC reported sending them; individuals' gifts the day the committee reported receiving them.
+Superseded (A089): reconcile_repo.tsv and pages/repo-employee_gifts.csv record the three-chairmen repository's earlier version ($43,000 / 5); its v4 (56d2478) gives $57,000 / 7.

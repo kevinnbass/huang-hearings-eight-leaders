@@ -1,0 +1,4 @@
+id	verdict	disposition	what_changed	check
+V16	wording	fixed	card 4 note: the letter "cites “Recent reports raise significant national security concerns regarding the PRC’s access to sensitive U.S. technology” and asks about his “interactions with a publicly reported People’s Republic of China (PRC) intelligence asset,” a Megaspeed executive" (quotations L2, L3); no period inside a cut quotation anywhere (the same fault found and fixed on card 2, Heck's roster title, and card 3, the S. 4615 phrase)	C24
+V21	wording	fixed	card 7 footer: "every cited page with its sha256 in the set’s pages/SOURCES.tsv" (the two uncited index pages, both HTTP 404, stay in fetch_log.tsv and SHA256SUMS only)	C25
+V25	wording	fixed	card 7 Bills clause: "Bill status files (govinfo) give roles and dates; the counts are of lobbying reports ...; the 80 saved reports filed for Anthropic were searched for H.R. 9624, S. 4615 and H.R. 2683"	C26

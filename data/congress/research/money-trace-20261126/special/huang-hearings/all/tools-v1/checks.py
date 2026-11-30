@@ -1,0 +1,254 @@
+"""Checks for the combined hearing set (all eight leaders), each with a planted control that must fail. Reads build/, tables/, pages/ and the
+project's read-only inputs; writes only to --out (default build/checks).
+Run: python3 -I tools/checks.py [--out DIR]     last line: "checks: N, FAIL k"
+C1  totals three ways: gifts.tsv sums = members.tsv (rankings.tsv) = facts.tsv; people and gift counts; the eight sum to all_usd
+C2  every number token on every card is registered for that card; every registered fact/cell re-derives to the printed text
+C3  every quotation (4+ words in curly quotes) is word for word in a saved page here or in posts_all.tsv
+C4  no street address, email or phone number on any card
+C5  card count <= 20; every PNG 1290 px wide, <= 3300 px tall, newer than its HTML
+C6  headlines equal story.tsv
+C7  timeline dots: one per gift, sums equal each member's total, rings only on joint-committee gifts
+C8  where-it-ended-up bars equal where.tsv and sum to each member's total
+C9  every contact and landmark passage is on its saved page
+C10 tools never read the posts study's stance column
+C11 every counted giver of $300 or more is named (cards 6-8); givers under $300 folded, unnamed
+C12 bill report counts equal the project's either-chamber rule, read fresh from M/bills/companion_counts.tsv (own number where no companion)
+C13 every full date printed (Month D, YYYY) is a date in this set's tables
+C14 no headline sets money beside a sequence word (after, before, days, within, ahead of)
+C15 Dec. 1 is never called a hearing; the Banking appearance is
+C16 this script wrote nothing outside its output folder
+C17 a quotation whose source sentence goes on ends with an ellipsis"""
+import argparse, csv, html, os, re, sys, time
+from datetime import date
+from pathlib import Path
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parents[1]; T = HERE / 'tables'; B = HERE / 'build'; PG = HERE / 'pages'
+ROOT = HERE.parents[4]; M = ROOT / 'research' / 'money-trace-20261126'
+sys.path.insert(0, str(HERE / 'tools'))
+ap = argparse.ArgumentParser(); ap.add_argument('--out', default=str(B / 'checks')); A = ap.parse_args()
+OUT = Path(A.out).resolve(); OUT.mkdir(parents=True, exist_ok=True)
+csv.field_size_limit(10 ** 9)
+POSTS = ROOT / 'research' / 'posts-study-20261126' / 'posts_all.tsv'
+def rd(p): return list(csv.DictReader(open(p, newline='', encoding='utf-8'), delimiter='\t'))
+def norm(s):
+    s = html.unescape(s).replace(' ', ' ').replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"').replace('–', '-').replace('—', '-')
+    return re.sub(r'\s+', ' ', s).strip()
+RES = []
+def check(cid, what, fn):
+    real = fn(False); planted = fn(True)
+    ok = (not real) and bool(planted)
+    RES.append((cid, what, 'PASS' if ok else 'FAIL', len(real), 'caught' if planted else 'NOT CAUGHT', '; '.join(map(str, real[:5]))))
+before = {p: p.stat().st_mtime for p in HERE.rglob('*') if p.is_file() and OUT not in p.parents and '__pycache__' not in p.parts}
+from numfmt import FMT, MON
+F = {}
+for r in rd(T / 'facts.tsv'):
+    v = r['value']
+    try: F[r['key']] = int(v) if re.fullmatch(r'-?\d+', v) else float(v)
+    except ValueError: F[r['key']] = v
+cards = rd(B / 'cards_text.tsv'); nums = rd(B / 'card_numbers.tsv'); MEM = {r['key']: r for r in rd(T / 'members.tsv')}; KEYS = list(MEM)
+
+def c1(pl):
+    g = rd(T / 'gifts.tsv'); ff = dict(F); p = []
+    if pl: ff['mast_counted_usd'] = 57500.0
+    for k in KEYS:
+        s1 = sum(float(x['usd']) for x in g if x['member'] == k); s2 = float(MEM[k]['counted_usd']); s3 = ff[f'{k}_counted_usd']
+        if not (abs(s1 - s2) < .01 and abs(s1 - s3) < .01): p.append((k, s1, s2, s3))
+        if int(MEM[k]['people']) != len({x['person_key'] for x in g if x['member'] == k}) or int(MEM[k]['gifts']) != sum(1 for x in g if x['member'] == k): p.append((k, 'counts'))
+    rk = {r['key']: r for r in rd(M / 'rankings.tsv')}
+    for k in KEYS:
+        if abs(float(rk[k]['counted']) - float(MEM[k]['counted_usd'])) > .01: p.append((k, 'rankings.tsv'))
+    if abs(sum(ff[f'{k}_counted_usd'] for k in KEYS) - ff['all_usd']) > .01: p.append('all_usd')
+    return p
+check('C1', 'totals agree three ways and with rankings.tsv', c1)
+
+FMT2 = dict(FMT)
+def dlong(s): d = date.fromisoformat(str(s)); return f'{MON[d.month - 1]} {d.day}, {d.year}'
+FMT2['dlong'] = dlong; FMT2['dshort'] = lambda s: f'{MON[date.fromisoformat(str(s)).month - 1]} {date.fromisoformat(str(s)).day}'
+FMT2['word'] = lambda v: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'][int(v)]
+FMT2['Word'] = lambda v: FMT2['word'](v).capitalize(); FMT2['pct0'] = lambda v: f'{100 * float(v):.0f}%'
+DATE_RX = re.compile(r'\b(?:Jan\.|Feb\.|March|April|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.|January|February|August|September|October|November|December)'
+                     r'(?:\s+\d{1,2}(?!\d)(?:\s*(?:[–-]|&|and)\s*(?:[A-Z][a-z]+\.?\s+)?\d{1,2}(?!\d))?)?(?:(?:st|nd|rd|th))?(?:,?\s+\d{4}(?!\d))?')
+SKIP_RX = re.compile(r'H\.R\.\s*\d+|S\.\s*\d+|\bQ\d\b|\bcards? \d+(?: and \d+)?|\d+ / \d+|x\.com/\S+|\b(?:19|20)\d\d\b|\d+(?:st|nd|rd|th)\b|\bF3X\b|Schedule [AB]|\b\d{1,2}:\d\d\b')
+TOKEN_RX = re.compile(r'(?<![A-Za-z\d])[$−-]?\d[\d,]*(?:\.\d+)?(?:%|k\b| million\b)?')
+def tokens(text):
+    t = re.sub(r'“[^”]*”', ' ', text); t = DATE_RX.sub(' ', t); t = SKIP_RX.sub(' ', t)
+    return [m.group(0).rstrip(',.') for m in TOKEN_RX.finditer(t)]
+def rederive(r):
+    k, ref, fmt = r['kind'], r['ref'], r['fmt']
+    if k == 'fact': return FMT2[fmt](F[ref])
+    if k == 'cell':
+        tb = ref.split(' :: ')[0]
+        if ' :: first :: ' in ref or ' :: last :: ' in ref:
+            col = ref.split(' :: ')[-1]; vals = sorted(x[col] for x in rd(T / tb)); return FMT2[fmt](vals[0 if ' :: first :: ' in ref else -1])
+        _, wh, col = ref.split(' :: '); w = dict(x.split('=', 1) for x in wh.split(' && '))
+        rows = [x for x in rd(T / tb) if all(x[a] == b for a, b in w.items())]
+        return FMT2[fmt](rows[0][col]) if rows else None
+    return r['printed']
+def c2(pl):
+    p = []; cs = [dict(c) for c in cards]; ns = [dict(n) for n in nums]
+    if pl: cs[0]['text'] += ' 4,321 more'; ns[0] = dict(ns[0], printed='$340,500') if ns[0]['kind'] != 'literal' else ns[0]; ns.append(dict(ns[-1], kind='fact', ref='all_usd', fmt='usd', printed='$340,500'))
+    for n in ns:
+        if n['kind'] in ('fact', 'cell') and rederive(n) != n['printed']: p.append(('rederive', n['card'], n['printed'], n['ref']))
+    for c in cs:
+        reg = {n['printed'] for n in ns if n['card'] == c['card']}
+        reg |= {x.lstrip('#$') for x in reg} | {re.sub(r'^#', '', x) for x in reg}
+        for tk in tokens(c['text']):
+            if tk not in reg and tk.lstrip('$#') not in reg: p.append(('unregistered', c['card'], tk))
+    return p
+check('C2', 'every printed number registered and re-derived', c2)
+
+PT = {}
+for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t'):
+    if r['bioguide'] in {m['bioguide'] for m in MEM.values()}: PT[r['url']] = r['text']
+CORPUS = norm(' '.join((PG / 'txt' / f).read_text(errors='replace') for f in os.listdir(PG / 'txt')) + ' ' + ' '.join(PT.values()))
+def c3(pl):
+    p = []; texts = [c['text'] for c in cards] + (['“Huang agreed to testify in public on Dec. 1”'] if pl else [])
+    for t in texts:
+        for q in re.findall(r'“([^”]+)”', t):
+            if len(q.split()) < 4: continue
+            qq = norm(q.replace('…', '')).rstrip('.,')
+            if qq not in CORPUS: p.append(q[:60])
+    return p
+check('C3', 'quotations word for word in saved pages or posts', c3)
+
+ADDR = re.compile(r'\b\d{2,5}\s+[A-Z][a-z]+\s+(?:Street|St\.|Avenue|Ave\.|Road|Rd\.|Boulevard|Blvd\.|Lane|Drive|Dr\.)|[\w.]+@[\w.]+\.\w+|\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}')
+def c4(pl):
+    texts = [c['text'] for c in cards] + (['Write to 535 Mission Street or call 415-555-0100'] if pl else [])
+    return [m.group(0) for t in texts for m in ADDR.finditer(t)]
+check('C4', 'no street address, email or phone', c4)
+
+from PIL import Image
+def c5(pl):
+    pngs = sorted(B.glob('all-*.png'), key=lambda x: int(x.stem.split('-')[1])); p = []
+    sizes = [Image.open(x).size for x in pngs] + ([(1290, 3420)] if pl else [])
+    if not (1 <= len(cards) <= 20) or len(pngs) != len(cards): p.append(('count', len(cards), len(pngs)))
+    p += [s for s in sizes if s[0] != 1290 or s[1] > 3300]
+    p += [('png older', x.name) for x in pngs if x.stat().st_mtime < (B / f'{x.stem}.html').stat().st_mtime - 1]
+    return p
+check('C5', 'card count <= 20; PNGs 1290 wide, <= 3300 tall, newer than HTML', c5)
+
+def c6(pl):
+    st = rd(HERE / 'story.tsv'); hs = [c['headline'] for c in cards]
+    if pl: hs = hs[:-1] + ['Sources']
+    return [(a['card'], a['headline'][:40]) for a, b in zip(st, hs) if a['headline'] != b] + ([('n', len(st), len(hs))] if len(st) != len(hs) else [])
+check('C6', 'headlines equal story.tsv', c6)
+
+def c7(pl):
+    d = rd(B / 'dots.tsv'); g = rd(T / 'gifts.tsv'); p = []
+    if pl: d = d[1:]
+    for k in KEYS:
+        s = sum(float(x['usd']) for x in d if x['member'] == k)
+        if abs(s - F[f'{k}_counted_usd']) > .01 or sum(1 for x in d if x['member'] == k) != F[f'{k}_gifts']: p.append((k, s))
+    jt = {(x['member'], x['seq']) for x in g if x['joint'] == '1'}
+    p += [(x['member'], x['seq']) for x in d if (x['shape'] == 'ring') != ((x['member'], x['seq']) in jt)]
+    n_svg = len(re.findall(r'data-seq="', (B / 'all-2.html').read_text()))
+    if n_svg != len(g): p.append(('svg dots', n_svg))
+    return p
+check('C7', 'timeline dots: one per gift, sums equal totals, rings = joint', c7)
+
+def c8(pl):
+    bars = [b for b in rd(B / 'bars.tsv') if b['kind'] != 'counted']; wh = {(r['member'], r['kind']): float(r['usd']) for r in rd(T / 'where.tsv')}; p = []
+    if pl: bars = [dict(bars[0], usd='48000.00')] + bars[1:]
+    for b in bars:
+        if abs(wh[(b['member'], b['kind'])] - float(b['usd'])) > .01: p.append((b['member'], b['kind']))
+    for k in KEYS:
+        if abs(sum(float(b['usd']) for b in bars if b['member'] == k) - F[f'{k}_counted_usd']) > .01: p.append((k, 'sum'))
+    cb = [b for b in rd(B / 'bars.tsv') if b['kind'] == 'counted']
+    p += [b['member'] for b in cb if abs(float(b['usd']) - F[b['member'] + '_counted_usd']) > .01]
+    return p
+check('C8', 'where-it-ended-up bars equal where.tsv and the totals', c8)
+
+def c9(pl):
+    rows = [(r['eid'], r['pages'], r['passage']) for r in rd(T / 'contacts.tsv')] + [(r['lid'], r['page'], r['passage']) for r in rd(T / 'landmarks.tsv') if r['page']]
+    if pl: rows.append(('X', rows[0][1], 'Chairman Mast hosted a public hearing with Jensen Huang'))
+    p = []
+    for i, pages, passage in rows:
+        for pgn, ps in zip(pages.split(' || '), passage.split(' || ')):
+            if norm(ps).rstrip('.') not in norm((PG / 'txt' / (pgn + '.txt')).read_text(errors='replace')): p.append(i)
+    return p
+check('C9', 'contact and landmark passages on their pages', c9)
+
+def c10(pl):
+    srcs = {p.name: p.read_text() for p in (HERE / 'tools').glob('*.py') if p.name != 'checks.py'}
+    if pl: srcs['x.py'] = "r['stance']"
+    return [n for n, s in srcs.items() if re.search(r"\[['\"]stance(_basis)?['\"]\]", s)]
+check('C10', 'the posts stance column is never read', c10)
+
+def c11(pl):
+    gv = rd(T / 'givers.tsv'); shown = rd(B / 'givers_shown.tsv'); p = []
+    if pl: shown = shown[1:]
+    want = {r['person_key'] for r in gv if float(r['usd']) >= 300}
+    multi = {r['person_key'] for r in gv if int(r['members_n']) > 1}; kh = {r['person_key'] for r in gv if float(r['to_khanna']) >= 300}
+    got = {r['person_key'] for r in shown}
+    p += [('not named', k) for k in want - got] + [('named but folded or not counted', k) for k in got - want]
+    p += [('card 6 misses', k) for k in multi - {r['person_key'] for r in shown if r['card'] == '6'}]
+    p += [('card 7 misses', k) for k in kh - {r['person_key'] for r in shown if r['card'] == '7'}]
+    text = {c['card']: c['text'] for c in cards}
+    p += [('name not printed', r['name']) for r in shown if r['name'] not in text[r['card']]]
+    small = [r['name'] for r in gv if float(r['usd']) < 300]
+    p += [('folded giver printed', n) for n in small if any(n in t for t in text.values())]
+    return p
+check('C11', 'no giver named on any card', c11)
+
+def c12(pl):
+    cc = rd(M / 'bills' / 'companion_counts.tsv'); mnb = rd(M / 'bills' / 'member_named_bills.tsv'); p = []
+    bills = rd(T / 'bills.tsv')
+    if pl: bills = [dict(b, anthropic_reports='2') if b['family'] == 'AI OVERWATCH Act' else b for b in bills]   # the banking v1 count (S. 4456, Senate number only)
+    for b in bills:
+        c = [r for r in cc if r['family'] == b['family']]
+        want = c[0]['a_either'] if c else [r for r in mnb if r['bill'] == (b['house'] or b['senate'])][0]['reports']
+        if want != b['anthropic_reports']: p.append((b['family'], b['anthropic_reports'], want))
+    printed = [n for n in nums if n['ref'].startswith('bills.tsv') and n['ref'].endswith(':: anthropic_reports')]
+    if not printed: p.append('no report count printed')
+    return p
+check('C12', 'bill report counts on the either-chamber rule', c12)
+
+def c13(pl):
+    have = set()
+    for f in T.glob('*.tsv'):
+        if f.name in ('chamber_counted.tsv',): continue
+        have |= set(re.findall(r'\d{4}-\d\d-\d\d', f.read_text()))
+    have = {dlong(x) for x in have}
+    texts = [c['text'] for c in cards] + (['on July 4, 2026 a gift'] if pl else [])
+    rx = re.compile(r'\b(?:Jan\.|Feb\.|March|April|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.) \d{1,2}, \d{4}')
+    fixed = {'Nov. 26, 2026', 'Nov. 29, 2026', 'Oct. 20, 2026'}   # filings-on-file date, build date, last report date (in reports.tsv as 2026-10-20)
+    return sorted({m.group(0) for t in texts for m in rx.finditer(t) if m.group(0) not in have and m.group(0) not in fixed})
+check('C13', 'every full date printed is in the tables', c13)
+
+def c14(pl):
+    hs = [c['headline'] for c in cards] + (['$52,000 came in the 13 days after the meeting'] if pl else [])
+    return [h[:50] for h in hs if '$' in h and re.search(r'\b(after|before|days|within|ahead of)\b', h, re.I)]
+check('C14', 'no headline sets money beside a sequence word', c14)
+
+def c15(pl):
+    texts = [c['text'] for c in cards] + (['Huang’s Dec. 1 hearing'] if pl else [])
+    p = [m.group(0) for t in texts for m in re.finditer(r'Dec\. 1(?:,? 2026)?[^.;:]{0,25}\bhearing\b|\bhearing (?:on|of) Dec\. 1\b', t)]
+    if not any('Senate Banking hearing' in c['text'] or 'Banking Committee hearing' in c['text'] for c in cards): p.append('banking hearing not named')
+    return p
+check('C15', 'Dec. 1 is an interview, Dec. 3 a hearing', c15)
+
+def c16(pl):
+    after = {p: p.stat().st_mtime for p in HERE.rglob('*') if p.is_file() and OUT not in p.parents and '__pycache__' not in p.parts}
+    if pl: after = dict(after); after[HERE / 'planted.txt'] = time.time()
+    return [str(p) for p, m in after.items() if p not in before or before[p] != m]
+check('C16', 'nothing written outside the output folder', c16)
+
+def c17(pl):
+    texts = [c['text'] for c in cards] + (['“The American people need answers on Mr. Huang and Nvidia’s role in allowing dangerous PRC actors to access our most advanced chips”'] if pl else [])
+    p = []
+    for t in texts:
+        for q in re.findall(r'“([^”]+)”', t):
+            if len(q.split()) < 4 or q.rstrip().endswith('…') or q[0].islower(): continue   # fragments set in a sentence are not cut quotations
+            n = norm(q).rstrip('.,'); ends = []; i = CORPUS.find(n)
+            while i >= 0:
+                rest = CORPUS[i + len(n):].lstrip()
+                ends.append(not rest or not (rest[0].isalnum() or (rest[0] == ',' and rest[1:2] != '"') or rest[0] in '-;'))
+                i = CORPUS.find(n, i + 1)
+            if ends and not any(ends) and not q.rstrip().endswith(('.', '?', '!')): p.append(q[:50])
+    return p
+check('C17', 'cut quotations end with an ellipsis', c17)
+
+with open(OUT / 'checks_result.tsv', 'w', newline='') as f:
+    w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['check', 'what', 'result', 'problems', 'control', 'detail']); w.writerows(RES)
+for r in RES: print('\t'.join(map(str, r)))
+print(f'checks: {len(RES)}, FAIL {sum(1 for r in RES if r[2] != "PASS")}')

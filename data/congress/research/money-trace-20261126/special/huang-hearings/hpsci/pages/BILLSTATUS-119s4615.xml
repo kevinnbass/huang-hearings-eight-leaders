@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<billStatus>
+  <version>3.0.0</version>
+  <bill>
+    <number>4615</number>
+    <updateDate>2026-09-24T23:41:16Z</updateDate>
+    <updateDateIncludingText>2026-09-24T23:41:16Z</updateDateIncludingText>
+    <originChamber>Senate</originChamber>
+    <originChamberCode>S</originChamberCode>
+    <type>S</type>
+    <introducedDate>2026-05-20</introducedDate>
+    <congress>119</congress>
+    <legislationUrl>https://www.congress.gov/bill/119th-congress/senate-bill/4615</legislationUrl>
+    <committees>
+      <item>
+        <systemCode>slin00</systemCode>
+        <name>Intelligence (Select) Committee</name>
+        <chamber>Senate</chamber>
+        <type>Select</type>
+        <activities>
+          <item>
+            <name>Reported By</name>
+            <date>2026-08-05T21:08:24Z</date>
+          </item>
+          <item>
+            <name>Reported Original Measure</name>
+            <date>2026-05-20T22:09:23Z</date>
+          </item>
+        </activities>
+      </item>
+    </committees>
+    <committeeReports>
+      <committeeReport>
+        <citation>S. Rept. 119-133</citation>
+      </committeeReport>
+    </committeeReports>
+    <relatedBills>
+      <item>
+        <title>Stop PRC Economic Espionage Act of 2026</title>
+        <congress>119</congress>
+        <number>5024</number>
+        <type>S</type>
+        <latestAction>
+          <actionDate>2026-07-16</actionDate>
+          <text>Read twice and referred to the Committee on the Judiciary.</text>
+        </latestAction>
+        <relationshipDetails>
+          <item>
+            <type>Related bill</type>
+            <identifiedBy>CRS</identifiedBy>
+          </item>
+        </relationshipDetails>
+      </item>
+    </relatedBills>
+    <actions>
+      <item>
+        <actionDate>2026-08-05</actionDate>
+        <committees>
+          <item>
+            <systemCode>slin00</systemCode>
+            <name>Intelligence (Select) Committee</name>
+          </item>
+        </committees>
+        <sourceSystem>
+          <name>Senate</name>
+        </sourceSystem>
+        <text>By Senator Cotton from Select Committee on Intelligence filed written report. Report No. 119-133. Additional and Minority views filed.</text>
+        <type>Floor</type>
+      </item>
+      <item>
+        <actionDate>2026-08-05</actionDate>
+        <text>By Senator Cotton from Select Committee on Intelligence filed written report. Report No. 119-133. Additional and Minority views filed.</text>
+        <type>Committee</type>
+        <actionCode>14900</actionCode>
+        <sourceSystem>
+          <code>9</code>
+          <name>Library of Congress</name>
+        </sourceSystem>
+        <committees>
+          <item>
+            <systemCode>slin00</systemCode>
+            <name>Intelligence (Select) Committee</name>
+          </item>
+        </committees>
+      </item>
+      <item>
+        <actionDate>2026-05-20</actionDate>
+        <sourceSystem>
+          <name>Senate</name>
+        </sourceSystem>
+        <text>Placed on Senate Legislative Calendar under General Orders. Calendar No. 420.</text>
+        <type>Calendars</type>
+      </item>
+      <item>
+        <actionDate>2026-05-20</actionDate>
+        <committees>
+          <item>
+            <systemCode>slin00</systemCode>
+            <name>Intelligence (Select) Committee</name>
+          </item>
+        </committees>
+        <sourceSystem>
+          <name>Senate</name>
+        </sourceSystem>
+        <text>Select Committee on Intelligence. Original measure reported to Senate by Senator Cotton. Without written report.</text>
+        <type>Committee</type>
+      </item>
+      <item>
+        <actionDate>2026-05-20</actionDate>
+        <text>Select Committee on Intelligence. Original measure reported to Senate by Senator Cotton. Without written report.</text>
+        <type>Committee</type>
+        <actionCode>14000</actionCode>
+        <sourceSystem>
+          <code>9</code>
+          <name>Library of Congress</name>
+        </sourceSystem>
+        <committees>
+          <item>
+            <systemCode>slin00</systemCode>
+            <name>Intelligence (Select) Committee</name>
+          </item>
+        </committees>
+      </item>
+    </actions>
+    <sponsors>
+      <item>
+        <bioguideId>C001095</bioguideId>
+        <fullName>Sen. Cotton, Tom [R-AR]</fullName>
+        <firstName>Tom</firstName>
+        <lastName>Cotton</lastName>
+        <party>R</party>
+        <state>AR</state>
+        <isByRequest>N</isByRequest>
+      </item>
+    </sponsors>
+    <policyArea>
+      <name>Armed Forces and National Security</name>
+    </policyArea>
+    <subjects>
+      <legislativeSubjects>
+        <item>
+          <name>Accounting and auditing</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Administrative law and regulatory procedures</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Advanced technology and technological innovations</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Advisory bodies</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Africa</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Appropriations</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Arab-Israeli relations</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Asia</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Aviation and airports</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Biological and life sciences</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Central America</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Central Intelligence Agency (CIA)</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>China</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Coast guard</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Competitiveness, trade promotion, trade deficits</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Computer security and identity theft</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Computers and information technology</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Conflicts and wars</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Congressional officers and employees</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Congressional oversight</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Congressional-executive branch relations</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Criminal procedure and sentencing</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Data collection, sharing, protection</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Department of Defense</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Department of Energy</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Department of Homeland Security</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Department of Transportation</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Diplomacy, foreign officials, Americans abroad</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Director of National Intelligence</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Drug trafficking and controlled substances</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Earth sciences</name>
+          <updateDate>2026-09-01T17:13:19Z</updateDate>
+        </item>
+        <item>
+          <name>Egypt</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>El Salvador</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Electric power generation and transmission</name>
+          <updateDate>2026-09-01T17:13:19Z</updateDate>
+        </item>
+        <item>
+          <name>Employee benefits and pensions</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Employee hiring</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Employee performance</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Employment and training programs</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Employment discrimination and employee rights</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Energy storage, supplies, demand</name>
+          <updateDate>2026-09-01T17:13:19Z</updateDate>
+        </item>
+        <item>
+          <name>Espionage and treason</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Europe</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Executive agency funding and structure</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Federal Bureau of Investigation (FBI)</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Federal officials</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Government buildings, facilities, and property</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Government employee pay, benefits, personnel management</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Government information and archives</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Government studies and investigations</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Guatemala</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Honduras</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Intelligence activities, surveillance, classified information</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Intergovernmental relations</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Internet, web applications, social media</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Iran</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Israel</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Latin America</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Mexico</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Middle East</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Military personnel and dependents</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>North America</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>North Korea</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Oceania</name>
+          <updateDate>2026-09-01T17:13:19Z</updateDate>
+        </item>
+        <item>
+          <name>Organized crime</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Personnel records</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Political parties and affiliation</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Public contracts and procurement</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Public-private cooperation</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Research administration and funding</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Research and development</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Russia</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>Smuggling and trafficking</name>
+          <updateDate>2026-09-01T17:12:00Z</updateDate>
+        </item>
+        <item>
+          <name>South Asia</name>
+          <updateDate>2026-09-01T17:13:19Z</updateDate>
+        </item>
+        <item>
+          <name>Strategic materials and reserves</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Subversive activities</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Terrorism</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Trade secrets and economic espionage</name>
+          <updateDate>2026-09-01T17:13:19Z</updateDate>
+        </item>
+        <item>
+          <name>Travel and tourism</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>U.S. territories and protectorates</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Ukraine</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+        <item>
+          <name>Veterans' education, employment, rehabilitation</name>
+          <updateDate>2026-09-01T17:13:18Z</updateDate>
+        </item>
+        <item>
+          <name>Veterans' pensions and compensation</name>
+          <updateDate>2026-09-01T17:12:01Z</updateDate>
+        </item>
+      </legislativeSubjects>
+      <policyArea>
+        <name>Armed Forces and National Security</name>
+        <updateDate>2026-05-29T16:51:04Z</updateDate>
+      </policyArea>
+    </subjects>
+    <title>Intelligence Authorization Act for Fiscal Year 2027</title>
+    <titles>
+      <item>
+        <titleType>Display Title</titleType>
+        <titleTypeCode>45</titleTypeCode>
+        <title>Intelligence Authorization Act for Fiscal Year 2027</title>
+        <updateDate>2026-08-06T11:03:34Z</updateDate>
+      </item>
+      <item>
+        <titleType>Short Title(s) from PCS (Placed on Senate Calendar) bill text</titleType>
+        <titleTypeCode>152</titleTypeCode>
+        <title>Intelligence Authorization Act for Fiscal Year 2027</title>
+        <updateDate>2026-05-22T10:23:31Z</updateDate>
+        <chamberCode>S</chamberCode>
+        <chamberName>Senate</chamberName>
+        <billTextVersionName>Placed on Calendar Senate</billTextVersionName>
+        <billTextVersionCode>PCS</billTextVersionCode>
+      </item>
+      <item>
+        <titleType>Official Title as Introduced</titleType>
+        <titleTypeCode>6</titleTypeCode>
+        <title>An original bill to authorize appropriations for fiscal year 2027 for intelligence and intelligence-related activities of the United States Government, the Intelligence Community Management Account, and the Central Intelligence Agency Retirement and Disability System, and for other purposes.</title>
+        <updateDate>2026-05-21T10:56:33Z</updateDate>
+      </item>
+    </titles>
+    <textVersions>
+      <item>
+        <type>Placed on Calendar Senate</type>
+        <date>2026-05-20T04:00:00Z</date>
+        <formats>
+          <item>
+            <url>https://www.govinfo.gov/content/pkg/BILLS-119s4615pcs/xml/BILLS-119s4615pcs.xml</url>
+          </item>
+        </formats>
+      </item>
+    </textVersions>
+    <latestAction>
+      <actionDate>2026-08-05</actionDate>
+      <text>By Senator Cotton from Select Committee on Intelligence filed written report. Report No. 119-133. Additional and Minority views filed.</text>
+    </latestAction>
+  </bill>
+  <dublinCore xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:format>text/xml</dc:format>
+    <dc:language>EN</dc:language>
+    <dc:rights>Pursuant to Title 17 Section 105 of the United States Code, this file is not subject to copyright protection and is in the public domain.</dc:rights>
+    <dc:contributor>Congressional Research Service, Library of Congress</dc:contributor>
+    <dc:description>This file contains bill summaries and statuses for federal legislation. A bill summary describes the most significant provisions of a piece of legislation and details the effects the legislative text may have on current law and federal programs. Bill summaries are authored by the Congressional Research Service (CRS) of the Library of Congress. As stated in Public Law 91-510 (2 USC 166 (d)(6)), one of the duties of CRS is "to prepare summaries and digests of bills and resolutions of a public general nature introduced in the Senate or House of Representatives". For more information, refer to the User Guide that accompanies this file.</dc:description>
+  </dublinCore>
+</billStatus>

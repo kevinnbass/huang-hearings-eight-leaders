@@ -1,0 +1,318 @@
+key	card	element	card_value	source_value	source	verdict	note
+mast	1	dollars	$57,000	$57,000	gifts recomputed from FEC Schedule A lines; M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+mast	1	rank	#10 of 433	#10 of 433	M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+mast	1	people	7	7	distinct names as filed in counted lines	confirmed	
+meeks	1	dollars	$53,000	$53,000	gifts recomputed from FEC Schedule A lines; M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+meeks	1	rank	#12 of 433	#12 of 433	M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+meeks	1	people	7	7	distinct names as filed in counted lines	confirmed	
+crawford	1	dollars	$45,500	$45,500	gifts recomputed from FEC Schedule A lines; M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+crawford	1	rank	#23 of 433	#23 of 433	M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+crawford	1	people	3	3	distinct names as filed in counted lines	confirmed	
+himes	1	dollars	$29,000	$29,000	gifts recomputed from FEC Schedule A lines; M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+himes	1	rank	#63 (tied) of 433	#63 (tied) of 433	M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	Himes tied with one other member at $29,000
+himes	1	people	3	3	distinct names as filed in counted lines	confirmed	
+moolenaar	1	dollars	$31,750	$31,750	gifts recomputed from FEC Schedule A lines; M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+moolenaar	1	rank	#51 of 433	#51 of 433	M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+moolenaar	1	people	6	6	distinct names as filed in counted lines	confirmed	
+khanna	1	dollars	$48,800	$48,800	gifts recomputed from FEC Schedule A lines; M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+khanna	1	rank	#17 of 433	#17 of 433	M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+khanna	1	people	12	12	distinct names as filed in counted lines	confirmed	
+scott	1	dollars	$75,000	$75,000	gifts recomputed from FEC Schedule A lines; M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+scott	1	rank	#19 of 100	#19 of 100	M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+scott	1	people	9	9	distinct names as filed in counted lines	confirmed	
+warren	1	dollars / rank	$0; one of 38 senators with none	$0; 38 senators at $0	M/rankings.tsv (counted, rank recomputed by script over 433 House / 100 Senate serving members)	confirmed	
+all	1	headline total	$340,050 to seven of eight	$340,050 (65 lines)	sum of 65 lines, 63 matched to filing lines + 2 checked separately	confirmed	
+all	1	gifts / people	65 gifts from 29 people	65 / 29	gifts.tsv lines verified against filings	confirmed	
+all	1	quote Nov 12 letter	"""a closed-door, transcribed interview on December 1, 2026."""	word for word	pages/hpsci--chinaselect-20261112-letter-reading.txt	confirmed	sentence ends there
+all	1	Nov 23 confirmed	On Nov. 23 they said he had confirmed	"""Jensen Huang and Tim Teter have confirmed they will appear..."""	pages/hpsci--hpsci-20261123-reinstatement.html	confirmed	
+meeks	1	quote Meeks office	"""Huang is scheduled to participate ... Ranking Member and Chairman next week."""	word for word	pages/hfac--hfacdem-meeks-public-hearing-20261124.html	confirmed	
+all	1	ranking members participation	No saved page says whether Intelligence and China ranking members take part	"none of the pages read says so; Himes: ""we expect to see him on Capitol Hill next week"""	pages/*	cannot check	negative over all pages; no page found that says so (pages read for the quotes and contacts)
+scott	1	Dec 3 notice quotes	"""will meet in OPEN SESSION ...""; ""The witness will be: Mr. Jensen Huang ...""; only witness"	word for word; one witness listed	pages/banking--banking_huang_scheduled.html	confirmed	
+all	1	bills line	seven bills that seven of the eight sponsor or cosponsor, Warren among them	7 families; Himes backs none	BILLSTATUS files; LD-2 raw JSON	confirmed	
+all	1	Dec 1 label	closed-door transcribed interview, three House committees	letters and releases say transcribed interview	pages/hpsci--*, china--*	confirmed	never called a hearing
+all	2	headline	65 gifts in 20 months	first 2025-03-05, last 2026-10-14 = 20 calendar months	gifts.tsv/filings	confirmed	
+all	2	figure dots	65 dots; per-member labels	65 data-usd marks summing $340,050; per member equal to totals	all-2.html data- attributes vs gifts	confirmed	
+all	2	dot dates	a dot sits less than 7 days from its date	max offset 6.98 days (axis calibrated on landmarks, 0.4993 px/day)	all-2.html	confirmed	
+all	2	report marks	10 reports Jan. 20 to Oct. 20, 2026	10 reports, posted 2026-01-20 .. 2026-10-20; marks within 2 days	LD-2 raw JSON (primary/C93..., C45, C51)	confirmed	
+all	2	landmark March 11, 2025	Amodei at Mast closed-door roundtable	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	
+all	2	landmark June 25, 2025	Clark testifies to China committee	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	
+all	2	landmark June 10, 2026	Anthropic's letter to Scott and Warren	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	
+all	2	landmark Nov. 3, 2026	Election day	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	Election mark drawn 0.36 day left of Nov 3 on the detail axis (3 px); immaterial
+all	2	landmark Nov. 4, 2026	first joint letter (released Nov. 5)	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	
+all	2	landmark Nov. 12, 2026	second joint letter; Scott asks Huang to testify	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	
+all	2	landmark Nov. 17, 2026	Huang agrees to appear (release)	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	
+all	2	landmark Nov. 23, 2026	chairmen: Huang has confirmed	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	
+all	2	landmark Dec. 1, 2026	closed-door transcribed interview	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	
+all	2	landmark Dec. 3, 2026	Senate Banking hearing, open session	date and event as on the saved page	pages/ (majorityleader, hearing transcript, Anthropic letter, chairmen letters, releases, Scott post, Banking notice)	confirmed	
+all	2	bill marks	introduction/cosponsor dates	2025-05-15, 2025-10-31, 2025-11-06, 2025-11-18, 2025-12-09, 2025-12-18, 2026-01-21, 2026-02-12, 2026-04-02, 2026-04-21, 2026-04-30, 2026-05-18, 2026-08-05, 2026-09-02, 2026-10-01	BILLSTATUS sponsorshipDate	confirmed	
+khanna	2	dating rule	Gifts dated by the receiving committee Schedule A	Gardner-Price $50 (2025-06-13) is not on Ro for Congress Schedule A; date and line are from ActBlue conduit report (sub_id 4082820251267533623)	filings/C00503185/*.fec (no line); research/hard_money.csv HM17053	not supported	one of 65 lines; under itemization threshold at the recipient
+all	3	AI OVERWATCH Act numbers	H.R. 6875 / S. 4456	H.R. 6875 / S. 4456	BILLSTATUS-119*.xml	confirmed	
+all	3	AI OVERWATCH Act roles of the eight	Sponsor Mast; cosponsors Meeks, Crawford, Moolenaar, Warren	Sponsor Mast; cosponsors Meeks, Crawford, Moolenaar, Warren	BILLSTATUS sponsors/cosponsors (none withdrawn)	confirmed	
+all	3	AI OVERWATCH Act Anthropic reports	8: 3 own, 5 firms	8: 3 own, 5 firms	LD-2 raw JSON, lobbying_activities text, either-chamber number match	confirmed	
+all	3	Chip Security Act numbers	H.R. 3447 / S. 1705	H.R. 3447 / S. 1705	BILLSTATUS-119*.xml	confirmed	
+all	3	Chip Security Act roles of the eight	Cosponsors Crawford, Moolenaar, Warren	Cosponsors Crawford, Moolenaar, Warren	BILLSTATUS sponsors/cosponsors (none withdrawn)	confirmed	
+all	3	Chip Security Act Anthropic reports	5: 2 own, 3 firms	5: 2 own, 3 firms	LD-2 raw JSON, lobbying_activities text, either-chamber number match	confirmed	
+all	3	MATCH Act numbers	H.R. 8170 / S. 4281	H.R. 8170 / S. 4281	BILLSTATUS-119*.xml	confirmed	
+all	3	MATCH Act roles of the eight	Cosponsors Crawford, Moolenaar, Khanna, Warren	Cosponsors Crawford, Moolenaar, Khanna, Warren	BILLSTATUS sponsors/cosponsors (none withdrawn)	confirmed	
+all	3	MATCH Act Anthropic reports	5: 2 own, 3 firms	5: 2 own, 3 firms	LD-2 raw JSON, lobbying_activities text, either-chamber number match	confirmed	
+all	3	Remote Access Security Act numbers	H.R. 2683 / S. 3519	H.R. 2683 / S. 3519	BILLSTATUS-119*.xml	confirmed	
+all	3	Remote Access Security Act roles of the eight	Cosponsor Moolenaar	Cosponsor Moolenaar	BILLSTATUS sponsors/cosponsors (none withdrawn)	confirmed	
+all	3	Remote Access Security Act Anthropic reports	0	0	LD-2 raw JSON, lobbying_activities text, either-chamber number match	confirmed	
+all	3	plain descriptions	license to export certain advanced chips; standards for chip security mechanisms; export limits on chipmaking equipment; export control of remote access	matches official titles	BILLSTATUS titles	confirmed	
+all	3	headline	four bills; Anthropic reports name three; six of eight back them	3 named; Mast, Meeks, Crawford, Moolenaar, Khanna, Warren = 6	as above	confirmed	
+all	3	quote chairmen Nov 12	"""... Congress must immediately pass the AI OVERWATCH Act, Chip Security Act, MATCH Act, and Remote Access Security Act in the NDAA."""	word for word; leading cut marked	pages/china--chinaselect-20261112-second-request.txt	confirmed	
+all	3	quote Heck Nov 22	"""We've long championed the AI OVERWATCH Act, the MATCH Act, and the Chip Security Act, and we urge Congress to swiftly pass them."""	word for word; dated Nov 22	pages/hpsci--heck-20261122-post.html	confirmed	
+all	3	Himes and Scott back none	none of the four	neither appears in the 8 BILLSTATUS files	BILLSTATUS	confirmed	
+all	3	report cutoff	through Oct. 20, 2026, third quarter	latest Q3 report naming a bill posted 2026-10-20; Navigators Q3 posted 10-21 names no bill	LD-2 raw JSON	confirmed	
+all	4	AI OVERWATCH Act reports	8	8	LD-2 raw JSON	confirmed	
+all	4	AI OVERWATCH Act matrix marks	Mast S; Meeks, Crawford, Moolenaar, Warren C	Mast S; Meeks, Crawford, Moolenaar, Warren C	BILLSTATUS	confirmed	
+all	4	Chip Security Act reports	5	5	LD-2 raw JSON	confirmed	
+all	4	Chip Security Act matrix marks	Crawford, Moolenaar, Warren C	Crawford, Moolenaar, Warren C	BILLSTATUS	confirmed	
+all	4	MATCH Act reports	5	5	LD-2 raw JSON	confirmed	
+all	4	MATCH Act matrix marks	Crawford, Moolenaar, Khanna, Warren C	Crawford, Moolenaar, Khanna, Warren C	BILLSTATUS	confirmed	
+all	4	GAIN AI Act reports	2	2	LD-2 raw JSON	confirmed	
+all	4	GAIN AI Act matrix marks	Moolenaar S; Crawford, Warren C	Moolenaar S; Crawford, Warren C	BILLSTATUS	confirmed	
+all	4	Ratepayer Protection Act reports	1	1	LD-2 raw JSON	confirmed	
+all	4	Ratepayer Protection Act matrix marks	Moolenaar C	Moolenaar C	BILLSTATUS	confirmed	
+all	4	Kids Online Safety Act reports	1	1	LD-2 raw JSON	confirmed	
+all	4	Kids Online Safety Act matrix marks	Warren C	Warren C	BILLSTATUS	confirmed	
+all	4	BLADE Act reports	1	1	LD-2 raw JSON	confirmed	
+all	4	BLADE Act matrix marks	Scott C	Scott C	BILLSTATUS	confirmed	
+mast	4	Bills, of the 7	1	1	BILLSTATUS	confirmed	
+meeks	4	Bills, of the 7	1	1	BILLSTATUS	confirmed	
+crawford	4	Bills, of the 7	4	4	BILLSTATUS	confirmed	
+himes	4	Bills, of the 7	0	0	BILLSTATUS	confirmed	
+moolenaar	4	Bills, of the 7	5	5	BILLSTATUS	confirmed	
+khanna	4	Bills, of the 7	1	1	BILLSTATUS	confirmed	
+scott	4	Bills, of the 7	1	1	BILLSTATUS	confirmed	
+warren	4	Bills, of the 7	5	5	BILLSTATUS	confirmed	
+mast	4	$k row	$57k	$57k	gifts, nearest thousand	confirmed	
+meeks	4	$k row	$53k	$53k	gifts, nearest thousand	confirmed	
+crawford	4	$k row	$46k	$46k	gifts, nearest thousand	confirmed	
+himes	4	$k row	$29k	$29k	gifts, nearest thousand	confirmed	
+moolenaar	4	$k row	$32k	$32k	gifts, nearest thousand	confirmed	
+khanna	4	$k row	$49k	$49k	gifts, nearest thousand	confirmed	
+scott	4	$k row	$75k	$75k	gifts, nearest thousand	confirmed	
+warren	4	$k row	$0	$0	gifts, nearest thousand	confirmed	
+all	4	headline	seven bills; Moolenaar and Warren five each; Warren nothing	as stated	BILLSTATUS; gifts	confirmed	
+all	4	GAIN without number	two more reports name GAIN AI Act with no number	ba2fc44f (Anthropic Q3 2025) and 7d16065c (Aquia Q4 2025) mention GAIN, no bill number	LD-2 raw JSON	confirmed	
+all	4	also on file	Remote Access Security Act (Moolenaar); SAFE Chips Act (Warren), in no Anthropic report	Moolenaar cosponsors H.R. 2683; Warren cosponsors S. 3374 (2025-12-11); no Anthropic report names either	BILLSTATUS-119hr2683, 119s3374; LD-2	confirmed	
+all	4	Ratepayer plain words	costs of grid upgrades for large-load customers	official title: recovery of full incremental costs of upgrades that serve large-load customers	BILLSTATUS-119hr9340	confirmed	
+scott	4	BLADE Act	introduced Aug. 5, 2026 by four senators of both parties	Hagerty (R) with original cosponsors Kim (D), Scott (R), Cortez Masto (D)	BILLSTATUS-119s5252	confirmed	
+mast	5	event	March 11, 2025 Mast hosts closed-door full-committee roundtable with Amodei	date, actors and quoted words as on the page	pages/majorityleader-20250311-amodei.html	confirmed	
+moolenaar	5	event	June 25, 2025 Clark testifies; Moolenaar and Khanna question him	date, actors and quoted words as on the page	pages/china--hearing-20250625-transcript-nvstore.txt (Moolenaar and Khanna each address questions to Mr. Clark)	confirmed	
+warren	5	event	Feb. 10, 2026 Warren meets Amodei (Axios)	date, actors and quoted words as on the page	"pages/banking--axios-amodei-meeting-rendered.txt (article 2026-02-10, meeting ""on Tuesday"" = Feb 10)"	confirmed	
+warren	5	event	"March 23, 2026 Warren writes to defense secretary on ""supply chain risk"" label"	date, actors and quoted words as on the page	pages/banking--pentagon-anthropic-letters.pdf (signed Elizabeth Warren)	confirmed	
+himes	5	event	May 12, 2026 Himes on Pentagon dispute with Anthropic (MeriTalk)	date, actors and quoted words as on the page	pages/hpsci--meritalk-20260512-himes.html	confirmed	
+scott	5	event	"June 10, 2026 Anthropic letter ""penalize PRC labs responsible for distillation attacks""; next day Scott cites it"	date, actors and quoted words as on the page	pages/banking--anthropic_scott_letter_20260610.pdf; banking--ai_hearing_transcript.html (June 11, 2026)	confirmed	
+khanna	5	event	"Aug. 10, 2026 Khanna and 23 others sign; ""We ask that you publicly release the logs regarding the incident ..."""	date, actors and quoted words as on the page	pages/china--khanna-letter-amodei-20260810.txt (24 signers counted)	confirmed	
+khanna	5	event	"Sept. 17, 2026 ""we will use all options to compel their appearance once we are in the majority"""	date, actors and quoted words as on the page	pages/china--khanna-select-dems-20260917.txt	confirmed	
+meeks	5	event	"Sept. 18, 2026 Meeks signs letter citing ""researchers from Anthropic and Open AI ..."""	date, actors and quoted words as on the page	pages/hfac--hfacdem-ai-dialogue-letter-20260918.pdf (to Rubio and Bessent; Meeks first signer)	confirmed	
+warren	5	event	Oct. 27, 2026 Warren writes to Amodei about IPO	date, actors and quoted words as on the page	pages/banking--warren-ipo-letter.pdf	confirmed	
+crawford	5	Buchanan note	"July 21, 2026 testimony; ""an outside advisor to AI and cybersecurity companies, such as Anthropic.""; listed under Johns Hopkins SAIS; no Anthropic witness"	word for word; listing: Assistant Professor, Johns Hopkins SAIS; no Anthropic in listing	pages/repo--HHRG-119-IG00-Wstate-BuchananB-20260721.pdf; repo--119472.html	confirmed	
+all	5	headline seven of eight	seven have met, questioned, written to or spoken about the company	Mast, Moolenaar, Khanna, Warren, Himes, Scott, Meeks = 7; Crawford none	the 10 lines	confirmed	
+warren	5	"headline ""Warren four times"""	Warren four times (met, questioned, written to or spoken about the company)	4 lines name Warren, but June 10 is Anthropic writing to her (she is the recipient); by the headline verbs she acted 3 times (Feb 10 met, Mar 23 wrote about, Oct 27 wrote to)	pages/banking--anthropic_scott_letter_20260610.pdf	wording	headline verbs describe the member acting
+crawford	5	Crawford no record	no such record among the pages the four committee sets saved	not reproduced over all four sets	four set page folders	cannot check	negative; not re-searched over every page of the four sets
+LOFGREN,PETER	6	Peter Lofgren total	$68,000	$68,000	FEC lines	confirmed	
+LOFGREN,PETER	6	Peter Lofgren marks	crawford, khanna, mast, moolenaar, scott	crawford, khanna, mast, moolenaar, scott	FEC lines; card circles parsed	confirmed	
+LOFGREN,PETER	6	Peter Lofgren occupation/employer	as printed	as filed (case variants; swapped fields on Mast lines where noted)	FEC lines	confirmed	
+ZIEGLER,DANIEL	6	Daniel Ziegler total	$40,000	$40,000	FEC lines	confirmed	
+ZIEGLER,DANIEL	6	Daniel Ziegler marks	crawford, khanna, mast, meeks, moolenaar, scott	crawford, khanna, mast, meeks, moolenaar, scott	FEC lines; card circles parsed	confirmed	
+ZIEGLER,DANIEL	6	Daniel Ziegler occupation/employer	as printed	as filed (case variants; swapped fields on Mast lines where noted)	FEC lines	confirmed	
+LIN,TAO	6	Tao Lin total	$26,500	$26,500	FEC lines	confirmed	
+LIN,TAO	6	Tao Lin marks	khanna, meeks, moolenaar, scott	khanna, meeks, moolenaar, scott	FEC lines; card circles parsed	confirmed	
+LIN,TAO	6	Tao Lin occupation/employer	as printed	as filed (case variants; swapped fields on Mast lines where noted)	FEC lines	confirmed	
+BILLS,STEVEN	6	Steven Bills total	$26,000	$26,000	FEC lines	confirmed	
+BILLS,STEVEN	6	Steven Bills marks	himes, khanna, meeks	himes, khanna, meeks	FEC lines; card circles parsed	confirmed	
+BILLS,STEVEN	6	Steven Bills occupation/employer	as printed	as filed (case variants; swapped fields on Mast lines where noted)	FEC lines	confirmed	
+LUCY,MICHAEL	6	Michael Lucy total	$17,000	$17,000	FEC lines	confirmed	
+LUCY,MICHAEL	6	Michael Lucy marks	himes, meeks	himes, meeks	FEC lines; card circles parsed	confirmed	
+LUCY,MICHAEL	6	Michael Lucy occupation/employer	as printed	as filed (case variants; swapped fields on Mast lines where noted)	FEC lines	confirmed	
+JOHNSTON,SCOTT	6	Scott Johnston total	$15,500	$15,500	FEC lines	confirmed	
+JOHNSTON,SCOTT	6	Scott Johnston marks	mast, scott	mast, scott	FEC lines; card circles parsed	confirmed	
+JOHNSTON,SCOTT	6	Scott Johnston occupation/employer	as printed	as filed (case variants; swapped fields on Mast lines where noted)	FEC lines	confirmed	
+MARKOV,TODOR	6	Todor Markov total	$15,500	$15,500	FEC lines	confirmed	
+MARKOV,TODOR	6	Todor Markov marks	meeks, scott	meeks, scott	FEC lines; card circles parsed	confirmed	
+MARKOV,TODOR	6	Todor Markov occupation/employer	as printed	as filed (case variants; swapped fields on Mast lines where noted)	FEC lines	confirmed	
+BRICKEN,TRENTON	6	Trenton Bricken total	$14,000	$14,000	FEC lines	confirmed	
+BRICKEN,TRENTON	6	Trenton Bricken marks	mast, moolenaar	mast, moolenaar	FEC lines; card circles parsed	confirmed	
+BRICKEN,TRENTON	6	Trenton Bricken occupation/employer	as printed	as filed (case variants; swapped fields on Mast lines where noted)	FEC lines	confirmed	
+all	6	21 others	$117,550	$117,550 (21 people)	FEC lines	confirmed	
+all	6	headline eight of 29	Eight of the 29 givers gave to more than one	8	FEC lines	confirmed	
+all	6	headline share	three largest gave $134,500, 36.9% of the $340,050	$134,500 / $340,050 = 39.55%, i.e. 39.6%	recomputed	wrong	"fix: ""39.6% of the $340,050"""
+all	6	Warren none	Warren received from none of them	0 lines to Warren	FEC; rankings.tsv	confirmed	
+khanna	7	Peter Lofgren	also: Mast, Crawford, Moolenaar, Scott; $7,000	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	Daniel Ziegler	also: Mast, Meeks, Crawford, Moolenaar, Scott; $3,500	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	Tao Lin	also: Meeks, Moolenaar, Scott; $4,000	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	Steven Bills	also: Meeks, Himes; $7,000	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	Abdul Rahman Jandali	also: -; $7,000	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	Drake Thomas	also: -; $7,000	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	Evan Hubinger	also: -; $3,500	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	Jan Leike	also: -; $3,500	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	William Saunders	also: -; $3,500	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	Jeff Bleich	also: -; $2,500	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	
+khanna	7	2 more, each under $300	also: -; $300	same	filings/C00503185/{1886959,1901934,1920491,2025567}.fec; ActBlue line for $50	confirmed	the two: Kernion $250 (filed line) and Gardner-Price $50 (ActBlue conduit line only)
+khanna	7	All to Khanna	$48,800	$48,800	sum of 17 lines	confirmed	
+khanna	7	headline	Twelve people, more than any other; eight gave to none of the others	12; next most Scott 9; 8 Khanna-only	FEC lines	confirmed	on the project basis; see Kate Jensen row
+khanna	7	Jandali memo	"two lines of $3,500 on Aug. 19, 2026; second memo ""Refund or reattribution will be made within 60 days"""	lines 3880-3881 of 2025567: both 20260819 $3,500; memo text word for word on the second	pages/M--2025567.fec	confirmed	
+khanna	7	no refund through pre-general	no refund or reattribution on file through Oct. 1-14 report; post-general due Dec. 3	no SB20A/SB28 line to Jandali in any of 9 Khanna reports; 2036910 is 12G 2026-10-01..10-14	filings/C00503185/*.fec	confirmed	
+khanna	7	giver count / total completeness	12 people; $48,800	Ro for Congress Q2 2025 report (1901934, lines 586-587) also carries $7,000 reattributed on 2025-05-14 from Christian Jensen (Dragoneer) to Kate Jensen, employer Anthropic, Head Of Sales ($3,500 P2026 + $3,500 G2026, memo X); not counted and not disclosed	filings/C00503185/1901934.fec	not supported	"counted basis drops reattribution memo lines; card and card 16 say only ""net of refunds"". Fix: count it (13 people, $55,800, rank to recompute) or add ""a $7,000 gift reattributed from her spouse to Kate Jensen (Anthropic) is a memo line and is not counted"""
+mast	8	Rishi Gupta	Mast; $15,000; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+mast	8	Carson Denison	Mast; $7,000; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+mast	8	Andrew Jones	Mast; $7,000; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+meeks	8	Ross Nordby	Meeks; $8,500; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+meeks	8	Raphael Lee	Meeks; $8,000; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+crawford	8	Thomas Brown	Crawford; $3,500; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+himes	8	Jacob Goldman-Wetzler	Himes; $8,500; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+moolenaar	8	Collin Burns	Moolenaar; $3,500; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+scott	8	Brian Chen	Scott; $8,500; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+scott	8	Elizabeth Edwards Appell	Scott; $8,500; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+scott	8	Jacob Ehrlich	Scott; $8,500; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+scott	8	Neerav Kingsland	Scott; $3,500; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+moolenaar	8	1 more, under $300	Moolenaar; $250; occupation/employer as printed	same	FEC lines (Appell: filings/C00776526/2026545.fec, filed APPELL, ELIZABETH EDWARDS)	confirmed	
+all	8	headline	Thirteen more, $90,250; largest $15,000 to Mast	13; $90,250; Gupta $15,000	FEC lines	confirmed	
+all	8	ANTRHOPIC spelling	"""ANTRHOPIC"""	as filed	filings/C00462374/2025883.fec line 35	confirmed	
+crawford	8	METR lines	Two lines filed with another employer (METR) not counted	Tao Lin to Crawford 2025-09-08 $3,500 + $2,500, employer METR	filings/C00462374/1919777.fec	confirmed	
+all	9	own campaign	$175,050	$175,050	rankings.tsv receiver columns; sums recomputed; total $340,050	confirmed	
+all	9	own leadership PAC	$15,000	$15,000	rankings.tsv receiver columns; sums recomputed; total $340,050	confirmed	
+all	9	through joint committee unsplit	$37,000	$37,000	rankings.tsv receiver columns; sums recomputed; total $340,050	confirmed	
+all	9	party committee derived (Mast)	$3,000	$3,000	rankings.tsv receiver columns; sums recomputed; total $340,050	confirmed	
+all	9	JFC not yet showing	$110,000	$110,000	rankings.tsv receiver columns; sums recomputed; total $340,050	confirmed	
+all	9	the two JFCs	Crawford $35,000; Scott $75,000	as stated; Crawford Victory reports show no transfers out; TSVF Q3 shows Aug 28 transfers to NRSC whose NRSC memo lines name none of the nine	filings/C00927939, C00776526/2026545, C00027466/2014360	confirmed	
+mast	9	traced further	campaign $49,000; Valor PAC $5,000; NRCC $3,000 (derived)	40,000 direct + Lofgren 2,000 + Gupta 7,000 memo = 49,000; Gupta 5,000 memo in Valor PAC; 3,000 remainder	filings/C00632257/2043226; C00583153	confirmed	
+meeks	9	traced further	campaign $38,500; Build America PAC $14,500	28,000 + 3 x 3,500 memo = 38,500; 4,500+5,000+5,000 memo = 14,500	filings/C00430991/2046473; C00377143	confirmed	
+scott	10	Feb. 5, 2026 Daniel Ziegler direct	$44,300	same date, amount, employer Anthropic	filings/C00027466/{1955499,1977833,2014360}.fec	confirmed	
+scott	10	Feb. 17, 2026 Peter Lofgren direct	$18,300	same date, amount, employer Anthropic	filings/C00027466/{1955499,1977833,2014360}.fec	confirmed	
+scott	10	Feb. 18, 2026 Peter Lofgren direct	$26,000	same date, amount, employer Anthropic	filings/C00027466/{1955499,1977833,2014360}.fec	confirmed	
+scott	10	April 28, 2026 Todor Markov direct	$15,000	same date, amount, employer Anthropic	filings/C00027466/{1955499,1977833,2014360}.fec	confirmed	
+scott	10	Aug. 20, 2026 Todor Markov through WinRed	$15,000	same date, amount, employer Anthropic	filings/C00027466/{1955499,1977833,2014360}.fec	confirmed	
+scott	10	AnthroPAC row	Aug. 6, 2026 $15,000; NRSC dates receipt Aug. 26; name as filed	"AnthroPAC SB23 dated 20260806 $15,000 to NRSC; NRSC SA11C 20260826 ""ANTHROPIC PBC POLITICAL ACTION COMMITTEE (ANTHROPAC)"""	filings/C00946111/2013792.fec; C00027466/2014360.fec	confirmed	PAC dating rule followed
+scott	10	headline	three of Scott's nine gave $118,600 directly or through WinRed	Ziegler, Lofgren, Markov; sum $118,600	as above	confirmed	
+scott	10	other JFC memo lines	five of nine; 17 memo lines; 9 other JFCs; $292,486.63; none through Scott fund	17 lines (Ehrlich, Lofgren, Appell, Lin, Ziegler); parents: Ricketts VF, Banks VF, Sullivan Victory, One Team Senate Majority, Team Husted, Cotton Majority, Thune Victory, Ted Budd MC 2028, Winning for America = 9; sum 292,486.63; TSVF memo lines list none of them	filings/C00027466 (10 reports 2026)	confirmed	
+scott	10	chair quote	"""... National Republican Senatorial Committee Chair Tim Scott (R-SC) ..."""	word for word	pages/banking--gop_leadership.html	confirmed	
+scott	10	ten reports	NRSC ten 2026 reports Jan. 1 to Oct. 14	10 reports on file (1949363 .. 2038496)	filings/C00027466	confirmed	
+all	11	House Foreign Affairs	$110,000	$110,000	sums of member totals	confirmed	
+all	11	House Intelligence	$74,500	$74,500	sums of member totals	confirmed	
+all	11	China committee	$80,550	$80,550	sums of member totals	confirmed	
+all	11	Senate Banking	$75,000	$75,000	sums of member totals	confirmed	
+all	11	chairs	$209,250	$209,250	sums of member totals	confirmed	
+all	11	ranking members	$130,800	$130,800	sums of member totals	confirmed	
+all	11	headline	Foreign Affairs most; all three House committees both leaders received	110,000 > 80,550 > 75,000 > 74,500; all six House leaders > 0	as above	confirmed	
+all	12	headline House	Four of the six House leaders rank in the top 25 of 433	Mast 10, Meeks 12, Khanna 17, Crawford 23	rankings.tsv	confirmed	
+scott	12	headline Senate rank	Scott is #17 of 100 senators	#19 of 100 (18 senators above $75,000); card 1 and the card 12 figure label both print #19	rankings.tsv printed_rank 19; recomputed	wrong	"fix headline to ""Scott is #19 of 100 senators"""
+scott	12	table row Scott	#17 of 100	#19 of 100	rankings.tsv	wrong	"fix to ""#19 of 100"""
+scott	12	figure label	Scott #19	#19; bar index 18 of 100, height = $75,011 at scale	all-12.html svg; rankings.tsv	confirmed	
+mast	12	figure label and table	#10 of 433	#10	rankings.tsv; highlighted bar position and height	confirmed	
+meeks	12	figure label and table	#12 of 433	#12	rankings.tsv; highlighted bar position and height	confirmed	
+khanna	12	figure label and table	#17 of 433	#17	rankings.tsv; highlighted bar position and height	confirmed	
+crawford	12	figure label and table	#23 of 433	#23	rankings.tsv; highlighted bar position and height	confirmed	
+moolenaar	12	figure label and table	#51 of 433	#51	rankings.tsv; highlighted bar position and height	confirmed	
+himes	12	figure label and table	#63 (tied) of 433	#63 (tied)	rankings.tsv; highlighted bar position and height	confirmed	
+all	12	dark rules	283 House with none; 38 senators with none, Warren among them	283; 38	rankings.tsv	confirmed	
+warren	12	table	none; one of 38	$0	rankings.tsv	confirmed	
+chairmen	13	quotation	"""The American people need answers on Mr. Huang and Nvidia's role ... chips ..."" Nov. 17, Intelligence Committee release"	word for word; date, account and URL as in the record	pages/hpsci--hpsci-20261117-huang-agree.html	confirmed	said Chairmen Crawford, Mast, and Moolenaar
+mast	13	quotation	"""As Chairman of the @HouseForeignGOP, export controls on our most advanced AI chips has been a top priority."" Nov. 23, x.com/RepBrianMast/status/2124871506182197620"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	
+mast	13	quotation	"""If China gets American chips, then America loses"" Nov. 9, Fox News live page"	word for word; date, account and URL as in the record	pages/hfac--fox-mast-20261109.html	confirmed	"item under November 9 (a Monday, ""warned Monday"")"
+crawford	13	quotation	"""The potential security breach with Nvidia ... American compute ..."" Nov. 16, x.com/RepRickCrawford/status/2122351596738654716"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	
+moolenaar	13	quotation	"""It is in our national interest ... most advanced chips."" Nov. 12 statement"	word for word; date, account and URL as in the record	pages/china--chinaselect-20261112-moolenaar-statement.txt	confirmed	full sentence
+moolenaar	13	quotation	"""We cannot allow the premier company ... irresponsible."" Nov. 10, ChinaSelect post he reposted, status/2120230007381610775"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	is_repost yes on @RepMoolenaar
+meeks	14	quotation	"""A transcribed interview is critical ... Chairman Mast should convene one."" Nov. 24"	word for word; date, account and URL as in the record	pages/hfac--hfacdem-meeks-public-hearing-20261124.html	confirmed	
+himes	14	quotation	"""He wants to sell chips to China ... interests of the United States."" Nov. 10 NPR Morning Edition"	word for word; date, account and URL as in the record	pages/hpsci--npr-kunc-20261110-himes.html	confirmed	
+himes	14	quotation	"""His reinstatement does not change the fact ... next week."" Nov. 23"	word for word; date, account and URL as in the record	pages/hpsci--hpscidem-1523-himes-reinstatement.html	confirmed	
+khanna	14	quotation	"""Jensen Huang has become a symbol of elite impunity."" Nov. 24, status/2125352263300595870"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	
+khanna	14	quotation	"""The rich & powerful, like Jensen, ... props up the stock price."" Nov. 23, status/2124939751316947075"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	
+khanna	14	quotation	Stanford event title, April 2026	word for word; date, account and URL as in the record	pages/china--stanford-20260409-event.txt	confirmed	Apr 9, 2026
+moolenaar	14	quotation	April 16, 2025 letter with Raja Krishnamoorthi, then ranking member	word for word; date, account and URL as in the record	pages/repo--2025-04-16_Nvidia-Letter.pdf	confirmed	signed Moolenaar Chairman, Krishnamoorthi Ranking Member
+scott	15	quotation	"""I am requesting that NVIDIA CEO Jensen Huang and Commerce Secretary Howard Lutnick testify before the Senate Banking Committee."" Nov. 12, status/2121031195165172192"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	
+scott	15	quotation	"""The American people deserve answers."" same post"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	
+scott	15	quotation	"""I look forward to hearing from Jensen Huang ... trust."" Nov. 19, status/2123534258413384189"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	
+warren	15	quotation	"""Huang and NVIDIA's board owe Congress answers."" Oct. 29, status/2115818455920267636"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	
+warren	15	quotation	"""Huang's return only increases the urgency ... national security at risk."" Nov. 23, status/2124890812521549834"	word for word; date, account and URL as in the record	research/posts-study-20261126/posts_all.tsv (sha256 a8f967f6...)	confirmed	
+scott	15	quotation	"hearing title ""Protecting America's AI Advantage: Oversight of U.S. Export Controls"""	word for word; date, account and URL as in the record	pages/banking--banking_huang_scheduled.html	confirmed	
+mast	13	posts naming Huang/Jensen/Nvidia Oct 27-Nov 26	2 own, 0 reposted	2 own, 0 reposted	"posts_all.tsv recount (text+quoted_text, ""Jensen Beach"" removed)"	confirmed	
+crawford	13	posts naming Huang/Jensen/Nvidia Oct 27-Nov 26	1 own, 4 reposted	1 own, 4 reposted	"posts_all.tsv recount (text+quoted_text, ""Jensen Beach"" removed)"	confirmed	
+moolenaar	13	posts naming Huang/Jensen/Nvidia Oct 27-Nov 26	0 own, 7 reposted	0 own, 7 reposted	"posts_all.tsv recount (text+quoted_text, ""Jensen Beach"" removed)"	confirmed	
+meeks	14	posts naming Huang/Jensen/Nvidia Oct 27-Nov 26	0 own, 3 reposted	0 own, 3 reposted	"posts_all.tsv recount (text+quoted_text, ""Jensen Beach"" removed)"	confirmed	
+himes	14	posts naming Huang/Jensen/Nvidia Oct 27-Nov 26	0 own, 1 reposted	0 own, 1 reposted	"posts_all.tsv recount (text+quoted_text, ""Jensen Beach"" removed)"	confirmed	
+khanna	14	posts naming Huang/Jensen/Nvidia Oct 27-Nov 26	4 own, 1 reposted	4 own, 1 reposted	"posts_all.tsv recount (text+quoted_text, ""Jensen Beach"" removed)"	confirmed	
+scott	15	posts naming Huang/Jensen/Nvidia Oct 27-Nov 26	2 own, 0 reposted	2 own, 0 reposted	"posts_all.tsv recount (text+quoted_text, ""Jensen Beach"" removed)"	confirmed	
+warren	15	posts naming Huang/Jensen/Nvidia Oct 27-Nov 26	5 own, 1 reposted	5 own, 1 reposted	"posts_all.tsv recount (text+quoted_text, ""Jensen Beach"" removed)"	confirmed	
+all	13	headline	chairmen quotes as cut	fragments of quoted sentences, cuts marked	as above	confirmed	
+all	14	headline	"Meeks ""should not replace a public hearing""; Khanna ""a symbol of elite impunity"""	word for word	as above	confirmed	
+all	14	Nov 4 / Nov 12 letters were the three chairmen's	three chairmen sign both	signature blocks: Mast, Moolenaar, Crawford	china--chairmen-letter-20261104.txt; hpsci--chinaselect-20261112-letter-reading.txt	confirmed	
+warren	15	Warren cosponsors Senate versions of three	S. 4456, S. 1705, S. 4281	cosponsor of all three	BILLSTATUS	confirmed	
+all	15	headline	"Scott Nov. 12 ""The American people deserve answers.""; Warren Nov. 23 ""make sure NVIDIA does not lobby to kill"""	word for word	posts_all.tsv	confirmed	
+all	16	65 gift lines; net of refunds	65 lines; net of refunds	65 lines; no refunds to the 29 givers in the receiving committees' Schedule B	filings	confirmed	
+all	16	dating rule statement	Each gift is dated by the receiving committee's Schedule A	64 of 65; Gardner-Price $50 dated by ActBlue conduit line	see card 2 row	not supported	"fix: ""by the receiving committee's Schedule A (one $50 ActBlue earmark by the conduit's report)"""
+all	16	repository claim	same totals and numbers of people for Mast, Crawford, Moolenaar; draft fourth version	"README: $57,000 7 people; $31,750 6; $45,500 3; ""draft, fourth version (Nov 30, 2026)"""	/home/kevin/code/huang-three-chairmen-ties/README.md	confirmed	
+all	16	appearances	Nov 4 letter (released Nov 5) asked for closed-door briefing Nov 18; Nov 12 asks transcribed interview Dec 1 or subpoena	as stated	china--chairmen-letter-20261104.txt; repo--2026-11-05_... release; letter reading	confirmed	
+all	16	filing numbers	AnthroPAC 2013792; NRSC August 2014360	both as cited	filings/C00946111, C00027466	confirmed	
+all	16	page hashes	sha256 copies	31 of 31 pages match SOURCES.tsv and their origin files	pages/SOURCES.tsv	confirmed	
+all	16	Anthropic PAC not in totals	not added	AnthroPAC gifts to Mast $2,500 and Crawford $1,000 (repo README) are outside the totals, as stated	README	confirmed	
+all	1-16	rule: Dec. 1 never a hearing	interview throughout	no card calls Dec. 1 a hearing	all-1..16	confirmed	
+all	1-16	ranks of the other 525 members	rankings basis	ranks recomputed from rankings.tsv; other members' totals not re-derived from filings	rankings.tsv	cannot check	not re-derived from primary for every member
+khanna	2	gift dot khanna #1	2025-03-05 $250.00 KERNION,JACKSON	same date, amount, name; employer Anthropic	filings/C00503185/1886959.fec line 425	confirmed	
+khanna	2	gift dot khanna #2	2025-06-13 $50.00 GARDNERPRICE,DELIA	same date, amount, name; employer Anthropic	ActBlue conduit line sub_id 4082820251267533623 (research/hard_money.csv HM17053); not on Ro for Congress Schedule A	confirmed	dated by the conduit, see card 2 dating row
+khanna	2	gift dot khanna #3	2025-06-30 $2,500.00 BLEICH,JEFFREY	same date, amount, name; employer Anthropic	filings/C00503185/1901934.fec line 607	confirmed	
+himes	2	gift dot himes #1	2025-08-28 $7,000.00 BILLS,STEVEN	same date, amount, name; employer Anthropic	filings/C00434191/1920779.fec line 30	confirmed	
+crawford	2	gift dot crawford #1	2025-09-11 $3,500.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00462374/1919777.fec line 37	confirmed	
+crawford	2	gift dot crawford #2	2025-09-11 $3,500.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00462374/1919777.fec line 38	confirmed	
+khanna	2	gift dot khanna #4	2025-09-15 $3,500.00 BILLS,STEVEN	same date, amount, name; employer Anthropic	filings/C00503185/1920491.fec line 482	confirmed	
+khanna	2	gift dot khanna #5	2025-09-15 $3,500.00 BILLS,STEVEN	same date, amount, name; employer Anthropic	filings/C00503185/1920491.fec line 3543	confirmed	
+khanna	2	gift dot khanna #6	2025-09-15 $3,500.00 LOFGREN,PETER	same date, amount, name; employer Anthropic	filings/C00503185/1920491.fec line 1037	confirmed	
+khanna	2	gift dot khanna #7	2025-09-15 $3,500.00 LOFGREN,PETER	same date, amount, name; employer Anthropic	filings/C00503185/1920491.fec line 2444	confirmed	
+khanna	2	gift dot khanna #8	2025-09-16 $3,500.00 LIN,TAO	same date, amount, name; employer Anthropic	filings/C00503185/1920491.fec line 1350	confirmed	
+khanna	2	gift dot khanna #9	2025-09-16 $3,500.00 THOMAS,DRAKE	same date, amount, name; employer Anthropic	filings/C00503185/1920491.fec line 249	confirmed	
+khanna	2	gift dot khanna #10	2025-09-16 $3,500.00 THOMAS,DRAKE	same date, amount, name; employer Anthropic	filings/C00503185/1920491.fec line 3365	confirmed	
+khanna	2	gift dot khanna #11	2025-09-16 $500.00 LIN,TAO	same date, amount, name; employer Anthropic	filings/C00503185/1920491.fec line 3191	confirmed	
+moolenaar	2	gift dot moolenaar #1	2025-09-29 $4,000.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00561530/1920520.fec line 158	confirmed	
+mast	2	gift dot mast #1	2025-10-06 $5,000.00 LOFGREN,PETER	same date, amount, name; employer Anthropic	filings/C00632257/1932456.fec line 692	confirmed	
+meeks	2	gift dot meeks #1	2025-10-10 $3,500.00 BILLS,STEVEN	same date, amount, name; employer Anthropic	filings/C00430991/1939817.fec line 14	confirmed	
+meeks	2	gift dot meeks #2	2025-10-10 $3,500.00 BILLS,STEVEN	same date, amount, name; employer Anthropic	filings/C00430991/1939817.fec line 16	confirmed	
+meeks	2	gift dot meeks #3	2025-10-13 $3,500.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00430991/1939817.fec line 64	confirmed	
+meeks	2	gift dot meeks #4	2025-10-13 $3,500.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00430991/1939817.fec line 66	confirmed	
+meeks	2	gift dot meeks #5	2025-10-25 $3,500.00 MARKOV,TODOR	same date, amount, name; employer Anthropic	filings/C00430991/1939817.fec line 30	confirmed	
+meeks	2	gift dot meeks #6	2025-10-25 $3,500.00 MARKOV,TODOR	same date, amount, name; employer Anthropic	filings/C00430991/1939817.fec line 32	confirmed	
+meeks	2	gift dot meeks #7	2025-10-28 $3,500.00 LIN,TAO	same date, amount, name; employer Anthropic	filings/C00430991/1939817.fec line 22	confirmed	
+meeks	2	gift dot meeks #8	2025-10-28 $3,500.00 LIN,TAO	same date, amount, name; employer Anthropic	filings/C00430991/1939817.fec line 24	confirmed	
+mast	2	gift dot mast #2	2026-04-29 $3,500.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00632257/2043226.fec line 2119	confirmed	
+mast	2	gift dot mast #3	2026-04-29 $3,500.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00632257/2043226.fec line 2120	confirmed	
+moolenaar	2	gift dot moolenaar #2	2026-04-29 $3,000.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00561530/1993939.fec line 41	confirmed	
+mast	2	gift dot mast #4	2026-05-01 $7,000.00 BRICKEN,TRENTON	same date, amount, name; employer Anthropic	filings/C00632257/2043226.fec line 177	confirmed	
+mast	2	gift dot mast #5	2026-05-01 $7,000.00 JONES,ANDREW	same date, amount, name; employer Anthropic	filings/C00632257/2043226.fec line 890	confirmed	
+mast	2	gift dot mast #6	2026-05-04 $15,000.00 GUPTA,RISHI	same date, amount, name; employer Anthropic	filings/C00583161/1989553.fec line 34	confirmed	
+mast	2	gift dot mast #7	2026-05-04 $7,000.00 DENISON,CARSON	same date, amount, name; employer Anthropic	filings/C00632257/2043226.fec line 406	confirmed	
+mast	2	gift dot mast #8	2026-05-04 $2,000.00 LOFGREN,PETER	same date, amount, name; employer Anthropic	filings/C00583161/1989553.fec line 43	confirmed	
+mast	2	gift dot mast #9	2026-05-11 $3,500.00 JOHNSTON,SCOTT	same date, amount, name; employer Anthropic	filings/C00632257/2043226.fec line 885	confirmed	
+mast	2	gift dot mast #10	2026-05-11 $3,500.00 JOHNSTON,SCOTT	same date, amount, name; employer Anthropic	filings/C00632257/2043226.fec line 886	confirmed	
+moolenaar	2	gift dot moolenaar #3	2026-05-16 $7,000.00 LIN,TAO	same date, amount, name; employer Anthropic	filings/C00561530/1993939.fec line 70	confirmed	
+moolenaar	2	gift dot moolenaar #4	2026-05-19 $7,000.00 BRICKEN,TRENTON	same date, amount, name; employer Anthropic	filings/C00561530/1993939.fec line 75	confirmed	
+moolenaar	2	gift dot moolenaar #5	2026-05-20 $7,000.00 LOFGREN,PETER	same date, amount, name; employer Anthropic	filings/C00561530/1993939.fec line 83	confirmed	
+meeks	2	gift dot meeks #9	2026-06-29 $8,500.00 LUCY,MICHAEL	same date, amount, name; employer Anthropic	filings/C00833319/2025484.fec line 72	confirmed	
+meeks	2	gift dot meeks #10	2026-06-29 $8,500.00 NORDBY,ROSS	same date, amount, name; employer Anthropic	filings/C00833319/2025484.fec line 84	confirmed	
+meeks	2	gift dot meeks #11	2026-06-29 $8,000.00 LEE,RAPHAEL	same date, amount, name; employer Anthropic	filings/C00833319/2025484.fec line 68	confirmed	
+scott	2	gift dot scott #1	2026-07-13 $8,500.00 LIN,TAO	same date, amount, name; employer Anthropic	filings/C00776526/2026545.fec line 15	confirmed	
+scott	2	gift dot scott #2	2026-07-13 $8,500.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00776526/2026545.fec line 16	confirmed	
+scott	2	gift dot scott #3	2026-07-13 $8,500.00 JOHNSTON,SCOTT	same date, amount, name; employer Anthropic	filings/C00776526/2026545.fec line 17	confirmed	
+scott	2	gift dot scott #4	2026-07-13 $8,500.00 MARKOV,TODOR	same date, amount, name; employer Anthropic	filings/C00776526/2026545.fec line 18	confirmed	
+scott	2	gift dot scott #5	2026-07-13 $8,500.00 EHRLICH,JACOB	same date, amount, name; employer Anthropic	filings/C00776526/2026545.fec line 19	confirmed	
+himes	2	gift dot himes #2	2026-07-14 $3,500.00 LUCY,MICHAEL	same date, amount, name; employer Anthropic	filings/C00434191/2023953.fec line 275	confirmed	
+scott	2	gift dot scott #6	2026-07-14 $8,500.00 CHEN,BRIAN	same date, amount, name; employer Anthropic	filings/C00776526/2026545.fec line 14	confirmed	
+himes	2	gift dot himes #3	2026-07-15 $5,000.00 GOLDMANWETZLER,JACOB	same date, amount, name; employer Anthropic	filings/C00494112/2004439.fec line 6	confirmed	
+himes	2	gift dot himes #4	2026-07-15 $3,500.00 GOLDMANWETZLER,JACOB	same date, amount, name; employer Anthropic	filings/C00434191/2023953.fec line 135	confirmed	
+himes	2	gift dot himes #5	2026-07-16 $5,000.00 BILLS,STEVEN	same date, amount, name; employer Anthropic	filings/C00494112/2004439.fec line 3	confirmed	
+scott	2	gift dot scott #7	2026-07-17 $8,500.00 EDWARDSAPPELL,ELIZABETH	same date, amount, name; employer Anthropic	filings/C00776526/2026545.fec (SA11AI APPELL ELIZABETH EDWARDS)	confirmed	
+himes	2	gift dot himes #6	2026-07-20 $5,000.00 LUCY,MICHAEL	same date, amount, name; employer Anthropic	filings/C00494112/2004439.fec line 8	confirmed	
+crawford	2	gift dot crawford #3	2026-07-22 $3,500.00 BROWN,THOMAS	same date, amount, name; employer Anthropic	filings/C00462374/2025883.fec line 35	confirmed	
+scott	2	gift dot scott #8	2026-08-04 $3,500.00 KINGSLAND,NEERAV	same date, amount, name; employer Anthropic	filings/C00776526/2026545.fec line 6	confirmed	
+scott	2	gift dot scott #9	2026-08-10 $12,000.00 LOFGREN,PETER	same date, amount, name; employer Anthropic	filings/C00776526/2026545.fec line 7	confirmed	
+khanna	2	gift dot khanna #12	2026-08-19 $3,500.00 JANDALI,ABDUL	same date, amount, name; employer Anthropic	filings/C00503185/2025567.fec line 3880	confirmed	
+khanna	2	gift dot khanna #13	2026-08-19 $3,500.00 JANDALI,ABDUL	same date, amount, name; employer Anthropic	filings/C00503185/2025567.fec line 3881	confirmed	
+khanna	2	gift dot khanna #14	2026-09-20 $3,500.00 SAUNDERS,WILLIAM	same date, amount, name; employer Anthropic	filings/C00503185/2025567.fec line 7383	confirmed	
+khanna	2	gift dot khanna #15	2026-09-20 $3,500.00 ZIEGLER,DANIEL	same date, amount, name; employer Anthropic	filings/C00503185/2025567.fec line 9210	confirmed	
+khanna	2	gift dot khanna #16	2026-09-23 $3,500.00 LEIKE,JAN	same date, amount, name; employer Anthropic	filings/C00503185/2025567.fec line 4759	confirmed	
+khanna	2	gift dot khanna #17	2026-09-25 $3,500.00 HUBINGER,EVAN	same date, amount, name; employer Anthropic	filings/C00503185/2025567.fec line 3702	confirmed	
+crawford	2	gift dot crawford #4	2026-10-05 $20,000.00 LOFGREN,PETER	same date, amount, name; employer Anthropic	filings/C00927939/2038375.fec line 5	confirmed	
+crawford	2	gift dot crawford #5	2026-10-05 $15,000.00 LOFGREN,PETER	same date, amount, name; employer Anthropic	filings/C00927939/2038375.fec line 4	confirmed	
+moolenaar	2	gift dot moolenaar #6	2026-10-06 $3,500.00 BURNS,COLLIN	same date, amount, name; employer Anthropic	filings/C00561530/2039153.fec line 7	confirmed	
+moolenaar	2	gift dot moolenaar #7	2026-10-14 $250.00 HUANG,SIHAO	same date, amount, name; employer Anthropic	filings/C00561530/2039153.fec line 18	confirmed	

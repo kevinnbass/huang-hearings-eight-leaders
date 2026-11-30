@@ -1,0 +1,16 @@
+C1 PASS card count within 10 and every card built | 9 cards
+C2 PASS every PNG 1290 px wide and at most 3300 px tall | {1: (1290, 2346), 2: (1290, 3267), 3: (1290, 3006), 4: (1290, 2808), 5: (1290, 2187), 6: (1290, 2946), 7: (1290, 1956), 8: (1290, 3090), 9: (1290, 2001)}
+C3 PASS headlines equal story.tsv | []
+C4a PASS every quotation in quotes.tsv is word for word in its saved source | []
+C4b PASS every quoted span on a card is part of a checked quotation | 23 spans
+C5 PASS every number and count printed is recomputed from the inputs | 115 numbers
+C6 PASS four bills named in the Nov. 12 release; every bill number printed is in the bill tables | []
+C7 PASS each member’s role and date on each bill equal the Congress.gov status file | []
+C8 PASS timeline: gift dots sum to each total, one per gift; one report mark per report; landmark dates and their phrases in the sources | dots 24, sums {'moolenaar': 31750.0, 'khanna': 48800.0}, reports 9/9, landmark phrases missing []
+C9 PASS fairness line on every card | 
+C10 PASS identity by shape: every marker kind drawn has its shape in the legend | used ['doc', 'gift', 'pent', 'plus', 'span', 'tri_down', 'tri_up'], legend ['doc', 'gift', 'pent', 'plus', 'span', 'tri_down', 'tri_up']
+C11 PASS no street address, e-mail or phone number on any card | []
+C12 PASS pair_summary.tsv: two rows, dollars and gifts equal the counted lines | [('moolenaar', '31750.00', '7'), ('khanna', '48800.00', '17')]
+C13 PASS givers table: one row per giver | 15 rows, 15 givers
+C14 PASS checks write only to their output folder | /mnt/data/projects/anthropic/congress/research/money-trace-20261126/special/huang-hearings/china/audit/checks_run
+checks: 15, FAIL 0

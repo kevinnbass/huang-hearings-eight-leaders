@@ -1,0 +1,15 @@
+EXCERPT, not the whole page. Address: https://www.teapaw.org/SarahKHeck/status/2124299523094954480. Read: 2026-11-30T04:06:01Z. Whole saved page: sha256 018355c7bc454b185cc6c67ac6ab54aade0331cba6002cc0bd5ef63ea6cd36a0, 99814 bytes. Below: each passage a card quotes or relies on, with about one sentence of context on each side.
+
+The other is limiting China’s access to the most advanced chips. We’ve long championed the AI OVERWATCH Act, the MATCH Act, and the Chip Security Act, and we urge Congress to swiftly pass them." | teapawt teapawt $ Sarah Heck @SarahKHeck Nov 22 Great to see this from @OpenAI .
+
+[…]
+
+The other is limiting China’s access to the most advanced chips. We’ve long championed the AI OVERWATCH Act, the MATCH Act, and the Chip Security Act, and we urge Congress to swiftly pass them. Strengthening our defenses against distillation attacks Illicit distillation allows model developers to copy frontier AI capabilities without creating proportionally robust safeguards.
+
+[…]
+
+The other is limiting China’s access to the most advanced chips. We’ve long championed the AI OVERWATCH Act, the MATCH Act, and the Chip Security Act, and we urge Congress to swiftly pass them. Nate Hake @natejhake Nov 22 Sarah, you work for Anthropic -- an org that distilled the sum works of humanity to make AI, but refuses to pay for that data even as you use it to replace all labor and usher in an era where a few oligarchs make all the decisions for us Respectfully, you all are the villains 1 7 173 1,056 Reid Southen @Rahll Nov 22 Hey, so fuck you thief.
+
+[…]
+
+19:38 Is all distillation illicit? 24:10 Anthropic's fair use problem @sabina_beleuz 25:05 Bartz v. Anthropic 26:42 Predictions @sabina_beleuz 28:41 Distilling the distillers 29:21 Selling services, not tokens @PossibltyResult 32:34 Antitrust 37:06 Tech moves exponentially, law sublinearly @PossibltyResult 40:47 Humans, AI and personhood 45:15 Final thoughts Thank you to the presenting sponsor of this episode, @altitude . Nothing in this podcast is legal or investment advice.

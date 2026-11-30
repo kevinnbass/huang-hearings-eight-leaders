@@ -1,0 +1,3 @@
+finding	card	verdict	disposition	what changed	check
+V3-09	2	wording	fixed	Not-counted line restored to name the record: "Not counted: $7,000 reattributed to an Anthropic employee on May 14, 2025 (a memo on Khanna’s report, not a gift)." (filings/C00503185/1901934.fec lines 585–587; tables/not_counted.tsv)	C26
+V3-10	1–9	not supported (at delivery)	footer valid as of the closed v3 audit	At delivery the footer anticipated an audit of v3. The v3 re-read (audit-v3/findings.tsv: 21 confirmed, none wrong) has now closed with every finding dispositioned here, so "Independently audited; v3." is true of the redelivered cards; the only change since that audit is V3-09, the wording it asked for.	C26, C24

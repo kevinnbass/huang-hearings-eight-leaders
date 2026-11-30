@@ -1,0 +1,44 @@
+# Banking pair (Scott, chair; Warren, ranking member): tables
+
+Built by `python3 -I tools/build_tables.py` (writes only `tables/`). Cards: `python3 -I tools/build_cards.py`, then the project capture script on `build/jobs.json`. Checks: `python3 -I tools/checks.py` (writes only `build/checks/`).
+
+| table | rows | what |
+|---|---|---|
+| `gifts.tsv` | 9 | Scott: each Schedule A line of the Tim Scott Victory Fund (C00776526) report 2026545 with employer filed as Anthropic (whole word): date, dollars, name, employer and occupation as filed, transaction id, WinRed earmark. No address column. |
+| `fund_q3.tsv` | 1 | The fund's July–Sept. 2026 report: receipts, itemised individual total (= summary line 11ai, asserted), Anthropic share, transfers out, cash at close; cross-checked with dossier-scott/committee_status.tsv. |
+| `fund_transfers_q3.tsv` | 2 | The fund's transfers out (SB22) in the quarter: both to the NRSC, Aug. 28, 2026. |
+| `where_it_went.tsv` | 1 | Scott's row of the project's receiver-basis table (complete/k2/where_it_went_by_member.tsv): own $0, party $0, other $0, in no report yet $75,000. |
+| `warren_zero_check.tsv` | 23 | Warren's $0: every report on disk of her campaign (C00500843), joint committee (C00916700) and leadership PAC (C00912543), Schedule A lines and lines naming Anthropic (whole word) = 0; plus the control row (same test on Scott's fund report: 9 lines, $75,000). |
+| `senate_counted.tsv` | 100 | Serving senators' counted dollars and rank (rankings.tsv; candidates left out). |
+| `bills.tsv` | 7 | Senate bills referred to Banking: 5 named in Anthropic lobbying reports and 2 chip-export bills not named; each member's role and date, actions after referral, Anthropic report counts (own/firm), House version and its committee or floor action. From the status files in pages/. |
+| `anthropic_reports.tsv` | 13 | Report-by-bill rows (bills/anthropic_report_bills.tsv) for those bills. |
+| `member_named_bills.tsv` | 6 | The project's named-bills rows for both members (all committees; adds KOSA for Warren). |
+| `posts_on_topic.tsv` | 11 | Both members' posts in the window (Oct. 27–Nov. 26, 2026) whose own text names Huang/Jensen, Nvidia, chips/export controls or Anthropic/Amodei (rule RULE in build_tables.py; the stance column is never read). |
+| `post_counts.tsv` | 2 | Counts per member: posts, own posts, own posts per tag. |
+| `events.tsv` | 31 | Dated landmarks for the timeline, each with its saved page or table. |
+| `quotes.tsv` | 11 | Quotations from saved pages, found word for word (asserted). |
+| `facts.tsv` | 63 | Every figure the cards print, with its source. |
+| `pair_summary.tsv` | 2 | One row per member for the later combined set (all four pairs). |
+
+Build outputs: `build/banking-<n>.html/.png`, `build/cards_text.tsv` (visible text), `build/numbers.tsv` (every number printed with its source), `build/checks/checks_result.tsv`.
+
+## v2 tables (audit applied, 2026-11-30)
+| table | rows | what |
+|---|---|---|
+| `scott_all_reports_check.tsv` | 22 | The whole-word Anthropic test on all of Scott's reports on disk (campaign C00540302, joint committee C00776526, leadership PACs C00827519 and C00495887), Jan. 1, 2025 to Sept. 30, 2026: 9 lines, all in 2026545; substring count kept as a control. |
+| `nrsc_jfc_attrib.tsv` | 13 | The NRSC's August 2026 report (filing 2014360): the memo lines under the two Aug. 28 transfers from the Tim Scott Victory Fund (surname, first name, date, dollars as filed; no address); `one_of_the_nine` = no for all. |
+| `anthropic_reports_either.tsv` | 21 | Report-by-bill rows under the companion rule (a report counts when it names the Senate bill or its House version): companion_reports.tsv (Anthropic side) plus anthropic_report_bills.tsv. 10 distinct reports for the five named bills. |
+| `blade_original.tsv` | 4 | S. 5252's sponsor and the cosponsors dated the introduction day, with party (status file). |
+`bills.tsv` gains reports_either, in_house_either, outside_either, first_filed_either, house_only_reports; `warren_zero_check.tsv` gains covers_from, covers_to. v1 kept in tables-v1/, tools-v1/, build-v1/, story-v1.tsv.
+
+## v3 tables (2026-11-30)
+| table | rows | what |
+|---|---|---|
+| `nrsc_direct.tsv` | 6 | Gifts straight to the NRSC (which Scott chairs) in its 2026 reports on disk (Jan. 1 to Oct. 14), by the nine (Ziegler, Lofgren x2, Markov x2; $118,600) and by AnthroPAC ($15,000): date used (AnthroPAC: its own sending date, R199; individuals: the NRSC's date), the NRSC's date, line, file, transaction id. Separate from the $75,000. |
+| `nrsc_direct_agreement.tsv` | 6 | Each line against donor_other_federal.tsv (individuals) and network/anthropac_gifts.tsv (AnthroPAC), and the reverse search for rows of the nine at the NRSC missing from ours: all agree. |
+Cards now carry a stable key (build/cards_text.tsv column `key`); the NRSC card is card 4, and cards 4–8 of v2 are 5–9. v2 kept in build-v2/, tools-v2/, tables-v2/, story-v2.tsv.
+
+## v4 tables (2026-11-30)
+- tables/nrsc_nine_via_other_jfc.tsv: the nine's gifts that reached the NRSC as memo lines (SA12/SA17, "JFC ATTRIB") under transfers from other joint committees, 2026 reports; name as filed, the one of the nine matched, date, usd, memo text, parent transaction and committee, NRSC file and transaction id. 17 rows, 5 people, $292,486.63; no parent from C00776526.
+- tables/nrsc_direct.tsv gains how_filed (directly / through WinRed, from the earmark field).
+- facts: nrsc_via_jfc_lines, nrsc_via_jfc_people, nrsc_via_jfc_usd, nrsc_via_jfc_names, nrsc_via_jfc_committees, nrsc_rest_lines.

@@ -1,0 +1,576 @@
+ 
+ 
+   3.0.0 
+   
+     2683 
+     2026-01-15T04:08:18Z 
+     2026-07-13T20:09:53Z 
+     House 
+     H 
+     HR 
+     2025-04-07 
+     119 
+     https://www.congress.gov/bill/119th-congress/house-bill/2683 
+      [Congressional Record Volume 171, Number 62 (Monday, April 7, 2025)][House]From the Congressional Record Online through the Government Publishing Office [ www.gpo.gov ]By Mr. LAWLER:H.R. 2683.Congress has the power to enact this legislation pursuantto the following:Article 1, Section 8, Clause 18 of the U.S. Constitution[Page H1461] ]]> 
+     
+       
+         ssbk00 
+         Banking, Housing, and Urban Affairs Committee 
+         Senate 
+         Standing 
+         
+           
+             Referred To 
+             2026-01-13T20:26:42Z 
+           
+         
+       
+       
+         hsfa00 
+         Foreign Affairs Committee 
+         House 
+         Standing 
+         
+           
+             Markup By 
+             2025-04-09T14:52:00Z 
+           
+           
+             Referred To 
+             2025-04-07T16:04:45Z 
+           
+         
+       
+     
+     
+       
+         2026-01-13 
+         
+           
+             ssbk00 
+             Banking, Housing, and Urban Affairs Committee 
+           
+         
+         
+           Senate 
+         
+         Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs. 
+         IntroReferral 
+       
+       
+         2026-01-12 
+         18:57:23 
+         Motion to reconsider laid on the table Agreed to without objection. 
+         Floor 
+         H38310 
+         
+           2 
+           House floor actions 
+         
+       
+       
+         2026-01-12 
+         18:57:22 
+         On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 369 - 22 (Roll no. 13). (text: CR H621-622) 
+         Floor 
+         H37300 
+         
+           2 
+           House floor actions 
+         
+         
+           
+             13 
+             https://clerk.house.gov/evs/2026/roll013.xml 
+             House 
+             119 
+             2026-01-12T23:57:22Z 
+             2 
+           
+         
+       
+       
+         2026-01-12 
+         18:57:22 
+         Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 369 - 22 (Roll no. 13). (text: CR H621-622) 
+         Floor 
+         8000 
+         
+           9 
+           Library of Congress 
+         
+         
+           
+             13 
+             https://clerk.house.gov/evs/2026/roll013.xml 
+             House 
+             119 
+             2026-01-12T23:57:22Z 
+             2 
+           
+         
+       
+       
+         2026-01-12 
+         18:31:13 
+         Considered as unfinished business. (consideration: CR H645-646) 
+         Floor 
+         H30000 
+         
+           2 
+           House floor actions 
+         
+       
+       
+         2026-01-12 
+         15:14:03 
+         At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed. 
+         Floor 
+         H37220 
+         
+           2 
+           House floor actions 
+         
+       
+       
+         2026-01-12 
+         15:00:56 
+         DEBATE - The House proceeded with forty minutes of debate on H.R. 2683. 
+         Floor 
+         H8D000 
+         
+           2 
+           House floor actions 
+         
+       
+       
+         2026-01-12 
+         15:00:55 
+         Considered under suspension of the rules. (consideration: CR H621-623) 
+         Floor 
+         H30000 
+         
+           2 
+           House floor actions 
+         
+       
+       
+         2026-01-12 
+         15:00:39 
+         Mr. Lawler moved to suspend the rules and pass the bill, as amended. 
+         Floor 
+         H30300 
+         
+           2 
+           House floor actions 
+         
+       
+       
+         2025-04-09 
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+         
+           1 
+           House committee actions 
+         
+         Ordered to be Reported (Amended) by the Yeas and Nays: 51 - 0. 
+         Committee 
+       
+       
+         2025-04-09 
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+         
+           1 
+           House committee actions 
+         
+         Committee Consideration and Mark-up Session Held 
+         Committee 
+       
+       
+         2025-04-07 
+         Referred to the House Committee on Foreign Affairs. 
+         IntroReferral 
+         H11100 
+         
+           2 
+           House floor actions 
+         
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+       
+       
+         2025-04-07 
+         Introduced in House 
+         IntroReferral 
+         Intro-H 
+         
+           9 
+           Library of Congress 
+         
+       
+       
+         2025-04-07 
+         Introduced in House 
+         IntroReferral 
+         1000 
+         
+           9 
+           Library of Congress 
+         
+       
+     
+     
+       
+         L000599 
+         Rep. Lawler, Michael [R-NY-17] 
+         Michael 
+         Lawler 
+         R 
+         NY 
+         17 
+         N 
+       
+     
+     
+       
+         C001130 
+         Rep. Crockett, Jasmine [D-TX-30] 
+         Jasmine 
+         Crockett 
+         D 
+         TX 
+         30 
+         2025-04-07 
+         True 
+       
+       
+         M001218 
+         Rep. McCormick, Richard [R-GA-7] 
+         Richard 
+         McCormick 
+         R 
+         GA 
+         7 
+         2025-04-07 
+         True 
+       
+       
+         K000400 
+         Rep. Kamlager-Dove, Sydney [D-CA-37] 
+         Sydney 
+         Kamlager-Dove 
+         D 
+         CA 
+         37 
+         2025-04-07 
+         True 
+       
+       
+         M001194 
+         Rep. Moolenaar, John R. [R-MI-2] 
+         John 
+         Moolenaar 
+         R 
+         MI 
+         R. 
+         2 
+         2025-04-07 
+         True 
+       
+       
+         H001058 
+         Rep. Huizenga, Bill [R-MI-4] 
+         Bill 
+         Huizenga 
+         R 
+         MI 
+         4 
+         2025-04-07 
+         True 
+       
+       
+         S000344 
+         Rep. Sherman, Brad [D-CA-32] 
+         Brad 
+         Sherman 
+         D 
+         CA 
+         32 
+         2025-04-08 
+         False 
+       
+       
+         K000391 
+         Rep. Krishnamoorthi, Raja [D-IL-8] 
+         Raja 
+         Krishnamoorthi 
+         D 
+         IL 
+         8 
+         2025-04-08 
+         False 
+       
+       
+         J000309 
+         Rep. Jackson, Jonathan L. [D-IL-1] 
+         Jonathan 
+         Jackson 
+         D 
+         IL 
+         L. 
+         1 
+         2025-04-08 
+         False 
+       
+       
+         T000478 
+         Rep. Tenney, Claudia [R-NY-24] 
+         Claudia 
+         Tenney 
+         R 
+         NY 
+         24 
+         2025-04-08 
+         False 
+       
+       
+         K000397 
+         Rep. Kim, Young [R-CA-40] 
+         Young 
+         Kim 
+         R 
+         CA 
+         40 
+         2025-04-08 
+         False 
+       
+       
+         B001322 
+         Rep. Baumgartner, Michael [R-WA-5] 
+         Michael 
+         Baumgartner 
+         R 
+         WA 
+         5 
+         2025-04-29 
+         False 
+       
+       
+         M001238 
+         Rep. McBride, Sarah [D-DE-At Large] 
+         Sarah 
+         McBride 
+         D 
+         DE 
+         0 
+         2025-05-08 
+         False 
+       
+       
+         F000466 
+         Rep. Fitzpatrick, Brian K. [R-PA-1] 
+         Brian 
+         Fitzpatrick 
+         R 
+         PA 
+         K. 
+         1 
+         2025-06-04 
+         False 
+       
+       
+         A000380 
+         Rep. Amo, Gabe [D-RI-1] 
+         Gabe 
+         Amo 
+         D 
+         RI 
+         1 
+         2025-07-15 
+         False 
+       
+       
+         V000138 
+         Rep. Vindman, Eugene Simon [D-VA-7] 
+         Eugene 
+         Vindman 
+         D 
+         VA 
+         Simon 
+         7 
+         2025-09-10 
+         False 
+       
+       
+         L000590 
+         Rep. Lee, Susie [D-NV-3] 
+         Susie 
+         Lee 
+         D 
+         NV 
+         3 
+         2025-09-30 
+         False 
+       
+       
+         S001224 
+         Rep. Self, Keith [R-TX-3] 
+         Keith 
+         Self 
+         R 
+         TX 
+         3 
+         2025-10-08 
+         False 
+       
+     
+     
+       
+         2025-04-30T20:19:00Z 
+         H.R. 2683, Remote Access Security Act 
+         https://www.cbo.gov/publication/61369 
+         As ordered reported by the House Committee on Foreign Affairs on April 9, 2025 
+       
+     
+     
+       Foreign Trade and International Finance 
+     
+     
+       
+         
+           Computers and information technology 
+           2025-06-03T15:52:35Z 
+         
+         
+           Presidents and presidential powers, Vice Presidents 
+           2025-06-03T15:52:35Z 
+         
+         
+           Trade restrictions 
+           2025-06-03T15:52:35Z 
+         
+       
+       
+         Foreign Trade and International Finance 
+         2025-05-14T15:40:34Z 
+       
+     
+     
+       
+         00 
+         2025-04-07 
+         Introduced in House 
+         2026-01-12T13:50:38Z 
+           Remote Access Security Act   This bill broadens the scope of the U.S. export control system to include remote access of items.  Remote access  means (1) access to an item subject to the jurisdiction of the United States by a foreign person through a network connection, including the internet or a cloud computing service, from a location other than where the item is physically located; or (2) any other form of access specified in regulations promulgated by the Department of Commerce.  The Export Control Reform Act of 2018 (ECRA), which is implemented through the Export Administration Regulations, provides a permanent statutory basis for controlling the export of dual-use goods (e.g., items with both civilian and military uses) and certain military parts and components. This bill applies export controls under ECRA to remote access of items, thereby allowing Commerce's Bureau of Industry and Security to issue licenses and impose penalties related to remote access of controlled items. ]]> 
+       
+     
+     Remote Access Security Act 
+     
+       
+         Short Titles from RFS (Referred to Senate) bill text 
+         255 
+         Remote Access Security Act 
+         2026-01-15T04:08:18Z 
+         S 
+         Senate 
+         Referred in Senate 
+         RFS 
+       
+       
+         Short Title(s) as Passed House 
+         104 
+         Remote Access Security Act 
+         2026-01-14T03:23:16Z 
+         H 
+         House 
+         Engrossed in House 
+         EH 
+       
+       
+         Official Titles from EH (Engrossed in House) bill text 
+         259 
+         To provide for control of remote access of items under the Export Control Reform Act of 2018. 
+         2026-01-14T03:23:16Z 
+         H 
+         House 
+         Engrossed in House 
+         EH 
+       
+       
+         Display Title 
+         45 
+         Remote Access Security Act 
+         2025-07-17T11:31:46Z 
+       
+       
+         Short Title(s) as Introduced 
+         101 
+         Remote Access Security Act 
+         2025-04-16T03:08:16Z 
+         Introduced in House 
+         IH 
+       
+       
+         Official Title as Introduced 
+         6 
+         To provide for control of remote access of items under the Export Control Reform Act of 2018. 
+         2025-04-16T03:03:21Z 
+         Introduced in House 
+         IH 
+       
+     
+     
+       
+         Referred in Senate 
+         2026-01-13T05:00:00Z 
+         
+           
+             https://www.govinfo.gov/content/pkg/BILLS-119hr2683rfs/xml/BILLS-119hr2683rfs.xml 
+           
+         
+       
+       
+         Engrossed in House 
+         2026-01-12T05:00:00Z 
+         
+           
+             https://www.govinfo.gov/content/pkg/BILLS-119hr2683eh/xml/BILLS-119hr2683eh.xml 
+           
+         
+       
+       
+         Introduced in House 
+         2025-04-07T04:00:00Z 
+         
+           
+             https://www.govinfo.gov/content/pkg/BILLS-119hr2683ih/xml/BILLS-119hr2683ih.xml 
+           
+         
+       
+     
+     
+       2026-01-13 
+       Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs. 
+     
+   
+   
+     text/xml 
+     EN 
+     Pursuant to Title 17 Section 105 of the United States Code, this file is not subject to copyright protection and is in the public domain. 
+     Congressional Research Service, Library of Congress 
+     This file contains bill summaries and statuses for federal legislation. A bill summary describes the most significant provisions of a piece of legislation and details the effects the legislative text may have on current law and federal programs. Bill summaries are authored by the Congressional Research Service (CRS) of the Library of Congress. As stated in Public Law 91-510 (2 USC 166 (d)(6)), one of the duties of CRS is "to prepare summaries and digests of bills and resolutions of a public general nature introduced in the Senate or House of Representatives". For more information, refer to the User Guide that accompanies this file. 
+   
+ 

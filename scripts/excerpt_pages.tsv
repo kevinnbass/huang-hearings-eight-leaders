@@ -1,0 +1,40 @@
+set	file	kind
+hfac	abab-hfac-valley-20260502.html	organisation page
+hfac	anthropic-publicfirst-20260721.html	Anthropic's page
+hfac	axios-hfac-valley-20260501.web.txt	news report (Axios)
+hfac	axios-iti-20260908-yahoo.html	news report (Axios, via Yahoo)
+hfac	fox-mast-20261109.html	news report (Fox News)
+hfac	hudson-mast-20260625.html	organisation page (Hudson Institute)
+hfac	pfa-consensus-20260717.html	organisation page (Public First Action)
+hfac	rollcall-overwatch-20260121.html	news report (Roll Call)
+hpsci	anthropic-20251118-nvidia-partnership.html	Anthropic's page
+hpsci	anthropic-20260721-public-first.html	Anthropic's page
+hpsci	aol-20261115-crawford-thehill.html	news report (The Hill, via AOL)
+hpsci	atlantic-20251105-geotech.html	organisation page (Atlantic Council)
+hpsci	cbs-20261115-himes.html	news report (CBS News)
+hpsci	fox-20261122-live.html	news report (Fox News)
+hpsci	heck-20261122-post.html	a post by a person who is not a member of Congress (page hosting it)
+hpsci	heck-20261122-embed.json	a post by a person who is not a member of Congress (X embed)
+hpsci	meritalk-20260512-himes.html	news report (MeriTalk)
+hpsci	npr-kunc-20261110-himes.html	news report (NPR, via KUNC)
+china	anthropic-20260721-pfa.html	Anthropic's page
+china	anthropic-20260721-pfa.txt	Anthropic's page (text copy)
+china	khanna-cnn-20261118.html	news report (CNN)
+china	khanna-cnn-20261118.txt	news report (CNN; text copy)
+china	stanford-20260409-event.html	organisation page (Stanford University event)
+china	stanford-20260409-event.txt	organisation page (Stanford University event; text copy)
+china	stanforddaily-20260410.txt	news report (Stanford Daily; text copy)
+banking	ai_hearing_transcript.html	third-party transcript of a Senate hearing (ScribeHawk)
+banking	anthropic_scott_letter_20260610.pdf	Anthropic's letter, as hosted by a news site
+banking	axios-amodei-banking-rendered.txt	news report (Axios; text copy)
+banking	axios-amodei-meeting-rendered.txt	news report (Axios; text copy)
+banking	punchbowl_chips_wars_search_extract.txt	news report (Punchbowl News; search-index extract)
+all	banking--ai_hearing_transcript.html	third-party transcript of a Senate hearing (ScribeHawk; copy of the Banking set's)
+all	banking--anthropic_scott_letter_20260610.pdf	Anthropic's letter (copy of the Banking set's)
+all	banking--axios-amodei-meeting-rendered.txt	news report (Axios; copy of the Banking set's)
+all	china--stanford-20260409-event.txt	organisation page (Stanford; copy of the China set's)
+all	hfac--fox-mast-20261109.html	news report (Fox News; copy of the Foreign Affairs set's)
+all	hfac--hudson-mast-20260625.html	organisation page (Hudson Institute; copy of the Foreign Affairs set's)
+all	hpsci--heck-20261122-post.html	a post by a person who is not a member of Congress (copy of the Intelligence set's)
+all	hpsci--meritalk-20260512-himes.html	news report (MeriTalk; copy of the Intelligence set's)
+all	hpsci--npr-kunc-20261110-himes.html	news report (NPR via KUNC; copy of the Intelligence set's)

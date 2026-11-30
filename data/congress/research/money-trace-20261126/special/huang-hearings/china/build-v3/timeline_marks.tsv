@@ -1,0 +1,53 @@
+kind	lane	date	usd	ref
+gift	moolenaar	2025-09-29	4000.00	moolenaar|1
+gift	moolenaar	2026-04-29	3000.00	moolenaar|2
+gift	moolenaar	2026-05-16	7000.00	moolenaar|3
+gift	moolenaar	2026-05-19	7000.00	moolenaar|4
+gift	moolenaar	2026-05-20	7000.00	moolenaar|5
+gift	moolenaar	2026-10-06	3500.00	moolenaar|6
+gift	moolenaar	2026-10-14	250.00	moolenaar|7
+gift	khanna	2025-03-05	250.00	khanna|1
+gift	khanna	2025-06-13	50.00	khanna|2
+gift	khanna	2025-06-30	2500.00	khanna|3
+gift	khanna	2025-09-15	3500.00	khanna|4
+gift	khanna	2025-09-15	3500.00	khanna|5
+gift	khanna	2025-09-15	3500.00	khanna|6
+gift	khanna	2025-09-15	3500.00	khanna|7
+gift	khanna	2025-09-16	3500.00	khanna|8
+gift	khanna	2025-09-16	3500.00	khanna|9
+gift	khanna	2025-09-16	3500.00	khanna|10
+gift	khanna	2025-09-16	500.00	khanna|11
+gift	khanna	2026-08-19	3500.00	khanna|12
+gift	khanna	2026-08-19	3500.00	khanna|13
+gift	khanna	2026-09-20	3500.00	khanna|14
+gift	khanna	2026-09-20	3500.00	khanna|15
+gift	khanna	2026-09-23	3500.00	khanna|16
+gift	khanna	2026-09-25	3500.00	khanna|17
+hearing	committee	2025-06-25		L01
+letter	committee	2026-11-04		L06
+letter	committee	2026-11-12		L07
+statement	committee	2026-11-17		L08
+hearing	committee	2026-12-01		L09
+bill	moolenaar	2025-04-07		H.R. 2683 original cosponsor
+bill	moolenaar	2025-05-15		H.R. 3447 original cosponsor
+bill	moolenaar	2025-10-31		H.R. 5885 sponsor
+bill	moolenaar	2025-12-18		H.R. 6875 original cosponsor
+bill	moolenaar	2026-04-02		H.R. 8170 original cosponsor
+ads	moolenaar	2026-08-05		L10
+bill	moolenaar	2026-09-02		H.R. 9340 cosponsor
+statement	khanna	2026-01-07		L02
+event	khanna	2026-04-09		L03
+letter	khanna	2026-08-10		L04
+statement	khanna	2026-09-17		L05
+bill	khanna	2026-10-01		H.R. 8170 cosponsor
+posts	moolenaar	2026-11-09..2026-11-17		7 posts naming Huang or Nvidia
+posts	khanna	2026-11-19..2026-11-24		5 posts naming Huang or Nvidia
+report	anthropic	2026-01-20		f1f12efe-e53f-4396-886b-2fb674e4e22e
+report	anthropic	2026-04-19		342832c2-08e4-49cf-99d3-8c0a79549a6c
+report	anthropic	2026-04-20		90cc74f3-1bd5-40c1-bba0-8d6e00fbb200
+report	anthropic	2026-07-19		eae91755-71b5-4876-89fa-b65a1e0fb75a
+report	anthropic	2026-07-20		812e5787-90df-48ef-a801-500468d63047
+report	anthropic	2026-07-20		9389667a-a5ea-4572-bf77-a71207627990
+report	anthropic	2026-10-18		7c921e66-2c9a-4838-afc6-82fc4633c673
+report	anthropic	2026-10-20		2cc797fa-e091-4272-96a3-bc0f11dc1c3e
+report	anthropic	2026-10-20		d0b9f104-2212-4fcc-8304-5c978c366768

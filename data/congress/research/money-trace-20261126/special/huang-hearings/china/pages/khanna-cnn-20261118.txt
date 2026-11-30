@@ -1,0 +1,23 @@
+EXCERPT, not the whole page. Address: (not recorded; see pages/EXCERPTS.tsv). Read: 2026-11-30T04:33:25Z. Whole saved page: sha256 47f6dc0d5af3d508f06af4b00129a3d77e327f2b11556dab62928d4d0246d95f, 51002 bytes. Below: each passage a card quotes or relies on, with about one sentence of context on each side.
+
+These are not -- I'll let you know if there's a problem. (END VIDEO CLIP) [21:05:00] COLLINS: Meanwhile, on Capitol Hill, at the hearing of the House Homeland Security Committee that's focused on worldwide threats, even the Republican chair made it a point to call out what he said was a notable absence. (BEGIN VIDEO CLIP) REP. ANDREW GARBARINO (R-NY): I am disappointed that Director Patel chose not to appear before the committee today. Today's hearing date was first provided to Director Patel in August.
+
+[…]
+
+COLLINS: Yes. RICE: The fact that they are able to distill from our models, their new open source models, basically stealing our intellectual property, and then the fact that our most sophisticated frontier AI labs are very poorly secured, so that they are very vulnerable to theft and insider actors. COLLINS: Well-- RICE: And so, we're not doing anything that we should be doing to prevent China from catching up.
+
+[…]
+
+RICE: Good to be with you. COLLINS: And my next source this evening is Congressman Ro Khanna of California, who is the top Democrat on the House Select Committee on China. Given that, given what the President said about how he raised this with Xi Jinping, he said he referenced it essentially.
+
+[…]
+
+KHANNA: Well, my understanding is that Lutnick and the Commerce Department were turning a blind eye. And we have Jensen, who's going to come in on December 2nd, and we're going to ask him these questions: Did he know that Megaspeed was providing the compute power with Blackwell chips to China? Did he know that some of those chips were being ripped out of the data centers in Singapore and sent to China?
+
+[…]
+
+Is Jensen Huang basically making a decision that if we're increasing our stock price of Nvidia for building wealth, the wealthiest company in the world, $25 trillion in my district, one-third of the nation's wealth in my district. To do that, we're going to give our chips to China, and I don't care what the export laws are that Congress has passed. And Lutnick says, You know what?
+
+[…]
+
+But that's not what's going on here. The question here is: there are laws on the books that Nvidia blatantly may have decided to violate, and Lutnick may have turned a blind eye. You can't do that.

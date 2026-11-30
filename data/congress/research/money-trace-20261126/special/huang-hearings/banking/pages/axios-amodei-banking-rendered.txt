@@ -1,0 +1,11 @@
+EXCERPT, not the whole page. Address: https://www.axios.com/2026/02/10/anthropic-ceo-china-chip-ban. Read: 2026-11-30T04:41:28Z. Whole saved page: sha256 ba760f9e7e5ca34db52ac11595b788e82300230c8d90700e26c030007e3c9d4e, 2782 bytes. Below: each passage a card quotes or relies on, with about one sentence of context on each side.
+
+Jim Banks (R-Ind.) banning the sale of certain AI chips to China, she told reporters on Tuesday. Why it matters: Lawmakers are rallying around tougher export controls, and this legislation would give Congress some power to block the Trump administration from exporting AI chips to adversaries. * The push on Capitol Hill comes after President Trump's 【12†move】 to green-light limited sales of Nvidia's chips to China. Driving the news: Warren's announcement followed a meeting with Anthropic CEO Dario Amodei on Tuesday. * 【13†Amodei, who has been vocal】 about restricting the sale of U.S. high-tech computing chips to China, met with Senate Banking Committee Republicans and then had a private meeting with Warren, the lead Democrat. * "We had a good conversation about the importance of keeping high-tech chips here in the U.S.," Warren said, adding that they also spoke about AI safety. Warren said the bill with Banks will be a Senate version of the 【14†AI Overwatch Act】. * That legislation advanced out of the House Foreign Affairs Committee last month despite opposition from White House AI czar David Sacks and MAGA figures like Laura Loomer. * The bill 【15†includes†docs.house.gov】 a two-year ban on Nvidia Blackwell chip sales to China and allows the White House to add more countries to the ban list.
+
+[…]
+
+customers before exporting to "countries of concern," including China. Warren also said she'll join Sen. Tom Cotton (R-Ark.) on a 【17†bill†www.cotton.senate.gov】 that would track advanced chips to prevent misuse by foreign adversaries.
+
+[…]
+
+Thom Tillis (R-N.C.) told Axios following the meeting with Amodei that the Anthropic CEO believes "if there's going to be preemption [of state-level AI laws], there has to be something to follow it. And I think he's right." * Sen.

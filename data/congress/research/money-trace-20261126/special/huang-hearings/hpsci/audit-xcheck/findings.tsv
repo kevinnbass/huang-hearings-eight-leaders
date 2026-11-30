@@ -1,0 +1,60 @@
+key	card	element	card_value	source_value	source	verdict	note
+crawford	3	headline: 4 chip-export bills Crawford cosponsors	4	4	tables/bills.tsv; pages/BILLSTATUS-119hr{3447,5885,6875,8170}.xml (cosponsor C001087)	confirmed	
+crawford	3	headline: each is named in Anthropic’s lobbying reports	each	each of 4 named by number or Senate companion	pages/lda-api-anthropic-*.json; pages/ld2-<uuid>.html	confirmed	
+crawford	3	headline: 10 reports in all	10	10 (API, posted through 2026-10-20)	pages/lda-api-anthropic-*.json; tables/reports.tsv	confirmed	API set equals reports.tsv: True
+crawford	3	headline: none of Himes’s is	none	0 reports name H.R. 2152 or H.R. 3514 by number	pages/lda-api-anthropic-*.json; tables/subject_bills.tsv	confirmed	companions of Himes’s bills not searched (none recorded in subject_bills.tsv)
+crawford	3	headline wording (v4 change): cannot be read as one report naming all four	siness before them Each of the 4 chip-export bills Crawford cosponsors is named in Anthropic’s lobbying reports, 10 reports in all; none of Himes’s is	reports naming all four: 0	card3_reports_reread.tsv	confirmed	"""Each of the 4 ... is named in Anthropic’s lobbying reports, 10 reports in all"" reads per bill; the total row says none names all four"
+crawford	3	H.R. 3447: role and date	Original cosponsor May 15, 2025	Original cosponsor May 15, 2025	pages/BILLSTATUS-119hr3447.xml	confirmed	
+crawford	3	H.R. 3447: name	Chip Security Act	Chip Security Act	pages/BILLSTATUS-119hr3447.xml	confirmed	
+crawford	3	H.R. 3447: plain description	location checks built into advanced chips before export	location verification before the product is exported	pages/BILLSTATUS-119hr3447.xml (summary/title text)	confirmed	paraphrase of the quoted phrase
+crawford	3	H.R. 3447: Senate companion S. 1705	S. 1705	same short title / related bill in the status file	pages/BILLSTATUS-119s1705.xml	confirmed	
+crawford	3	H.R. 3447: Anthropic reports	5	5	pages/lda-api-anthropic-*.json; pages/ld2-<uuid>.html	confirmed	
+crawford	3	H.R. 3447: in-house / by firms	2 in-house, 3 by firms	2 in-house, 3 by firms	registrant on each saved page	confirmed	
+crawford	3	H.R. 3447: quarters	2026 Q2–Q3	2026 Q2, 2026 Q3	quarter box checked on each saved page	confirmed	
+crawford	3	H.R. 3447: Nvidia reports	11	11	pages/lda-api-nvidia-2024/2025/2026.json (activity descriptions, by number or companion number)	confirmed	Nvidia LD-2 print pages not saved here; read from the API listing (50 filings, 44 reports after amendments replace their originals)
+crawford	3	H.R. 5885: role and date	Cosponsor Nov. 18, 2025	Cosponsor Nov. 18, 2025	pages/BILLSTATUS-119hr5885.xml	confirmed	
+crawford	3	H.R. 5885: name	GAIN AI Act	GAIN AI Act of 2025	pages/BILLSTATUS-119hr5885.xml	confirmed	
+crawford	3	H.R. 5885: plain description	U.S. buyers first in line before AI chips are licensed to countries of concern	certify that United States persons have priority in acquiring those chips	pages/BILLSTATUS-119hr5885.xml (summary/title text)	confirmed	paraphrase of the quoted phrase
+crawford	3	H.R. 5885: Senate companion S. 3150	S. 3150	same short title / related bill in the status file	pages/BILLSTATUS-119s3150.xml	confirmed	
+crawford	3	H.R. 5885: Anthropic reports	2	2	pages/lda-api-anthropic-*.json; pages/ld2-<uuid>.html	confirmed	
+crawford	3	H.R. 5885: in-house / by firms	1 in-house, 1 by firms	1 in-house, 1 by firms	registrant on each saved page	confirmed	
+crawford	3	H.R. 5885: quarters	2025 Q4	2025 Q4	quarter box checked on each saved page	confirmed	
+crawford	3	H.R. 5885: Nvidia reports	1	1	pages/lda-api-nvidia-2024/2025/2026.json (activity descriptions, by number or companion number)	confirmed	Nvidia LD-2 print pages not saved here; read from the API listing (50 filings, 44 reports after amendments replace their originals)
+crawford	3	H.R. 6875: role and date	Original cosponsor Dec. 18, 2025	Original cosponsor Dec. 18, 2025	pages/BILLSTATUS-119hr6875.xml	confirmed	
+crawford	3	H.R. 6875: name	AI OVERWATCH Act	AI OVERWATCH Act	pages/BILLSTATUS-119hr6875.xml	confirmed	
+crawford	3	H.R. 6875: plain description	a license to export certain advanced chips	require a license for the export, reexport, or in-country transfer of certain integrated circuits	pages/BILLSTATUS-119hr6875.xml (summary/title text)	confirmed	paraphrase of the quoted phrase
+crawford	3	H.R. 6875: Senate companion S. 4456	S. 4456	same short title / related bill in the status file	pages/BILLSTATUS-119s4456.xml	confirmed	
+crawford	3	H.R. 6875: Anthropic reports	8	8	pages/lda-api-anthropic-*.json; pages/ld2-<uuid>.html	confirmed	
+crawford	3	H.R. 6875: in-house / by firms	3 in-house, 5 by firms	3 in-house, 5 by firms	registrant on each saved page	confirmed	
+crawford	3	H.R. 6875: quarters	2026 Q1–Q3	2026 Q1, 2026 Q2, 2026 Q3	quarter box checked on each saved page	confirmed	
+crawford	3	H.R. 6875: Nvidia reports	6	6	pages/lda-api-nvidia-2024/2025/2026.json (activity descriptions, by number or companion number)	confirmed	Nvidia LD-2 print pages not saved here; read from the API listing (50 filings, 44 reports after amendments replace their originals)
+crawford	3	H.R. 8170: role and date	Cosponsor April 21, 2026	Cosponsor April 21, 2026	pages/BILLSTATUS-119hr8170.xml	confirmed	
+crawford	3	H.R. 8170: name	MATCH Act	MATCH Act	pages/BILLSTATUS-119hr8170.xml	confirmed	"MATCH Act: the House title is a ""To provide for ..."" title; the Senate companion S. 4281 is titled ""Multilateral Alignment of Technology Controls on Hardware (MATCH) Act"""
+crawford	3	H.R. 8170: plain description	export limits on chipmaking equipment	export restrictions on certain semiconductor manufacturing equipment	pages/BILLSTATUS-119hr8170.xml (summary/title text)	confirmed	paraphrase of the quoted phrase
+crawford	3	H.R. 8170: Senate companion S. 4281	S. 4281	same short title / related bill in the status file	pages/BILLSTATUS-119s4281.xml	confirmed	
+crawford	3	H.R. 8170: Anthropic reports	5	5	pages/lda-api-anthropic-*.json; pages/ld2-<uuid>.html	confirmed	
+crawford	3	H.R. 8170: in-house / by firms	2 in-house, 3 by firms	2 in-house, 3 by firms	registrant on each saved page	confirmed	
+crawford	3	H.R. 8170: quarters	2026 Q2–Q3	2026 Q2, 2026 Q3	quarter box checked on each saved page	confirmed	
+crawford	3	H.R. 8170: Nvidia reports	0	0	pages/lda-api-nvidia-2024/2025/2026.json (activity descriptions, by number or companion number)	confirmed	Nvidia LD-2 print pages not saved here; read from the API listing (50 filings, 44 reports after amendments replace their originals)
+crawford	3	total row: 10 (4 in-house, 6 by firms)	10 (4 in-house, 6 by firms)	10 (4 in-house, 6 by firms)	card3_reports_reread.tsv	confirmed	
+crawford	3	total row: none names all four	none	0	card3_reports_reread.tsv	confirmed	
+crawford	3	each counted report: bills named on its saved page equal the API description	10 pages	equal	pages/ld2-<uuid>.html	confirmed	
+crawford	3	note: on file through Oct. 20, 2026	Oct. 20, 2026	2026-10-20	pages/lda-api-anthropic-*.json dt_posted	confirmed	
+crawford	3	note: two more Anthropic reports name the GAIN AI Act without a bill number	two	2: 7d16065c ba2fc44f	pages/lda-api-anthropic-*.json; pages/ld2-ba2fc44f..., ld2-7d16065c...	confirmed	
+crawford	3	note: by name, or as Senate amendment 3505 to S. 2296	by name / S.Amdt. 3505 to S. 2296	ba2fc44f amendment True; 7d16065c name True	pages/ld2-ba2fc44f-6b7a-42c0-abc8-a833ef824d69.html; pages/ld2-7d16065c-e4c6-465e-8b1b-1dc1e0bd3105.html	confirmed	
+crawford	3	note (v5): 12 Anthropic reports with them	12	12	card3_reports_reread.tsv; tables/reconcile_nvidia_read.tsv	confirmed	added in v5 (cross-check X00b); absent from v4
+crawford	3	note: two more Nvidia reports name Senate amendment 3505	two	2: adf866b5 e76ce48d	pages/lda-api-nvidia-*.json	confirmed	the 2025 Q3 and Q4 reports as amended (3A adf866b5, 4A e76ce48d); each original also named it
+crawford	3	note: S.A. 3505 carries the GAIN AI Act’s text	which carries its text	"Anthropic’s own Q3 2025 report: ""S.Amdt. 3505 to S.2296 - Guaranteeing Access and Innovation for National Artificial Intelligence (GAIN AI) Act"""	pages/ld2-ba2fc44f-6b7a-42c0-abc8-a833ef824d69.html	confirmed	the filing names the amendment as the GAIN AI Act; the amendment text itself is not saved here
+crawford	3	H.R. 9624: Crawford introduced it, July 9	Crawford; July 9	"Rep. Crawford, Eric A. ""Rick"" [R-AR-1]; 2026-07-09"	pages/BILLSTATUS-119hr9624.xml	confirmed	
+crawford	3	H.R. 9624: House intelligence authorization for 2027	intelligence authorization for 2027	Intelligence Authorization Act for Fiscal Year 2027	pages/BILLSTATUS-119hr9624.xml	confirmed	
+crawford	3	H.R. 9624: reported Nov. 18, 2026	Nov. 18, 2026	2026-11-18	pages/BILLSTATUS-119hr9624.xml	confirmed	
+crawford	3	H.R. 9624 (v5): approved by the committee by voice vote July 20	July 20	2026-07-20 Ordered to be Reported (Amended) by Voice Vote.	pages/BILLSTATUS-119hr9624.xml	confirmed	added in v5 (cross-check X09)
+crawford	3	S. 4615 named in Anthropic’s own April–June 2026 report, “provisions related to Artificial Intelligence”	S. 4615; Anthropic in-house; 2026 Q2	Anthropic; 2026 Q2; quote found True	pages/ld2-812e5787-90df-48ef-a801-500468d63047.html	confirmed	
+crawford	3	S. 4615 is the Senate’s intelligence authorization	the Senate’s	Intelligence Authorization Act for Fiscal Year 2027	pages/BILLSTATUS-119s4615.xml	confirmed	reports naming S. 4615 by number: 1 (812e5787)
+crawford	3	H.R. 9624: none of the 80 named	none of 80	0 of 69 API filings posted through 2026-10-20; census 80 pages, 0 name it	pages/lda-api-anthropic-*.json; tables/ld2_census.tsv (lanes/mt6-crawford/pages/ld2-*.html)	confirmed	the negative holds on both bases; control: the same census finds H.R. 6875 in 8 pages (names_hr6875_control)
+crawford	3	"""the 80 reports filed for Anthropic"" (count word)"	80 reports filed for Anthropic	80 filings: 69 LD-2 lobbying reports (1 an amendment) and 11 LD-1 registrations	"tables/ld2_census.tsv form and amends columns (page title ""LD-1/LD-2 Disclosure Form""; line 9 checkbox)"	wording	"v4 called all 80 filings reports (same words on cards 2 and 7); v5: ""filings"", card 7 gives the split; check C35. Census = 70 API filings for client Anthropic 2024-2026 (incl. one posted Oct. 21, 2026) + 10 from 2023"
+crawford	3	unnamed AI bill: himes H.R. 2152 (March 14, 2025)	H.R. 2152, March 14, 2025	named by number in 0 Anthropic filings; date from BILLSTATUS-119hr2152.xml	research/money-trace-20261126/lanes/mt6-waters/pages/BILLSTATUS-119hr2152.xml; pages/lda-api-anthropic-*.json	confirmed	role date read from the lane-saved bill status file (path in source)
+crawford	3	unnamed AI bill: himes H.R. 3514 (June 17, 2025)	H.R. 3514, June 17, 2025	named by number in 0 Anthropic filings; date from BILLSTATUS-119hr3514.xml	research/money-trace-20261126/lanes/mt6-omar/pages/BILLSTATUS-119hr3514.xml; pages/lda-api-anthropic-*.json	confirmed	role date read from the lane-saved bill status file (path in source)
+crawford	3	unnamed AI bill: crawford H.R. 8283 (April 21, 2026)	H.R. 8283, April 21, 2026	named by number in 0 Anthropic filings; date from BILLSTATUS-119hr8283.xml	research/money-trace-20261126/lanes/mt6-johnson-sd/pages/BILLSTATUS-119hr8283.xml; pages/lda-api-anthropic-*.json	confirmed	role date read from the lane-saved bill status file (path in source)
+crawford	3	unnamed AI bill: crawford H.R. 9363 (July 14, 2026)	H.R. 9363, July 14, 2026	named by number in 0 Anthropic filings; date from BILLSTATUS-119hr9363.xml	research/money-trace-20261126/lanes/mt6-kennedy-ny/pages/BILLSTATUS-119hr9363.xml; pages/lda-api-anthropic-*.json	confirmed	role date read from the lane-saved bill status file (path in source)
+crawford	3	footer: on file through Oct. 20, 2026; limit lines	A lobbying report names a bill, not a position. A record shows dates, not a motive.	present once each	card text	confirmed	

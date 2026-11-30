@@ -1,0 +1,11 @@
+finding	card	verdict	disposition	what changed in v3	check
+V2-12	2	wrong	fixed	Placement now bounded to the mark's own lane (place(..., lo, hi)); the build writes each mark's lane and lane rules to build/timeline_placed.tsv; Moolenaar's May 20 dot sits inside his lane (rules at 70, 166, 286).	C22 (lane test; control: the v2 placement fails on the May 20 dot)
+V2-13	2	wording	fixed	Khanna's $500 dot, both post bands and every action mark lie wholly inside their own lanes (gifts and actions of one member share one placement list, so none overlaps either).	C22
+V2-14	2	wording	fixed	Legend: "Posts naming Huang or Nvidia (Khanna: 4 own, 1 repost; Moolenaar: 7 reposts)", counts from tables/pair_summary.tsv.	C24
+V2-22	1	wording	fixed	"Nothing counted from Anthropic's PAC or its registered lobbyists (card 9)", matching card 9's "read and not counted".	C24
+V2-27	6	wording	fixed	Moolenaar's box holds only his own words (Nov. 10 quoted by @ChinaSelect; Nov. 12 statement); the "See you December 1" post is in its own box, "The committee's words, reposted by Moolenaar".	C24, C17
+V2-28	6	wrong	fixed	"He reposted the committee 15 times; 7 of those name Huang or Nvidia" (posts_reposts_chinaselect and posts_huang_nvidia_reposts, added to pair_summary from posts_all.tsv).	C24, C5
+V2-31	7	wording	fixed	Label: Khanna, announcing "a first-of-its-kind virtual hearing calling for a U.S.-China agreement to responsibly pace the development of AI" (Q23, word for word from the release; "minority" dropped).	C24, C4a, C4b
+V2-07	2	open point (session ruling)	fixed	Dated list grouped by kind: "Gifts: $10,000 or more within a week" rows, then "Bills and the Dec. 1 interview" rows; no gift row sits beside an act row.	C25
+CH-A1-27	2	wording (disposition)	corrected	The v2 disposition was incomplete: Khanna's band included 1 repost. Now stated in the legend (V2-14).	C24
+CH-A1-52	6	wording (disposition)	corrected	The v2 disposition was incomplete: the "his own words" box held a repost and "7 times" lacked its qualifier. Fixed by V2-27 and V2-28.	C24, C17

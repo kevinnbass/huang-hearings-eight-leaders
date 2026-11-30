@@ -1,0 +1,11 @@
+key	verdict	disposition	where
+ALL2-13	wrong	fixed: the check() label of C11 now reads 'every counted giver of $300+ named as filed; folded givers unnamed', as the docstring does	tools/checks.py
+ALL2-25	wording	fixed: card 10 now says 'The NRSC is the party’s committee, not Scott’s campaign committee'; the claim about what it funds is dropped; his chair role stays quoted from the saved leadership release (N1)	tools/build_cards.py card 10
+ALL2-26	wording	fixed: AnthroPAC's name is printed exactly as the NRSC filed it, read by script from filing 2014360 line SA11C.30984703 (fact nrsc_pac_name_as_filed); column header now 'Giver', the sub-line says the name is as the NRSC filed it	tools/build_tables.py; tools/build_cards.py card 10
+ALL2-28	wrong	fixed: dot placement now allows at most 7 days sideways and stacks up and down; each lane grows in height until its dots fit; every drawn mark carries its date and x; new check C19 fails if any mark lies more than 7 days from its date (control: the v2 placement, largest shift about 31 days, fails)	tools/build_cards.py card 2; tools/checks.py C19
+ALL2-31	wording	fixed: 'Khanna’s post-general report is due Dec. 3.'	tools/build_cards.py card 7
+ALL2-33	wording	fixed: 'The three-chairmen repository (draft, fourth version, per its README)'; 'published' removed	tools/build_cards.py card 16
+ALL2-34	wording	fixed: card 16 states that a PAC's gift (card 10) is dated by the day the PAC's own report says it sent it (rule R199) and lists the NRSC and AnthroPAC filings among its sources	tools/build_cards.py card 16
+ALL2-36	wording	fixed: H5 kind is 'interview' (same downward-triangle shape)	tools/spec_landmarks.tsv; tables/landmarks.tsv
+ALL2-37	wording	fixed: card 13 headline keeps Moolenaar's clause: Nvidia’s success is “in our national interest,” but companies “should never jeopardize our nation’s security …”	tools/build_cards.py card 13
+ALL2-38	wording	fixed: card 14 opens with the plain fact 'The letters to Huang were the three chairmen’s.' before 'What cuts the other way'; the ranking-members sentence is removed	tools/build_cards.py card 14

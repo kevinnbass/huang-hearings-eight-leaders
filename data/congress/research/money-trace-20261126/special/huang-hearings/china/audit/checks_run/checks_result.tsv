@@ -1,0 +1,16 @@
+check	name	result	detail	control
+C1	card count within 10 and every card built	PASS	9 cards	control: 11 cards would fail (n<=10)
+C2	every PNG 1290 px wide and at most 3300 px tall	PASS	{1: (1290, 2346), 2: (1290, 3267), 3: (1290, 3006), 4: (1290, 2808), 5: (1290, 2187), 6: (1290, 2946), 7: (1290, 1956), 8: (1290, 3090), 9: (1290, 2001)}	control: limit 1000 px fails
+C3	headlines equal story.tsv	PASS	[]	control: a changed headline differs
+C4a	every quotation in quotes.tsv is word for word in its saved source	PASS	[]	control: a quote with an added word is not found
+C4b	every quoted span on a card is part of a checked quotation	PASS	23 spans	control: an altered span matches nothing
+C5	every number and count printed is recomputed from the inputs	PASS	115 numbers	control: planted 16 people and $80,560 caught: ['card 1: 80,560', 'card 1: 16']
+C6	four bills named in the Nov. 12 release; every bill number printed is in the bill tables	PASS	[]	control: H.R. 99999 is not in the tables
+C7	each member’s role and date on each bill equal the Congress.gov status file	PASS	[]	control: compared field by field
+C8	timeline: gift dots sum to each total, one per gift; one report mark per report; landmark dates and their phrases in the sources	PASS	dots 24, sums {'moolenaar': 31750.0, 'khanna': 48800.0}, reports 9/9, landmark phrases missing []	control: a dot off by $1 fails the sum test
+C9	fairness line on every card	PASS		control: an altered line is absent
+C10	identity by shape: every marker kind drawn has its shape in the legend	PASS	used ['doc', 'gift', 'pent', 'plus', 'span', 'tri_down', 'tri_up'], legend ['doc', 'gift', 'pent', 'plus', 'span', 'tri_down', 'tri_up']	control: the legend is read from the built card
+C11	no street address, e-mail or phone number on any card	PASS	[]	control: a phone number is caught
+C12	pair_summary.tsv: two rows, dollars and gifts equal the counted lines	PASS	[('moolenaar', '31750.00', '7'), ('khanna', '48800.00', '17')]	control: recomputed from donor_gifts.tsv
+C13	givers table: one row per giver	PASS	15 rows, 15 givers	control: one extra row fails
+C14	checks write only to their output folder	PASS	/mnt/data/projects/anthropic/congress/research/money-trace-20261126/special/huang-hearings/china/audit/checks_run	control: path test

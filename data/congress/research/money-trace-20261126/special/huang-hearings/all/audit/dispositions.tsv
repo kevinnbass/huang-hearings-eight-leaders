@@ -1,0 +1,14 @@
+key	verdict	disposition	what_changed
+ALL1-08	wording	applied	card 1 and card 12 print "#63 (tied)" from members.tsv rank_tied (computed from rankings.tsv: more than one serving member at that rank)
+ALL1-17	wording	applied	card 6 note drops "A person’s gift is that person’s own money." (the footer carries it)
+ALL1-19	cannot check	applied (counted as filed)	card 7 note: Jandali’s $7,000 is two $3,500 lines of Aug. 19, 2026; the second carries the memo “Refund or reattribution will be made within 60 days” (quoted from filing 2025567, copied to pages/); no line of his in Khanna’s pre-general report (filing 2036910, Oct. 1-14, 2026: facts jandali_lines_pregeneral = 0, control: 2 in 2025567); post-general report due Dec. 3
+ALL1-49	wording	applied	card 3 quotation opens with an ellipsis (quotes.tsv cut_before = yes, computed from the page); check C17 now tests openings and headlines
+ALL1-72	wording	applied	card 13 headline: “The American people need answers …”; C17 now tests headlines and quotations closed with a full stop where the source goes on
+ALL1-73	wording	applied	card 15 headline: "Before the open Dec. 3 hearing, in their posts: Scott on Nov. 12, … Warren on Nov. 23: …"
+ALL1-84	wording	applied	card 5 note: Meeks’s Sept. 18 letter, to the administration, cites Anthropic’s researchers: a mention, not a contact, which the headline’s “spoken about” covers
+ALL1-86	wrong	applied	running header "Anthropic & Congress · Huang before Congress"; card 1 kicker "Huang before Congress, Dec. 1 and 3 · four committees"; check C15 extended to every visible word incl. header and figure labels: no "hearings" anywhere, Dec. 1 never a hearing (control: the v1 cards_text.tsv)
+ALL1-89	wording	applied	card 1 headline "leaders of the committees Jensen Huang faces"; callout: the chairmen requested the interview; Meeks’s office quoted (“… with the House Foreign Affairs Committee’s Ranking Member and Chairman next week.”); no saved page on the other two ranking members
+ALL1-90	wording	applied	card 2: the Huang row’s November marks drawn in a detail strip (Oct. 27 to Dec. 6, 2026) below the axis; a dashed box marks the span on the main axis; one mark per lobbying report (10), stacked where filed within four days; check C7 counts report marks
+ALL1-92	wording	applied	card 2 headline "on one axis with"
+ALL1-93	wording	applied	card 14 note: "None of the three ranking members signed the chairmen’s letters to Huang."
+ALL1-96	wording	applied	checks.py C11 label and docstring: "every counted giver of $300+ named as filed; folded givers unnamed"

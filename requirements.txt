@@ -1,0 +1,9 @@
+# Rebuild and check (python3 scripts/build_all.py --check): Python 3.12 or later (built and checked with 3.14.4), plus
+pillow==12.1.1          # read by the sets' checks.py (PNG sizes)
+# and the system tool pdftotext (poppler-utils; checked with pdftotext 26.01.0), which three sets run on saved PDFs.
+#
+# Rendering the PNGs (python3 scripts/build_all.py, write mode) also needs
+#   playwright==1.62.0   then: playwright install chromium
+# and the fonts the card pages name: Inter (/usr/share/fonts/opentype/inter/, Debian/Ubuntu package fonts-inter) and Noto Serif
+# (package fonts-noto-core). Uncomment to install with pip:
+# playwright==1.62.0

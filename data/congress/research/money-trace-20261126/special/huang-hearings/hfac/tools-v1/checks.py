@@ -1,0 +1,195 @@
+"""Checks for the hfac card set, each with a planted control that must fail. Reads build/ and tables/; writes only to --out (default build/checks).
+Run: python3 -I tools/checks.py [--out DIR]     last line: "checks: N, FAIL k"
+C1  facts.tsv equals a fresh compute; money facts recomputed a second way (gifts.tsv sums vs ranks.tsv counted; where_ended sums vs totals)
+C2  every number token on every card is registered for that card; every registered fact/cell re-derives to the printed text; 'page:' literals appear on their page
+C3  every quotation (text in curly quotes, 4+ words) appears word for word in a saved page or in posts_all.tsv
+C4  no street address, email or phone number on any card
+C5  card count <= 10 and every PNG 1290 px wide and <= 3300 px tall
+C6  headlines equal story.tsv
+C7  dots on the timeline: one per gift, sums equal each member's total; rings only on joint-committee gifts
+C8  bar labels equal where_ended.tsv
+C9  every landmark passage appears on its page
+C10 tools never read the posts study's stance column
+C11 this script wrote nothing outside its output folder"""
+import argparse, csv, html, os, re, sys, time
+from pathlib import Path
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parents[1]; T = HERE / 'tables'; B = HERE / 'build'; PG = HERE / 'pages'
+sys.path.insert(0, str(HERE / 'tools'))
+ap = argparse.ArgumentParser(); ap.add_argument('--out', default=str(B / 'checks')); A = ap.parse_args()
+OUT = Path(A.out).resolve(); OUT.mkdir(parents=True, exist_ok=True)
+csv.field_size_limit(10 ** 9)
+POSTS = HERE.parents[4] / 'research' / 'posts-study-20261126' / 'posts_all.tsv'
+def rd(p): return list(csv.DictReader(open(p, newline='', encoding='utf-8'), delimiter='\t'))
+def norm(s): return re.sub(r'\s+', ' ', html.unescape(s).replace(' ', ' ').replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')).strip()
+RES = []
+def check(cid, what, fn, control):
+    """fn(data) -> list of problems; control() -> data planted with an error, which fn must catch."""
+    real = fn(None); planted = fn(control())
+    ok = (not real) and bool(planted)
+    RES.append((cid, what, 'PASS' if ok else 'FAIL', len(real), 'caught' if planted else 'NOT CAUGHT', '; '.join(map(str, real[:5]))))
+t_start = time.time()
+before = {p: p.stat().st_mtime for p in HERE.rglob('*') if p.is_file() and OUT not in p.parents}
+import facts as FX
+from numfmt import FMT, MON
+from datetime import date
+F, _ = FX.compute()
+cards = rd(B / 'cards_text.tsv'); nums = rd(B / 'card_numbers.tsv')
+
+# C1
+def c1(planted):
+    ff = {r['key']: r['value'] for r in rd(T / 'facts.tsv')}
+    if planted: ff = dict(ff); ff['mast_usd'] = '57500.0'
+    p = [k for k, v in F.items() if str(v) != ff.get(k)]
+    g = rd(T / 'gifts.tsv'); rk = {r['member']: r for r in rd(T / 'ranks.tsv')}; we = rd(T / 'where_ended.tsv')
+    for m in ('mast', 'meeks'):
+        s1 = sum(float(x['usd']) for x in g if x['member'] == m); s2 = float(rk[m]['counted']); s3 = sum(float(x['usd']) for x in we if x['member'] == m)
+        s4 = float(ff[f'{m}_usd'])
+        if not (abs(s1 - s2) < .01 and abs(s1 - s3) < .01 and abs(s1 - s4) < .01): p.append((m, s1, s2, s3, s4))
+        if int(rk[m]['people']) != len({x['person_key'] for x in g if x['member'] == m}): p.append((m, 'people'))
+        if int(rk[m]['gifts']) != sum(1 for x in g if x['member'] == m): p.append((m, 'gifts'))
+    return p
+check('C1', 'facts fresh; totals agree three ways', c1, lambda: True)
+
+# C2 numbers
+FMT2 = dict(FMT); FMT2['dlong'] = lambda s: f'{MON[date.fromisoformat(str(s)).month - 1]} {date.fromisoformat(str(s)).day}, {date.fromisoformat(str(s)).year}'
+FMT2['dshort'] = lambda s: f'{MON[date.fromisoformat(str(s)).month - 1]} {date.fromisoformat(str(s)).day}'; FMT2['vote'] = str
+FMT2['word'] = lambda v: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][int(v)]
+DATE_RX = re.compile(r'\b(?:Jan\.|Feb\.|March|April|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.|January|February|August|September|October|November|December)'
+                     r'(?:\s+\d{1,2}(?!\d)(?:\s*(?:[–-]|&)\s*(?:[A-Z][a-z]+\.?\s+)?\d{1,2}(?!\d))?)?(?:(?:st|nd|rd|th))?(?:,?\s+\d{4}(?!\d))?')
+SKIP_RX = re.compile(r'H\.R\.\s*\d+|S\.\s*\d+|\bQ\d\b|\bcard \d+|\d+ / \d+|FL-21|NY-5|C00\d+|x\.com/\S+|\bH\d{3}s?\b|\b(?:19|20)\d\d\b|\d+(?:st|nd|rd|th)\b')
+TOKEN_RX = re.compile(r'(?<![A-Za-z\d])\d+–\d+|(?<![A-Za-z\d])[$−-]?\d[\d,]*(?:\.\d+)?(?:%| million\b)?')
+def tokens(text):
+    t = re.sub(r'“[^”]*”', ' ', text); t = DATE_RX.sub(' ', t); t = SKIP_RX.sub(' ', t)
+    return [m.group(0).rstrip(',.') for m in TOKEN_RX.finditer(t)]
+def rederive(r):
+    k, ref, fmt = r['kind'], r['ref'], r['fmt']
+    if k == 'fact': return FMT2[fmt](F[ref])
+    if k == 'cell':
+        if ' :: first :: ' in ref or ' :: last :: ' in ref:
+            rows = rd(T / ref.split(' :: ')[0]); v = rows[0 if ' :: first :: ' in ref else -1][ref.split(' :: ')[-1]]; return FMT2[fmt](v)
+        tb, wh, col = ref.split(' :: '); w = dict(x.split('=', 1) for x in wh.split(' && '))
+        rows = [x for x in rd(T / tb) if all(x[a] == b for a, b in w.items())]
+        return FMT2[fmt](rows[0][col]) if len(rows) == 1 else None
+    if k == 'date':
+        tb = ref.split(' :: ')[0]; v = re.search(r'(\d{4}-\d\d-\d\d)', ref)
+        if v: return FMT2[fmt](v.group(1)) if any(v.group(1) in x.values() for x in rd(T / tb)) else None
+        m = re.search(r'row (\d+)', ref)
+        if m: return FMT2[fmt](rd(T / tb)[int(m.group(1))]['date'])
+        m = re.search(r'n=(\d+)', ref)
+        if m: return FMT2[fmt](next(x for x in rd(T / tb) if x['n'] == m.group(1))['date'])
+        return None
+    return r['printed']
+def c2(planted):
+    p = []
+    cs = [dict(c) for c in cards]; ns = [dict(n) for n in nums]
+    if planted: cs[0]['text'] = cs[0]['text'] + ' 4,321 more'; ns[0] = dict(ns[0], printed='$110,500')
+    for n in ns:
+        if n['kind'] in ('fact', 'cell', 'date') and rederive(n) != n['printed']: p.append(('rederive', n['card'], n['printed'], n['ref']))
+        if n['kind'] == 'literal' and n['ref'].startswith('page:'):
+            if norm(n['printed']) not in norm((PG / 'txt' / (n['ref'][5:] + '.txt')).read_text()): p.append(('page literal', n['printed'], n['ref']))
+    for c in cs:
+        reg = {n['printed'] for n in ns if n['card'] == c['card']} | {re.sub(r'^\$', '', n['printed']) for n in ns if n['card'] == c['card']}
+        for tk in tokens(c['text']):
+            if tk not in reg and tk.lstrip('$') not in reg: p.append(('unregistered', c['card'], tk))
+    return p
+check('C2', 'every printed number registered and re-derived', c2, lambda: True)
+
+# C3 quotations
+PT = {}
+for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t'):
+    if r['bioguide'] in ('M001199', 'M001137'): PT[r['url']] = r['text']
+CORPUS = norm(' '.join((PG / 'txt' / f).read_text(errors='replace') for f in os.listdir(PG / 'txt')) + ' ' + ' '.join(PT.values()))
+def quotes_of(text): return [q for q in re.findall(r'“([^”]+)”', text) if len(q.split()) >= 4]
+def c3(planted):
+    p = []; texts = [c['text'] for c in cards]
+    if planted: texts = texts + ['“Huang agreed to testify in public on Dec. 1”']
+    for t in texts:
+        for q in quotes_of(t):
+            qq = norm(q.replace('[W]e', 'we')).rstrip('.,')
+            if qq not in CORPUS: p.append(q[:60])
+    return p
+check('C3', 'quotations word for word in saved pages or posts', c3, lambda: True)
+
+# C4 personal detail
+ADDR = re.compile(r'\b\d{2,5}\s+[A-Z][a-z]+\s+(?:Street|St\.|Avenue|Ave\.|Road|Rd\.|Boulevard|Blvd\.|Lane|Drive|Dr\.)|[\w.]+@[\w.]+\.\w+|\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}')
+def c4(planted):
+    texts = [c['text'] for c in cards] + (['Write to 535 Mission Street or call 415-555-0100'] if planted else [])
+    return [m.group(0) for t in texts for m in ADDR.finditer(t)]
+check('C4', 'no street address, email or phone', c4, lambda: True)
+
+# C5 sizes
+from PIL import Image
+def c5(planted):
+    pngs = sorted(B.glob('hfac-*.png')); p = []
+    sizes = [Image.open(x).size for x in pngs]
+    if planted: sizes = sizes + [(1290, 3420)]
+    if not (1 <= len(cards) <= 10) or len(pngs) != len(cards): p.append(('count', len(cards), len(pngs)))
+    p += [s for s in sizes if s[0] != 1290 or s[1] > 3300]
+    for x in pngs:
+        if x.stat().st_mtime < (B / f'{x.stem}.html').stat().st_mtime - 1: p.append(('png older than html', x.name))
+    return p
+check('C5', 'card count <= 10; PNGs 1290 wide, <= 3300 tall, newer than their HTML', c5, lambda: True)
+
+# C6 headlines
+def c6(planted):
+    st = rd(HERE / 'story.tsv'); hs = [c['headline'] for c in cards]
+    if planted: hs = hs[:-1] + ['Sources']
+    return [(a['card'], a['headline'][:40]) for a, b in zip(st, hs) if a['headline'] != b] + ([('n', len(st), len(hs))] if len(st) != len(hs) else [])
+check('C6', 'headlines equal story.tsv', c6, lambda: True)
+
+# C7 dots
+def c7(planted):
+    d = rd(B / 'dots.tsv'); g = rd(T / 'gifts.tsv'); p = []
+    if planted: d = d[1:]
+    for m in ('mast', 'meeks'):
+        s = sum(float(x['usd']) for x in d if x['member'] == m)
+        if abs(s - F[f'{m}_usd']) > .01 or sum(1 for x in d if x['member'] == m) != F[f'{m}_gifts']: p.append((m, s))
+    jt = {x['filing_tran'] for x in g if x['joint'] == '1'}
+    p += [x['filing_tran'] for x in d if (x['shape'] == 'ring') != (x['filing_tran'] in jt)]
+    svg = (B / 'hfac-2.html').read_text(); n_svg = len(re.findall(r'data-tran="', svg))
+    if n_svg != len(g): p.append(('svg dots', n_svg))
+    return p
+check('C7', 'timeline dots: one per gift, sums equal totals, rings = joint', c7, lambda: True)
+
+# C8 bar labels
+def c8(planted):
+    bl = rd(B / 'bar_labels.tsv'); we = {(r['member'], {'his campaign': 'campaign', 'his leadership PAC': 'lpac', 'party committee': 'party'}[r['recipient_kind']]): float(r['usd']) for r in rd(T / 'where_ended.tsv')}
+    if planted: bl = [dict(bl[0], label='$48,000')] + bl[1:]
+    p = []
+    for b in bl:
+        m, k = b['bar'].split()
+        if abs(we[(m, k)] - float(b['value_usd'])) > .01 or b['label'] != f'${we[(m, k)]:,.0f}': p.append(b['bar'])
+    if len(bl) != len(we): p.append(('n', len(bl), len(we)))
+    return p
+check('C8', 'where-it-ended-up bars equal where_ended.tsv', c8, lambda: True)
+
+# C9 landmarks on pages
+def c9(planted):
+    lm = rd(T / 'landmarks.tsv'); p = []
+    if planted: lm = lm + [dict(lm[0], passage='Chairman Mast hosted a public hearing with Jensen Huang')]
+    for r in lm:
+        if not r['page']: continue
+        raw = (PG / r['page']).read_text(errors='replace'); tx = (PG / 'txt' / (r['page'] + '.txt')).read_text(errors='replace')
+        if norm(r['passage']) not in norm(tx) and r['passage'] not in raw: p.append(r['n'])
+    return p
+check('C9', 'landmark passages on their pages', c9, lambda: True)
+
+# C10 stance column
+def c10(planted):
+    srcs = {p.name: p.read_text() for p in (HERE / 'tools').glob('*.py') if p.name != 'checks.py'}
+    if planted: srcs['x.py'] = "r['stance']"
+    return [n for n, s in srcs.items() if re.search(r"\[['\"]stance(_basis)?['\"]\]", s)]
+check('C10', 'the posts stance column is never read', c10, lambda: True)
+
+# C11 writes
+def c11(planted):
+    after = {p: p.stat().st_mtime for p in HERE.rglob('*') if p.is_file() and OUT not in p.parents}
+    if planted: after = dict(after); after[HERE / 'planted.txt'] = time.time()
+    return [str(p) for p, m in after.items() if p not in before or before[p] != m]
+check('C11', 'nothing written outside the output folder', c11, lambda: True)
+
+with open(OUT / 'checks_result.tsv', 'w', newline='') as f:
+    w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['check', 'what', 'result', 'problems', 'control', 'detail']); w.writerows(RES)
+for r in RES: print('\t'.join(map(str, r)))
+print(f'checks: {len(RES)}, FAIL {sum(1 for r in RES if r[2] != "PASS")}')

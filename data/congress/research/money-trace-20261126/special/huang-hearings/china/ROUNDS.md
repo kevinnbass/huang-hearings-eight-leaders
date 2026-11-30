@@ -1,0 +1,72 @@
+# ROUNDS
+
+## Round 1 (2026-11-29 local / 2026-11-30 UTC, special pair set v1)
+- Set out to: build the China-committee pair set (Moolenaar, chair; Khanna, ranking member) before Huang's Dec. 1 appearance, 10 cards or fewer,
+  on the Warner minimum adapted to a pair; deliver /home/kevin/Downloads/huang-hearing-china-cards-v1/.
+- Changed: new folder (tools/gather_pages.py, nvidia_compare.py, build_tables.py, build_cards.py, checks.py, landmarks_manual.tsv, quotes.tsv,
+  card_style.css copied from kreiss-tomkins); 29 saved pages copied (no refetch) with sha256; 11 tables; 9 cards (china-1..9.png);
+  cards_text.tsv sha256 b0fc75fa...; build_cards.py 7720ff54...; checks.py 47417e30...; build_tables.py 1b2bc345....
+- Checks: `checks: 15, FAIL 0` three runs on the final bytes and once with --out in the scratchpad (build/checks/run1-3.txt).
+- Failed / fixed in round: card 3 ran 4,452 px (split into 3 and 4); card 2 ran 3,774 then 3,519 px (list cut to bursts of $10,000+, labels
+  re-placed, totals moved under the lane names); timeline shading drawn over the 2025 bill markers (drawn first now); timeline labels collided;
+  Nvidia report count took superseded filings (current = yes now; control vs companion_counts); giver ranks broke ties by name (competition rank
+  now); "Built"/"on file" dates first taken in UTC (local now, as the project prints); "the chip bill Moolenaar wrote" (now "sponsors");
+  the repo reconcile first said "a report filed after that study" (wrong: the repo figure is the pack total with the Sept. 30 cutoff); checks'
+  date regex ate "Dec. 20" from "Dec. 2026". Cause class: defect.
+- Coordinator addendum applied: three-chairmen repo read (README, research tables); its GAIN AI Act family count and the Moolenaar figure
+  ($28,000, 4 people) reconciled in tables/repo_reconcile.tsv; PFA ad on the timeline from the repo's saved ad page.
+- Did not work: a `rm` of stale build files was refused by the data-delete guard (nothing removed; files are overwritten in place).
+- Next round must check first: audit/SUBAGENT_PROMPT.txt (not launched); PREP.md open questions 1-3; whether Khanna's post-general report
+  (due Dec. 3) adds gifts; the posts window if the study is extended past Nov. 26.
+
+## Round 2 (v2, audit dispositions) — 2026-11-30T04:39Z
+- Set out: apply the session's dispositions of audit round 1 (audit/findings.tsv, 70 rows: 55 confirmed, 11 wording, 2 not supported, 2 cannot check); keep v1; deliver v2.
+- Kept v1: build-v1/, tools-v1/, tables-v1/, story-v1.tsv, cards_dropped-v1.tsv (copies; nothing removed).
+- Changed: tools/gather_pages.py (+3 pages: Nov. 12 letter PDF and its machine reading, copied from hfac/pages with sha256; repo reading of the letter; 32 pages);
+  tools/nvidia_compare.py (rewritten: lobbyists read straight from source; nv_lob_searched; tables/anthropic_lobbyist_rows.tsv);
+  tools/build_tables.py (not_counted.tsv reattribution memos from the .fec files; baseline.tsv; repo reconcile on repo v4; GAIN family counts on repo v4 columns; pair_summary + searched flag);
+  tools/build_cards.py (card 2 rebuilt: no-overlap placement of every mark, new labels, memo note, list trimmed; cards 1, 6, 7, 8, 9 text); tools/checks.py (C15–C22, C13 for the fold); story.tsv; quotes.tsv (Q21, Q22); landmarks_manual.tsv (L09).
+  Hashes: build_cards.py 1bec3e9d6f24, checks.py 94972aeb51f0, build_tables.py 0674f38719b6, build/cards_text.tsv 5a572afdb9e4.
+- Failed and cause: (1) the three-chairmen repo was rebuilt to v4 on Nov. 29 (columns renamed; lobbyist_gifts.csv has no measure/lobbyist_no) -> build_tables and the shared builder's lobbyist_rows broke (pin drift, outside source). Fixed by reading the new columns here; the shared builder untouched. The repo's Moolenaar figure is now $31,750 / 6 people, equal to ours (reconcile row says so).
+  (2) first .fec parse used splitlines(), which splits on the 0x1c field separator -> empty rows (defect, fixed with split('\n')). (3) "Reattribut" matched the 60-day notice on a counted Jandali gift -> narrowed to "Reattributed from|to" (defect). (4) C4b caught an unchecked quoted span on card 9 -> Q22 added.
+- Tried and dropped: tighter lane spacing at rmax 7 (gift stacks too tall, card 2 at 3,507 px); rmax 5.5 with 11 px step fits at 3,240 px.
+- Checks: 23, FAIL 0, three runs (build/checks/v2_run1..3.txt). All 9 PNGs looked at.
+- Delivered: /home/kevin/Downloads/huang-hearing-china-cards-v2/china-1..9.png + cards_text.tsv.
+- Next round checks first: audit/dispositions.tsv; audit-v2/SUBAGENT_PROMPT.txt (not launched); whether the three-chairmen repo changed again (pages/repo-* sha256 vs repo).
+- v2.1 (2026-11-30T04:41Z, coordinator): card 2 headline set a gift date beside an act with a day count (ruled out; cause: owner ruling). New headline from the gifts' own pattern: "Their two largest bursts of gifts from Anthropic employees: $25,000 to Khanna on Sept. 15–16, 2025, and $21,000 to Moolenaar on May 16–20, 2026". Figure labels now the two bursts (computed) and Dec. 1; "last gift" label, "(his last gift: Sept. 25)" and "N days after his last gift" removed from the dated rows; MATCH stays as a dated row. New check C23 (headline or card-2 row with "N days after/before" or "after his last gift"; control: the v2 headline). checks: 24, FAIL 0 three runs (build/checks/v21_run1..3.txt). Redelivered in place to /home/kevin/Downloads/huang-hearing-china-cards-v2/.
+
+## Round 3 (v3, re-read dispositions) — 2026-11-30T04:50Z
+- Set out: fix audit-v2 (58 rows: 49 confirmed, 7 wording, 2 wrong) and the session's ruling on V2-07; keep v2 (build-v2/, tools-v2/, tables-v2/, story-v2.tsv); deliver /home/kevin/Downloads/huang-hearing-china-cards-v3/.
+- Changed: card 2 placement bounded to lanes (lane rules 70/166/286, gifts and actions share one list, post bands at fixed lane rows), legend counts, dated list grouped gifts/acts; card 1 "Nothing counted"; card 6 own-words box and a separate repost box, "15 times; 7 of those"; card 7 Q23 label; footer "Independently audited; v3."; build_tables adds posts_reposts_all, posts_reposts_chinaselect. Hashes: d94efda99ed4 tools/build_cards.py; 84e8c55af05d tools/checks.py; dce2d75b8feb tools/build_tables.py; 6d5a3e298c61 build/cards_text.tsv; 
+- Failed and cause: V2-12 and V2-28 were defects of round 2 (placement had no lane bounds; a qualifier dropped while rewording). C24 first passed vacuously (a conditional expression without brackets swallowed the conjunction): caught by debugging a later FAIL, fixed; its v2 control first read the footer from cards_text.tsv, which carries no footer (fixed: reads build-v2/china-1.html). Committee marks first failed the new lane test at the top edge (base moved 55 -> 54).
+- Tried and dropped: report stacking step 8.5 (marks touch; 9 used); bold sub-heads in the list (card 2 at 3,441 px; section labels used, figure 8 css px shorter -> 3,282 px).
+- Checks: 26, FAIL 0, three runs (build/checks/v3_run1..3.txt). Looked at cards 2, 6, 7 whole and the changed lines/footers of 1, 3, 4, 5, 8, 9.
+- Next round checks first: audit-v2/dispositions.tsv; any new re-read of cards 2 and 6.
+- v3 final (2026-11-30T04:54Z): audit-v3 closed (21 confirmed, none wrong; V3-09 wording, V3-10 footer). V3-09 fixed: card 2 memo line again names Khanna's report. V3-10: audit-v3/dispositions.tsv written (2 rows); the footer "Independently audited; v3." now rests on the closed v3 audit. New check C26 (memo wording; every non-confirmed audit-v3 finding dispositioned; controls: the earlier v3 memo line and an empty dispositions file). checks: 27, FAIL 0 three runs (build/checks/v3b_run1..3.txt). Card 2 looked at. Redelivered in place to /home/kevin/Downloads/huang-hearing-china-cards-v3/.
+
+## Round 4 (v4, cross-check fixes) — 2026-11-30 (UTC ~17:20-17:45)
+- Set out: apply the cross-check M/special/huang-hearings/xcheck-20261130/xcheck.tsv rows X04, X05, X06 (required) and X12, X19 (optional) after confirming each against the primary record; keep v3; deliver /home/kevin/Downloads/huang-hearing-china-cards-v4/.
+- Kept v3: build-v3/, tools-v3/, tables-v3/ (+ SOURCES-pages-v3.tsv), story-v3.tsv (copies; nothing removed). story.tsv unchanged (no headline changed).
+- Confirmed in the record before changing: X04 cm26 line C00938795 MOOLENAAR VICTORY FUND designation J; ARI PAC SB23 $2,500 2026-06-02 (file 1982202 line 16); its 5 reports on file hold 0 Anthropic lines; the pack's own moneytxt_joint_gap.tsv lists it (none for Khanna).
+  X06 LD-2 b0e6f976 (Fierce, 2025 Q4, signed 1/20/2026) names S.3150 only; companion_counts lists it as H.R. 5885's companion-only report. X05 Tiber Creek's 11 Nvidia filings 2024-26 name only Richardson and Molino; Smedile $250 2026-04-29; BGR's Nvidia filings name Pfrang (3 x $875).
+  X12 Navigators' 2024 Q2 ARI filing names Andy Keiser ($500, 2024-06-28). X19 transcript: "co-founder and head of policy".
+- Changed: new tools/xcheck_pages.py (copies 12 primary files from the three-chairmen repo raw/ and hpsci/pages into pages/ with sha256; writes tables/jfc.tsv, nvidia_lobbyists_wider.tsv, lobbyist_other_clients.tsv, with controls against nvidia.tsv and lob_not_counted); build_tables.py (anthropic_reports.tsv on the companion rule: 10 rows, columns senate_twins_only, basis; control vs companion_counts union);
+  build_cards.py (card 2 legend with count; card 5 Clark; card 8 nv_lob_line(); card 9 jfc_line(), ari_line(), Nvidia source line; footer v4); checks.py (C8/C22 want_reps on the companion basis; expected numbers; C27-C32, each with the v3 build as control; C24 footer clause moved to C32).
+  Hashes: build_cards.py 36b5c0196070; checks.py 6fde71b2041c; build_tables.py f681b2e2d728; xcheck_pages.py ba9d06a9d41c; build/cards_text.tsv 49b502d2aacf.
+- Failed and cause: card 2 first ran 3,312 px (longer legend wrapped; legend shortened -> 3,282). xcheck_pages' first control compared all three Navigators items, but the saved LD-203 rows start in 2024 (defect in the control; now: each item read must be one of lob_not_counted's rows).
+- Not changed: X08 (optional "4 in all") not taken: cards 3-4 already state both parts. ARI PAC's $2,500 to the fund not printed (not Anthropic money; the sentence's conclusion stands).
+- Checks: 33, FAIL 0, three runs (build/checks/v4_run1..3.txt). Heights: 2346, 3282, 3006, 2736, 2187, 3255, 1914, 3003, 2655 (all 1290 wide). Looked at cards 2, 5, 8, 9 whole.
+- Dispositions: audit-xcheck/dispositions.tsv (6 rows).
+- Next round checks first: whether the three-chairmen repo raw files changed (pages/xc-* sha256 vs repo); Khanna's Nvidia lobbyists still not searched; a fresh read of cards 2, 8, 9 if an audit wave is run.
+
+## Round 5 (v5, combined-set reader fixes) — 2026-11-30T17:47Z
+- Set out: the coordinator's two number-reader findings on Khanna (a: $7,000 reattribution memo lines on Ro for Congress's Q2 2025 report; b: the $50 gift dated by ActBlue's report) and the story reader's fault classes (Anthropic "employees", terms before explanation, internal labels, several names for the China committee, Dec. 1 ranking-member labels); keep v4; deliver /home/kevin/Downloads/huang-hearing-china-cards-v5/.
+- Kept v4: build-v4/, tools-v4/, tables-v4/ (+ SOURCES-pages-v4.tsv), story-v4.tsv, audit-xcheck/dispositions-v4.tsv (copies; nothing removed).
+- Confirmed in the record: (a) 1901934.fec lines 586-587: employer Anthropic, Head Of Sales, 2025-05-14, $3,500 P2026 + $3,500 G2026, memo X, "* Reattributed from 3/14/2025 from spouse" (lines 584-585: the spouse's $7,000 of 2025-03-14 and its reversal). (b) FEC API page (pack lane C05) holds ActBlue 1909062 SA11AI_718970028, $50, 2025-06-13, earmarked for Ro for Congress; no Khanna .fec names her. The gifts.tsv bulk pointer (indiv26.zip sub_id 4082820251267533623) is NOT in the saved indiv26.zip (searched sub_id, tran id, name): pointer drift in the shared table, not fixed here (shared; reported).
+- Changed: build_tables.py (not_counted.tsv + election, election_as_filed, memo_code, moved_from_date; no other table changed, cmp vs tables-v4); xcheck_pages.py (+2 pages xc5-*, sha256 in SOURCES.tsv); quotes.tsv Q24; build_cards.py (memo_line(), conduit_line(); headlines 1, 2, 8; card 1 committee name and "Ranking member (senior member of the minority party)"; card 3 "China committee release"; card 8 note + "Gifts filed with Nvidia as employer"; card 9 money paragraph, JFC explained, "Not shown"; .dl date column 76 -> 96 px; footer v5); story.tsv headlines 1, 2, 8 (CRLF kept); checks.py C26 and C32 updated, C33-C37 new, each failing on build-v4 (control run: FAIL 8 on v4: C3, C26, C32-C37).
+  Hashes: build_cards.py 24f9d28212e9; checks.py bcd9d4641f7d; build_tables.py 9429d21d07f7; xcheck_pages.py 2d1d583ccbf6; build/cards_text.tsv a08480f8fa49.
+- Not changed: Khanna's total ($48,800), people (12) and rank (#17): cards follow the project's counted table, which leaves memo lines out. No Dec. 1 ranking-member label existed (C37 guards it).
+- Failed and cause: card 2 first 3,348 then 3,315 px (longer headline; defect of layout) -> section label shortened back, date column widened so gift rows take one line -> 3,240. Card 8 3,309 px -> memo note merged into the rank note -> 3,237. First story.tsv rewrite dropped CRLF (fixed).
+- Checks: 38, FAIL 0, three runs (build/checks/v5_run1..3.txt). Heights: 2427, 3240, 3006, 2736, 2187, 3255, 1914, 3237, 2967 (all 1290 wide). Looked at cards 1, 2, 8, 9 whole.
+- Dispositions: audit-xcheck/dispositions.tsv (+8 rows, V5-a, V5-b, V5-S1..S5, footer).
+- Next round checks first: whether the project's memo-line measure for all members changes the counted table (then Khanna's total/rank and card 8/9 wording change); the gifts.tsv bulk pointer for khanna|2; a fresh read of headlines 1, 2, 8 if an audit wave runs.

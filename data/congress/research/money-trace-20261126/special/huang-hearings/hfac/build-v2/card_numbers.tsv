@@ -1,0 +1,222 @@
+card	part	printed	kind	ref	fmt
+1	head	$110,000	fact	pair_usd	usd
+1	body	Chair	cell	committee_posts.tsv :: member=mast :: title	str
+1	body	Ranking Member	cell	committee_posts.tsv :: member=meeks :: title	str
+1	body	$49,000	fact	mast_to_campaign	usd
+1	body	$5,000	fact	mast_to_lpac	usd
+1	body	$3,000	fact	mast_to_party	usd
+1	body	10	cell	ranks.tsv :: member=mast :: rank_counted	int
+1	body	$57,000	fact	mast_usd	usd
+1	body	7	fact	mast_people	int
+1	body	10	fact	mast_gifts	int
+1	body	Oct. 6, 2025	fact	mast_first	dlong
+1	body	May 11, 2026	fact	mast_last	dlong
+1	body	433	fact	house_n	int
+1	body	$2,500	fact	mast_pac	usd
+1	body	July 7, 2026	fact	mast_pac_date	dlong
+1	body	$38,500	fact	meeks_to_campaign	usd
+1	body	$14,500	fact	meeks_to_lpac	usd
+1	body	12	cell	ranks.tsv :: member=meeks :: rank_counted	int
+1	body	$53,000	fact	meeks_usd	usd
+1	body	7	fact	meeks_people	int
+1	body	11	fact	meeks_gifts	int
+1	body	Oct. 10, 2025	fact	meeks_first	dlong
+1	body	June 29, 2026	fact	meeks_last	dlong
+1	body	433	fact	house_n	int
+1	body	$2,500	fact	meeks_pac	usd
+1	body	June 29, 2026	fact	meeks_pac_date	dlong
+1	body	13	fact	pair_people	int
+1	body	21	fact	pair_gifts	int
+1	body	one	fact	both_people	word
+1	body	three	fact	approved_named_n	word
+1	body	1	literal	page number	
+1	body	8	literal	page count	
+2	head	$52,000	fact	mast_win_usd	usd
+2	head	$57,000	fact	mast_usd	usd
+2	body	2026	literal	axis year	
+2	body	$52,000	fact	mast_win_usd	usd
+2	body	13	fact	mast_win_days	int
+2	body	1	literal	landmark number, landmarks.tsv n	
+2	body	2	literal	landmark number, landmarks.tsv n	
+2	body	3	literal	landmark number, landmarks.tsv n	
+2	body	4	literal	landmark number, landmarks.tsv n	
+2	body	5	literal	landmark number, landmarks.tsv n	
+2	body	6	literal	landmark number, landmarks.tsv n	
+2	body	7	literal	landmark number, landmarks.tsv n	
+2	body	8	literal	landmark number, landmarks.tsv n	
+2	body	9	literal	landmark number, landmarks.tsv n	
+2	body	10	literal	landmark number, landmarks.tsv n	
+2	body	11	literal	landmark number, landmarks.tsv n	
+2	body	12	literal	landmark number, landmarks.tsv n	
+2	body	13	literal	landmark number, landmarks.tsv n	
+2	body	March 11	date	landmarks.tsv :: date=2025-03-11	dshort
+2	body	1	literal	landmark number	
+2	body	July 28	date	landmarks.tsv :: date=2025-07-28	dshort
+2	body	2	literal	landmark number	
+2	body	Dec. 18	date	landmarks.tsv :: date=2025-12-18	dshort
+2	body	3	literal	landmark number	
+2	body	Jan. 21	date	landmarks.tsv :: date=2026-01-21	dshort
+2	body	4	literal	landmark number	
+2	body	April 19	cell	hr6875_report_dates.tsv :: first :: posted	dshort
+2	body	Oct. 20	cell	hr6875_report_dates.tsv :: last :: posted	dshort
+2	body	5	literal	landmark number	
+2	body	May 4	date	landmarks.tsv :: date=2026-05-04	dshort
+2	body	6	literal	landmark number	
+2	body	July 17	date	landmarks.tsv :: date=2026-07-17	dshort
+2	body	7	literal	landmark number	
+2	body	Sept. 8	date	landmarks.tsv :: date=2026-09-08	dshort
+2	body	8	literal	landmark number	
+2	body	Sept. 18	date	landmarks.tsv :: date=2026-09-18	dshort
+2	body	9	literal	landmark number	
+2	body	Nov. 3	date	landmarks.tsv :: date=2026-11-03	dshort
+2	body	10	literal	landmark number	
+2	body	Nov. 5	date	landmarks.tsv :: date=2026-11-05	dshort
+2	body	Nov. 5	date	landmarks.tsv :: date=2026-11-05	dshort
+2	body	Nov. 12	date	landmarks.tsv :: date_to=2026-11-12	dshort
+2	body	11	literal	landmark number	
+2	body	Nov. 24	date	landmarks.tsv :: date=2026-11-24	dshort
+2	body	12	literal	landmark number	
+2	body	Dec. 1	date	landmarks.tsv :: date=2026-12-01	dshort
+2	body	13	literal	landmark number	
+2	body	2	literal	page number	
+2	body	8	literal	page count	
+3	head	$28,000	fact	meeks_oct_usd	usd
+3	head	$25,000	fact	meeks_jun_usd	usd
+3	head	$2,500	fact	meeks_pac	usd
+3	body	10	fact	mast_gifts	int
+3	body	$57,000	fact	mast_usd	usd
+3	body	Oct. 6, 2025	cell	gifts.tsv :: member=mast && seq=1 :: date	dlong
+3	body	$5,000	cell	gifts.tsv :: member=mast && seq=1 :: usd	usd
+3	body	April 29, 2026	cell	gifts.tsv :: member=mast && seq=2 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=mast && seq=2 :: usd	usd
+3	body	April 29, 2026	cell	gifts.tsv :: member=mast && seq=3 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=mast && seq=3 :: usd	usd
+3	body	May 1, 2026	cell	gifts.tsv :: member=mast && seq=4 :: date	dlong
+3	body	$7,000	cell	gifts.tsv :: member=mast && seq=4 :: usd	usd
+3	body	May 1, 2026	cell	gifts.tsv :: member=mast && seq=5 :: date	dlong
+3	body	$7,000	cell	gifts.tsv :: member=mast && seq=5 :: usd	usd
+3	body	May 4, 2026	cell	gifts.tsv :: member=mast && seq=6 :: date	dlong
+3	body	$15,000	cell	gifts.tsv :: member=mast && seq=6 :: usd	usd
+3	body	May 4, 2026	cell	gifts.tsv :: member=mast && seq=7 :: date	dlong
+3	body	$7,000	cell	gifts.tsv :: member=mast && seq=7 :: usd	usd
+3	body	May 4, 2026	cell	gifts.tsv :: member=mast && seq=8 :: date	dlong
+3	body	$2,000	cell	gifts.tsv :: member=mast && seq=8 :: usd	usd
+3	body	May 11, 2026	cell	gifts.tsv :: member=mast && seq=9 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=mast && seq=9 :: usd	usd
+3	body	May 11, 2026	cell	gifts.tsv :: member=mast && seq=10 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=mast && seq=10 :: usd	usd
+3	body	11	fact	meeks_gifts	int
+3	body	$53,000	fact	meeks_usd	usd
+3	body	Oct. 10, 2025	cell	gifts.tsv :: member=meeks && seq=1 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=meeks && seq=1 :: usd	usd
+3	body	Oct. 10, 2025	cell	gifts.tsv :: member=meeks && seq=2 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=meeks && seq=2 :: usd	usd
+3	body	Oct. 13, 2025	cell	gifts.tsv :: member=meeks && seq=3 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=meeks && seq=3 :: usd	usd
+3	body	Oct. 13, 2025	cell	gifts.tsv :: member=meeks && seq=4 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=meeks && seq=4 :: usd	usd
+3	body	Oct. 25, 2025	cell	gifts.tsv :: member=meeks && seq=5 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=meeks && seq=5 :: usd	usd
+3	body	Oct. 25, 2025	cell	gifts.tsv :: member=meeks && seq=6 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=meeks && seq=6 :: usd	usd
+3	body	Oct. 28, 2025	cell	gifts.tsv :: member=meeks && seq=7 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=meeks && seq=7 :: usd	usd
+3	body	Oct. 28, 2025	cell	gifts.tsv :: member=meeks && seq=8 :: date	dlong
+3	body	$3,500	cell	gifts.tsv :: member=meeks && seq=8 :: usd	usd
+3	body	June 29, 2026	cell	gifts.tsv :: member=meeks && seq=9 :: date	dlong
+3	body	$8,500	cell	gifts.tsv :: member=meeks && seq=9 :: usd	usd
+3	body	June 29, 2026	cell	gifts.tsv :: member=meeks && seq=10 :: date	dlong
+3	body	$8,500	cell	gifts.tsv :: member=meeks && seq=10 :: usd	usd
+3	body	June 29, 2026	cell	gifts.tsv :: member=meeks && seq=11 :: date	dlong
+3	body	$8,000	cell	gifts.tsv :: member=meeks && seq=11 :: usd	usd
+3	body	June 29, 2026	fact	meeks_pac_date	dlong
+3	body	July 14, 2026	cell	anthropac.tsv :: member=meeks :: receipt_date	dlong
+3	body	$2,500	fact	meeks_pac	usd
+3	body	$3,000	fact	mast_to_party	usd
+3	body	9	fact	mast_win_gifts	int
+3	body	7	fact	mast_win_people	int
+3	body	$52,000	fact	mast_win_usd	usd
+3	body	$2,500	fact	mast_pac	usd
+3	body	July 7, 2026	fact	mast_pac_date	dlong
+3	body	3	literal	page number	
+3	body	8	literal	page count	
+4	head	three	fact	approved_named_n	word
+4	body	42–2	fact	hr6875_vote	vote
+4	body	Jan. 21, 2026	fact	hr6875_date	dlong
+4	body	8	fact	hr6875_anthropic	int
+4	body	3	fact	hr6875_anthropic_inhouse	int
+4	body	5	fact	hr6875_anthropic_outside	int
+4	body	42–0	fact	hr3447_vote	vote
+4	body	March 26, 2026	fact	hr3447_date	dlong
+4	body	3	fact	hr3447_anthropic	int
+4	body	0	fact	hr3447_anthropic_inhouse	int
+4	body	3	fact	hr3447_anthropic_outside	int
+4	body	36–8	fact	hr8170_vote	vote
+4	body	April 22, 2026	fact	hr8170_date	dlong
+4	body	5	fact	hr8170_anthropic	int
+4	body	2	fact	hr8170_anthropic_inhouse	int
+4	body	3	fact	hr8170_anthropic_outside	int
+4	body	51–0	fact	hr2683_vote	vote
+4	body	April 9, 2025	fact	hr2683_date	dlong
+4	body	0	fact	hr2683_anthropic	int
+4	body	Dec. 18, 2025	date	landmarks.tsv :: n=3 :: date	dlong
+4	body	0	fact	hr6879_anthropic	int
+4	body	8	fact	three_anthropic	int
+4	body	4	literal	page number	
+4	body	8	literal	page count	
+5	body	Nov. 23, 2026	date	quotes.tsv :: row 2 :: date	dlong
+5	body	Nov. 23, 2026	date	quotes.tsv :: row 0 :: date	dlong
+5	body	Nov. 9, 2026	date	quotes.tsv :: row 3 :: date	dlong
+5	body	Jan. 14, 2026	date	quotes.tsv :: row 4 :: date	dlong
+5	body	Nov. 24, 2026	date	quotes.tsv :: row 5 :: date	dlong
+5	body	Jan. 21, 2026	date	quotes.tsv :: row 6 :: date	dlong
+5	body	July 28, 2025	date	quotes.tsv :: row 7 :: date	dlong
+5	body	Oct. 27, 2026	fact	posts_first	dlong
+5	body	Nov. 26, 2026	fact	posts_last	dlong
+5	body	2	fact	mast_posts_huang	int
+5	body	3	fact	meeks_posts_huang	int
+5	body	5	literal	page number	
+5	body	8	literal	page count	
+6	body	March 11, 2025	date	landmarks.tsv :: n=1 :: date	dlong
+6	body	Oct. 6, 2025	fact	pair_first	dlong
+6	body	$5,000	cell	gifts.tsv :: member=mast && seq=1 :: usd	usd
+6	body	May 4, 2026	date	landmarks.tsv :: n=6 :: date	dlong
+6	body	June 25, 2026	date	quotes.tsv :: row 8 :: date	dlong
+6	body	July 17, 2026	date	landmarks.tsv :: n=7 :: date	dlong
+6	body	12	literal	page:pfa-consensus-20260717.html	
+6	body	$20 million	literal	page:anthropic-publicfirst-20260721.html	
+6	body	$20 million	literal	page:anthropic-publicfirst-20260721.html	
+6	body	38	fact	ad_zips	int
+6	body	Aug. 19	fact	ad_start	dshort
+6	body	Sept. 2, 2026	fact	ad_end	dlong
+6	body	$20,000	fact	ad_min	usd
+6	body	$25,000	fact	ad_max	usd
+6	body	Sept. 8, 2026	date	landmarks.tsv :: n=8 :: date	dlong
+6	body	Sept. 18, 2026	date	landmarks.tsv :: n=9 :: date	dlong
+6	body	6	literal	page number	
+6	body	8	literal	page count	
+7	head	8	fact	givers_other_n	int
+7	head	13	fact	pair_people	int
+7	body	$7,000	cell	givers.tsv :: person_key=ZIEGLER,DANIEL :: to_mast	usd
+7	body	$7,000	cell	givers.tsv :: person_key=ZIEGLER,DANIEL :: to_meeks	usd
+7	body	$7,000	cell	givers.tsv :: person_key=LOFGREN,PETER :: to_mast	usd
+7	body	$7,000	cell	givers.tsv :: person_key=LIN,TAO :: to_meeks	usd
+7	body	$7,000	cell	givers.tsv :: person_key=BILLS,STEVEN :: to_meeks	usd
+7	body	$8,500	cell	givers.tsv :: person_key=LUCY,MICHAEL :: to_meeks	usd
+7	body	$7,000	cell	givers.tsv :: person_key=BRICKEN,TRENTON :: to_mast	usd
+7	body	$7,000	cell	givers.tsv :: person_key=JOHNSTON,SCOTT :: to_mast	usd
+7	body	$7,000	cell	givers.tsv :: person_key=MARKOV,TODOR :: to_meeks	usd
+7	body	$15,000	cell	givers.tsv :: person_key=GUPTA,RISHI :: to_mast	usd
+7	body	$8,500	cell	givers.tsv :: person_key=NORDBY,ROSS :: to_meeks	usd
+7	body	$8,000	cell	givers.tsv :: person_key=LEE,RAPHAEL :: to_meeks	usd
+7	body	$7,000	cell	givers.tsv :: person_key=DENISON,CARSON :: to_mast	usd
+7	body	$7,000	cell	givers.tsv :: person_key=JONES,ANDREW :: to_mast	usd
+7	body	6	fact	ziegler_leaders	int
+7	body	7	literal	page number	
+7	body	8	literal	page count	
+8	body	433	fact	house_n	int
+8	body	$3,000	fact	mast_to_party	usd
+8	body	4	fact	swap_lines	int
+8	body	$14,000	fact	swap_usd	usd
+8	body	8	literal	page number	
+8	body	8	literal	page count	

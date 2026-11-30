@@ -1,0 +1,618 @@
+ 
+ 
+   3.0.0 
+   
+     8170 
+     2026-10-02T08:05:57Z 
+     2026-10-02T08:05:57Z 
+     House 
+     H 
+     HR 
+     2026-04-02 
+     119 
+     https://www.congress.gov/bill/119th-congress/house-bill/8170 
+      [Congressional Record Volume 172, Number 61 (Thursday, April 2, 2026)][House]From the Congressional Record Online through the Government Publishing Office [ www.gpo.gov ]By Mr. BAUMGARTNER:H.R. 8170.Congress has the power to enact this legislation pursuantto the following:Article 1, Section 8[Page H2821] ]]> 
+     
+       
+         hsfa00 
+         Foreign Affairs Committee 
+         House 
+         Standing 
+         
+           
+             Markup By 
+             2026-04-22T20:40:00Z 
+           
+           
+             Referred To 
+             2026-04-02T12:32:15Z 
+           
+         
+       
+     
+     
+       
+         2026-04-22 
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+         
+           1 
+           House committee actions 
+         
+         Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 36 - 8. 
+         Committee 
+       
+       
+         2026-04-22 
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+         
+           1 
+           House committee actions 
+         
+         Committee Consideration and Mark-up Session Held 
+         Committee 
+       
+       
+         2026-04-02 
+         Referred to the House Committee on Foreign Affairs. 
+         IntroReferral 
+         H11100 
+         
+           2 
+           House floor actions 
+         
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+       
+       
+         2026-04-02 
+         Introduced in House 
+         IntroReferral 
+         Intro-H 
+         
+           9 
+           Library of Congress 
+         
+       
+       
+         2026-04-02 
+         Introduced in House 
+         IntroReferral 
+         1000 
+         
+           9 
+           Library of Congress 
+         
+       
+     
+     
+       
+         B001322 
+         Rep. Baumgartner, Michael [R-WA-5] 
+         Michael 
+         Baumgartner 
+         R 
+         WA 
+         5 
+         N 
+       
+     
+     
+       
+         M001194 
+         Rep. Moolenaar, John R. [R-MI-2] 
+         John 
+         Moolenaar 
+         R 
+         MI 
+         R. 
+         2 
+         2026-04-02 
+         True 
+       
+       
+         M001218 
+         Rep. McCormick, Richard [R-GA-7] 
+         Richard 
+         McCormick 
+         R 
+         GA 
+         7 
+         2026-04-02 
+         True 
+       
+       
+         M001231 
+         Rep. Mannion, John W. [D-NY-22] 
+         John 
+         Mannion 
+         D 
+         NY 
+         W. 
+         22 
+         2026-04-02 
+         True 
+       
+       
+         G000592 
+         Rep. Golden, Jared F. [D-ME-2] 
+         Jared 
+         Golden 
+         D 
+         ME 
+         F. 
+         2 
+         2026-04-02 
+         True 
+       
+       
+         H001058 
+         Rep. Huizenga, Bill [R-MI-4] 
+         Bill 
+         Huizenga 
+         R 
+         MI 
+         4 
+         2026-04-02 
+         True 
+       
+       
+         S001229 
+         Rep. Shreve, Jefferson [R-IN-6] 
+         Jefferson 
+         Shreve 
+         R 
+         IN 
+         6 
+         2026-04-02 
+         True 
+       
+       
+         L000599 
+         Rep. Lawler, Michael [R-NY-17] 
+         Michael 
+         Lawler 
+         R 
+         NY 
+         17 
+         2026-04-02 
+         True 
+       
+       
+         R000622 
+         Rep. Riley, Josh [D-NY-19] 
+         Josh 
+         Riley 
+         D 
+         NY 
+         19 
+         2026-04-02 
+         True 
+       
+       
+         G000604 
+         Rep. Goodlander, Maggie [D-NH-2] 
+         Maggie 
+         Goodlander 
+         D 
+         NH 
+         2 
+         2026-04-02 
+         True 
+       
+       
+         S001230 
+         Rep. Subramanyam, Suhas [D-VA-10] 
+         Suhas 
+         Subramanyam 
+         D 
+         VA 
+         10 
+         2026-04-02 
+         True 
+       
+       
+         F000484 
+         Rep. Fine, Randy [R-FL-6] 
+         Randy 
+         Fine 
+         R 
+         FL 
+         6 
+         2026-04-09 
+         False 
+       
+       
+         F000469 
+         Rep. Fulcher, Russ [R-ID-1] 
+         Russ 
+         Fulcher 
+         R 
+         ID 
+         1 
+         2026-04-09 
+         False 
+       
+       
+         S001224 
+         Rep. Self, Keith [R-TX-3] 
+         Keith 
+         Self 
+         R 
+         TX 
+         3 
+         2026-04-14 
+         False 
+       
+       
+         S000522 
+         Rep. Smith, Christopher H. [R-NJ-4] 
+         Christopher 
+         Smith 
+         R 
+         NJ 
+         H. 
+         4 
+         2026-04-15 
+         False 
+       
+       
+         M001224 
+         Rep. Moran, Nathaniel [R-TX-1] 
+         Nathaniel 
+         Moran 
+         R 
+         TX 
+         1 
+         2026-04-20 
+         False 
+       
+       
+         S000344 
+         Rep. Sherman, Brad [D-CA-32] 
+         Brad 
+         Sherman 
+         D 
+         CA 
+         32 
+         2026-04-21 
+         False 
+       
+       
+         C001087 
+         Rep. Crawford, Eric A. "Rick" [R-AR-1] 
+         Eric 
+         Crawford 
+         R 
+         AR 
+         A. "Rick" 
+         1 
+         2026-04-21 
+         False 
+       
+       
+         Z000018 
+         Rep. Zinke, Ryan K. [R-MT-1] 
+         Ryan 
+         Zinke 
+         R 
+         MT 
+         K. 
+         1 
+         2026-04-21 
+         False 
+       
+       
+         J000309 
+         Rep. Jackson, Jonathan L. [D-IL-1] 
+         Jonathan 
+         Jackson 
+         D 
+         IL 
+         L. 
+         1 
+         2026-04-21 
+         False 
+       
+       
+         C001091 
+         Rep. Castro, Joaquin [D-TX-20] 
+         Joaquin 
+         Castro 
+         D 
+         TX 
+         20 
+         2026-04-22 
+         False 
+       
+       
+         S001188 
+         Rep. Stutzman, Marlin A. [R-IN-3] 
+         Marlin 
+         Stutzman 
+         R 
+         IN 
+         A. 
+         3 
+         2026-04-22 
+         False 
+       
+       
+         D000628 
+         Rep. Dunn, Neal P. [R-FL-2] 
+         Neal 
+         Dunn 
+         R 
+         FL 
+         P. 
+         2 
+         2026-04-27 
+         False 
+       
+       
+         W000830 
+         Rep. Whitesides, George [D-CA-27] 
+         George 
+         Whitesides 
+         D 
+         CA 
+         27 
+         2026-04-27 
+         False 
+       
+       
+         S001196 
+         Rep. Stefanik, Elise M. [R-NY-21] 
+         Elise 
+         Stefanik 
+         R 
+         NY 
+         M. 
+         21 
+         2026-04-30 
+         False 
+       
+       
+         L000600 
+         Rep. Langworthy, Nicholas A. [R-NY-23] 
+         Nicholas 
+         Langworthy 
+         R 
+         NY 
+         A. 
+         23 
+         2026-05-12 
+         False 
+       
+       
+         J000307 
+         Rep. James, John [R-MI-10] 
+         John 
+         James 
+         R 
+         MI 
+         10 
+         2026-05-12 
+         False 
+       
+       
+         H001099 
+         Rep. Haridopolos, Mike [R-FL-8] 
+         Mike 
+         Haridopolos 
+         R 
+         FL 
+         8 
+         2026-05-19 
+         False 
+       
+       
+         H001101 
+         Rep. Harrigan, Pat [R-NC-10] 
+         Pat 
+         Harrigan 
+         R 
+         NC 
+         10 
+         2026-06-04 
+         False 
+       
+       
+         F000475 
+         Rep. Finstad, Brad [R-MN-1] 
+         Brad 
+         Finstad 
+         R 
+         MN 
+         1 
+         2026-06-10 
+         False 
+       
+       
+         V000139 
+         Rep. Van Epps, Matt [R-TN-7] 
+         Matt 
+         Van Epps 
+         R 
+         TN 
+         7 
+         2026-10-01 
+         False 
+       
+       
+         K000389 
+         Rep. Khanna, Ro [D-CA-17] 
+         Ro 
+         Khanna 
+         D 
+         CA 
+         17 
+         2026-10-01 
+         False 
+       
+     
+     
+       International Affairs 
+     
+     
+       
+         
+           Advanced technology and technological innovations 
+           2026-09-14T15:07:22Z 
+         
+         
+           Asia 
+           2026-09-14T15:08:27Z 
+         
+         
+           Caribbean area 
+           2026-09-14T15:08:38Z 
+         
+         
+           China 
+           2026-09-14T15:08:09Z 
+         
+         
+           Computers and information technology 
+           2026-09-14T15:07:08Z 
+         
+         
+           Congressional oversight 
+           2026-09-14T15:07:48Z 
+         
+         
+           Cuba 
+           2026-09-14T15:08:32Z 
+         
+         
+           Diplomacy, foreign officials, Americans abroad 
+           2026-09-14T15:07:36Z 
+         
+         
+           Europe 
+           2026-09-14T15:09:06Z 
+         
+         
+           Homeland security 
+           2026-09-14T15:07:56Z 
+         
+         
+           Hong Kong 
+           2026-09-14T15:08:16Z 
+         
+         
+           Industrial facilities 
+           2026-09-14T15:08:03Z 
+         
+         
+           Iran 
+           2026-09-14T15:08:43Z 
+         
+         
+           Licensing and registrations 
+           2026-09-14T15:07:30Z 
+         
+         
+           Macau 
+           2026-09-14T15:08:21Z 
+         
+         
+           Manufacturing 
+           2026-09-14T15:07:01Z 
+         
+         
+           Middle East 
+           2026-09-14T15:08:49Z 
+         
+         
+           North Korea 
+           2026-09-14T15:08:55Z 
+         
+         
+           Russia 
+           2026-09-14T15:09:00Z 
+         
+         
+           Supply chain 
+           2026-09-14T15:07:42Z 
+         
+         
+           Trade restrictions 
+           2026-09-14T15:07:14Z 
+         
+       
+       
+         International Affairs 
+         2026-04-20T23:19:44Z 
+       
+     
+     MATCH Act 
+     
+       
+         Display Title 
+         45 
+         MATCH Act 
+         2026-09-19T23:41:03Z 
+       
+       
+         Short Title(s) as Introduced 
+         101 
+         MATCH Act 
+         2026-04-15T07:53:22Z 
+         Introduced in House 
+         IH 
+       
+       
+         Short Title(s) as Introduced 
+         101 
+         Multilateral Alignment of Technology Controls on Hardware Act 
+         2026-04-15T07:53:22Z 
+         Introduced in House 
+         IH 
+       
+       
+         Official Title as Introduced 
+         6 
+         To provide for export restrictions on certain semiconductor manufacturing equipment and components therefor, and for other purposes. 
+         2026-04-15T07:48:39Z 
+         Introduced in House 
+         IH 
+       
+     
+     
+       
+         Introduced in House 
+         2026-04-02T04:00:00Z 
+         
+           
+             https://www.govinfo.gov/content/pkg/BILLS-119hr8170ih/xml/BILLS-119hr8170ih.xml 
+           
+         
+       
+     
+     
+       2026-04-22 
+       Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 36 - 8. 
+     
+   
+   
+     text/xml 
+     EN 
+     Pursuant to Title 17 Section 105 of the United States Code, this file is not subject to copyright protection and is in the public domain. 
+     Congressional Research Service, Library of Congress 
+     This file contains bill summaries and statuses for federal legislation. A bill summary describes the most significant provisions of a piece of legislation and details the effects the legislative text may have on current law and federal programs. Bill summaries are authored by the Congressional Research Service (CRS) of the Library of Congress. As stated in Public Law 91-510 (2 USC 166 (d)(6)), one of the duties of CRS is "to prepare summaries and digests of bills and resolutions of a public general nature introduced in the Senate or House of Representatives". For more information, refer to the User Guide that accompanies this file. 
+   
+ 

@@ -1,0 +1,15 @@
+n	date	date_to	lane	kind	label	page	passage
+1	2025-03-11		mast	contact	Mast hosts Dario Amodei, closed-door	majorityleader-20250311-amodei.html	Chairman Mast hosted a full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei
+2	2025-07-28		meeks	contact	Meeks letter: controls are not trade leverage	hfacdem-meeks-h20-20250728.html	Using these tools as leverage in commercial negotiations with an authoritarian competitor undermines their core purpose
+3	2025-12-18		both	bill	Mast files H.R. 6875; Meeks files H.R. 6879	BILLSTATUS-119hr6879.xml	<introducedDate>2025-12-18</introducedDate>
+4	2026-01-21		both	bill	H.R. 6875 approved; Meeks cosponsors	BILLSTATUS-119hr6875.xml	Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 2.
+5	2026-04-19	2026-10-20	anthropic	lobbying	Anthropic’s lobbying reports name H.R. 6875		
+6	2026-05-04		committee	contact	Committee’s Silicon Valley gathering, as invited	axios-hfac-valley-20260501.web.txt	"One informal gathering on May 4 will ""bring together leaders from across the technology sector"
+7	2026-07-17		anthropic	ads	Public First Action ad plan names Mast	pfa-consensus-20260717.html	Rep. Brian Mast , FL-21
+8	2026-09-08		anthropic	company	Axios: Anthropic backs the bills, quits ITI	axios-iti-20260908-yahoo.html	Anthropic supports all three bills and is ending its membership in ITI over the group's efforts to block them from passing.
+9	2026-09-18		meeks	contact	Meeks letter cites Anthropic’s researchers	hfacdem-ai-dialogue-letter-20260918.pdf	researchers from Anthropic and Open AI — America’s top two AI labs — warned the world
+10	2026-11-03		both	election	Election day		
+11	2026-11-04		mast	contact	Joint letter (released Nov. 5): briefing Nov. 18	hfac-letter-huang-20261104.txt	We formally request that you appear in room 2172 of the Rayburn House Office Building on November 18, 2026, to brief our committees.
+12	2026-11-12		mast	contact	Second letter: Dec. 1 interview or subpoena	hfac-letter-huang-20261112.ocr.txt	we request that you appear for a closed-door, transcribed interview on December 1, 2026.
+13	2026-11-24		meeks	contact	Meeks calls for a public hearing	hfacdem-meeks-public-hearing-20261124.html	A transcribed interview is critical to our oversight efforts but it should not replace a public hearing. Chairman Mast should convene one.
+14	2026-12-01		committee	hearing	Huang’s closed-door, transcribed interview	hfac-huang-reinstatement-20261123.html	Jensen Huang and Tim Teter have confirmed they will appear for their transcribed interviews on December 1st and December 2nd as previously planned

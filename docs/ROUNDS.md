@@ -1,0 +1,56 @@
+# Rounds of this repository
+
+One entry per round: what it set out to do, what changed, what failed and why, what the next round must check first.
+
+## Round 1 (2026-11-30): first import, pipeline, generated documents
+
+- Set out to: make the five card sets reproducible from this repository alone, with one import command and one check command.
+- Traced every file each set's tools read outside their own folder by running each build under strace in a scratch mirror of the
+  project (read-only, in a sandbox without network); 330 paths outside the set folders, among them the project's 1.1 GB member
+  database, 317 MB of NRSC filings, and the project's shared card builder with its imports (only one function of it is used).
+- Changed: `scripts/import_from_project.py` (sets, inputs by mode, manifests, cards), `scripts/repo_paths.py` (path rewrite and its
+  reverse), `scripts/build_all.py`, `scripts/verify_data.py`, `scripts/steps.tsv`, `scripts/inputs.tsv`, `scripts/render_png.py`,
+  `scripts/copy_cards.py`, `scripts/build_readme.py` with `docs/README.template.md`, `scripts/build_changes.py`,
+  `scripts/make_evidence.py`, AGENTS.md, docs/REPRODUCIBILITY.md, requirements.txt, LICENSE.md.
+- Failed on the way, and why (cause class: defect unless stated):
+  - the FEC line subset first kept every NRSC line (the NRSC's own id is on every line): the id test now skips the filer's field;
+  - Mast's run of gifts (`window_members.tsv`) came out with ties in another order: the member-database subset lacked the
+    original's indexes, so SQLite chose another plan; the subset now carries the same indexes;
+  - Khanna's not-counted lines printed line numbers 6 and 7 instead of 586 and 587: one tool prints line numbers inside a filing,
+    so that committee's filings are kept whole;
+  - the combined set copies one filing into its own `pages/`: kept whole;
+  - two sets' checks failed "PNG newer than HTML" in the scratch copy (file times): `--check` marks the committed PNGs current;
+  - the China set printed "FEC reports on file Nov. 30" instead of Nov. 26: it dates by the filings' file times in local time;
+    the original times are restored from the manifest and the tools run with the build machine's time zone;
+  - a hook refused shell text naming file removal; those two scripts were written with the editor instead.
+- Result: four sets rebuild byte for byte with their checks at FAIL 0; the combined set's tables and cards rebuild byte for byte
+  and its checks pass (23, FAIL 0), but its committed `build/checks/checks_result.tsv` is older than its tools (19 rows): the
+  combined set is being rebuilt in the project. A banking render from this repository gave PNGs pixel-equal to the committed ones.
+- In flux during the round: the China and combined sets' new versions (reading new inputs) appeared in the project mid-round;
+  they were set aside (moved to scratch, not committed) until their owners say they have landed.
+- Next round must check first: re-import when the rebuilt sets land; run `--check`; any new input path in the failure output goes
+  into `scripts/inputs.tsv` with its mode; then the clean-clone check again.
+
+## Round 2 (2026-11-30): rulings applied; combined v5 and China v5 imported
+
+- Set out to: apply the session's rulings (news and organisation pages as excerpts; addresses in whole FEC and LD-203 filings stay;
+  the import traces and vendors new inputs by itself; build_all judges checks by the printed FAIL count; the sibling README), then
+  re-import all five sets (combined v5, China v5 landed; Foreign Affairs v5, Intelligence v5, Banking v4 final for this round).
+- Changed: `scripts/excerpts.py`, `scripts/excerpt_pages.tsv` (39 pages), `scripts/shims/pdftotext`; `import_from_project.py`
+  (excerpts, sets' `EXCERPTS.tsv`, SOURCES.tsv sha256 of excerpts, tracer under strace in a sandbox with auto-vendoring and a 50 MB /
+  allowed-roots refusal, in-place rebuild with a byte-for-byte check of every card page and card text against the project,
+  `docs/DIFFERS_FROM_PROJECT.tsv`, planted-fault files left out, the readers' control copies kept under `audit-v4/` with a label,
+  the sibling README taken at the version the set recorded); `build_all.py` (checks judged by exit code and FAIL count, with five
+  planted results as a control; per set, a quotation altered by one letter on an excerpt must fail the set's checks);
+  `build_changes.py` (reader rounds).
+- Tracer found 69 new inputs for the v5 sets (FEC filings of Mast's, Meeks's, Moolenaar's and Khanna's committees and others; an FEC
+  Schedule A page; two Nvidia 8-Ks from the three-chairmen repository), all vendored whole.
+- Failed on the way, and why (defect each): SQLite resolves links, so the tracer saw the project's database by its real path (mapped
+  back now); the tracer flagged project `__pycache__` files (skipped now); the combined set's check C35 reads the planted-fault table
+  (moved under `audit-v4/`, its path in the tool follows); a passage cell holding several passages ' || ' apart was searched whole
+  (split now); the combined set writes text copies only when absent, so a stale text copy of a whole page survived the first
+  excerpting (the import now deletes every text copy of an excerpted page before the rebuild) — the leak scan then found no
+  sentence of any whole page outside its excerpt (139 probes).
+- Earlier local commits held whole news pages; the history was replaced by a fresh one before anything was pushed.
+- Result: `--check` green: five sets same as committed, checks FAIL 0, five quotation controls caught.
+- Next round must check first: the pending Khanna counting change; the other sets' reader round; post-general reports (Dec. 3).

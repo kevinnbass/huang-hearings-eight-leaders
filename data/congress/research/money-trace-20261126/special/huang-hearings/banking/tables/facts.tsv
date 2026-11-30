@@ -1,0 +1,96 @@
+key	value	source
+scott_usd	75000.00	tables/gifts.tsv sum; = rankings.tsv counted
+scott_gifts	9	tables/gifts.tsv rows
+scott_givers	9	tables/gifts.tsv distinct surname+first
+scott_first	2026-07-13	tables/gifts.tsv
+scott_last	2026-08-10	tables/gifts.tsv
+scott_largest	12000.00	tables/gifts.tsv
+scott_smallest	3500.00	tables/gifts.tsv
+scott_days	28	last gift date minus first gift date
+scott_jul13_n	5	tables/gifts.tsv date 2026-07-13
+scott_rank	19	rankings.tsv rank_counted
+fund_anthropic_share	0.223551	tables/fund_q3.tsv (from pages/fec-C00776526-2026545.fec)
+fund_itemised_individual_usd	335494.52	tables/fund_q3.tsv (from pages/fec-C00776526-2026545.fec)
+fund_transfers_out_usd	141440.00	tables/fund_q3.tsv (from pages/fec-C00776526-2026545.fec)
+fund_transfers_to_nrsc_usd	141440.00	tables/fund_q3.tsv (from pages/fec-C00776526-2026545.fec)
+fund_transfers_to_his_campaign_usd	0.00	tables/fund_q3.tsv (from pages/fec-C00776526-2026545.fec)
+fund_cash_close	236724.57	tables/fund_q3.tsv (from pages/fec-C00776526-2026545.fec)
+fund_itemised_individual_lines	53	tables/fund_q3.tsv (from pages/fec-C00776526-2026545.fec)
+fund_transfer_date	2026-08-28	tables/fund_transfers_q3.tsv
+fund_other_givers	38	tables/fund_q3 lines: distinct non-Anthropic givers
+ww_own_committees	0.00	tables/where_it_went.tsv (complete/k2/where_it_went_by_member.tsv)
+ww_party_committees_at_least	0.00	tables/where_it_went.tsv (complete/k2/where_it_went_by_member.tsv)
+ww_other_committees_at_least	0.00	tables/where_it_went.tsv (complete/k2/where_it_went_by_member.tsv)
+ww_in_no_report_yet	75000.00	tables/where_it_went.tsv (complete/k2/where_it_went_by_member.tsv)
+warren_usd	0.00	tables/warren_zero_check.tsv; rankings.tsv counted
+warren_filings	22	tables/warren_zero_check.tsv test rows
+warren_sa_lines	101064	tables/warren_zero_check.tsv
+warren_committees	3	tables/warren_zero_check.tsv
+warren_from	2025-01-01	tables/warren_zero_check.tsv covers_from
+warren_to	2026-10-14	tables/warren_zero_check.tsv covers_to
+scott_reports	22	tables/scott_all_reports_check.tsv rows
+scott_reports_from	2025-01-01	tables/scott_all_reports_check.tsv
+scott_reports_to	2026-09-30	tables/scott_all_reports_check.tsv
+scott_reports_with_hits	1	tables/scott_all_reports_check.tsv
+nrsc_file	2014360	filings/C00027466/2014360.fec (NRSC, August 2026 monthly)
+nrsc_attrib_lines	13	tables/nrsc_jfc_attrib.tsv
+nrsc_attrib_people	9	tables/nrsc_jfc_attrib.tsv distinct names
+nrsc_nine_named	0	tables/nrsc_jfc_attrib.tsv (surname match, wider than name match)
+nrsc_direct_nine_usd	118600.00	tables/nrsc_direct.tsv one_of_the_nine = yes
+nrsc_direct_nine_people	3	tables/nrsc_direct.tsv
+nrsc_direct_nine_lines	5	tables/nrsc_direct.tsv
+nrsc_anthropac_usd	15000.00	tables/nrsc_direct.tsv
+nrsc_anthropac_sent	2026-08-06	AnthroPAC filing 2013792 SB23 (R199)
+nrsc_anthropac_received	2026-08-26	the NRSC report line SA11C
+nrsc_reports_from	2026-01-01	NRSC 2026 reports on disk
+nrsc_reports_to	2026-10-14	NRSC 2026 reports on disk
+nrsc_reports_n	10	NRSC 2026 reports on disk
+nrsc_via_jfc_lines	17	tables/nrsc_nine_via_other_jfc.tsv
+nrsc_via_jfc_people	5	tables/nrsc_nine_via_other_jfc.tsv
+nrsc_via_jfc_usd	292486.63	tables/nrsc_nine_via_other_jfc.tsv
+nrsc_via_jfc_names	EDWARDS-APPELL, ELIZABETH; EHRLICH, JACOB; LIN, TAO; LOFGREN, PETER; ZIEGLER, DANIEL	tables/nrsc_nine_via_other_jfc.tsv (as filed)
+nrsc_via_jfc_committees	9	tables/nrsc_nine_via_other_jfc.tsv distinct parent committees
+nrsc_rest_lines	14	other Anthropic-named lines, less the nine via other joint committees
+nrsc_other_anthropic_lines	31	other NRSC lines naming Anthropic (memo lines from other joint committees; people not among the nine)
+senate_n	100	rankings.tsv chamber S
+senate_with	62	rankings.tsv chamber S, counted > 0
+senate_without	38	rankings.tsv chamber S, counted = 0
+senate_total	3480792.00	rankings.tsv chamber S, sum counted
+senate_max	234500.00	rankings.tsv chamber S
+bills_named_in_banking	5	tables/bills.tsv anthropic_reports > 0 (all referred to Banking)
+bills_named_warren	4	tables/bills.tsv
+bills_named_scott	1	tables/bills.tsv
+bills_named_moved	0	tables/bills.tsv actions after referral
+bills_named_house_moved	3	tables/bills.tsv house columns
+reports_distinct	6	tables/anthropic_reports.tsv distinct uuids
+reports_either_distinct	10	tables/anthropic_reports_either.tsv distinct uuids
+reports_either_first	2026-01-20	tables/anthropic_reports_either.tsv
+reports_either_last	2026-10-20	tables/anthropic_reports_either.tsv
+reports_inhouse_distinct	2	tables/anthropic_reports.tsv
+named_all_warren	5	bills/member_named_bills.tsv (all committees)
+named_all_scott	1	bills/member_named_bills.tsv (all committees)
+posts_scott_posts_in_window	108	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_scott_own_posts	79	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_scott_accounts	@SenatorTimScott;@votetimscott	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_scott_own_huang	2	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_scott_own_nvidia	1	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_scott_own_chips	0	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_scott_own_anthropic	0	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_scott_own_huang_or_nvidia	2	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_warren_posts_in_window	212	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_warren_own_posts	178	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_warren_accounts	@SenWarren;@ewarren	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_warren_own_huang	3	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_warren_own_nvidia	5	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_warren_own_chips	4	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_warren_own_anthropic	2	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+posts_warren_own_huang_or_nvidia	5	tables/post_counts.tsv (posts_all.tsv, window 2026-10-27..2026-11-26, own posts, rule in build_tables.py RULE)
+blade_date	2026-08-05	tables/bills.tsv s5252 scott_date
+blade_original_n	4	tables/blade_original.tsv (sponsor + cosponsors dated the introduction day)
+blade_original_parties	D;R	tables/blade_original.tsv
+blade_title_full	Blocking Large-scale Adversarial Distillation Efforts Act of 2026	pages/BILLSTATUS-119s5252.xml short title
+gifts_jul_n	7	tables/gifts.tsv
+blade_gift_before	2026-08-04	tables/gifts.tsv
+blade_gift_after	2026-08-10	tables/gifts.tsv
+blade_inhouse_filed	2026-10-20	tables/anthropic_reports.tsv
+letter_to_last_gift_days	61	last gift date minus 2026-06-10

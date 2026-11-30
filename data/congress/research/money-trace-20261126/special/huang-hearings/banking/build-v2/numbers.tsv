@@ -1,0 +1,81 @@
+card	printed	value	source
+1	$75,000	75000.00	facts scott_usd
+1	9	9	facts scott_givers
+1	9	9	facts scott_gifts
+1	19	19	facts scott_rank
+1	100	100	facts senate_n
+1	$0	0.00	facts warren_usd
+1	22	22	facts warren_filings
+1	3	3	facts warren_committees
+1	38	38	facts senate_without
+1	$75,000	75000.00	facts scott_usd
+1	5	5	bills.tsv reports_either>0
+1	4	4	facts bills_named_warren
+1	1	1	facts bills_named_scott
+2		9	dots drawn = gifts.tsv rows
+2	7	7	facts gifts_jul_n
+2	9	9	gifts rows
+2	$59,500	59500.00	gifts July sum
+2	$3,500	3500.00	gift 2026-08-04
+2	$12,000	12000.00	gift 2026-08-10
+2	four	4	facts blade_original_n (headline, word)
+3	9	9	facts scott_givers
+3	$75,000	75000.00	fund anthropic_usd
+3	$75,000	75000.00	fund anthropic_usd
+3	$335,494.52	335494.52	fund itemised_individual_usd
+3	53	53	fund lines
+3	9	9	facts scott_givers
+3	22.4%	0.223551	fund anthropic_share
+3	38	38	facts fund_other_givers
+3	$141,440	141440.00	fund_transfers nrsc
+3	2	2	transfer lines
+3	9	9	facts nrsc_attrib_people
+3	13	13	facts nrsc_attrib_lines
+3	$0	0.00	fund transfers_to_his_campaign_usd
+3	$236,724.57	236724.57	fund cash_close
+3	$0	0.00	ww own
+3	$0	0.00	ww party
+3	$0	0.00	ww other
+3	$75,000	75000.00	ww in_no_report_yet
+3	$75,000	75000.00	facts scott_usd (headline)
+3	22.4%	0.223551	fund anthropic_share (headline)
+4	8	8	bills either s4456
+4	3	3	bills in_house_either s4456
+4	5	5	bills outside_either s4456
+4	5	5	bills either s1705
+4	2	2	bills in_house_either s1705
+4	3	3	bills outside_either s1705
+4	5	5	bills either s4281
+4	2	2	bills in_house_either s4281
+4	3	3	bills outside_either s4281
+4	2	2	bills either s3150
+4	1	1	bills in_house_either s3150
+4	1	1	bills outside_either s3150
+4	1	1	bills either s5252
+4	1	1	bills in_house_either s5252
+4	0	0	bills outside_either s5252
+4	10	10	facts reports_either_distinct
+4	3	3	facts bills_named_house_moved
+4	5	5	bills named (headline)
+4	4	4	facts bills_named_warren (headline)
+4	1	1	facts bills_named_scott (headline)
+5	5	5	facts posts_warren_own_huang_or_nvidia
+5	178	178	facts posts_warren_own_posts
+5	2	2	facts posts_scott_own_huang_or_nvidia
+5	79	79	facts posts_scott_own_posts
+7	$8,500	8500.00	gift SA11AI.177405051
+7	$8,500	8500.00	gift SA11AI.177405049
+7	$8,500	8500.00	gift SA11AI.177405047
+7	$8,500	8500.00	gift SA11AI.177405050
+7	$8,500	8500.00	gift SA11AI.177405048
+7	$8,500	8500.00	gift SA11AI.177405046
+7	$8,500	8500.00	gift SA11AI.177607265
+7	$3,500	3500.00	gift SA11AI.179507372
+7	$12,000	12000.00	gift SA11AI.179507373
+7	9	9	gifts rows
+7	$75,000	75000.00	gifts sum
+7	7	7	winred count
+7	2	2	direct count
+7	$3,500	3500.00	facts scott_smallest (headline)
+7	$12,000	12000.00	facts scott_largest (headline)
+7	five	5	facts scott_jul13_n (headline, word)

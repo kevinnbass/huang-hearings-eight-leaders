@@ -1,0 +1,718 @@
+ 
+ 
+   3.0.0 
+   
+     3447 
+     2026-10-10T08:05:31Z 
+     2026-10-10T08:05:31Z 
+     House 
+     H 
+     HR 
+     2025-05-15 
+     119 
+     https://www.congress.gov/bill/119th-congress/house-bill/3447 
+      [Congressional Record Volume 171, Number 82 (Thursday, May 15, 2025)][House]From the Congressional Record Online through the Government Publishing Office [ www.gpo.gov ]By Mr. HUIZENGA:H.R. 3447.Congress has the power to enact this legislation pursuantto the following:Article I, Section 8, the Necessary and Proper Clause[Page H2105] ]]> 
+     
+       
+         hsfa00 
+         Foreign Affairs Committee 
+         House 
+         Standing 
+         
+           
+             Markup By 
+             2026-03-26T16:12:00Z 
+           
+           
+             Referred To 
+             2025-05-15T14:00:10Z 
+           
+         
+       
+     
+     
+       
+         Chip Security Act 
+         119 
+         1705 
+         S 
+         
+           2025-05-08 
+           Read twice and referred to the Committee on Banking, Housing, and Urban Affairs. 
+         
+         
+           
+             Related bill 
+             CRS 
+           
+         
+       
+     
+     
+       
+         2026-03-26 
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+         
+           1 
+           House committee actions 
+         
+         Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 0. 
+         Committee 
+       
+       
+         2026-03-26 
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+         
+           1 
+           House committee actions 
+         
+         Committee Consideration and Mark-up Session Held 
+         Committee 
+       
+       
+         2025-05-15 
+         Referred to the House Committee on Foreign Affairs. 
+         IntroReferral 
+         H11100 
+         
+           2 
+           House floor actions 
+         
+         
+           
+             hsfa00 
+             Foreign Affairs Committee 
+           
+         
+       
+       
+         2025-05-15 
+         Introduced in House 
+         IntroReferral 
+         Intro-H 
+         
+           9 
+           Library of Congress 
+         
+       
+       
+         2025-05-15 
+         Introduced in House 
+         IntroReferral 
+         1000 
+         
+           9 
+           Library of Congress 
+         
+       
+     
+     
+       
+         H001058 
+         Rep. Huizenga, Bill [R-MI-4] 
+         Bill 
+         Huizenga 
+         R 
+         MI 
+         4 
+         N 
+       
+     
+     
+       
+         F000454 
+         Rep. Foster, Bill [D-IL-11] 
+         Bill 
+         Foster 
+         D 
+         IL 
+         11 
+         2025-05-15 
+         True 
+       
+       
+         M001194 
+         Rep. Moolenaar, John R. [R-MI-2] 
+         John 
+         Moolenaar 
+         R 
+         MI 
+         R. 
+         2 
+         2025-05-15 
+         True 
+       
+       
+         K000391 
+         Rep. Krishnamoorthi, Raja [D-IL-8] 
+         Raja 
+         Krishnamoorthi 
+         D 
+         IL 
+         8 
+         2025-05-15 
+         True 
+       
+       
+         C001087 
+         Rep. Crawford, Eric A. "Rick" [R-AR-1] 
+         Eric 
+         Crawford 
+         R 
+         AR 
+         A. "Rick" 
+         1 
+         2025-05-15 
+         True 
+       
+       
+         L000582 
+         Rep. Lieu, Ted [D-CA-36] 
+         Ted 
+         Lieu 
+         D 
+         CA 
+         36 
+         2025-05-15 
+         True 
+       
+       
+         L000585 
+         Rep. LaHood, Darin [R-IL-16] 
+         Darin 
+         LaHood 
+         R 
+         IL 
+         16 
+         2025-05-15 
+         True 
+       
+       
+         G000583 
+         Rep. Gottheimer, Josh [D-NJ-5] 
+         Josh 
+         Gottheimer 
+         D 
+         NJ 
+         5 
+         2025-05-15 
+         True 
+       
+       
+         L000599 
+         Rep. Lawler, Michael [R-NY-17] 
+         Michael 
+         Lawler 
+         R 
+         NY 
+         17 
+         2025-06-06 
+         False 
+       
+       
+         S000344 
+         Rep. Sherman, Brad [D-CA-32] 
+         Brad 
+         Sherman 
+         D 
+         CA 
+         32 
+         2025-06-06 
+         False 
+       
+       
+         S001229 
+         Rep. Shreve, Jefferson [R-IN-6] 
+         Jefferson 
+         Shreve 
+         R 
+         IN 
+         6 
+         2025-07-14 
+         False 
+       
+       
+         H001090 
+         Rep. Harder, Josh [D-CA-9] 
+         Josh 
+         Harder 
+         D 
+         CA 
+         9 
+         2025-07-21 
+         False 
+       
+       
+         T000487 
+         Rep. Tokuda, Jill N. [D-HI-2] 
+         Jill 
+         Tokuda 
+         D 
+         HI 
+         N. 
+         2 
+         2025-07-23 
+         False 
+       
+       
+         H001101 
+         Rep. Harrigan, Pat [R-NC-10] 
+         Pat 
+         Harrigan 
+         R 
+         NC 
+         10 
+         2025-07-23 
+         False 
+       
+       
+         O000019 
+         Rep. Obernolte, Jay [R-CA-23] 
+         Jay 
+         Obernolte 
+         R 
+         CA 
+         23 
+         2025-08-05 
+         False 
+       
+       
+         F000466 
+         Rep. Fitzpatrick, Brian K. [R-PA-1] 
+         Brian 
+         Fitzpatrick 
+         R 
+         PA 
+         K. 
+         1 
+         2025-08-12 
+         False 
+       
+       
+         M001232 
+         Rep. McClain Delaney, April [D-MD-6] 
+         April 
+         McClain Delaney 
+         D 
+         MD 
+         6 
+         2025-08-12 
+         False 
+       
+       
+         C001051 
+         Rep. Carter, John R. [R-TX-31] 
+         John 
+         Carter 
+         R 
+         TX 
+         R. 
+         31 
+         2025-08-22 
+         False 
+       
+       
+         D000628 
+         Rep. Dunn, Neal P. [R-FL-2] 
+         Neal 
+         Dunn 
+         R 
+         FL 
+         P. 
+         2 
+         2025-08-22 
+         False 
+       
+       
+         V000131 
+         Rep. Veasey, Marc A. [D-TX-33] 
+         Marc 
+         Veasey 
+         D 
+         TX 
+         A. 
+         33 
+         2025-08-22 
+         False 
+       
+       
+         C001072 
+         Rep. Carson, André [D-IN-7] 
+         André 
+         Carson 
+         D 
+         IN 
+         7 
+         2025-08-22 
+         False 
+       
+       
+         S001196 
+         Rep. Stefanik, Elise M. [R-NY-21] 
+         Elise 
+         Stefanik 
+         R 
+         NY 
+         M. 
+         21 
+         2025-08-22 
+         False 
+       
+       
+         C001068 
+         Rep. Cohen, Steve [D-TN-9] 
+         Steve 
+         Cohen 
+         D 
+         TN 
+         9 
+         2025-09-08 
+         False 
+       
+       
+         K000398 
+         Rep. Kean, Thomas H. [R-NJ-7] 
+         Thomas 
+         Kean 
+         R 
+         NJ 
+         H. 
+         7 
+         2025-09-08 
+         False 
+       
+       
+         C001127 
+         Rep. Cherfilus-McCormick, Sheila [D-FL-20] 
+         Sheila 
+         Cherfilus-McCormick 
+         D 
+         FL 
+         20 
+         2025-09-30 
+         False 
+       
+       
+         B001257 
+         Rep. Bilirakis, Gus M. [R-FL-12] 
+         Gus 
+         Bilirakis 
+         R 
+         FL 
+         M. 
+         12 
+         2025-09-30 
+         False 
+       
+       
+         S001224 
+         Rep. Self, Keith [R-TX-3] 
+         Keith 
+         Self 
+         R 
+         TX 
+         3 
+         2025-10-03 
+         False 
+       
+       
+         C001055 
+         Rep. Case, Ed [D-HI-1] 
+         Ed 
+         Case 
+         D 
+         HI 
+         1 
+         2025-10-03 
+         False 
+       
+       
+         F000459 
+         Rep. Fleischmann, Charles J. "Chuck" [R-TN-3] 
+         Charles 
+         Fleischmann 
+         R 
+         TN 
+         J. "Chuck" 
+         3 
+         2025-10-21 
+         False 
+       
+       
+         M001224 
+         Rep. Moran, Nathaniel [R-TX-1] 
+         Nathaniel 
+         Moran 
+         R 
+         TX 
+         1 
+         2025-11-07 
+         False 
+       
+       
+         M001222 
+         Rep. Miller, Max L. [R-OH-7] 
+         Max 
+         Miller 
+         R 
+         OH 
+         L. 
+         7 
+         2025-11-07 
+         False 
+       
+       
+         C001118 
+         Rep. Cline, Ben [R-VA-6] 
+         Ben 
+         Cline 
+         R 
+         VA 
+         6 
+         2025-12-16 
+         False 
+       
+       
+         L000601 
+         Rep. Landsman, Greg [D-OH-1] 
+         Greg 
+         Landsman 
+         D 
+         OH 
+         1 
+         2025-12-16 
+         False 
+       
+       
+         B001282 
+         Rep. Barr, Andy [R-KY-6] 
+         Andy 
+         Barr 
+         R 
+         KY 
+         6 
+         2026-02-25 
+         False 
+       
+       
+         F000484 
+         Rep. Fine, Randy [R-FL-6] 
+         Randy 
+         Fine 
+         R 
+         FL 
+         6 
+         2026-03-17 
+         False 
+       
+       
+         K000399 
+         Rep. Kiggans, Jennifer A. [R-VA-2] 
+         Jennifer 
+         Kiggans 
+         R 
+         VA 
+         A. 
+         2 
+         2026-03-24 
+         False 
+       
+       
+         B001298 
+         Rep. Bacon, Don [R-NE-2] 
+         Don 
+         Bacon 
+         R 
+         NE 
+         2 
+         2026-05-12 
+         False 
+       
+       
+         M001233 
+         Rep. Messmer, Mark B. [R-IN-8] 
+         Mark 
+         Messmer 
+         R 
+         IN 
+         B. 
+         8 
+         2026-05-21 
+         False 
+       
+       
+         F000485 
+         Rep. Fuller, Clay [R-GA-14] 
+         Clay 
+         Fuller 
+         R 
+         GA 
+         14 
+         2026-06-02 
+         False 
+       
+       
+         W000830 
+         Rep. Whitesides, George [D-CA-27] 
+         George 
+         Whitesides 
+         D 
+         CA 
+         27 
+         2026-06-04 
+         False 
+       
+       
+         L000566 
+         Rep. Latta, Robert E. [R-OH-5] 
+         Robert 
+         Latta 
+         R 
+         OH 
+         E. 
+         5 
+         2026-07-20 
+         False 
+       
+       
+         S001201 
+         Rep. Suozzi, Thomas R. [D-NY-3] 
+         Thomas 
+         Suozzi 
+         D 
+         NY 
+         R. 
+         3 
+         2026-07-21 
+         False 
+       
+       
+         R000579 
+         Rep. Ryan, Patrick [D-NY-18] 
+         Patrick 
+         Ryan 
+         D 
+         NY 
+         18 
+         2026-09-14 
+         False 
+       
+       
+         G000604 
+         Rep. Goodlander, Maggie [D-NH-2] 
+         Maggie 
+         Goodlander 
+         D 
+         NH 
+         2 
+         2026-10-09 
+         False 
+       
+     
+     
+       
+         2026-05-01T21:07:00Z 
+         H.R. 3447, Chip Security Act 
+         https://www.cbo.gov/publication/62310 
+         As ordered reported by the House Committee on Foreign Affairs on March 26, 2026 
+       
+     
+     
+       Foreign Trade and International Finance 
+     
+     
+       
+         
+           Advanced technology and technological innovations 
+           2026-04-06T20:26:30Z 
+         
+         
+           Computer security and identity theft 
+           2026-04-06T20:26:43Z 
+         
+         
+           Congressional oversight 
+           2026-04-06T20:26:37Z 
+         
+         
+           Licensing and registrations 
+           2026-04-06T20:26:33Z 
+         
+         
+           Trade restrictions 
+           2026-04-06T20:26:48Z 
+         
+       
+       
+         Foreign Trade and International Finance 
+         2025-06-23T17:41:38Z 
+       
+     
+     
+       
+         00 
+         2025-05-15 
+         Introduced in House 
+         2026-07-23T15:40:35Z 
+           Chip Security Act   This bill requires covered integrated circuit products (e.g., advanced computing chips) to incorporate certain security mechanisms.  Specifically, the bill directs the Department of Commerce to require any covered integrated circuit product to have chip security mechanisms that implement location verification before the product is exported, reexported, or in-country transferred to or in a foreign country.  Commerce must require any person that has received a license or other authorization under the Export Control Reform Act of 2018 to export, reexport, or in-country transfer a covered product to promptly report to Commerce's Bureau of Industry and Security if the person obtains credible information that the product has been diverted away from its intended location or has been subjected to tampering.  Additionally, Commerce must conduct an assessment and report to Congress on whether additional chip security mechanisms should be adopted. If Commerce determines additional security measures are necessary, then Commerce must require any covered product to include the secondary chip security mechanisms before the product is exported, reexported, or in-country transferred to or in a foreign country.  The bill authorizes Commerce to take certain enforcement actions, such as verifying the ownership and location of a covered product that has been exported, reexported, or in-country transferred to or in a foreign country.  Commerce must, within two years of the bill's enactment and annually thereafter for three years, assess new chip security mechanisms and report to Congress. ]]> 
+       
+     
+     Chip Security Act 
+     
+       
+         Display Title 
+         45 
+         Chip Security Act 
+         2026-09-19T23:34:27Z 
+       
+       
+         Short Title(s) as Introduced 
+         101 
+         Chip Security Act 
+         2025-05-27T04:23:42Z 
+         Introduced in House 
+         IH 
+       
+       
+         Official Title as Introduced 
+         6 
+         To require the Secretary of Commerce to issue standards with respect to chip security mechanisms for integrated circuit products, and for other purposes. 
+         2025-05-27T04:18:25Z 
+         Introduced in House 
+         IH 
+       
+     
+     
+       
+         Introduced in House 
+         2025-05-15T04:00:00Z 
+         
+           
+             https://www.govinfo.gov/content/pkg/BILLS-119hr3447ih/xml/BILLS-119hr3447ih.xml 
+           
+         
+       
+     
+     
+       2026-03-26 
+       Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 0. 
+     
+   
+   
+     text/xml 
+     EN 
+     Pursuant to Title 17 Section 105 of the United States Code, this file is not subject to copyright protection and is in the public domain. 
+     Congressional Research Service, Library of Congress 
+     This file contains bill summaries and statuses for federal legislation. A bill summary describes the most significant provisions of a piece of legislation and details the effects the legislative text may have on current law and federal programs. Bill summaries are authored by the Congressional Research Service (CRS) of the Library of Congress. As stated in Public Law 91-510 (2 USC 166 (d)(6)), one of the duties of CRS is "to prepare summaries and digests of bills and resolutions of a public general nature introduced in the Senate or House of Representatives". For more information, refer to the User Guide that accompanies this file. 
+   
+ 

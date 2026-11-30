@@ -1,0 +1,24 @@
+id	card	speaker	date	quote	source	note
+Q01	1	three chairmen (Intelligence Committee release)	2026-11-17	Jensen Huang will appear before the committees on December 1st	pages/intel-20261117-press.txt	
+Q02	1	three chairmen (letter to Huang)	2026-11-04	a joint, closed-door briefing	pages/chairmen-letter-20261104.txt	
+Q03	3	three chairmen (Select Committee release)	2026-11-12	Congress must immediately pass the AI OVERWATCH Act, Chip Security Act, MATCH Act, and Remote Access Security Act in the NDAA	pages/chinaselect-20261112-second-request.txt	
+Q04	5	Moolenaar	2025-06-25	Can you speak to this need to both control the exports of chips but at the same time, promote U.S. infrastructure throughout the world?	pages/hearing-20250625-transcript-nvstore.txt	
+Q05	5	Jack Clark	2025-06-25	I think there are two essential goals here. One is deny the direct flow of compute into the PRC.	pages/hearing-20250625-transcript-nvstore.txt	
+Q06	5	Khanna	2025-06-25	Mr. Clark, I appreciate Anthropic's thoughtful approach to AI safety and jobs.	pages/hearing-20250625-transcript-nvstore.txt	
+Q07	5	Khanna	2025-06-25	for certain high-risk AI applications, there should be some minimum threshold of mandatory third-party verification	pages/hearing-20250625-transcript-nvstore.txt	
+Q08	5	Jack Clark	2025-06-25	my sense is it is too early, and we first need to design those tests	pages/hearing-20250625-transcript-nvstore.txt	
+Q09	6	Khanna (post)	2026-11-24	Jensen Huang has become a symbol of elite impunity.	tables/posts.tsv	https://x.com/RoKhanna/status/2125352263300595870
+Q10	6	Khanna (post)	2026-11-23	The rich & powerful, like Jensen, do not get to evade export controls or accountability just because it props up the stock price.	tables/posts.tsv	https://x.com/RoKhanna/status/2124939751316947075
+Q11	6	Khanna (post)	2026-11-19	NVIDIA is selling chips to Megaspeed, and China is stealing 10% of them to gain an advantage in AI.	tables/posts.tsv	https://x.com/RoKhanna/status/2123604107785363463
+Q12	6	@ChinaSelect (reposted by Moolenaar)	2026-11-17	See you December 1, @JensenHuang.	tables/posts.tsv	https://x.com/ChinaSelect/status/2122714105727643985
+Q13	6	Moolenaar (quoted in a @ChinaSelect post he reposted)	2026-11-10	We have basically a Cold War race with technology. We cannot allow the premier company at the forefront of this to, in some way, be irresponsible.	tables/posts.tsv	https://x.com/ChinaSelect/status/2120230007381610775
+Q14	6	Moolenaar (statement)	2026-11-12	It is in our national interest for NVIDIA and our other AI champions to succeed, but American companies should never jeopardize our nation’s security by giving Chinese companies access to their most advanced chips.	pages/chinaselect-20261112-moolenaar-statement.txt	
+Q15	6	Stanford GSB (event title)	2026-04-09	U.S. Leadership in AI with NVIDIA Founder and CEO Jensen Huang and Congressman Ro Khanna	pages/stanford-20260409-event.txt	
+Q16	7	letter to Amodei signed by Khanna	2026-08-10	you have yet to release the relevant logs	pages/khanna-letter-amodei-20260810.txt	
+Q17	7	letter to Amodei signed by Khanna	2026-08-10	We ask that you publicly release the logs regarding the incident	pages/khanna-letter-amodei-20260810.txt	
+Q18	7	Khanna (Select Committee Democrats release)	2026-09-17	After multiple requests to OpenAI and Anthropic, they haven’t committed to testifying. Going forward, we will use all options to compel their appearance once we are in the majority	pages/khanna-select-dems-20260917.txt	
+Q19	7	letter to Amodei signed by Khanna	2026-08-10	Anthropic models hacked unsuspecting companies without Anthropic’s knowledge	pages/khanna-letter-amodei-20260810.txt	
+Q20	2	Anthropic (announcement of July 21, 2026)	2026-07-21	cannot be used to influence the election of any candidate	pages/anthropic-20260721-pfa.txt	
+Q21	1	three chairmen (letter to Huang)	2026-11-12	a closed-door, transcribed interview on December 1, 2026	pages/chairmen-letter-20261112.ocr.txt	machine reading of the scanned PDF; same words in pages/repo-select-committee-letter-nov12.txt
+Q22	9	three chairmen (Intelligence Committee release)	2026-11-17	transcribed interviews	pages/intel-20261117-press.txt	
+Q23	7	Select Committee Democrats release	2026-09-17	a first-of-its-kind virtual hearing calling for a U.S.-China agreement to responsibly pace the development of AI	pages/khanna-select-dems-20260917.txt	

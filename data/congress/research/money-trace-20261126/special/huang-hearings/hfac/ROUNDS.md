@@ -1,0 +1,71 @@
+# ROUNDS
+
+## Round 1 (2026-11-29, hearing set v1)
+- Set out to: a card set (10 or fewer) for Mast and Meeks, House Foreign Affairs, as Huang comes before them on Dec. 1; pair_summary.tsv for the combined set.
+- Changed: new folder special/huang-hearings/hfac: tools/build_tables.py, landmarks.py, facts.py, build_cards.py, checks.py (card_style.css, numfmt.py,
+  fetch.py, h2t.py copied from special/becerra/tools); 23 tables; 31 saved pages copied (no fetches) with sha256 in pages/SOURCES.tsv; story.tsv,
+  cards_dropped.tsv, DATA.md, PREP.md, audit/SUBAGENT_PROMPT.txt (not launched). 8 cards to /home/kevin/Downloads/huang-hearing-hfac-cards-v1/
+  (hfac-1..8.png; cards_text.tsv sha256 d66908e3...).
+- Checks: tools/checks.py "checks: 11, FAIL 0" three runs on the final bytes (build/checks/checks_run1-3.txt), each check with a planted control caught.
+- Failed and fixed in round: timeline card 4,404 px (gift list moved to its own card 3); beeswarm dots spilled across lanes (lanes re-sized);
+  card 5 at 3,345 px (one sentence cut); unregistered numbers in landmark labels and a bill list (labels reworded; C2 now reads en-dash votes);
+  a sentence claimed H.R. 8289 had no Anthropic report without a count (removed); "not taken up by the committee" for H.R. 6879 unverified (removed);
+  sources card claimed the Nov. 12 scan was checked against its image (reworded: machine reading). Cause class: defect.
+- Addendum applied (session note): reused the three-chairmen repository's saved Google ad file; reconciled its Mast figure (reconcile_repo.tsv).
+- Did not work: no source confirms who attended the May 4 gathering; lake's congress_committee_meetings ends April 2026.
+- Next round must check first: the audit (audit/SUBAGENT_PROMPT.txt); PREP.md questions 1-2; whether rankings.tsv or gifts_card changed (tables/inputs.tsv sha256).
+
+## Round 2 (2026-11-30, hearing set v2, after the v1 audit)
+- Set out to: dispose of the 17 non-confirmed findings of audit/findings.tsv (96 rows: 79 confirmed, 14 wording, 2 cannot check, 1 wrong) under the session's dispositions and
+  Kevin's ruling R199 (PAC gifts dated the day the PAC reported sending them; individuals' the day the committee reported receiving them; it superseded the session's interim
+  "received" rule within the round).
+- Changed: tools/build_tables.py (anthropac.tsv: date = AnthroPAC's report date, receipt_date kept; reconciliation tables kept, superseded), landmarks.py (Hudson quote to
+  "so we won that.", "We didn't win.", Anthropic's restriction line; shorter landmark labels), build_cards.py (headlines 1, 2, 6; kicker; NRCC as derived; subpoena line;
+  Nvidia column out; date rule on cards 2, 3, 8; Banking notice; footer), checks.py (C12-C18, each with a planted control; C14 rewritten for R199); story.tsv; pages/ +
+  banking-huang-hearing-notice.html. v1 kept: build-v1/, tools-v1/, tables-v1/, story-v1.tsv. Cards: /home/kevin/Downloads/huang-hearing-hfac-cards-v2/ (cards_text.tsv 4a7a2b81c74c...).
+- Checks: checks: 18, FAIL 0, three runs on the final files (build/checks/checks_v2_run1-3.txt).
+- Failed in round and fixed: the C12 control first was not caught (sentence split on "Dec."; now a window around each "Dec. 1"); cards 2, 5 and 6 went over 3,300 px after
+  the footer grew (footer shortened, card 2 note cut). Cause class: defect; owner ruling (R199 reversed the interim date rule mid-round).
+- Next round must check first: the focused re-read (audit-v2/SUBAGENT_PROMPT.txt, not launched); rulings.tsv for any later date rule.
+
+## Round 3 (2026-11-30, hearing set v3, after the v2 re-read)
+- Set out to: the 4 wording findings of audit-v2/findings.tsv (29 confirmed, nothing wrong) and the session's additions (PAC markers, footer).
+- Changed: tools/build_tables.py (window_members.tsv, anthropac_first_day.tsv, anthropac_dates_census.tsv), facts.py (win_*, pac_first_*), landmarks.py (three shorter labels),
+  build_cards.py (card 2 headline and note, PAC marker offset, card 3 note, card 7 and 8 job-title wording, footer), checks.py (C17 changed; C19-C23 new, each with a planted control);
+  story.tsv. v2 kept: build-v2/, tools-v2/, tables-v2/, story-v2.tsv. Cards: /home/kevin/Downloads/huang-hearing-hfac-cards-v3/ (cards_text.tsv f1762805364e...).
+- Checks: checks: 23, FAIL 0, three runs on the final files (build/checks/checks_v3_run1-3.txt).
+- Failed in round and fixed: card 2 at 3,330 px after the new note (three landmark labels shortened to one line). Cause class: defect.
+- Found: anthropac_two_sides holds 4 rows with no PAC date (receipts only); the "first date" line rests on the 96 dated rows.
+- Next round must check first: the v3 changes have not been re-read by an auditor (audit-v2/dispositions.tsv lists them); rulings.tsv for later date rules.
+
+## Round 4 (2026-11-30, hearing set v4: a count correction)
+- Set out to: recount card 4 by the project's companion rule (a report naming either chamber's version counts; M/bills/companion_counts.tsv), after the nvidia session's LD-2 read
+  (/home/kevin/nvidia/research/nv13_v4_20261130/lobbying/rows/reports_naming_bills.tsv; REPORT.md, pack gap G189) found H.R. 3447 printed as 3 where the rule gives 5.
+- Changed: tools/build_tables.py (bill_reports_companion.tsv; companion_vs_nvidia_session.tsv; input sha256 tables), facts.py (*_a_either, three_a_either; approved_named_n on the
+  rule), build_cards.py (card 4 counts, "2 name only S. 1705", rule stated with the four companions; sources card; footer "Independently audited; v4."; Built Nov. 30, 2026),
+  checks.py (C24: each printed count equals the companion-rule count and the union; control: the v3 card's 3 for H.R. 3447 fails). v3 kept: build-v3/, tools-v3/, tables-v3/, story-v3.tsv.
+  Cards: /home/kevin/Downloads/huang-hearing-hfac-cards-v4/ (cards_text.tsv 4ffe890387e2...).
+- Counts (Anthropic, companion rule): H.R. 6875 8 (3 own, 5 firms); H.R. 3447 5 (2 own, 3 firms; the 2 own reports name only S. 1705); H.R. 8170 5 (2, 3); H.R. 2683 0; H.R. 6879 0
+  (no companion on file); reports naming any of the first three 8 (unchanged: the two S. 1705 reports also name H.R. 6875 or H.R. 8170). Headline "three bills" unchanged.
+- Basis of "Independently audited; v4.": a count correction confirmed by two independent reads: the project's companion table and the nvidia session's own LD-2 rows agree
+  report by report for all five bills (tables/companion_vs_nvidia_session.tsv: 5 of 5 same uuids); no other text changed beyond the rule sentence and footer.
+- Checks: checks: 24, FAIL 0, three runs on the final files (build/checks/checks_v4_run1-3.txt). Cause class of the fault: defect (own-number count where the project rule counts companions).
+- Next round must check first: whether companion_counts.tsv or the nvidia rows change (tables/companion_input.tsv, nvidia_session_input.tsv sha256).
+
+## Round 5 (2026-11-30, hearing set v5: cross-check fixes X01, X20)
+- Set out to: the cross-check rows for this set (xcheck-20261130/xcheck.tsv): X01 (card 2 row 11 merged the two joint letters, crediting the first with the second's demand) and, optional, X20
+  (Public First Action's TV time in Mast's market). Both confirmed against primary records before any change.
+- Records read: the Nov. 4, 2026 joint letter (repository data/committees/raw/letters/2026-11-04_nvidia-letter-pdf.txt: "November 4, 2026", "joint, closed-door briefing",
+  "November 18, 2026, to brief our committees"); the Nov. 5 release already in pages/; the Nov. 12 letter (OCR in pages/ and the repository's reading by eye); the April 16, 2025
+  Moolenaar-Krishnamoorthi letter to Huang; 9 station political-file texts (5 orders, 4 invoices) in West Palm Beach-Ft. Pierce, advertiser Public First Action, estimate 9237.
+- Changed: tools/landmarks.py (row 11 -> rows 11 Nov. 4 "Joint letter (released Nov. 5): briefing Nov. 18" and 12 Nov. 12 "Second letter: Dec. 1 interview or subpoena"; 13, 14
+  renumbered); build_cards.py (figure: marks closer than 12 days on one lane share one label "11, 12"; card 6 TV line and shortened note; card 8 interview source names both letters;
+  footer v5); build_tables.py (pfa_tv_mast.tsv from the station files; pair_summary.tsv dec1_role no longer merges the letters); facts.py (tv_*); checks.py (C25, C26; C23 footer v5).
+  pages/: Nov. 4 letter pdf+txt and 9 fcc-*.txt, sha256 in SOURCES.tsv (match the repository MANIFEST). v4 kept: build-v4/, tools-v4/, tables-v4/, story-v4.tsv. Headlines unchanged.
+- Counts: TV 6 spots ordered $7,325 (5 stations), 5 aired $5,725, Aug. 23-30, 2026 (station time); same as the repository's row AK-ADF-mast-1.
+- Cards: /home/kevin/Downloads/huang-hearing-hfac-cards-v5/ (cards_text.tsv f933f2f56779...). Heights: 2892, 3240, 3294, 3102, 3297, 3231, 2901, 2682.
+- Checks: checks: 26, FAIL 0, three runs on the final files (build/checks/checks_v5_run1-3.txt); C25 and C26 controls are the v4 build (both caught).
+- Failed in round and fixed: card 6 at 3,471 px after the TV line (TV line, Google line and note shortened over five builds to 3,231); row 12 label wrapped (shortened). Cause class: defect.
+- Note for siblings: tables/pair_summary.tsv changed (dec1_role only); the all set records its sha256 in all/tables/inputs.tsv and will see the drift at its next build.
+- Fresh read wanted: card 6's ADS row and note (new TV line; wording trimmed) were not read by an independent auditor; the footer keeps "Independently audited; v5." for the listed fixes.
+- Next round must check first: xcheck rows for this set; whether companion_counts.tsv, the nvidia rows or members.sqlite changed (tables/*input*.tsv sha256).

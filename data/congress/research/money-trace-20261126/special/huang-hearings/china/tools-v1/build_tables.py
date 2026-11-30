@@ -1,0 +1,280 @@
+"""Tables for the China-committee pair set (Moolenaar, chair; Khanna, ranking member). Every number the cards print comes from here.
+Reads (never writes) the money trace's tables; writes only tables/ in this folder. Run: python3 -I tools/build_tables.py
+Inputs (read-only): M/rankings.tsv, M/donor_gifts.tsv, M/donors.tsv, M/bills/companion_counts.tsv, M/bills/anthropic_report_bills.tsv,
+M/bills/member_named_bills.tsv, M/bills/member_subject_bills.tsv, /home/kevin/nvidia/research/lobbying_filings.csv,
+research/posts-study-20261126/posts_all.tsv, pages/ (copied saved pages), tables/lake_bill_titles.tsv (lake.congress_bills, one query),
+lane bill XMLs for bills after the lake's last date, tables/nvidia.tsv (tools/nvidia_compare.py)."""
+import csv, collections, datetime as dt, re, sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+csv.field_size_limit(10 ** 9)
+HERE = Path(__file__).resolve().parents[1]
+M = HERE.parents[2]
+ROOT = M.parents[1]
+T = HERE / 'tables'
+P = HERE / 'pages'
+KEYS = ['moolenaar', 'khanna']
+BIO = {'moolenaar': 'M001194', 'khanna': 'K000389'}
+NAME = {'moolenaar': 'John Moolenaar', 'khanna': 'Ro Khanna'}
+SURNAME = {'moolenaar': 'Moolenaar', 'khanna': 'Khanna'}
+COMMITTEE = 'House Select Committee on the Strategic Competition between the United States and the Chinese Communist Party'
+CODE = 'HSZS'
+
+
+def rd(p, delim='\t'):
+    return list(csv.DictReader(open(p, newline='', encoding='utf-8'), delimiter=delim))
+
+
+def wr(name, rows, cols=None):
+    cols = cols or list(rows[0])
+    with open(T / name, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, cols, delimiter='\t', extrasaction='raise')
+        w.writeheader(); w.writerows(rows)
+
+
+def posts_from_yaml():
+    """Chair / ranking member from the saved congress-legislators committee-membership YAML (block HSZS)."""
+    t = (P / 'cl-committee-membership-current.html').read_text()
+    i = t.index(CODE + ':')
+    blk = t[i:t.index('\n', t.index('\n- name:', i) + 1) + 2000]
+    out = {}
+    for m in re.finditer(r'- name: (.+)\n  party: (\w+)\n  rank: (\d+)\n(?:  title: (.+)\n)?  bioguide: (\w+)', blk):
+        out[m.group(5)] = (m.group(1), m.group(2), int(m.group(3)), m.group(4) or '')
+    return out
+
+
+def gifts():
+    g = [r for r in rd(M / 'donor_gifts.tsv') if r['member_key'] in KEYS]
+    rows = []
+    for r in sorted(g, key=lambda r: (r['member_key'], r['date'], int(r['seq']))):
+        rows.append({'member_key': r['member_key'], 'gift_id': r['gift_id'], 'date': r['date'], 'usd': f"{float(r['usd']):.2f}",
+                     'person_key': r['person_key'], 'name_as_filed': r['name_as_filed'], 'employer_as_filed': r['employer_as_filed'],
+                     'occupation_as_filed': r['occupation_as_filed'], 'committee': r['committee'], 'committee_id': r['committee_id'],
+                     'kind': r['kind'], 'basis': r['basis_direct_joint'], 'extra_kind': r['extra_kind'], 'pointer_source': r['pointer_source'],
+                     'filing_file': r['filing_file'], 'filing_line_no': r['filing_line_no'], 'filing_tran': r['filing_tran'],
+                     'filing_path': r['filing_path'], 'pack_row_id': r['pack_row_id'], 'via_id': r['via_id']})
+    return rows
+
+
+def bill_xml(p):
+    b = ET.parse(p).getroot().find('bill')
+    off = ''
+    for it in b.findall('titles/item'):
+        if it.findtext('titleType', '').startswith('Official Title as Introduced'):
+            off = it.findtext('title')
+    cos = {c.findtext('bioguideId'): (c.findtext('sponsorshipDate'), c.findtext('isOriginalCosponsor'), c.findtext('sponsorshipWithdrawnDate') or '')
+           for c in b.findall('cosponsors/item')}
+    return {'introduced': b.findtext('introducedDate'), 'title': b.findtext('title'), 'official': off,
+            'sponsor': b.findtext('sponsors/item/bioguideId'), 'sponsor_name': b.findtext('sponsors/item/fullName'), 'cos': cos,
+            'n_cosponsors': len(cos)}
+
+
+def main():
+    ok = True
+    # --- members, posts, money, rank
+    yam = posts_from_yaml()
+    rk = {r['key']: r for r in rd(M / 'rankings.tsv') if r['key'] in KEYS}
+    G = gifts()
+    wr('gifts.tsv', G)
+    donors = {r['person_key']: r for r in rd(M / 'donors.tsv')}
+    # member-only donor rank (members serving; candidates' sets out) from the same counted lines
+    mo = collections.Counter()
+    for r in rd(M / 'donor_gifts.tsv'):
+        if not r['is_candidate']:
+            mo[r['person_key']] += float(r['usd'])
+    mo_rank = {k: 1 + sum(1 for w in mo.values() if w > v + 0.005) for k, v in mo.items()}   # competition rank: ties share a rank
+    # --- givers
+    gv = collections.defaultdict(lambda: {k: 0.0 for k in KEYS})
+    gn = collections.defaultdict(lambda: {k: 0 for k in KEYS})
+    for g in G:
+        gv[g['person_key']][g['member_key']] += float(g['usd'])
+        gn[g['person_key']][g['member_key']] += 1
+    givers = []
+    for pk in gv:
+        lines = [g for g in G if g['person_key'] == pk]
+        names = sorted({g['name_as_filed'] for g in lines})
+        occs = sorted({g['occupation_as_filed'] for g in lines})
+        emps = sorted({g['employer_as_filed'] for g in lines})
+        d = donors.get(pk, {})
+        givers.append({'person_key': pk, 'names_as_filed': ' | '.join(names), 'employers_as_filed': ' | '.join(emps),
+                       'occupations_as_filed': ' | '.join(occs), 'usd_moolenaar': f"{gv[pk]['moolenaar']:.2f}", 'usd_khanna': f"{gv[pk]['khanna']:.2f}",
+                       'gifts_moolenaar': gn[pk]['moolenaar'], 'gifts_khanna': gn[pk]['khanna'],
+                       'usd_pair': f"{gv[pk]['moolenaar'] + gv[pk]['khanna']:.2f}", 'both': 'yes' if all(gv[pk][k] > 0 for k in KEYS) else 'no',
+                       'donor_rank_all_sets': d.get('rank_dollars', ''), 'donor_usd_all_sets': d.get('dollars', ''),
+                       'donor_members_all_sets': d.get('members', ''), 'donor_rank_members_only': mo_rank.get(pk, ''),
+                       'donor_usd_members_only': f"{mo.get(pk, 0):.2f}"})
+    givers.sort(key=lambda r: (-float(r['usd_pair']), r['person_key']))
+    wr('givers.tsv', givers)
+    # --- per member summary (pair_summary.tsv is completed after bills and posts)
+    summ = {}
+    for k in KEYS:
+        gs = [g for g in G if g['member_key'] == k]
+        tot = round(sum(float(g['usd']) for g in gs), 2)
+        if abs(tot - float(rk[k]['counted'])) > 0.005:
+            print('FAIL counted', k, tot, rk[k]['counted']); ok = False
+        if len(gs) != int(rk[k]['gifts']) or len({g['person_key'] for g in gs}) != int(rk[k]['people']):
+            print('FAIL gifts/people', k); ok = False
+        nm, party, rank_in, title = yam[BIO[k]]
+        big = max(gs, key=lambda g: float(g['usd']))
+        comm = sorted({g['committee'] for g in gs})
+        summ[k] = {'key': k, 'bioguide': BIO[k], 'name': NAME[k], 'party': 'R' if party == 'majority' else 'D', 'state': 'MI' if k == 'moolenaar' else 'CA',
+                   'committee': COMMITTEE, 'committee_code': CODE, 'post': title, 'counted_usd': f'{tot:.2f}',
+                   'rank': rk[k]['printed_rank'], 'rank_text': rk[k]['printed_rank_text'], 'givers': len({g['person_key'] for g in gs}),
+                   'gifts': len(gs), 'first_date': min(g['date'] for g in gs), 'last_date': max(g['date'] for g in gs),
+                   'largest_gift_usd': f"{float(big['usd']):.2f}", 'own_upto_usd': rk[k]['own_upto'], 'placement': rk[k]['placement'],
+                   'committees_receiving': ' | '.join(comm), 'anthropac_usd': '0.00', 'anthropic_lobbyists_usd': '0.00'}
+        if rk[k]['own_upto'] != rk[k]['counted']:
+            print('NOTE up-to differs', k)
+    # --- bills
+    cc = {(r['member_key'], r['bill']): r for r in rd(M / 'bills/companion_counts.tsv') if r['member_key'] in KEYS}
+    arb = rd(M / 'bills/anthropic_report_bills.tsv')
+    named = [r for r in rd(M / 'bills/member_named_bills.tsv') if r['key'] in KEYS]
+    nv_f = rd(Path('/home/kevin/nvidia/research/lobbying_filings.csv'), ',')
+    rel = (P / 'chinaselect-20261112-second-request.txt').read_text()
+    m = re.search(r'must immediately pass the (.+?) in the NDAA', rel)
+    in_release = [x.strip() for x in re.split(r',\s*(?:and\s+)?|\s+and\s+', m.group(1))] if m else []
+    if len(in_release) != 4:
+        print('FAIL release bills', in_release); ok = False
+    BILLS = ['hr6875', 'hr3447', 'hr8170', 'hr2683', 'hr5885', 'hr9340']
+    brows = []
+    for code in BILLS:
+        x = bill_xml(P / f'BILLSTATUS-119{code}.xml')
+        num = 'H.R. ' + code[2:]
+        roles = {}
+        for k in KEYS:
+            if x['sponsor'] == BIO[k]:
+                roles[k] = ('sponsor', x['introduced'], '')
+            elif BIO[k] in x['cos']:
+                d0, orig, wd = x['cos'][BIO[k]]
+                roles[k] = ('original cosponsor' if orig == 'True' else 'cosponsor', d0, wd)
+            else:
+                roles[k] = ('', '', '')
+        own = sorted({r['uuid'] for r in arb if r['code'] == code})
+        own_in = sorted({r['uuid'] for r in arb if r['code'] == code and r['in_house'] == '1'})
+        posted = sorted({r['posted'] for r in arb if r['code'] == code})
+        qs = sorted({f"{r['year']} {r['quarter']}" for r in arb if r['code'] == code})
+        c = next((cc[(k, num)] for k in KEYS if (k, num) in cc), None)
+        either = int(c['a_either']) if c else len(own)
+        comp_only = int(c['a_companion_only']) if c else 0
+        if c and int(c['a_own']) != len(own):
+            print('FAIL own count vs companion_counts', num, c['a_own'], len(own)); ok = False
+        nv_own = sorted({r['uuid'] for r in nv_f if r['side'] == 'nvidia' and r['current'] == 'yes' and re.search(r'(^|;\s*)H\.R\.\s*' + code[2:] + r'(\s*;|$)', r['bills'])})
+        if c and int(c['n_own']) != len(nv_own):
+            print('FAIL nvidia own count', num, c['n_own'], len(nv_own)); ok = False
+        short = re.sub(r' of 20\d\d$', '', x['title'])
+        brows.append({'code': code, 'bill': num, 'short_title': short, 'title': x['title'], 'official_title': x['official'], 'introduced': x['introduced'],
+                      'sponsor': x['sponsor_name'], 'cosponsors_n': x['n_cosponsors'],
+                      'role_moolenaar': roles['moolenaar'][0], 'role_date_moolenaar': roles['moolenaar'][1],
+                      'role_khanna': roles['khanna'][0], 'role_date_khanna': roles['khanna'][1],
+                      'in_nov12_release': 'yes' if any(short.lower() == s.lower() for s in in_release) else 'no',
+                      'anthropic_reports_own': len(own), 'anthropic_in_house_own': len(own_in), 'anthropic_outside_own': len(own) - len(own_in),
+                      'anthropic_reports_companion_only': comp_only, 'anthropic_reports_either': either,
+                      'companion': c['companion'] if c else '', 'anthropic_quarters_own': ' | '.join(qs), 'anthropic_first_posted': posted[0] if posted else '',
+                      'anthropic_last_posted': posted[-1] if posted else '', 'anthropic_uuids_own': ' '.join(own),
+                      'nvidia_reports_own': len(nv_own), 'nvidia_uuids_own': ' '.join(nv_own)})
+    if sum(b['in_nov12_release'] == 'yes' for b in brows) != 4:
+        print('FAIL release match', in_release); ok = False
+    # control: the member_named_bills table (bills a report names, by member) holds exactly the bills here with reports
+    for k in KEYS:
+        nb = {r['code'] for r in named if r['key'] == k}
+        mine = {b['code'] for b in brows if b[f'role_{k}'] and b['anthropic_reports_own'] > 0}
+        if nb != mine:
+            print('FAIL named bills', k, nb, mine); ok = False
+    # the GAIN AI Act is also named without a bill number (as S.Amdt. 3505 or by name): the published three-chairmen repo's family count
+    fam = {r['key']: r for r in rd(P / 'repo-lobbying_family_reports.csv', ',')}
+    for b in brows:
+        b['anthropic_family_extra'] = b['nvidia_family_extra'] = 0
+        b['family_extra_uuids_anthropic'] = b['family_extra_uuids_nvidia'] = ''
+        if b['code'] == 'hr5885':
+            fa, fn = fam['anthropic:GAIN AI Act'], fam['nvidia:GAIN AI Act']
+            ua = (fa['uuids_by_senate_amendment_number'] + ' ' + fa['uuids_by_name_only']).split()
+            un = (fn['uuids_by_senate_amendment_number'] + ' ' + fn['uuids_by_name_only']).split()
+            if set(fa['uuids_by_bill_number'].split()) != set(b['anthropic_uuids_own'].split()) | set(cc[('moolenaar', 'H.R. 5885')]['a_uuids_companion_only'].split()):
+                print('FAIL GAIN by-number set differs from companion_counts'); ok = False
+            b['anthropic_family_extra'], b['nvidia_family_extra'] = len(ua), len(un)
+            b['family_extra_uuids_anthropic'], b['family_extra_uuids_nvidia'] = ' '.join(ua), ' '.join(un)
+    wr('bills.tsv', brows)
+    # reconcile with the published three-chairmen repo (different basis and filings date): never mixed, stated here
+    nvn = {r['key']: r for r in rd(P / 'repo-nv13_numbers.csv', ',')}
+    repo_m = float(nvn['emp:anthropic:moolenaar']['value'] if 'value' in nvn['emp:anthropic:moolenaar'] else list(nvn['emp:anthropic:moolenaar'].values())[2])
+    gm = [g for g in G if g['member_key'] == 'moolenaar']
+    late = [g for g in gm if g['date'] > '2026-09-30']
+    rec = [{'member_key': 'moolenaar', 'repo_figure_usd': f'{repo_m:.2f}', 'repo_people': list(nvn['emp_people:anthropic:moolenaar'].values())[2],
+            'repo_source': 'huang-three-chairmen-ties research/nv13_numbers.csv CN17, CN18 (filings pulled Nov. 13, 2026)',
+            'counted_usd': f"{sum(float(g['usd']) for g in gm):.2f}", 'counted_people': len({g['person_key'] for g in gm}),
+            'difference_usd': f"{sum(float(g['usd']) for g in gm) - repo_m:.2f}",
+            'lines_explaining': '; '.join(f"{g['date']} {g['name_as_filed']} {float(g['usd']):.2f} (file {g['filing_file']})" for g in late),
+            'lines_explaining_usd': f"{sum(float(g['usd']) for g in late):.2f}",
+            'reason': 'the repo figure equals the pack total (members.sqlite money.summary pack_total 28000, cutoff 2026-09-30); the two gifts dated after Sept. 30, 2026 are on the pre-general report; this set counts every gift in the filings on file (CLAUDE.md, no cutoff)'}]
+    if abs(float(rec[0]['difference_usd']) - float(rec[0]['lines_explaining_usd'])) > 0.005:
+        print('FAIL reconcile does not close'); ok = False
+    wr('repo_reconcile.tsv', rec)
+    # reports naming any of these bills (Anthropic side), one row per report
+    rep = collections.OrderedDict()
+    for r in sorted(arb, key=lambda r: (r['posted'], r['uuid'])):
+        if r['code'] in BILLS:
+            e = rep.setdefault(r['uuid'], {'uuid': r['uuid'], 'registrant': r['registrant'], 'in_house': r['in_house'], 'year': r['year'],
+                                           'quarter': r['quarter'], 'posted': r['posted'], 'bills': []})
+            e['bills'].append(r['bill'])
+    reps = [dict(v, bills='; '.join(sorted(set(v['bills'])))) for v in rep.values()]
+    wr('anthropic_reports.tsv', reps)
+    # other bills on the subject (AI or chips rule of bills/member_subject_bills.tsv) that no Anthropic report on file names
+    titles = {}
+    for r in csv.reader(open(T / 'lake_bill_titles.tsv'), delimiter='\t'):
+        titles[r[0].lower() + r[1]] = r[4]
+    for lane, codes in [('mt6-moolenaar', ['hr9546', 'hr11048']), ('mt6-khanna', ['hr9985', 'hr10044', 'hr10538', 'hres1471'])]:
+        for cd in codes:
+            titles[cd] = bill_xml(M / 'lanes' / lane / 'pages' / f'bill-{cd}.xml')['title']
+    other = []
+    for r in rd(M / 'bills/member_subject_bills.tsv'):
+        if r['member_key'] in KEYS and r['named_own'] == 'no' and r['named_companion'] == 'no':
+            other.append({'member_key': r['member_key'], 'bill': r['bill'], 'code': r['code'], 'role': r['role'], 'date': r['date'],
+                          'introduced': r['introduced'], 'title': titles.get(r['code'], ''), 'rule': r['rules']})
+    for o in other:
+        if not o['title']:
+            print('FAIL no title', o['bill']); ok = False
+    wr('other_subject_bills.tsv', other)
+    # --- posts (study window), text read; stance column never used
+    pat = {'huang_nvidia': re.compile(r'huang|nvidia|jensen', re.I), 'chips_export': re.compile(r'\bchips?\b|semiconductor|export control', re.I)}
+    prow = []
+    allp = collections.Counter()
+    win = {}
+    for r in csv.DictReader(open(ROOT / 'research/posts-study-20261126/posts_all.tsv', newline='', encoding='utf-8'), delimiter='\t'):
+        k = next((k for k in KEYS if r['bioguide'] == BIO[k]), None)
+        if not k:
+            continue
+        allp[k] += 1
+        win.setdefault(k, [r['date'], r['date']])
+        win[k] = [min(win[k][0], r['date']), max(win[k][1], r['date'])]
+        t = r['text']
+        hits = [n for n, p in pat.items() if p.search(t)]
+        if hits:
+            prow.append({'member_key': k, 'date': r['date'], 'time_utc': r['time_utc'], 'handle': r['handle'], 'is_repost': r['is_repost'],
+                         'url': r['url'], 'kinds': ' '.join(hits), 'text': t.replace('\t', ' ').replace('\n', ' / ')})
+    wr('posts.tsv', prow)
+    pc = {}
+    for k in KEYS:
+        mine = [p for p in prow if p['member_key'] == k]
+        pc[k] = {'posts_window_first': win[k][0], 'posts_window_last': win[k][1], 'posts_all': allp[k],
+                 'posts_huang_nvidia': sum('huang_nvidia' in p['kinds'] for p in mine),
+                 'posts_huang_nvidia_own': sum('huang_nvidia' in p['kinds'] and p['is_repost'] == 'no' for p in mine),
+                 'posts_huang_nvidia_reposts': sum('huang_nvidia' in p['kinds'] and p['is_repost'] == 'yes' for p in mine),
+                 'posts_chips_export': sum('chips_export' in p['kinds'] for p in mine)}
+    # --- Nvidia comparison (tools/nvidia_compare.py)
+    nv = {r['key']: r for r in rd(T / 'nvidia.tsv')}
+    out = []
+    for k in KEYS:
+        s = dict(summ[k])
+        s.update(pc[k])
+        s['bills_named_sponsored'] = '; '.join(b['bill'] for b in brows if b[f'role_{k}'] == 'sponsor' and b['anthropic_reports_either'] > 0)
+        s['bills_named_cosponsored'] = '; '.join(b['bill'] for b in brows if 'cosponsor' in b[f'role_{k}'] and b['anthropic_reports_either'] > 0)
+        s['nvidia_employees_usd'] = nv[k]['nv_emp_usd']
+        s['nvidia_lobbyists_usd'] = nv[k]['nv_lob_usd']
+        out.append(s)
+    wr('pair_summary.tsv', out)
+    print('tables written' if ok else 'tables written WITH FAILS')
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,185 @@
+"""Write README.md from docs/README.template.md. Every number and date comes from the sets' tables, their built card text, the
+audits' tables or data/MANIFEST.tsv; nothing is typed here.   python3 scripts/build_readme.py [--check]
+--check: exit 1 if README.md differs from what the template gives (nothing is written)."""
+import collections, csv, html, re, sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+HH = REPO / 'data/congress/research/money-trace-20261126/special/huang-hearings'
+SETS = ['all', 'hfac', 'hpsci', 'china', 'banking']
+NAMES = {'all': 'All eight', 'hfac': 'House Foreign Affairs', 'hpsci': 'House Intelligence', 'china': 'Select Committee on the CCP', 'banking': 'Senate Banking'}
+csv.field_size_limit(10 ** 9)
+
+
+def rd(p):
+    return list(csv.DictReader(open(p, encoding='utf-8', newline=''), delimiter='\t'))
+
+
+def usd(x):
+    return f'${float(x):,.0f}' if float(x) == int(float(x)) else f'${float(x):,.2f}'
+
+
+def headlines(s):
+    rows = rd(HH / s / 'build' / 'cards_text.tsv')
+    story = {r['card']: r['headline'] for r in rd(HH / s / 'story.tsv')}
+    out = {}
+    for r in rows:
+        c = r['card']
+        if 'kind' in r:
+            if r['kind'] == 'headline':
+                out[c] = r['text']
+        elif r.get('headline'):
+            out.setdefault(c, r['headline'])
+    for c in story:
+        if not out.get(c):
+            out[c] = story[c]
+    n = len(sorted((HH / s / 'build').glob(f'{s}-*.html')))
+    return [(i, out.get(str(i), '')) for i in range(1, n + 1)]
+
+
+def grid(s, per_row=4):
+    hl = headlines(s)
+    cells = []
+    for i, h in hl:
+        alt = html.escape(f'Card {i} of {len(hl)}: {h}', quote=True)
+        cells.append(f'<td width="25%" valign="top"><a href="cards/{s}/{i:02d}.png"><img src="cards/{s}/{i:02d}.png" width="200" alt="{alt}"></a>'
+                     f'<br><sub><b>{i}.</b> {html.escape(h)}</sub></td>')
+    rows = ['<tr>' + ''.join(cells[k:k + per_row]) + '</tr>' for k in range(0, len(cells), per_row)]
+    return '<table>\n' + '\n'.join(rows) + '\n</table>'
+
+
+def card_text(s):
+    return '\n'.join(r['text'] for r in rd(HH / s / 'build' / 'cards_text.tsv'))
+
+
+def one(rx, text, what):
+    m = re.search(rx, text)
+    if not m:
+        raise SystemExit(f'build_readme: {what} not found in the card text')
+    return m.group(1)
+
+
+def main():
+    t = (REPO / 'docs' / 'README.template.md').read_text(encoding='utf-8')
+    mem = rd(HH / 'all' / 'tables' / 'members.tsv')
+    F = {r['key']: r['value'] for r in rd(HH / 'all' / 'tables' / 'facts.tsv')}
+    allt = card_text('all')
+    vals = {}
+    # status and versions
+    imp = rd(REPO / 'IMPORT_MANIFEST.tsv')
+    ver = {}
+    for r in imp:
+        ver.setdefault(r['set'], r['version'])
+    vals['VERSIONS'] = ', '.join(f'{NAMES[s]} {ver.get(s, "?")}' for s in ['hfac', 'hpsci', 'china', 'banking', 'all'])
+    vals['STATUS'] = (REPO / 'docs' / 'STATUS.txt').read_text(encoding='utf-8').strip()
+    for s in SETS:
+        vals[f'CARDS:{s}'] = grid(s)
+    vals['N_ALL'] = str(len(headlines('all')))
+    # the leaders
+    lines = ['| Committee | Post | Leader | From people who list Anthropic as employer | People | Rank in chamber | Their bills named in Anthropic’s lobbying reports |',
+             '|---|---|---|---|---|---|---|']
+    for r in mem:
+        lines.append(f"| {r['committee']} | {r['title_as_listed']} | {r['name']} ({r['party']}-{r['state']}) | {usd(r['counted_usd'])} | {r['people']} | "
+                     f"{r['rank_text'] or '–'} | {F.get('bills_' + r['key'], '–')} |")
+    vals['LEADERS'] = '\n'.join(lines)
+    vals['TOTAL'] = usd(F['all_usd']); vals['N_GIFTS'] = F['gifts_n']; vals['N_PEOPLE'] = F['people_n']
+    words = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight'}
+    vals['N_WITH'] = words[int(float(F['with_money_n']))]
+    vals['N_BILLS'] = F['bills_n']; vals['N_REPORTS'] = F['reports_n']
+    vals['FILED'] = one(r'FEC filings on file ([A-Z][a-z]+\.? \d+, \d{4})', allt, 'filing date')
+    vals['LOBBY_THROUGH'] = one(r'through the (\w+ quarter of \d{4})', allt, 'lobbying quarter')
+    vals['POSTS_WINDOW'] = one(r'posts on X in the project’s collection \(([^)]*)\)', allt, 'posts window')
+    due = sorted({m.strip() for s in SETS for m in re.findall(r'(?:^|[.;] )([^.;]*post-general reports?[^.;]*?due (?:Dec|Jan|Feb)\. \d+(?:, \d{4})?)', card_text(s))})
+    vals['STILL_TO_COME'] = '\n'.join(f'  - "{d}" ({", ".join(NAMES[s] for s in SETS if d in card_text(s))} set)' for d in due) or '  - none stated'
+    vals['PYVER'] = 'Python ' + sys.version.split()[0]
+    # checks
+    cl = ['| Set | Checks | Failed |', '|---|---|---|']
+    for s in SETS:
+        cf = next(p for p in (HH / s / 'build' / 'checks' / 'checks_result.tsv', HH / s / 'build' / 'checks' / 'checks.tsv') if p.exists())
+        st = [next((v for v in row if v in ('PASS', 'FAIL')), None) for row in csv.reader(open(cf, encoding='utf-8', newline=''), delimiter='\t')]
+        st = [x for x in st if x]
+        cl.append(f'| {NAMES[s]} | {len(st)} | {sum(1 for x in st if x != "PASS")} |')
+    vals['CHECKS'] = '\n'.join(cl)
+    # sources
+    man = rd(REPO / 'data' / 'MANIFEST.tsv')
+    kinds = collections.OrderedDict()
+
+    def kind(r):
+        p, src = r['path'], r['source']
+        if p.endswith('.fec'):
+            return 'FEC filings (docquery.fec.gov)'
+        if '/ld2-' in p or 'lda.gov' in src or '/lda/' in p:
+            return 'Senate lobbying reports and contribution reports (lda.senate.gov)'
+        if 'BILLSTATUS' in p or '/bill-h' in p:
+            return 'Bill status records (govinfo.gov)'
+        if 'posts_all' in p:
+            return 'Posts on X by members of Congress (the project’s collection)'
+        if p.startswith('data/huang-three-chairmen-ties'):
+            return 'Files of the published three-chairmen repository'
+        if p.startswith('data/nvidia'):
+            return 'Tables of the owner’s Nvidia project'
+        if r['mode'] == 'generated' or p.endswith('.py'):
+            return 'Code: two stand-ins written by the import, one project script'
+        return 'Tables of the project (built from the records above)'
+    for r in man:
+        k = kind(r)
+        kinds.setdefault(k, collections.Counter())
+        kinds[k][r['mode']] += 1
+        kinds[k]['_bytes'] += int(r['bytes'])
+    sl = ['| Kind | Files | Kept | Size here |', '|---|---|---|---|']
+    for k, c in kinds.items():
+        kept = ', '.join(f'{n} {m.replace("_", " ")}' for m, n in sorted(c.items()) if m != '_bytes')
+        sl.append(f'| {k} | {sum(n for m, n in c.items() if m != "_bytes")} | {kept} | {c["_bytes"] / 1e6:.1f} MB |')
+    pages = sum(len(rd(HH / s / 'pages' / 'SOURCES.tsv')) for s in SETS if (HH / s / 'pages' / 'SOURCES.tsv').exists())
+    sl.append(f'| Saved official pages of the sets (letters, releases, transcripts, filings), in each set’s `pages/` | {pages} rows in the sets’ `pages/SOURCES.tsv` (all saved pages) | whole, with sha256 | |')
+    exr = [(s, r) for s in SETS if (HH / s / 'EXCERPTS.tsv').exists() for r in rd(HH / s / 'EXCERPTS.tsv')]
+    kinds_ex = collections.Counter(re.sub(r'\s*\(.*', '', r['kind']) for s, r in exr)
+    vals['EXCERPTS'] = (f'{len(exr)} saved pages in the five sets are kept as excerpts (' + ', '.join(f'{n} {k}' for k, n in kinds_ex.most_common()) +
+                        f'), with {sum(int(r["passages"] or 0) for s, r in exr)} passages in all; whole, they were '
+                        f'{sum(int(r["full_bytes"]) for s, r in exr) / 1e6:.1f} MB.')
+    sl.append(f'| News reports and organisations’ pages, in the sets’ `pages/` | {len(exr)} | excerpts (see below) | '
+              f'{sum(int(r["excerpt_bytes"]) for s, r in exr) / 1e6:.2f} MB |')
+    vals['SOURCES'] = ('Modes: *whole* = the file as saved; *fec lines* = only the lines the build reads; *grep* = only the lines naming a word the build '
+                       'looks for; *sqlite subset* = six tables of a 1.1 GB database; *scrub scratch* = the file with the owner’s scratch paths replaced.\n\n'
+                       + '\n'.join(sl))
+    # audits
+    al = ['| Set | Audit | Findings | Confirmed | Wording | Wrong | Other | Dispositions |', '|---|---|---|---|---|---|---|---|']
+    for s in SETS:
+        for d in sorted(p for p in (HH / s).glob('audit*') if p.is_dir()):
+            f = d / 'findings.tsv'
+            disp = len(rd(d / 'dispositions.tsv')) if (d / 'dispositions.tsv').exists() else 0
+            if not f.exists():
+                al.append(f'| {NAMES[s]} | {d.name} | – | – | – | – | – | {disp} |')
+                continue
+            c = collections.Counter((r.get('verdict') or '').split(' ')[0].lower() for r in rd(f))
+            n = sum(c.values())
+            al.append(f'| {NAMES[s]} | {d.name} | {n} | {c["confirmed"]} | {c["wording"]} | {c["wrong"]} | {n - c["confirmed"] - c["wording"] - c["wrong"]} | {disp} |')
+    vals['AUDITS'] = '\n'.join(al)
+    xc = rd(HH / 'xcheck-20261130' / 'xcheck.tsv')
+    vc = collections.Counter()
+    for r in xc:
+        v = r['verdict'].strip('"').lower()
+        vc['agree' if v.startswith('agree') else 'are both right on different bases' if v.startswith('both right') else
+           'found the set wrong and the other record right (each set corrects these in its next version)' if v.startswith('b right') else
+           'could not be decided from the records' if v.startswith('cannot') else 'other'] += 1
+    per = collections.Counter(s.strip() for r in xc for s in r['set'].split(';'))
+    vals['XCHECK'] = (f'The cross-check of Nov. 30, 2026 set {len(xc)} statements of the sets beside what another set or the three-chairmen repository says '
+                      'about the same thing, and read the primary record for each: ' + '; '.join(f'{n} {k}' for k, n in vc.most_common()) + '. Rows per set: '
+                      + ', '.join(f'{NAMES.get(k, k)} {n}' for k, n in sorted(per.items())) + '. Each row and what the set did about it is in '
+                      '`data/congress/research/money-trace-20261126/special/huang-hearings/xcheck-20261130/xcheck.tsv` and the sets’ `audit-xcheck/dispositions.tsv`.')
+    for k, v in vals.items():
+        t = t.replace('{{' + k + '}}', str(v))
+    left = re.findall(r'\{\{[^}]+\}\}', t)
+    if left:
+        raise SystemExit(f'build_readme: unfilled {left}')
+    if '--check' in sys.argv:
+        same = (REPO / 'README.md').read_text(encoding='utf-8') == t
+        print('build_readme: README.md ' + ('is current' if same else 'differs from the template'))
+        return 0 if same else 1
+    (REPO / 'README.md').write_text(t, encoding='utf-8')
+    print('build_readme: README.md written')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

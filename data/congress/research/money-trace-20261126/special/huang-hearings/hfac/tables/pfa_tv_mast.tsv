@@ -1,0 +1,10 @@
+station	kind	spots	gross_usd	aired_station_time	page	sha256
+WPTV-TV	order	1	1600.00		pages/fcc-wptv-order-333cee1f.txt	7ca734156c481a820827e378396e72345620626d6795e9db6661a5b168591be1
+WPBF	order	1	1575.00		pages/fcc-wpbf-order-70ac30b0.txt	49562ac340fe654111242e1700c089046d340d9a16bdd0b060082dce8d190ba9
+WPEC	order	1	900.00		pages/fcc-wpec-order-602b407c.txt	2371fabbaa4f16002497ff5482d9945929c764dd7574f2e1fda123f272b3a520
+WTVX	order	2	3000.00		pages/fcc-wtvx-order-f0e850a5.txt	27d3adb1523efd3664d50b10372697ea87c04fcb84e5a6df39be6febbbca91df
+WFLX	order	1	250.00		pages/fcc-wflx-order-0da11bcf.txt	98a2de32dda5eb8aea1609dc2d8d346b1d01114d974c2408825609925c7679e4
+WPBF	invoice	1	1575.00	2026-08-23 9:58 AM	pages/fcc-wpbf-invoice-f5caebd0.txt	02d12026e79b128078d6784c5d9e5695ccab7eb12d3e17c9f134e39e060975fd
+WPEC	invoice	1	900.00	2026-08-30 10:59 AM	pages/fcc-wpec-invoice-26185e02.txt	d97b43f2dd2d13a314e3dfcb4896a60071651cf8fec2debec231bdfc32446bb8
+WTVX	invoice	2	3000.00	2026-08-29 08:33 PM; 2026-08-29 10:31 PM	pages/fcc-wtvx-invoice-af51b82c.txt	6a7a8eaf13784bd85c47de6d663a4aba2cf774867738e86b1b9c82de3eed09c9
+WFLX	invoice	1	250.00	2026-08-30 9:42 AM	pages/fcc-wflx-invoice-e9c4f531.txt	8f50eb050aa15012282b99398d8c70132c9209ac842e90a0209788d1dc3d61aa

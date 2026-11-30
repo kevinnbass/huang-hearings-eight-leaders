@@ -1,0 +1,25 @@
+check	name	result	detail	control
+C1	card count within 10 and every card built	PASS	9 cards	control: 11 cards would fail (n<=10)
+C2	every PNG 1290 px wide and at most 3300 px tall	PASS	{1: (1290, 2346), 2: (1290, 3267), 3: (1290, 3006), 4: (1290, 2736), 5: (1290, 2187), 6: (1290, 3069), 7: (1290, 1872), 8: (1290, 2958), 9: (1290, 2478)}	control: limit 1000 px fails
+C3	headlines equal story.tsv	PASS	[]	control: a changed headline differs
+C4a	every quotation in quotes.tsv is word for word in its saved source	PASS	[]	control: a quote with an added word is not found
+C4b	every quoted span on a card is part of a checked quotation	PASS	26 spans	control: an altered span matches nothing
+C5	every number and count printed is recomputed from the inputs	PASS	113 numbers	control: planted 16 people and $80,560 caught: ['card 1: 80,560', 'card 1: 16']
+C6	four bills named in the Nov. 12 release; every bill number printed is in the bill tables	PASS	[]	control: H.R. 99999 is not in the tables
+C7	each member’s role and date on each bill equal the Congress.gov status file	PASS	[]	control: compared field by field
+C8	timeline: gift dots sum to each total, one per gift; one report mark per report; landmark dates and their phrases in the sources	PASS	dots 24, sums {'moolenaar': 31750.0, 'khanna': 48800.0}, reports 9/9, landmark phrases missing []	control: a dot off by $1 fails the sum test
+C9	fairness line on every card	PASS		control: an altered line is absent
+C10	identity by shape: every marker kind drawn has its shape in the legend	PASS	used ['doc', 'gift', 'pent', 'plus', 'span', 'tri_down', 'tri_up'], legend ['doc', 'gift', 'pent', 'plus', 'span', 'tri_down', 'tri_up']	control: the legend is read from the built card
+C11	no street address, e-mail or phone number on any card	PASS	[]	control: a phone number is caught
+C12	pair_summary.tsv: two rows, dollars and gifts equal the counted lines	PASS	[('moolenaar', '31750.00', '7'), ('khanna', '48800.00', '17')]	control: recomputed from donor_gifts.tsv
+C13	givers table: one row per giver of $300 or more, the rest in one folded row; together every giver	PASS	12 named rows + 3 folded = 15 givers	control: one extra row fails
+C15	closed-door appears only inside a quotation of the chairmen’s letters (CH-A1-26, -67)	PASS	3 uses	control: an unquoted “The interview is closed-door.” fails
+C16	card 2: no before/after-the-hearing framing; the not-counted reattribution stated (CH-A1-17)	PASS	Their two largest bursts of gifts from Anthropic employees: $25,000 to Khanna on Sept. 15–16, 2025, and $21,000 to Moolenaar on May 16–20, 2026	control: the v1 headline wording fails
+C17	card 6: own words for both men in the headline; the repost labelled as a repost (CH-A1-52)	PASS	In their own words: Huang “has become a symbol of elite impunity” (Khanna); Nvidia cannot “be irresponsible” (Moolenaar)	control: the v1 headline (a repost) fails: contains “See you”
+C18	card 7: the compel line carries “once we are in the majority”; 23 co-signers named; no gifts-after-letter line (CH-A1-55, -56)	PASS		control: v1 text had $21,000
+C19	card 8: gifts under $300 folded (no Sihao Huang line); Lofgren’s two filed occupations (CH-A1-60, -61, -62)	PASS		control: v1 text had Sihao Huang
+C20	lobbyists: a member not searched is printed as not searched; the Anthropic rows read are on file and none is counted (CH-A1-12, -64)	PASS	7 rows read	control: Khanna’s v1 “$0” fails
+C21	card 4 headline: “a chip bill”, not “the chip bill” (CH-A1-38)	PASS	Anthropic’s reports also name the GAIN AI Act, a chip bill Moolenaar sponsors, and one more he cosponsors	control: v1 wording fails
+C22	timeline: no two marks overlap; one mark per Anthropic report (CH-A1-28, -29, -30)	PASS	50 marks, 9 reports, overlaps []	control: a mark set on top of another overlaps
+C23	no headline sets a gift date beside an act as an interval (“N days after/before”, “after his last gift”); card 2 rows neither (coordinator, v2.1)	PASS	[] []	control: the v2 card 2 headline fails
+C14	checks write only to their output folder	PASS	/mnt/data/projects/anthropic/congress/research/money-trace-20261126/special/huang-hearings/china/build/checks	control: path test

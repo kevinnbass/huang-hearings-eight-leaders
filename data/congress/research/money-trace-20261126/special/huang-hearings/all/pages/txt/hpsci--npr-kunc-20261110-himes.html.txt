@@ -1,0 +1,7 @@
+EXCERPT, not the whole page. Address: https://www.kunc.org/2026-11-10/rep-jim-himes-d-conn-on-the-national-security-implications-of-the-nvidia-scandal. Read: 2026-11-30T04:06:01Z. Whole saved page: sha256 f196679447f97389cc6d7e4fcaf31b0b4ded4ef9f446f9b1d57c279020c1ab89, 160605 bytes. Below: each passage a card quotes or relies on, with about one sentence of context on each side.
+
+I was a little surprised by the NVIDIA statement because the - you know, it may be true that they don't have evidence, but that's not in any way exculpatory prior to the completion of an investigation. INSKEEP: When you say that second category, influence, I guess we should mention that Jensen Huang's general policy - understandably, he sells chips - is that he's in favor of selling more and more chips to China. That's been the policy he's pursued.
+
+[…]
+
+I mean, and this is sort of a classic potential conflict of interest, right? He wants to sell chips to China, and he has advocated for his right to do so, possibly against the interests of the United States. But also, if there is a romantic relationship - and most of us have been in romantic relationships - and you've got an overwhelming desire to - you know, to accommodate or to do good things for this individual with whom you have a romantic relationship.

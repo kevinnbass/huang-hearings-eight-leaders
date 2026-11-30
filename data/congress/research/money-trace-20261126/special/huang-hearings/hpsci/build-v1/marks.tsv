@@ -1,0 +1,55 @@
+what	lane_or_member	date	usd	shape	source
+gift	himes	2025-08-28	7000.00	circle	gifts.tsv 1920779 23095137
+gift	crawford	2025-09-11	3500.00	circle	gifts.tsv 1919777 SA11A.15900
+gift	crawford	2025-09-11	3500.00	circle	gifts.tsv 1919777 SA11A.15901
+gift	himes	2026-07-14	3500.00	circle	gifts.tsv 2023953 25325748
+gift	himes	2026-07-15	5000.00	bull	gifts.tsv 2004439 25422052
+gift	himes	2026-07-15	3500.00	circle	gifts.tsv 2023953 25325780
+gift	himes	2026-07-16	5000.00	bull	gifts.tsv 2004439 25422053
+gift	himes	2026-07-20	5000.00	bull	gifts.tsv 2004439 25422056
+gift	crawford	2026-07-22	3500.00	circle	gifts.tsv 2025883 SA11A.16588
+gift	crawford	2026-10-05	20000.00	ring	gifts.tsv 2038375 SA11AI.4131
+gift	crawford	2026-10-05	15000.00	ring	gifts.tsv 2038375 SA11AI.4129
+other money	crawford	2026-07-07	1000.00	square	other_money.tsv HM326
+other money	crawford	2026-04-15	3500.00	diamond	other_money.tsv LD-203 person 65212
+other money	himes	2026-09-25	2000.00	square	other_money.tsv HM20523
+landmark	ca	2025-05-15		tri	bills.tsv H.R. 3447
+landmark	ca	2025-11-18		tri	bills.tsv H.R. 5885
+landmark	ca	2025-12-18		tri	bills.tsv H.R. 6875
+landmark	ca	2026-04-21		tri	bills.tsv H.R. 8170
+landmark	ca	2026-07-09		tri	pages/bill-119hr9624-rh.html
+landmark	ca	2026-11-18		tri	pages/bill-119hr9624-rh.html
+landmark	ca	2025-12-19		plus	quotes.tsv C1
+landmark	ca	2026-11-12		plus	quotes.tsv C2
+landmark	ca	2026-11-15		plus	quotes.tsv C3
+landmark	ca	2026-11-16		plus	quotes.tsv C4
+landmark	ca	2026-11-17		plus	quotes.tsv C5
+landmark	ca	2026-11-05		plus	quotes.tsv D3
+landmark	ha	2025-05-16		plus	quotes.tsv H1
+landmark	ha	2026-05-12		plus	quotes.tsv H2
+landmark	ha	2026-11-10		plus	quotes.tsv H3
+landmark	ha	2026-11-15		plus	quotes.tsv H4
+landmark	ha	2026-11-23		plus	quotes.tsv H5
+landmark	ha	2026-11-13		plus	quotes.tsv J1
+landmark	an	2026-01-20		doc	reports.tsv f1f12efe-e53f-4396-886b-2fb674e4e22e
+landmark	an	2026-01-20		doc	reports.tsv b0e6f976-3cb6-499d-885e-9ae42150c81e
+landmark	an	2026-04-19		doc	reports.tsv 342832c2-08e4-49cf-99d3-8c0a79549a6c
+landmark	an	2026-04-20		doc	reports.tsv 90cc74f3-1bd5-40c1-bba0-8d6e00fbb200
+landmark	an	2026-07-19		doc	reports.tsv eae91755-71b5-4876-89fa-b65a1e0fb75a
+landmark	an	2026-07-20		doc	reports.tsv 9389667a-a5ea-4572-bf77-a71207627990
+landmark	an	2026-07-20		doc	reports.tsv 812e5787-90df-48ef-a801-500468d63047
+landmark	an	2026-10-18		doc	reports.tsv 7c921e66-2c9a-4838-afc6-82fc4633c673
+landmark	an	2026-10-20		doc	reports.tsv 2cc797fa-e091-4272-96a3-bc0f11dc1c3e
+landmark	an	2026-10-20		doc	reports.tsv d0b9f104-2212-4fcc-8304-5c978c366768
+landmark	an	2025-11-18		star	quotes.tsv A2
+landmark	an	2026-11-22		star	quotes.tsv A1
+landmark	ev	2026-11-03		flag	general election, Nov. 3, 2026
+landmark	ev	2026-12-01		down	quotes.tsv D1
+dated row		2025-05-16		plus	Himes and others applaud limits on Nvidia chip exports to China
+dated row		2025-12-19		plus	Crawford: “We must starve China of the compute they need to compete”
+dated row		2026-05-12		plus	Himes: “We ought to be cultivating, not damaging, our relationship” with Anthropic
+dated row		2026-07-09		tri	Crawford introduces H.R. 9624, the House intelligence authorization for 2027
+dated row		2026-11-05		plus	The three chairmen release their first letter asking Huang to brief them
+dated row		2026-11-12		plus	Second letter: a closed-door, transcribed interview on Dec. 1, or a subpoena
+dated row		2026-11-17		plus	The committees: Huang will appear Dec. 1
+dated row		2026-11-22		star	Anthropic’s Sarah Heck urges passage of three chip bills (card 2)

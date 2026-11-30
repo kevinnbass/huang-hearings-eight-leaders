@@ -1,0 +1,418 @@
+card	part	printed	kind	ref	fmt
+1	head	Seven	fact	with_money_n	Word
+1	head	eight	fact	leaders_n	word
+1	head	$340,050	fact	all_usd	usd
+1	body	10	cell	members.tsv :: key=mast :: rank	int
+1	body	433	cell	members.tsv :: key=mast :: rank_of	int
+1	body	7	fact	mast_people	int
+1	body	R	literal	party	
+1	body	$57,000	fact	mast_counted_usd	usd
+1	body	12	cell	members.tsv :: key=meeks :: rank	int
+1	body	433	cell	members.tsv :: key=meeks :: rank_of	int
+1	body	7	fact	meeks_people	int
+1	body	D	literal	party	
+1	body	$53,000	fact	meeks_counted_usd	usd
+1	body	23	cell	members.tsv :: key=crawford :: rank	int
+1	body	433	cell	members.tsv :: key=crawford :: rank_of	int
+1	body	3	fact	crawford_people	int
+1	body	R	literal	party	
+1	body	$45,500	fact	crawford_counted_usd	usd
+1	body	63	cell	members.tsv :: key=himes :: rank	int
+1	body	433	cell	members.tsv :: key=himes :: rank_of	int
+1	body	3	fact	himes_people	int
+1	body	D	literal	party	
+1	body	$29,000	fact	himes_counted_usd	usd
+1	body	51	cell	members.tsv :: key=moolenaar :: rank	int
+1	body	433	cell	members.tsv :: key=moolenaar :: rank_of	int
+1	body	6	fact	moolenaar_people	int
+1	body	R	literal	party	
+1	body	$31,750	fact	moolenaar_counted_usd	usd
+1	body	17	cell	members.tsv :: key=khanna :: rank	int
+1	body	433	cell	members.tsv :: key=khanna :: rank_of	int
+1	body	12	fact	khanna_people	int
+1	body	D	literal	party	
+1	body	$48,800	fact	khanna_counted_usd	usd
+1	body	19	cell	members.tsv :: key=scott :: rank	int
+1	body	100	cell	members.tsv :: key=scott :: rank_of	int
+1	body	9	fact	scott_people	int
+1	body	R	literal	party	
+1	body	$75,000	fact	scott_counted_usd	usd
+1	body	38	fact	senate_zero	int
+1	body	D	literal	party	
+1	body	$0	fact	warren_counted_usd	usd
+1	body	65	fact	gifts_n	int
+1	body	29	fact	people_n	int
+1	body	seven	fact	bills_n	word
+1	body	seven	fact	bills_members_n	word
+1	body	1	literal	page number	
+1	body	16	literal	page count	
+2	head	65	fact	gifts_n	int
+2	head	20	fact	months_span	int
+2	body	2026	literal	axis year	
+2	body	1	literal	Dec. 1, the interview date (landmarks.tsv H5)	
+2	body	3	literal	Dec. 3, the hearing date (landmarks.tsv H6)	
+2	body	$57,000	fact	mast_counted_usd	usd
+2	body	$53,000	fact	meeks_counted_usd	usd
+2	body	$45,500	fact	crawford_counted_usd	usd
+2	body	$29,000	fact	himes_counted_usd	usd
+2	body	$31,750	fact	moolenaar_counted_usd	usd
+2	body	$48,800	fact	khanna_counted_usd	usd
+2	body	$75,000	fact	scott_counted_usd	usd
+2	body	$0	fact	warren_counted_usd	usd
+2	body	27	literal	detail strip start, Oct. 27, 2026	
+2	body	6	literal	detail strip end, Dec. 6, 2026	
+2	body	March 11, 2025	cell	landmarks.tsv :: lid=A1 :: date	dlong
+2	body	June 25, 2025	cell	landmarks.tsv :: lid=A2 :: date	dlong
+2	body	June 10, 2026	cell	landmarks.tsv :: lid=A3 :: date	dlong
+2	body	Nov. 3, 2026	cell	landmarks.tsv :: lid=E1 :: date	dlong
+2	body	Nov. 4, 2026	cell	landmarks.tsv :: lid=H1 :: date	dlong
+2	body	Nov. 12, 2026	cell	landmarks.tsv :: lid=H2 :: date	dlong
+2	body	Nov. 17, 2026	cell	landmarks.tsv :: lid=H3 :: date	dlong
+2	body	Nov. 23, 2026	cell	landmarks.tsv :: lid=H4 :: date	dlong
+2	body	Dec. 1, 2026	cell	landmarks.tsv :: lid=H5 :: date	dlong
+2	body	Dec. 3, 2026	cell	landmarks.tsv :: lid=H6 :: date	dlong
+2	body	10	fact	reports_n	int
+2	body	Jan. 20, 2026	cell	reports.tsv :: first :: posted	dlong
+2	body	Oct. 20, 2026	cell	reports.tsv :: last :: posted	dlong
+2	body	7	literal	placement cap, days (audit ALL2-28; check C19)	
+2	body	2	literal	page number	
+2	body	16	literal	page count	
+3	head	four	fact	nov12_n	word
+3	head	three	fact	nov12_named_n	word
+3	head	six	fact	nov12_named_backers_n	word
+3	body	8	cell	bills.tsv :: family=AI OVERWATCH Act :: anthropic_reports	int
+3	body	3	cell	bills.tsv :: family=AI OVERWATCH Act :: in_house	int
+3	body	5	cell	bills.tsv :: family=AI OVERWATCH Act :: outside	int
+3	body	5	cell	bills.tsv :: family=Chip Security Act :: anthropic_reports	int
+3	body	2	cell	bills.tsv :: family=Chip Security Act :: in_house	int
+3	body	3	cell	bills.tsv :: family=Chip Security Act :: outside	int
+3	body	5	cell	bills.tsv :: family=MATCH Act :: anthropic_reports	int
+3	body	2	cell	bills.tsv :: family=MATCH Act :: in_house	int
+3	body	3	cell	bills.tsv :: family=MATCH Act :: outside	int
+3	body	0	cell	bills.tsv :: family=Remote Access Security Act :: anthropic_reports	int
+3	body	Nov. 12, 2026	cell	quotes.tsv :: qid=B1 :: date	dlong
+3	body	Nov. 22, 2026	cell	quotes.tsv :: qid=B2 :: date	dlong
+3	body	3	literal	page number	
+3	body	16	literal	page count	
+4	head	seven	fact	bills_n	word
+4	head	five	fact	bills_max	word
+4	body	8	cell	bills.tsv :: family=AI OVERWATCH Act :: anthropic_reports	int
+4	body	5	cell	bills.tsv :: family=Chip Security Act :: anthropic_reports	int
+4	body	5	cell	bills.tsv :: family=MATCH Act :: anthropic_reports	int
+4	body	2	cell	bills.tsv :: family=GAIN AI Act :: anthropic_reports	int
+4	body	1	cell	bills.tsv :: family=Ratepayer Protection Act :: anthropic_reports	int
+4	body	1	cell	bills.tsv :: family=Kids Online Safety Act :: anthropic_reports	int
+4	body	1	cell	bills.tsv :: family=BLADE Act :: anthropic_reports	int
+4	body	1	fact	bills_mast	int
+4	body	1	fact	bills_meeks	int
+4	body	4	fact	bills_crawford	int
+4	body	0	fact	bills_himes	int
+4	body	5	fact	bills_moolenaar	int
+4	body	1	fact	bills_khanna	int
+4	body	1	fact	bills_scott	int
+4	body	5	fact	bills_warren	int
+4	body	7	fact	bills_n	int
+4	body	$57k	fact	mast_counted_usd	klab
+4	body	$53k	fact	meeks_counted_usd	klab
+4	body	$46k	fact	crawford_counted_usd	klab
+4	body	$29k	fact	himes_counted_usd	klab
+4	body	$32k	fact	moolenaar_counted_usd	klab
+4	body	$49k	fact	khanna_counted_usd	klab
+4	body	$75k	fact	scott_counted_usd	klab
+4	body	$0	fact	warren_counted_usd	usd
+4	body	two	cell	bills.tsv :: family=GAIN AI Act :: reports_without_number	word
+4	body	4	literal	page number	
+4	body	16	literal	page count	
+5	head	seven	fact	contacts_members_n	word
+5	head	four	fact	warren_contacts_n	word
+5	body	23	fact	letter_others	int
+5	body	March 11, 2025	cell	contacts.tsv :: eid=E01 :: date	dlong
+5	body	23	fact	letter_others	int
+5	body	June 25, 2025	cell	contacts.tsv :: eid=E02 :: date	dlong
+5	body	23	fact	letter_others	int
+5	body	Feb. 10, 2026	cell	contacts.tsv :: eid=E03 :: date	dlong
+5	body	23	fact	letter_others	int
+5	body	March 23, 2026	cell	contacts.tsv :: eid=E04 :: date	dlong
+5	body	23	fact	letter_others	int
+5	body	May 12, 2026	cell	contacts.tsv :: eid=E05 :: date	dlong
+5	body	23	fact	letter_others	int
+5	body	June 10, 2026	cell	contacts.tsv :: eid=E06 :: date	dlong
+5	body	23	fact	letter_others	int
+5	body	Aug. 10, 2026	cell	contacts.tsv :: eid=E08 :: date	dlong
+5	body	23	fact	letter_others	int
+5	body	Sept. 17, 2026	cell	contacts.tsv :: eid=E09 :: date	dlong
+5	body	23	fact	letter_others	int
+5	body	Sept. 18, 2026	cell	contacts.tsv :: eid=E10 :: date	dlong
+5	body	23	fact	letter_others	int
+5	body	Oct. 27, 2026	cell	contacts.tsv :: eid=E11 :: date	dlong
+5	body	5	literal	page number	
+5	body	16	literal	page count	
+6	head	Eight	fact	multi_givers_n	Word
+6	head	29	fact	people_n	int
+6	head	$134,500	fact	top3_usd	usd
+6	head	39.6%	fact	top3_share	pct
+6	head	$340,050	fact	all_usd	usd
+6	body	Anthropic / Anthropic PBC	cell	givers.tsv :: person_key=LOFGREN,PETER :: employers_as_filed	str
+6	body	Software Engineer / Member of Technical Staff	cell	givers.tsv :: person_key=LOFGREN,PETER :: occupations_as_filed	str
+6	body	$68,000	cell	givers.tsv :: person_key=LOFGREN,PETER :: usd	usd
+6	body	ANTHROPIC / Anthropic PBC	cell	givers.tsv :: person_key=ZIEGLER,DANIEL :: employers_as_filed	str
+6	body	MACHINE LEARNING RESEARCHER / RESEARCHER	cell	givers.tsv :: person_key=ZIEGLER,DANIEL :: occupations_as_filed	str
+6	body	$40,000	cell	givers.tsv :: person_key=ZIEGLER,DANIEL :: usd	usd
+6	body	Anthropic PBC / ANTHROPIC	cell	givers.tsv :: person_key=LIN,TAO :: employers_as_filed	str
+6	body	Member Of Technical Staff / Technical Staff	cell	givers.tsv :: person_key=LIN,TAO :: occupations_as_filed	str
+6	body	$26,500	cell	givers.tsv :: person_key=LIN,TAO :: usd	usd
+6	body	Anthropic / Anthropic PBC	cell	givers.tsv :: person_key=BILLS,STEVEN :: employers_as_filed	str
+6	body	AI Researcher	cell	givers.tsv :: person_key=BILLS,STEVEN :: occupations_as_filed	str
+6	body	$26,000	cell	givers.tsv :: person_key=BILLS,STEVEN :: usd	usd
+6	body	Anthropic, PBC / Anthropic	cell	givers.tsv :: person_key=LUCY,MICHAEL :: employers_as_filed	str
+6	body	Member of Technical Staff	cell	givers.tsv :: person_key=LUCY,MICHAEL :: occupations_as_filed	str
+6	body	$17,000	cell	givers.tsv :: person_key=LUCY,MICHAEL :: usd	usd
+6	body	ANTHROPIC	cell	givers.tsv :: person_key=JOHNSTON,SCOTT :: employers_as_filed	str
+6	body	MEMBER OF TECHNICAL STAFF	cell	givers.tsv :: person_key=JOHNSTON,SCOTT :: occupations_as_filed	str
+6	body	$15,500	cell	givers.tsv :: person_key=JOHNSTON,SCOTT :: usd	usd
+6	body	Anthropic PBC / ANTHROPIC	cell	givers.tsv :: person_key=MARKOV,TODOR :: employers_as_filed	str
+6	body	Technical Staff / MEMBER OF TECHNICAL STAFF	cell	givers.tsv :: person_key=MARKOV,TODOR :: occupations_as_filed	str
+6	body	$15,500	cell	givers.tsv :: person_key=MARKOV,TODOR :: usd	usd
+6	body	ANTHROPIC / Anthropic PBC	cell	givers.tsv :: person_key=BRICKEN,TRENTON :: employers_as_filed	str
+6	body	RESEARCHER	cell	givers.tsv :: person_key=BRICKEN,TRENTON :: occupations_as_filed	str
+6	body	$14,000	cell	givers.tsv :: person_key=BRICKEN,TRENTON :: usd	usd
+6	body	21	fact	singles_n	int
+6	body	$117,550	literal	sum of givers.tsv usd where members_n=1	
+6	body	6	literal	page number	
+6	body	16	literal	page count	
+7	head	Twelve	fact	khanna_givers_n	Word
+7	head	eight	fact	khanna_only_n	word
+7	body	Anthropic / Anthropic PBC	cell	givers.tsv :: person_key=LOFGREN,PETER :: employers_as_filed	str
+7	body	Software Engineer / Member of Technical Staff	cell	givers.tsv :: person_key=LOFGREN,PETER :: occupations_as_filed	str
+7	body	$7,000	cell	givers.tsv :: person_key=LOFGREN,PETER :: to_khanna	usd
+7	body	ANTHROPIC / Anthropic PBC	cell	givers.tsv :: person_key=ZIEGLER,DANIEL :: employers_as_filed	str
+7	body	MACHINE LEARNING RESEARCHER / RESEARCHER	cell	givers.tsv :: person_key=ZIEGLER,DANIEL :: occupations_as_filed	str
+7	body	$3,500	cell	givers.tsv :: person_key=ZIEGLER,DANIEL :: to_khanna	usd
+7	body	Anthropic PBC / ANTHROPIC	cell	givers.tsv :: person_key=LIN,TAO :: employers_as_filed	str
+7	body	Member Of Technical Staff / Technical Staff	cell	givers.tsv :: person_key=LIN,TAO :: occupations_as_filed	str
+7	body	$4,000	cell	givers.tsv :: person_key=LIN,TAO :: to_khanna	usd
+7	body	Anthropic / Anthropic PBC	cell	givers.tsv :: person_key=BILLS,STEVEN :: employers_as_filed	str
+7	body	AI Researcher	cell	givers.tsv :: person_key=BILLS,STEVEN :: occupations_as_filed	str
+7	body	$7,000	cell	givers.tsv :: person_key=BILLS,STEVEN :: to_khanna	usd
+7	body	Anthropic	cell	givers.tsv :: person_key=JANDALI,ABDUL :: employers_as_filed	str
+7	body	GTM	cell	givers.tsv :: person_key=JANDALI,ABDUL :: occupations_as_filed	str
+7	body	$7,000	cell	givers.tsv :: person_key=JANDALI,ABDUL :: to_khanna	usd
+7	body	Anthropic	cell	givers.tsv :: person_key=THOMAS,DRAKE :: employers_as_filed	str
+7	body	Member Of Technical Staff	cell	givers.tsv :: person_key=THOMAS,DRAKE :: occupations_as_filed	str
+7	body	$7,000	cell	givers.tsv :: person_key=THOMAS,DRAKE :: to_khanna	usd
+7	body	Anthropic	cell	givers.tsv :: person_key=HUBINGER,EVAN :: employers_as_filed	str
+7	body	Research Scientist	cell	givers.tsv :: person_key=HUBINGER,EVAN :: occupations_as_filed	str
+7	body	$3,500	cell	givers.tsv :: person_key=HUBINGER,EVAN :: to_khanna	usd
+7	body	Anthropic	cell	givers.tsv :: person_key=LEIKE,JAN :: employers_as_filed	str
+7	body	Technical Staff	cell	givers.tsv :: person_key=LEIKE,JAN :: occupations_as_filed	str
+7	body	$3,500	cell	givers.tsv :: person_key=LEIKE,JAN :: to_khanna	usd
+7	body	Anthropic	cell	givers.tsv :: person_key=SAUNDERS,WILLIAM :: employers_as_filed	str
+7	body	AI Researcher	cell	givers.tsv :: person_key=SAUNDERS,WILLIAM :: occupations_as_filed	str
+7	body	$3,500	cell	givers.tsv :: person_key=SAUNDERS,WILLIAM :: to_khanna	usd
+7	body	Anthropic	cell	givers.tsv :: person_key=BLEICH,JEFFREY :: employers_as_filed	str
+7	body	Advisor	cell	givers.tsv :: person_key=BLEICH,JEFFREY :: occupations_as_filed	str
+7	body	$2,500	cell	givers.tsv :: person_key=BLEICH,JEFFREY :: to_khanna	usd
+7	body	2	literal	givers to Khanna under $300 (folded)	
+7	body	$300	literal	fold threshold	
+7	body	$300	literal	sum of to_khanna under $300	
+7	body	$48,800	fact	khanna_counted_usd	usd
+7	body	$300	literal	fold threshold	
+7	body	$3,500	literal	each Jandali line, filing 2025567	
+7	body	14	literal	pre-general report period end, filing 2036910 header	
+7	body	7	literal	page number	
+7	body	16	literal	page count	
+8	head	Thirteen	fact	singles_other_n	Word
+8	head	$90,250	fact	singles_other_usd	usd
+8	head	$15,000	fact	singles_other_max_usd	usd
+8	body	ANTHROPIC	cell	givers.tsv :: person_key=GUPTA,RISHI :: employers_as_filed	str
+8	body	SOFTWARE ENGINEER	cell	givers.tsv :: person_key=GUPTA,RISHI :: occupations_as_filed	str
+8	body	$15,000	cell	givers.tsv :: person_key=GUPTA,RISHI :: usd	usd
+8	body	ANTHROPIC	cell	givers.tsv :: person_key=DENISON,CARSON :: employers_as_filed	str
+8	body	MEMBER OF TECHNICAL STAFF	cell	givers.tsv :: person_key=DENISON,CARSON :: occupations_as_filed	str
+8	body	$7,000	cell	givers.tsv :: person_key=DENISON,CARSON :: usd	usd
+8	body	ANTHROPIC	cell	givers.tsv :: person_key=JONES,ANDREW :: employers_as_filed	str
+8	body	MEMBER OF TECHNICAL STAFF	cell	givers.tsv :: person_key=JONES,ANDREW :: occupations_as_filed	str
+8	body	$7,000	cell	givers.tsv :: person_key=JONES,ANDREW :: usd	usd
+8	body	Anthropic PBC	cell	givers.tsv :: person_key=NORDBY,ROSS :: employers_as_filed	str
+8	body	Technical Staff Member	cell	givers.tsv :: person_key=NORDBY,ROSS :: occupations_as_filed	str
+8	body	$8,500	cell	givers.tsv :: person_key=NORDBY,ROSS :: usd	usd
+8	body	Anthropic, PBC	cell	givers.tsv :: person_key=LEE,RAPHAEL :: employers_as_filed	str
+8	body	Member of Technical Staff	cell	givers.tsv :: person_key=LEE,RAPHAEL :: occupations_as_filed	str
+8	body	$8,000	cell	givers.tsv :: person_key=LEE,RAPHAEL :: usd	usd
+8	body	ANTRHOPIC	cell	givers.tsv :: person_key=BROWN,THOMAS :: employers_as_filed	str
+8	body	EXECUTIVE	cell	givers.tsv :: person_key=BROWN,THOMAS :: occupations_as_filed	str
+8	body	$3,500	cell	givers.tsv :: person_key=BROWN,THOMAS :: usd	usd
+8	body	Anthropic	cell	givers.tsv :: person_key=GOLDMANWETZLER,JACOB :: employers_as_filed	str
+8	body	Researcher	cell	givers.tsv :: person_key=GOLDMANWETZLER,JACOB :: occupations_as_filed	str
+8	body	$8,500	cell	givers.tsv :: person_key=GOLDMANWETZLER,JACOB :: usd	usd
+8	body	Anthropic	cell	givers.tsv :: person_key=BURNS,COLLIN :: employers_as_filed	str
+8	body	Member of Technical Staff	cell	givers.tsv :: person_key=BURNS,COLLIN :: occupations_as_filed	str
+8	body	$3,500	cell	givers.tsv :: person_key=BURNS,COLLIN :: usd	usd
+8	body	ANTHROPIC	cell	givers.tsv :: person_key=CHEN,BRIAN :: employers_as_filed	str
+8	body	RESEARCH ENGINEER	cell	givers.tsv :: person_key=CHEN,BRIAN :: occupations_as_filed	str
+8	body	$8,500	cell	givers.tsv :: person_key=CHEN,BRIAN :: usd	usd
+8	body	ANTHROPIC	cell	givers.tsv :: person_key=EDWARDSAPPELL,ELIZABETH :: employers_as_filed	str
+8	body	MEMBER OF OPERATIONS STAFF	cell	givers.tsv :: person_key=EDWARDSAPPELL,ELIZABETH :: occupations_as_filed	str
+8	body	$8,500	cell	givers.tsv :: person_key=EDWARDSAPPELL,ELIZABETH :: usd	usd
+8	body	ANTHROPIC	cell	givers.tsv :: person_key=EHRLICH,JACOB :: employers_as_filed	str
+8	body	MTS	cell	givers.tsv :: person_key=EHRLICH,JACOB :: occupations_as_filed	str
+8	body	$8,500	cell	givers.tsv :: person_key=EHRLICH,JACOB :: usd	usd
+8	body	ANTHROPIC	cell	givers.tsv :: person_key=KINGSLAND,NEERAV :: employers_as_filed	str
+8	body	TECHNOLOGY	cell	givers.tsv :: person_key=KINGSLAND,NEERAV :: occupations_as_filed	str
+8	body	$3,500	cell	givers.tsv :: person_key=KINGSLAND,NEERAV :: usd	usd
+8	body	1	literal	single givers under $300 (folded)	
+8	body	$300	literal	fold threshold	
+8	body	$250	literal	sum under $300	
+8	body	$300	literal	fold threshold	
+8	body	8	literal	page number	
+8	body	16	literal	page count	
+9	head	$110,000	fact	where_in_no_report	usd
+9	head	$340,050	fact	all_usd	usd
+9	body	$57,000	fact	mast_counted_usd	usd
+9	body	$53,000	fact	meeks_counted_usd	usd
+9	body	$45,500	fact	crawford_counted_usd	usd
+9	body	$29,000	fact	himes_counted_usd	usd
+9	body	$31,750	fact	moolenaar_counted_usd	usd
+9	body	$48,800	fact	khanna_counted_usd	usd
+9	body	$75,000	fact	scott_counted_usd	usd
+9	body	$0	fact	warren_counted_usd	usd
+9	body	$175,050	fact	where_own_campaign	usd
+9	body	$15,000	fact	where_own_lpac	usd
+9	body	$37,000	fact	where_own_share_unplaced	usd
+9	body	$3,000	fact	where_party_doc	usd
+9	body	$110,000	fact	where_in_no_report	usd
+9	body	$35,000	cell	members.tsv :: key=crawford :: in_no_report	usd
+9	body	$75,000	cell	members.tsv :: key=scott :: in_no_report	usd
+9	body	$49,000	cell	hfac_where_ended.tsv :: member=mast && recipient_kind=his campaign :: usd	usd
+9	body	$5,000	cell	hfac_where_ended.tsv :: member=mast && recipient_kind=his leadership PAC :: usd	usd
+9	body	$3,000	cell	hfac_where_ended.tsv :: member=mast && recipient_kind=party committee :: usd	usd
+9	body	$38,500	cell	hfac_where_ended.tsv :: member=meeks && recipient_kind=his campaign :: usd	usd
+9	body	$14,500	cell	hfac_where_ended.tsv :: member=meeks && recipient_kind=his leadership PAC :: usd	usd
+9	body	9	literal	page number	
+9	body	16	literal	page count	
+10	head	three	fact	nrsc_nine_direct_n	word
+10	head	$118,600	fact	nrsc_nine_direct_usd	usd
+10	head	$15,000	fact	nrsc_pac_usd	usd
+10	body	Feb. 5, 2026	cell	nrsc_direct.tsv :: tran_id=SA11A.29987864 :: date_used	dlong
+10	body	$44,300	cell	nrsc_direct.tsv :: tran_id=SA11A.29987864 :: usd	usd
+10	body	Feb. 17, 2026	cell	nrsc_direct.tsv :: tran_id=SA11A.30048581 :: date_used	dlong
+10	body	$18,300	cell	nrsc_direct.tsv :: tran_id=SA11A.30048581 :: usd	usd
+10	body	Feb. 18, 2026	cell	nrsc_direct.tsv :: tran_id=SA11A.30054998 :: date_used	dlong
+10	body	$26,000	cell	nrsc_direct.tsv :: tran_id=SA11A.30054998 :: usd	usd
+10	body	April 28, 2026	cell	nrsc_direct.tsv :: tran_id=SA11A.30404565 :: date_used	dlong
+10	body	$15,000	cell	nrsc_direct.tsv :: tran_id=SA11A.30404565 :: usd	usd
+10	body	Aug. 26, 2026	cell	nrsc_direct.tsv :: tran_id=SA11C.30984703 :: nrsc_date	dlong
+10	body	Aug. 6, 2026	cell	nrsc_direct.tsv :: tran_id=SA11C.30984703 :: date_used	dlong
+10	body	$15,000	cell	nrsc_direct.tsv :: tran_id=SA11C.30984703 :: usd	usd
+10	body	Aug. 20, 2026	cell	nrsc_direct.tsv :: tran_id=SA11A.30962818 :: date_used	dlong
+10	body	$15,000	cell	nrsc_direct.tsv :: tran_id=SA11A.30962818 :: usd	usd
+10	body	$75,000	fact	scott_counted_usd	usd
+10	body	five	fact	nrsc_memo_people	word
+10	body	17	fact	nrsc_memo_lines	int
+10	body	9	fact	nrsc_memo_parents	int
+10	body	$292,486.63	fact	nrsc_memo_usd	usd2
+10	body	10	literal	page number	
+10	body	16	literal	page count	
+11	head	$110,000	fact	top_cmte_usd	usd
+11	body	$110,000	fact	cmte_Foreign Affairs	usd
+11	body	R	literal	party	
+11	body	$57,000	fact	mast_counted_usd	usd
+11	body	D	literal	party	
+11	body	$53,000	fact	meeks_counted_usd	usd
+11	body	$74,500	fact	cmte_Intelligence	usd
+11	body	R	literal	party	
+11	body	$45,500	fact	crawford_counted_usd	usd
+11	body	D	literal	party	
+11	body	$29,000	fact	himes_counted_usd	usd
+11	body	$80,550	fact	cmte_China	usd
+11	body	R	literal	party	
+11	body	$31,750	fact	moolenaar_counted_usd	usd
+11	body	D	literal	party	
+11	body	$48,800	fact	khanna_counted_usd	usd
+11	body	$75,000	fact	cmte_Banking	usd
+11	body	R	literal	party	
+11	body	$75,000	fact	scott_counted_usd	usd
+11	body	D	literal	party	
+11	body	$0	fact	warren_counted_usd	usd
+11	body	$209,250	fact	chairs_usd	usd
+11	body	$130,800	fact	ranking_usd	usd
+11	body	11	literal	page number	
+11	body	16	literal	page count	
+12	head	Four	fact	house_top25_n	Word
+12	head	six	fact	house_leaders_n	word
+12	head	25	literal	threshold of facts key house_top25_n (rank <= 25)	
+12	head	433	fact	house_n	int
+12	head	19	fact	scott_rank	int
+12	head	100	fact	senate_n	int
+12	body	10	cell	chamber_counted.tsv :: key=mast :: rank	int
+12	body	12	cell	chamber_counted.tsv :: key=meeks :: rank	int
+12	body	17	cell	chamber_counted.tsv :: key=khanna :: rank	int
+12	body	23	cell	chamber_counted.tsv :: key=crawford :: rank	int
+12	body	51	cell	chamber_counted.tsv :: key=moolenaar :: rank	int
+12	body	63	cell	chamber_counted.tsv :: key=himes :: rank	int
+12	body	19	cell	chamber_counted.tsv :: key=scott :: rank	int
+12	body	10	cell	members.tsv :: key=mast :: rank	int
+12	body	433	cell	members.tsv :: key=mast :: rank_of	int
+12	body	12	cell	members.tsv :: key=meeks :: rank	int
+12	body	433	cell	members.tsv :: key=meeks :: rank_of	int
+12	body	17	cell	members.tsv :: key=khanna :: rank	int
+12	body	433	cell	members.tsv :: key=khanna :: rank_of	int
+12	body	23	cell	members.tsv :: key=crawford :: rank	int
+12	body	433	cell	members.tsv :: key=crawford :: rank_of	int
+12	body	51	cell	members.tsv :: key=moolenaar :: rank	int
+12	body	433	cell	members.tsv :: key=moolenaar :: rank_of	int
+12	body	63	cell	members.tsv :: key=himes :: rank	int
+12	body	433	cell	members.tsv :: key=himes :: rank_of	int
+12	body	19	cell	members.tsv :: key=scott :: rank	int
+12	body	100	cell	members.tsv :: key=scott :: rank_of	int
+12	body	38	fact	senate_zero	int
+12	body	433	fact	house_n	int
+12	body	283	fact	house_zero	int
+12	body	100	fact	senate_n	int
+12	body	38	fact	senate_zero	int
+12	body	12	literal	page number	
+12	body	16	literal	page count	
+13	body	Nov. 17, 2026	cell	quotes.tsv :: qid=CH3 :: date	dlong
+13	body	Nov. 23, 2026	cell	quotes.tsv :: qid=CH1 :: date	dlong
+13	body	Nov. 9, 2026	cell	quotes.tsv :: qid=CH2 :: date	dlong
+13	body	Nov. 16, 2026	cell	quotes.tsv :: qid=CH4 :: date	dlong
+13	body	Nov. 12, 2026	cell	quotes.tsv :: qid=CH6 :: date	dlong
+13	body	Nov. 10, 2026	cell	quotes.tsv :: qid=CH5 :: date	dlong
+13	body	2	literal	posts_huang.tsv own count	
+13	body	0	literal	posts_huang.tsv repost count	
+13	body	1	literal	posts_huang.tsv own count	
+13	body	4	literal	posts_huang.tsv repost count	
+13	body	0	literal	posts_huang.tsv own count	
+13	body	7	literal	posts_huang.tsv repost count	
+13	body	13	literal	page number	
+13	body	16	literal	page count	
+14	body	Nov. 24, 2026	cell	quotes.tsv :: qid=RM1 :: date	dlong
+14	body	Nov. 10, 2026	cell	quotes.tsv :: qid=RM2 :: date	dlong
+14	body	Nov. 23, 2026	cell	quotes.tsv :: qid=RM3 :: date	dlong
+14	body	Nov. 24, 2026	cell	quotes.tsv :: qid=RM4 :: date	dlong
+14	body	Nov. 23, 2026	cell	quotes.tsv :: qid=RM5 :: date	dlong
+14	body	0	literal	posts_huang.tsv own count	
+14	body	3	literal	posts_huang.tsv repost count	
+14	body	0	literal	posts_huang.tsv own count	
+14	body	1	literal	posts_huang.tsv repost count	
+14	body	4	literal	posts_huang.tsv own count	
+14	body	1	literal	posts_huang.tsv repost count	
+14	body	14	literal	page number	
+14	body	16	literal	page count	
+15	body	Nov. 12, 2026	cell	quotes.tsv :: qid=SB1 :: date	dlong
+15	body	Nov. 12, 2026	cell	quotes.tsv :: qid=SB2 :: date	dlong
+15	body	Nov. 19, 2026	cell	quotes.tsv :: qid=SB3 :: date	dlong
+15	body	Oct. 29, 2026	cell	quotes.tsv :: qid=SB4 :: date	dlong
+15	body	Nov. 23, 2026	cell	quotes.tsv :: qid=SB5 :: date	dlong
+15	body	2	literal	posts_huang.tsv own count	
+15	body	0	literal	posts_huang.tsv repost count	
+15	body	5	literal	posts_huang.tsv own count	
+15	body	1	literal	posts_huang.tsv repost count	
+15	body	15	literal	page number	
+15	body	16	literal	page count	
+16	body	65	fact	gifts_n	int
+16	body	2013792	literal	FEC filing id, banking set v4	
+16	body	2014360	literal	FEC filing id of the NRSC report holding SA11C.30984703	
+16	body	$300	literal	fold threshold	
+16	body	16	literal	page number	
+16	body	16	literal	page count	
