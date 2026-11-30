@@ -1,0 +1,4 @@
+cycle_file	rows_to_the_eights_22_committees_matching_anthropic_substring	of_which_word_anthropic	of_which_philanthropic	control_rows_matching_nvidia	queried
+lake.fec_individual_contributions_2020	14	0	14	16	2026-11-30T21:24Z lake-psql (lane_reader), employer or occupation ILIKE, cmte_id or other_id in N/tables/committees_read.tsv
+lake.fec_individual_contributions_2022	1	0	1	11	same
+lake.fec_individual_contributions_2024	6	0	6	47	same

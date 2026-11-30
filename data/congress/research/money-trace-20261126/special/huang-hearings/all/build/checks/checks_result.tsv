@@ -23,7 +23,7 @@ C21	card 5 Crawford note short and plainly not counted (audit F07; control: v4 b
 C22	sibling statements X04/X05 absent; records.tsv passages on their pages	PASS	0	caught	
 C23	every printed rank equals rankings.tsv rank_counted and the rank recomputed from the counted totals; rank_text from it, never the printed-rank columns (ruling h; control: tables-v6)	PASS	0	caught	
 C24	employer wording true for every counted giver (audit F04)	PASS	0	caught	
-C25	card 5 headline read at once; Scott by the committee’s account, the release passage on its page, the transcript limit in the body (ruling d; control: v6)	PASS	0	caught	
+C25	card 5 headline read at once; Scott by the committee’s account and the transcript’s 1:01:36 line, the release passage on its page (ruling d; v9; control: v6)	PASS	0	caught	
 C27	Huang’s resignation and reinstatement from Nvidia’s filings, once, on card 1 (ruling g; control: v6, twice)	PASS	0	caught	
 C28	R200: the reattributed $7,000 counted for the person named, said on cards 7 and 16; the not-counted disclosures gone; Jandali note kept (control: v5)	PASS	0	caught	
 C29	the $50 gift dated by ActBlue’s report, said on cards 2 and 16 (audit N5, N6)	PASS	0	caught	
@@ -54,7 +54,7 @@ C37	Khanna’s figures equal M/rankings.tsv on cards 1, 2, 7, 11, 12; the two re
 C38	one basis for the GAIN AI Act reports without a number, the same sentence on cards 4 and 16 (control: v5)	PASS	0	caught	
 C39	June 11 attribution by the committee’s release, on its page (control: v5)	PASS	0	caught	
 C41	Anthropic’s PAC: four gifts, $8,000, both sides read from saved filings, on card 11 with sent and received dates, on the timeline, out of the $347,050; the NRSC line moved off card 10 (ruling a; control: v6)	PASS	0	caught	
-C42	card 11 (committees compared) folded through cards_dropped.tsv; its fact on card 12; 16 cards or fewer (ruling b; control: v6)	PASS	0	caught	
+C42	card 11 (committees compared) folded through cards_dropped.tsv; its fact on card 12; 20 cards or fewer (ruling b; v9 limit 16-20; control: v6)	PASS	0	caught	
 C43	card 2 headline is the computed bunching (fewest days holding more than half the dollars), no act beside it (ruling c; control: v6)	PASS	0	caught	
 C44	card 5: the Aug. 10 letter’s “incident” explained in its own words (audit-r3 s12; control: v6)	PASS	0	caught	
 C46	one fill or shape, one meaning: card 4 triangles, card 9 fills distinct, open diamond (ruling f, rule 8; control: v6)	PASS	0	caught	
@@ -75,3 +75,16 @@ C61	no card says “independent audit” (launch point f; control: planted on ca
 C62	pair_compare re-run after the sibling sets’ current tables; every difference has its basis (control: an old run)	PASS	0	caught	
 C63	card 12: Khanna’s givers’ California addresses and his district’s county stated from saved records, no conclusion drawn (control: v7)	PASS	0	caught	
 C64	card 10: the NRSC’s lines filed with employer Nvidia stated, none from Scott’s two Nvidia givers (control: v7)	PASS	0	caught	
+C65	card 4: Warren’s $709.50 out of the headline, kept in the table (audit-r4 s3; control: v8)	PASS	0	caught	
+C66	card 3: “two named by both”, not “in common” (audit-r4 s4; control: v8)	PASS	0	caught	
+C67	card 5: the transcript’s own words at 1:01:36 cited for Scott, word for word on the saved page (audit-r4 n4; control: v8)	PASS	0	caught	
+C68	card 11: “$8,000 in all”; why NVPAC’s report starts Aug. 17 (its first transaction, a bank fee) though it registered Aug. 27, read on the filing (audit-r4 s5, s6; control: v8)	PASS	0	caught	
+C69	card 12: earlier years named as the 2020–2024 election cycles (the $8,250 holds a gift of Dec. 3, 2019) (audit-r4 n3; control: v8)	PASS	0	caught	
+C70	card 16 points to this set’s own card 9 for the split (audit-r4 s7; control: v8)	PASS	0	caught	
+C71	card 13: both companies’ lobbyists by one rule, every leader’s figure and bar equal to L/by_member.tsv read directly, both sides together, the limits and dates; card 16 states both (launch point 2; control: v8, no card)	PASS	0	caught	
+C72	the one small-gift sentence, word for word, on cards 1 and 12 and no other variant; its rule on the FEC’s saved pages (launch point C; control: v8)	PASS	0	caught	
+C73	the three largest lobbyist lines read on the committees’ filings; Anthropic’s side is the rows’ sum, $9,500, not the summary’s $10,000 (control: one confirmation removed)	PASS	0	caught	
+C74	all_summary.tsv (the table other sets read) carries the like-for-like Nvidia figures and both companies’ lobbyist figures (launch point D; control: tables-v8)	PASS	0	caught	
+C75	the audit-r4 planted faults absent from the build, the true text present (control: the audit-r4 copies)	PASS	0	caught	
+C76	every non-confirmed audit-r4 finding has exactly one disposition row with its check (control: one row removed)	PASS	0	caught	
+C77	the eight’s lobbyist totals, both sides and each part, equal the sum of L/by_member.tsv’s per-member cells and of its gift rows; card 13 prints that sum (coordinator; control: the summary text’s $10,000)	PASS	0	caught	

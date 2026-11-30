@@ -594,3 +594,54 @@ w('anthropac_days_summary.tsv', ['member', 'pac_date', 'recipient_date', 'gifts_
                                  'gifts_to_other_committees', 'other_committees', 'hard_money_rows_that_day', 'hard_money_distinct_members', 'source'], sd)
 print('v8 tables written')
 
+# ------------------------------------------------------------------ v9 (lobbyists, both companies, one rule; the small-gift rule from the FEC's own pages)
+# (a) lobbyists' and firm PACs' gifts to the two, Anthropic's firms and Nvidia's firms: copied by script from the lobbyists-both measurement
+#     (pages/lobbyists-both-by_member.tsv, -gifts.tsv; sha256 in SOURCES.tsv) with each counted line confirmed on the filings (tables/lobby_confirm.tsv)
+LBM = {r['member']: r for r in rd(P / 'lobbyists-both-by_member.tsv')}
+LBG = [r for r in rd(P / 'lobbyists-both-gifts.tsv') if r['member'] in KEYS and r['status'] == 'counted']
+LBC = rd(T / 'lobby_confirm.tsv')
+LBL = rd(T / 'lobby_confirm_lake.tsv')
+assert len(LBC) == len(LBG) and all(c['ld203_item_confirmed'] == 'yes' and c['fec_line_confirmed'] in ('yes', 'n/a') for c in LBC)
+assert all(any(l['giver'] == c['giver'] and float(l['usd']) == float(c['usd']) for l in LBL) for c in LBC if c['fec_line_confirmed'] == 'n/a')
+FIRM = {'NAVIGATORS GLOBAL LLC (FORMERLY DC NAVIGATORS, LLC)': 'Navigators Global', 'BALLARD PARTNERS': 'Ballard Partners', 'TIBER CREEK GROUP': 'Tiber Creek Group',
+        'BROWNSTEIN HYATT FARBER SCHRECK, LLP': 'Brownstein Hyatt Farber Schreck', 'THORN RUN PARTNERS': 'Thorn Run Partners'}
+lbo = []
+for k in KEYS:
+    b = LBM[k]
+    for side in ('anthropic', 'nvidia'):
+        gs = [g for g in LBG if g['member'] == k and g['client_side'] == side]
+        tot = sum(float(g['amount']) for g in gs)
+        assert abs(tot - float(b[f'{side}_total_usd'])) < 0.005 and len(gs) == int(b[f'{side}_total_gifts'])
+        named = sum(float(g['amount']) for g in gs if g['named_for_client_that_quarter'] == 'yes')
+        fpac = sum(float(g['amount']) for g in gs if g['firm_pac'] == 'yes')
+        assert abs(named - float(b[f'{side}_named_usd'])) < 0.005 and abs(fpac - float(b[f'{side}_firmpac_usd'])) < 0.005
+        from24 = sum(float(g['amount']) for g in gs if g['committee_date'] >= '2024-01-01')
+        lbo.append([k, side, f'{tot:.2f}', len(gs), f'{named:.2f}', f'{tot - named - fpac:.2f}', f'{fpac:.2f}', f'{from24:.2f}',
+                    '; '.join(sorted({FIRM[g['firm']] for g in gs})), '; '.join(sorted({g['giver'].title() for g in gs if g['named_for_client_that_quarter'] == 'yes'})),
+                    min((g['committee_date'] for g in gs), default=''), max((g['committee_date'] for g in gs), default=''),
+                    '; '.join(f"{g['giver']} {g['committee_date']} {float(g['amount']):.2f} LD-203 {g['ld203_filing_uuid'][:8]} / {g['fec_filing_and_line'][:60]}" for g in gs),
+                    'pages/lobbyists-both-by_member.tsv; pages/lobbyists-both-gifts.tsv; tables/lobby_confirm.tsv'])
+w('lobbyists_both.tsv', ['member', 'side', 'usd', 'gifts', 'named_usd', 'other_usd', 'firm_pac_usd', 'usd_from_2024', 'firms', 'named_lobbyists', 'first', 'last', 'lines', 'source'], lbo)
+# (b) the small-gift rule, each part from the FEC's own pages (saved by tools/fetch.py, sha256 in SOURCES.tsv)
+RULE = [('candidate committee: itemize over $200 in the election cycle', 'Aggregates over $200 when added to other contributions received from the same source during the election cycle', 'fec-help-cand-individual-contributions.html'),
+        ('itemized entry carries employer', 'It includes the name, mailing address, employer, and occupation of the individual', 'fec-help-cand-individual-contributions.html'),
+        ('PACs and party committees: over $200 in a calendar year', 'either by itself or when added to the contributor’s previous contributions made during the same calendar year', 'fec-help-recording-receipts.html'),
+        ('authorized committees report on an election-cycle basis', 'are aggregated on a per-election basis for purposes of monitoring contribution limits, and on an', 'fec-help-recording-receipts.html'),
+        ('conduit itemizes each earmarked gift, $200 or less included', 'The name and mailing address of each person making an earmarked contribution, including earmarked contributions of $200 or less', 'fec-help-pac-earmarked-v2.html'),
+        ('conduit: employer for earmarked gifts over $200', 'The occupation and employer of each individual making an earmarked contribution exceeding $200', 'fec-help-pac-earmarked-v2.html')]
+w('small_gift_rule.tsv', ['part', 'phrase', 'page', 'found'], [[a, b, c, 'yes' if norm(b) in norm(page_text(P / c)) else 'no'] for a, b, c in RULE])
+print('v9 tables written')
+# (c) v9: the reconciliation with the chairmen repository, lobbyists' rows restated on the one rule for both companies (lobbyists_both.tsv):
+#     this set now counts each firm's gifts to Crawford on both sides; the repository reads from 2024, so Tiber Creek Group's 2023 gift is the one difference
+RC9 = rd(T / 'reconcile_chairmen_repo.tsv')
+for r in RC9:
+    if r['item'].startswith('lobbyist gift'):
+        firm = re.search(r'\d{4}-\d\d-\d\d (.+?) for ', r['lines']).group(1)
+        gs = [g for g in LBG if g['member'] == 'crawford' and g['firm'] == firm]
+        alln = sum(float(g['amount']) for g in gs); f24 = sum(float(g['amount']) for g in gs if g['committee_date'] >= '2024-01-01')
+        r['this_set_usd'] = f'{alln:.2f}'
+        r['reason'] = ('same gift, same rule (v9: lobbyists of both companies counted by one rule; card 2)' if abs(alln - float(r['repository_usd'])) < 0.005 else
+                       f'this set counts from Jan. 2023 ({alln:.2f}); the repository from 2024 ({f24:.2f} here on its basis)')
+        assert abs(f24 - float(r['repository_usd'])) < 0.005
+w('reconcile_chairmen_repo.tsv', ['member', 'item', 'repository_usd', 'this_set_usd', 'lines', 'reason'], [[r[k] for k in ('member', 'item', 'repository_usd', 'this_set_usd', 'lines', 'reason')] for r in RC9])
+print('v9 reconciliation restated')

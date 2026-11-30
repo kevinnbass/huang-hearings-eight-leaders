@@ -1,8 +1,8 @@
-bill	code	house_version	anthropic_reports_either	nvidia_reports_either	nvidia_filings_any_version	nvidia_uuids	by_title_blade_or_distillation	window	source
-S. 1705	s1705	H.R. 3447	5	8	9	00bbd66f 017c32c9 4caec807 528e6285 6228b1d5 e3bcdce8 e76ce48d f0e5f186		2025 Q4 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
-S. 3150	s3150	H.R. 5885	2	1	1	4da03236		2025 Q4 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
-S. 3374	s3374		0	0	0			2025 Q4 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
-S. 3519	s3519	H.R. 2683	0	5	5	00bbd66f 017c32c9 4caec807 6228b1d5 e3bcdce8		2025 Q4 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
-S. 4281	s4281	H.R. 8170	5	0	0			2025 Q4 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
-S. 4456	s4456	H.R. 6875	8	6	6	00bbd66f 017c32c9 4caec807 6228b1d5 e3bcdce8 f0e5f186		2025 Q4 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
-S. 5252	s5252		1	0	0		0	2025 Q4 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
+bill	code	house_version	anthropic_reports_either	nvidia_reports_either	nvidia_reports_oct2025_sep2026	nvidia_filings_any_version	nvidia_uuids	by_title_blade_or_distillation	window	source
+S. 1705	s1705	H.R. 3447	5	11	8	13	00bbd66f 017c32c9 4caec807 528e6285 6228b1d5 65879724 adf866b5 cfd97d85 e3bcdce8 e76ce48d f0e5f186		all on file: 2025 Q1 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
+S. 3150	s3150	H.R. 5885	2	1	1	1	4da03236		all on file: 2025 Q1 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
+S. 3374	s3374		0	0	0	0			all on file: 2025 Q1 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
+S. 3519	s3519	H.R. 2683	0	5	5	5	00bbd66f 017c32c9 4caec807 6228b1d5 e3bcdce8		all on file: 2025 Q1 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
+S. 4281	s4281	H.R. 8170	5	0	0	0			all on file: 2025 Q1 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
+S. 4456	s4456	H.R. 6875	8	6	6	6	00bbd66f 017c32c9 4caec807 6228b1d5 e3bcdce8 f0e5f186		all on file: 2025 Q1 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json
+S. 5252	s5252		1	0	0	0		0	all on file: 2025 Q1 to 2026 Q3, latest version per registrant and period	pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json

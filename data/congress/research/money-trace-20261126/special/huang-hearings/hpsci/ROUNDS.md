@@ -150,3 +150,29 @@
   candidate at 26) and the NVPAC Form 1 name at the wrong index -> fixed, asserted.
 - Not printed: trade groups' PACs (SIA, ITI, TechNet gave neither member anything; their membership of Nvidia not checked here) - tables/trade_pacs.tsv only.
 - Next round must check first: a fresh read of the v8 sentences (cards 1, 2, 5, 7); post-general reports (due Dec. 3) for both companies' sides and NVPAC's next report.
+
+## Round 9 (2026-11-30, hpsci pair set v9; audit-r4 fixes, both companies' lobbyists, the common small-gift sentence)
+- Set out to: disposition the audit-r4 readers' findings (read_n 3, read_s 7 non-confirmed); add lobbyists' gifts for both companies by one rule
+  (lobbyists-both-20261130); print the common small-gift sentence (brief C); bring pair_summary/facts up to date (brief D).
+- Records opened: J1 post (Nov. 13 letter "to Secretary Lutnick"); NPR/KUNC transcript (H3 whole sentence); chairmen_four_both_sides.tsv + bills.tsv (the two fours);
+  L's READ_SUMMARY, by_member, gifts; all 7 counted lobbyist lines for the two confirmed on the committees' own FEC filings (1976862, 1995534 l.54-55, 2037456 l.55,
+  1965764 l.338/401, 2014801 l.296; Ledwin 2023 on lake.fec_individual_contributions_2024 image 202307159583231787) and on the LD-203 items (tables/lobby_confirm.tsv,
+  lobby_confirm_lake.tsv); FEC help pages saved by tools/fetch.py (candidate itemizing over $200 per election cycle; recordkeeping, calendar year; PAC earmarked/conduit: every
+  earmarked gift listed, employer only over $200) -> tables/small_gift_rule.tsv, all 6 parts found; the sentence is not contradicted.
+- Planted controls (r4-planted.tsv, 4 rows): all caught by their readers; none in the build (C92 checks the true text on each card).
+- Changed: card 1 "Not in these totals" both companies' lobbyists in one line + the common sentence, Nvidia sentence shortened; card 2 lobbyists' table (Crawford/Himes x
+  Anthropic's firms/Nvidia's firms, named split, Tiber Creek from 2023 and from 2024, limits and dates; the spelling/JFC note dropped, Nvidia line folded into the total row);
+  card 4 headline names the two fours' difference; card 5 Nov. row "13 letter to Commerce Secretary Howard Lutnick with Himes", label "Nov. 4: first joint letter" with leader,
+  every counted lobbyist gift drawn (diamond Anthropic's firms, open hexagon Nvidia's; stacked downward off the band label), legend regrouped to 5 lines; card 6 headline quotes
+  Himes whole, sub-head without "Then"; card 7 the one lobbyist rule replaces "shown / not shown", reconciliation restated (repository counts from 2024), the JFC sentence
+  (said on card 1) dropped; card 1/7 small-gift variants replaced. Height trims by spacing only (.gv, .lb, .bt, .q, .pts, .cb, .dl, .lgd paddings), no type shrunk.
+  tools: collect.py (v9 sources), lobby_confirm.py (new), build_tables.py (v9: lobbyists_both, small_gift_rule, reconciliation restated), build_cards.py, checks.py
+  (97: C80-C93 new; C1, C3, C22, C23, C31, C38, C47, C48, C58, C60, C72, C74 updated to v9 wording; controls = the v8 build or a planted row). pair_summary.tsv gains
+  nvidia_employees_usd, nvpac_*, lobbyists_* columns; lobbyist_usd now = Anthropic's firms under the one rule (was the named $3,500 only). story.tsv (cards 4, 6 headlines).
+  v8 kept: build-v8/, tools-v8/, tables-v8/, story-v8.tsv, pages/SOURCES_v8.tsv.txt. Dispositions: audit-r4/dispositions.tsv (10 rows).
+- Checks: checks: 97, FAIL 0, three runs in a row on the final bytes (cards_text.tsv bd7eac3e...). Heights 3285, 3294, 3252, 3270, 3291, 3288, 3225 (width 1290).
+- Failed in round and fixed (defect): cards 1/2/4/5/6/7 at 3426/4128/3357/3381/3348/3315 after the additions -> lobbyist box rebuilt as a compact table, notes
+  folded, legend regrouped, spacing tightened; stray </div> in card 2; Keiser diamond stacked upward onto the "$60,500 shaded" label -> stack downward.
+- Not printed: lobbyists' limit sentence on card 1 itself (card 1 points to card 2, where the limits stand beside the figures).
+- Next round must check first: a fresh read of card 2's lobbyist table and note, card 5's new marks and legend, card 1's shortened Nvidia sentence; Q3/Q4 LD-203s
+  (due Jan. 30, 2027) and post-general reports (due Dec. 3) for both sides.

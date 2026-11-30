@@ -1,14 +1,15 @@
 check	status	detail	control
-card count within 10	PASS	9 PNG, 9 text	failed as it must
+card count within 10	PASS	10 PNG, 10 text	failed as it must
 banking-1.png 1290 wide, height within 3300	PASS	1290x3273	failed as it must
 banking-2.png 1290 wide, height within 3300	PASS	1290x3279	failed as it must
-banking-3.png 1290 wide, height within 3300	PASS	1290x3111	failed as it must
+banking-3.png 1290 wide, height within 3300	PASS	1290x3252	failed as it must
 banking-4.png 1290 wide, height within 3300	PASS	1290x2910	failed as it must
-banking-5.png 1290 wide, height within 3300	PASS	1290x3165	failed as it must
+banking-5.png 1290 wide, height within 3300	PASS	1290x2802	failed as it must
 banking-6.png 1290 wide, height within 3300	PASS	1290x3231	failed as it must
 banking-7.png 1290 wide, height within 3300	PASS	1290x2877	failed as it must
 banking-8.png 1290 wide, height within 3300	PASS	1290x2499	failed as it must
-banking-9.png 1290 wide, height within 3300	PASS	1290x3261	failed as it must
+banking-9.png 1290 wide, height within 3300	PASS	1290x3300	failed as it must
+banking-10.png 1290 wide, height within 3300	PASS	1290x3261	failed as it must
 Scott $75,000 from 9 lines in the filing	PASS	75000.00 9	
 Warren $0: whole-word test finds 0 in her filings and 9 in the control	PASS	22 filings	failed as it must
 22.4% share printed (cards 3)	PASS	22.4	failed as it must
@@ -16,7 +17,7 @@ all it sent on went to the NRSC ($141,440, Aug. 28)	PASS	141440.00 2	failed as i
 receiver table: $0 own, $0 party, $75,000 in no report yet	PASS		
 card 2 thread: BLADE Aug. 5 and the gifts of Aug. 4 and Aug. 10 as dates	PASS	2026-08-04 2026-08-05 2026-08-10	failed as it must
 card 4 headline: 5 named, Warren 4, Scott 1, none moved past referral	PASS		failed as it must
-card 4 row S. 1705: 5 reports, 2 own, 3 firm (companion rule)	PASS	 2026   5 2 own, 3 firm   8  approved 42–0 March 26, 2026   	
+card 4 row S. 1705: 5 reports, 2 own, 3 firm (companion rule)	PASS	2026   5 2 own, 3 firm   11  approved 42–0 March 26, 2026   	
 card 4 row S. 3150: 2 reports, 1 own, 1 firm (companion rule)	PASS	chips   Warren Nov. 6, 2025   2 1 own, 1 firm   1  no vote  	
 card 4 row S. 4281: 5 reports, 2 own, 3 firm (companion rule)	PASS	 2026   5 2 own, 3 firm   0  approved 36–8 April 22, 2026   	
 card 4 row S. 4456: 8 reports, 3 own, 5 firm (companion rule)	PASS	, 2026   8 3 own, 5 firm   6  approved 42–2 Jan. 21, 2026   	
@@ -55,8 +56,10 @@ card 7: at most 14 rows in a list or table	PASS	0	failed as it must
 card 7: fairness line and Built date	PASS		
 card 8: at most 14 rows in a list or table	PASS	9	failed as it must
 card 8: fairness line and Built date	PASS		
-card 9: at most 14 rows in a list or table	PASS	0	failed as it must
+card 9: at most 14 rows in a list or table	PASS	10	failed as it must
 card 9: fairness line and Built date	PASS		
+card 10: at most 14 rows in a list or table	PASS	0	failed as it must
+card 10: fairness line and Built date	PASS		
 card 2: distinct shapes with a text legend	PASS	4 shape kinds	
 "no ""this card cannot show"" sentences"	PASS		
 pair_summary.tsv has both members and the columns	PASS	set()	
@@ -102,7 +105,7 @@ R2S-03 card 2: in-card no-link line; gifts in one row	PASS		failed as it must
 R2S-04/R3S-15 card 7 headline: her acts in order, no “pressed”; the $0 as its own sentence in the body	PASS	Warren met Anthropic’s chief executive, wrote to the defense secretary about the Pentagon’s “supply chain risk” label on Anthropic, then wrote to Anthropic about its planned IPO	failed as it must
 R2S-05 card 6 headline in Warren’s own words	PASS		failed as it must
 R2S-06 card 6: resignation and reinstatement dates from the 8-Ks	PASS	on Nov. 11, 2026, and reinstated him on Nov. 22	failed as it must
-R2S-07 card 5 headline: Senate and House stated	PASS		failed as it must
+R2S-07 (v8) card 5: Senate and House status stated in the note (headline: one point)	PASS		failed as it must
 R2S-08 card 7: card 2 shapes, no per-person shapes	PASS		failed as it must
 R2S-09 card 4: names in card 8 form	PASS		failed as it must
 R2S-10 (v7) WinRed explained at its first use in the set (card 1) and on card 4, never in a headline	PASS		failed as it must
@@ -149,7 +152,7 @@ v7 card 1: Anthropic and Nvidia side by side, counted the same way, earlier year
 v7 Warren’s $54 on her campaign’s reports = this set’s own reading of her filings; Scott’s committees’ reports list none	PASS	54.00 vs 54.00	failed as it must
 v7 the limit sentence stands beside the Nvidia figures (card 1)	PASS		failed as it must
 v7 the v6 statements the measurement contradicts are gone from every card	PASS		failed as it must
-v7 placement: Nvidia in headlines only where a like comparison (cards 2, 5), no Nvidia dollar figure in any headline	PASS	['bills', 'timeline']	failed as it must
+v8 placement: Nvidia in headlines only where a like comparison (cards 2, 5, and the lobbyists card 9), no Nvidia dollar figure in any other headline	PASS	['bills', 'lobbyists', 'timeline']	failed as it must
 v7 card 4: Nvidia figure in the body, not the headline; Nvidia’s PAC beside AnthroPAC (date and zero from its own filings)	PASS	2026-08-27 0	failed as it must
 v7 no card claims Nvidia has no PAC or connected committee	PASS		failed as it must
 v7 card 8: Nvidia out of the headline; body gives Scott’s $82.95, every line confirmed on the WinRed e-filings	PASS	[('2026143', 'A6F865F1A363F495F862', Decimal('12.75')), ('2026143', 'A71C909327CA74D82903', Decimal('24.30')), ('2038450', 'A291FBDE3A57F40B985E', Decimal('45.90'))]	failed as it must
@@ -159,3 +162,20 @@ v7 card 7: Nvidia’s side beside Warren’s Anthropic $0	PASS		failed as it mus
 v7 card 9: method states conduits, notices and the Anthropic control (N control PASS for both)	PASS		failed as it must
 v7 SOURCES.tsv lists the measurement files cited and the Nvidia PAC filings (hashes checked by R3N-04)	PASS		failed as it must
 v7 dispositions: one row per statement added or corrected	PASS	11 rows	failed as it must
+v8 r4 planted controls: the build has the true text, not the planted	PASS	3 planted	failed as it must
+v8 card 4 AnthroPAC day named (R4S-02); 16 = 17 lines that day less the NRSC gift	PASS		failed as it must
+v8 card 5 headline one point (R4S-03)	PASS		failed as it must
+v8 card 2 ring stack clear of Warren’s row (R4S-04)	PASS	gap 26.2px	failed as it must
+v8 card 9 headline and totals recomputed from the measurement’s line table (Scott $28,000 / $1,500; Warren $0 / $0)	PASS	{('scott', 'anthropic'): (Decimal('1500.00'), 2), ('scott', 'nvidia'): (Decimal('28000.00'), 8), ('warren', 'anthropic'): (0, 0), ('warren', 'nvidia'): (0, 0)}	failed as it must
+v8 card 9 parts: named, other, firm PAC, by source, same report (recomputed)	PASS	(Decimal('2500.00'), Decimal('2500.00'), Decimal('23000.00'), Decimal('20500.00'))	failed as it must
+v8 lobbyists: every counted Scott line with an e-filing re-read on the committee’s report (three largest: $12,000, $5,000, $3,500)	PASS	9 of 9	failed as it must
+v8 card 9 names as the committees’ reports file them	PASS	['Mary Savary Taylor', 'Justin Rzepka', 'Matthew Grinney']	failed as it must
+v8 card 9 limits and dates covered stated beside the figures	PASS		failed as it must
+v8 lobbyists’ dollars never added to the $75,000 (no summed figure printed; card 1 still $75,000)	PASS		failed as it must
+v8 no “not searched” statement on any card	PASS		failed as it must
+v8 one small-gift sentence on cards 1, 3, 10, no variant; FEC pages saved say: cycle (campaigns), calendar year (PACs), conduits list each earmarked gift	PASS		failed as it must
+v8 Nvidia report counts on the other sets’ basis (all on file): Chip Security Act 11, recomputed from the saved lists	PASS	11 of 36	failed as it must
+v8 facts and pair_summary carry the like-for-like Nvidia figures ($82.95, $709.50) and the lobbyists’ figures	PASS		failed as it must
+v8 SOURCES.tsv lists the lobbyists’ files and the FEC rule pages with correct sha256	PASS		failed as it must
+v8 story.tsv has the ten cards and their headlines as built	PASS		failed as it must
+v8 R4 dispositions: one row per non-confirmed finding of both readers	PASS	7 rows	failed as it must

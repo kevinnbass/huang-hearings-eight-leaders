@@ -35,6 +35,9 @@ BM = {r['member']: r for r in rd(P / 'nvside-tables-by_member.tsv')}
 BG = rd(P / 'nvside-tables-by_giver.tsv')
 E24 = rd(P / 'nvside-tables-gifts_nvidia_2020_2024.tsv')
 PAC = rd(P / 'nvside-tables-pac_gifts.tsv')
+# v9 (reader N3): the 2020-24 givers to Khanna counted by person; one giver filed under four forms of his name (tools/v9_pages.py writes the table)
+E24P = len({r['person_key'] for r in rd(T / 'nvside_2020_2024_people.tsv')})
+assert E24P == 7
 DG = [r for r in rd(M / 'donor_gifts.tsv') if r['member_key'] in KEYS]
 AG = rd(T / 'gifts.tsv')
 
@@ -117,7 +120,7 @@ for k in KEYS:
         'nv_line_states': ';'.join(f'{s_}:{n_}' for s_, n_ in sorted(states.items())), 'nv_givers_ca': ca_people,
         'an_usd': f'{sum(aamt):.2f}', 'an_people': len(a_people), 'an_gifts': len(a), 'an_median_gift': f'{(st.median(aamt) if aamt else 0):.2f}',
         'an_largest_gift': f'{max(aamt, default=0):.2f}', 'an_givers_ca': a_ca,
-        'nv_2020_2024_usd': f'{e_usd:.2f}', 'nv_2020_2024_people': b['nvidia_2020_2024_people'],
+        'nv_2020_2024_usd': f'{e_usd:.2f}', 'nv_2020_2024_people': (E24P if k == 'khanna' else b['nvidia_2020_2024_people']),   # v9 (reader N3): by person (tables/nvside_2020_2024_people.tsv), not by name as filed
         'nv_2020_2024_first': min((r['date'] for r in e), default=''), 'nv_2020_2024_last': max((r['date'] for r in e), default=''),
         'trade_pac_usd': f'{sum(float(r["usd"]) for r in tp):.2f}', 'nvpac_usd': b['nvpac_usd'],
     })

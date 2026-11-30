@@ -439,6 +439,22 @@ def main():
         s['nvidia_employees_usd'] = nv[k]['nv_emp_usd']
         s['nvidia_lobbyists_usd'] = nv[k]['nv_lob_usd']
         s['nvidia_lobbyists_searched'] = nv[k]['nv_lob_searched']
+        # v9 (stale fields, brief D): the like-for-like Nvidia-employer figure (tables/nvside_summary.tsv, same rule as counted_usd) and both
+        # companies' lobbyists by one rule (tables/lobbyists_both.tsv, from ../lobbyists-both-20261130), so a set reading this row sees no false gap
+        ns = {r['member_key']: r for r in rd(T / 'nvside_summary.tsv')}[k]
+        lb = {r['member_key']: r for r in rd(T / 'lobbyists_both.tsv')}[k]
+        s['nvidia_employees_itemised_on_own_reports_usd'] = nv[k]['nv_emp_usd']
+        s['nvidia_employees_usd'] = ns['nv_usd']
+        s['nvidia_employees_people'] = ns['nv_people']
+        s['nvidia_employees_gifts'] = ns['nv_gifts']
+        s['nvidia_employees_basis'] = 'same rule as counted_usd: committee reports, conduit earmarks, 48-hour notices (../nvidia-side-20261130)'
+        s['anthropic_lobbyists_usd'] = lb['anthropic_total_usd']
+        s['anthropic_lobbyists_named_usd'] = lb['anthropic_named_usd']
+        s['nvidia_lobbyists_usd'] = lb['nvidia_total_usd']
+        s['nvidia_lobbyists_named_usd'] = lb['nvidia_named_usd']
+        s['nvidia_lobbyists_searched'] = 'yes'
+        s['lobbyists_basis'] = ('lobbyist at, or PAC of, a firm registered for the company on the gift date, to the member\'s own committees; LD-203s Jan. 2023-June 2026, '
+                                'committee reports to Oct. 14, 2026; never added to counted_usd (../lobbyists-both-20261130)')
         s['anthropic_lobbyist_rows_read_not_counted'] = sum(1 for r in rd(T / 'anthropic_lobbyist_rows.tsv') if r['member_key'] == k)
         out.append(s)
     wr('pair_summary.tsv', out)

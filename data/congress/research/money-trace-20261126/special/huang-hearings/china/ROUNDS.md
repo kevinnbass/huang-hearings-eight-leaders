@@ -147,3 +147,32 @@
 - Dispositions: audit-nvside/dispositions.tsv (17 rows, NV1-NV17).
 - Next round checks first: Khanna's and NVPAC's post-general reports (due Dec. 3) and ActBlue/WinRed after Oct. 14 (the measurement's own next step, then
   nvside_tables.py); Nvidia lobbyists' gifts to Khanna still not searched; a fresh read of cards 1, 2, 3, 4, 10.
+
+## Round 9 (v9, reader round 4; both companies' lobbyists; one small-gift sentence) — 2026-11-30T21:27Z
+- Set out: disposition audit-r4 (read_n 4, read_s 4 non-confirmed; 3 planted controls); state both companies' lobbyists by one rule from
+  ../lobbyists-both-20261130; one small-gift sentence after the FEC's own pages; refresh stale pair_summary fields; keep v8; deliver
+  <owner's machine>/huang-hearing-china-cards-v9
+- Kept v8: build-v8/, tools-v8/, tables-v8/, story-v8.tsv, cards_dropped-v8.tsv, pages/SOURCES-pages-v8.tsv (copies; nothing removed).
+- Planted controls: all 3 caught ($85,750; 47 gifts; "public hearing"); the build carries $87,550, 74 gifts, the quoted interview (C64).
+- Confirmed in the record: Moolenaar's three largest lobbyist lines (Pfrang $875 on 1920520 l.174, 1972977 l.83, 1962240 l.170; LD-203s
+  6dbeac15, 1f67a7dc; BGR's Nvidia LD-2s name Pfrang Q3/Q4 2025, Q1 2026); Smedile $250 (1993939 l.50; Tiber Creek does not name him);
+  Khanna: no item from either company's firms (honoree search sees 8 other items: control). Nvidia's Q3/Q4 2025 LD-2s say only "including
+  S.A. 3505" (repo raw nvidia-2025.json). Google's ad page: First shown Aug 5, Last shown Aug 24, 2026 10:00 PM PST (= report's Aug. 25 05:00 UTC).
+  FEC pages (fetched 2026-11-30): candidates over $200 per election cycle; PACs per calendar year; conduits list every earmarked gift by name,
+  employer only over $200. No contradiction of the brief's sentence; printed with typographic apostrophe.
+- New: tools/v9_pages.py (17 pages + SOURCES rows; tables/lobbyists_both.tsv, lobbyists_both_gifts.tsv, nvside_2020_2024_people.tsv);
+  tools/story_v9.py. Changed: nvside_tables.py (2020-24 people by person: 7), build_tables.py (pair_summary like-for-like Nvidia figure,
+  lobbyist columns, searched=yes), build_cards.py (lob_col, lob_note, lob_sources; PFA note; GAIN note; UNDER200; 48-hour note), quotes.tsv
+  Q26-Q27, landmarks_manual.tsv L09 text, checks.py (C4a, C5, C16, C20, C24, C29, C39, C45, C48, C56, C59-C61 updated; C64-C73 new).
+  Hashes: build_cards.py f01f76106762; checks.py 624ac393767e; v9_pages.py 4eb47bc6cd5a; story_v9.py 2eb071040dad; nvside_tables.py
+  d5c96ddc0fdd; build_tables.py ee0105bd26ef; build/cards_text.tsv 4b0ae098c869; story.tsv 90c73bd6100b. Headlines unchanged.
+- Failed and cause (defect of layout): cards 1/3/4/10 first 3489/4008/3474/3498 px. Cut: lead headline 25->23 px; givers on card 3 by name
+  only at $5,000+; lobbyist note into the givers box; card 4 open-mark note dropped (legend + card 2 carry it), Dec. 1 row shortened;
+  card 10 PFA repeat dropped, reattribution line shortened. First lobbyist-gift table lacked the basis column (assert caught).
+- Found in the measurement: its READ_SUMMARY says Anthropic's firms gave the eight $10,000; its by_member.tsv sums to $9,500 (named 3,500 +
+  other 6,000). Not printed here; reported to the coordinator.
+- Checks: 74, FAIL 0, three runs (build/checks/v9_run1..3.txt); control on build-v8 FAIL 13 (v9_control_on_v8.txt).
+- Heights: 3261, 3261, 3234, 3267, 2949, 2871, 2259, 3225, 1614, 3276 (all 1290). Looked at 1, 2, 3, 4, 6, 10 whole; 5, 7, 8, 9 html identical to v8.
+- Dispositions: audit-r4/dispositions.tsv (8 rows).
+- Next round checks first: Khanna's post-general report and NVPAC's (due Dec. 3); lobbyists' LD-203s for July-Dec. 2026 (due Jan. 30, 2027);
+  a fresh read of cards 1, 3, 4, 10.

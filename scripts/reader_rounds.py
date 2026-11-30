@@ -13,7 +13,8 @@ HH = REPO / HHREL
 csv.field_size_limit(10 ** 9)
 READER = {'read_n': 'reader N (numbers and quotations)', 'read_s': 'reader S (story and fairness)'}
 # the table of planted faults for each reader round (the readers' copies of the cards carry them)
-PLANTED = {'audit-r2': HH / 'audit-r2-controls/r2-planted.tsv', 'audit-r3': HH / 'audit-r3-controls/r3-planted.tsv'}
+PLANTED = {'audit-r2': HH / 'audit-r2-controls/r2-planted.tsv', 'audit-r3': HH / 'audit-r3-controls/r3-planted.tsv',
+           'audit-r4': HH / 'audit-r4-controls/r4-planted.tsv'}
 VORDER = ['confirmed', 'wrong', 'not supported', 'wording', 'cannot check']
 
 
@@ -89,6 +90,13 @@ def rounds(s):
                     'real_wrong_n': sum(1 for r, t in zip(drows, low) if (r.get('reader') or '') in ('read_n', 'n')
                                         and 'wrong' in (r.get('verdict_of_reader') or r.get('verdict') or '').lower()
                                         and 'planted' not in t) if pl else None,
+                    # findings the session classed as blocking (its class column: "BLOCKING", "real, BLOCKING", "(applied: blocking)"),
+                    # planted faults excepted; None where the dispositions carry no class column
+                    'blocking_real': (sum(1 for r in drows if re.search(r'^(?:real, )?BLOCKING|applied: blocking', r.get('class') or '')
+                                          and 'planted' not in (r.get('class') or '').lower()) if drows and 'class' in drows[0] else
+                                     # no class column: the readers' "wrong" and "not supported" findings, planted faults excepted
+                                     sum(1 for r, t in zip(drows, low) if (r.get('verdict') or '').strip().lower() in ('wrong', 'not supported')
+                                         and 'planted' not in t) if drows and 'verdict' in drows[0] else None),
                     'dispositions': len(drows), 'has_disp': dp.exists(),
                     'reverify': sorted(p.name for p in d.glob('*reverify*.tsv'))})
     return out

@@ -94,6 +94,22 @@ for fn, day, use in [('1883402', '20250401', 'Alabama First PAC, Form 1: leaders
                      ('2049605', '20261125', 'Winning For America PAC, Form 1: leadership PAC sponsor Eric Schmitt (S2MO00544)'),
                      ('1880275', '20250313', 'House Conservatives Fund, Form 1: no sponsoring candidate named')]:
     ZIPROWS.append((f'fec-{fn}.fec', M / f'fec-efile-bulk/{day}.zip', f'{fn}.fec', f'https://docquery.fec.gov/dcdev/posted/{fn}.fec', use))
+# v9 (lobbyists, both companies): the lobbyists-both measurement (special/huang-hearings/lobbyists-both-20261130), the receiving committees' own reports
+# of each counted gift to Crawford and Himes, and the LD-203 reports (as the measurement pulled them from lda.gov) that list them
+LB = M / 'special/huang-hearings/lobbyists-both-20261130'
+for f, use in [('tables/by_member.tsv', 'lobbyists-both measurement: per member, lobbyists\' and firm PACs\' gifts, Anthropic\'s firms and Nvidia\'s firms, split named / other / firm PAC'),
+               ('tables/gifts.tsv', 'lobbyists-both measurement: every gift read, counted or not, with its LD-203 and FEC pointers'),
+               ('tables/roster.tsv', 'lobbyists-both measurement: the firms registered for each company, with dates, and the lobbyists named'),
+               ('READ_SUMMARY.txt', 'lobbyists-both measurement: the rule, the results, what is not yet public')]:
+    ROWS.append(('lobbyists-both-' + f.split('/')[-1], LB / f, 'special/huang-hearings/lobbyists-both-20261130/' + f, use))
+for cid, fn, use in [('C00462374', '1995534', 'Crawford for Congress, report covering April 2026: Jasmine Zaki (Ballard Partners) $2,000 + $500, Apr. 30, 2026'),
+                     ('C00462374', '2037456', 'Crawford for Congress, report covering Jan.-March 2026 (amended): Matthew Leffingwell (Tiber Creek Group) $1,000, Mar. 31, 2026'),
+                     ('C00434191', '1965764', 'Himes for Congress, Jan.-March 2026 report: Robert Robilliard $1,000 (Feb. 2) and the Brownstein firm PAC $1,000 (Feb. 9)'),
+                     ('C00434191', '2014801', 'Himes for Congress, April-June 2026 report: Jason Rosenstock (Thorn Run Partners) $500, Apr. 23, 2026')]:
+    ROWS.append((f'fec-{fn}.fec', M / f'filings/{cid}/{fn}.fec', f'https://docquery.fec.gov/dcdev/posted/{fn}.fec', use))
+for fn in ['reg85071-2026-p001', 'reg401104288-2026-p001', 'reg20744-2026-p001', 'reg20744-2023-p001', 'reg7257-2026-p003', 'reg7257-2026-p004', 'reg400534596-2026-p002']:
+    ROWS.append((f'ld203-{fn}.json', LB / f'raw/ld203/{fn}.json', 'https://lda.gov/api/v1/contributions/?registrant_id=' + fn.split('-')[0][3:] + '&filing_year=' + fn.split('-')[1],
+                 'LD-203 contribution reports of the registrant (lobbyists and firm), as the lobbyists-both measurement pulled them (raw/MANIFEST.tsv)'))
 out = []
 for pid, src, url, use in ROWS:
     dst = P / pid

@@ -1,0 +1,14 @@
+person_key	occupation_as_filed	to_mast	to_meeks	other_leaders	other_leaders_detail	other_leaders_n	sets_given_to_n
+BILLS,STEVEN	AI Researcher	0.00	7000.00	himes;khanna	himes:12000.00:2025-08-28;khanna:7000.00:2025-09-15	2	71
+BRICKEN,TRENTON	RESEARCHER	7000.00	0.00	moolenaar	moolenaar:7000.00:2026-05-19	1	13
+DENISON,CARSON	MEMBER OF TECHNICAL STAFF	7000.00	0.00			0	27
+GUPTA,RISHI	SOFTWARE ENGINEER	15000.00	0.00			0	28
+JOHNSTON,SCOTT	MEMBER OF TECHNICAL STAFF	7000.00	0.00	scott	scott:8500.00:2026-07-13	1	24
+JONES,ANDREW	MEMBER OF TECHNICAL STAFF	7000.00	0.00			0	7
+LEE,RAPHAEL	Member of Technical Staff	0.00	8000.00			0	12
+LIN,TAO	Technical Staff	0.00	7000.00	moolenaar;khanna;scott	moolenaar:7000.00:2026-05-16;khanna:4000.00:2025-09-16;scott:8500.00:2026-07-13	3	40
+LOFGREN,PETER	SOFTWARE ENGINEER	7000.00	0.00	crawford;moolenaar;khanna;scott	crawford:35000.00:2026-10-05;moolenaar:7000.00:2026-05-20;khanna:7000.00:2025-09-15;scott:12000.00:2026-08-10	4	90
+LUCY,MICHAEL	Member of Technical Staff	0.00	8500.00	himes	himes:8500.00:2026-07-14	1	11
+MARKOV,TODOR	Technical Staff	0.00	7000.00	scott	scott:8500.00:2026-07-13	1	66
+NORDBY,ROSS	Technical Staff Member	0.00	8500.00			0	20
+ZIEGLER,DANIEL	MACHINE LEARNING RESEARCHER / Machine Learning Researcher	7000.00	7000.00	crawford;moolenaar;khanna;scott	crawford:7000.00:2025-09-11;moolenaar:7000.00:2025-09-29;khanna:3500.00:2026-09-20;scott:8500.00:2026-07-13	4	65

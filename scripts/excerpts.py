@@ -98,7 +98,47 @@ def _expand(text, a, b, n=1, cap=400):
     return start, end
 
 
+TS_LINE = re.compile(r'^\[\d+:\d{2}(?::\d{2})?\]')
+
+
+def _raw_lines(full_path):
+    raw = Path(full_path).read_bytes().decode('utf-8', errors='replace')
+    raw = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', raw)
+    return [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', l)).replace('\u200b', '')).strip() for l in raw.split('\n')]
+
+
+def excerpt_lines(full_path, cands, header):
+    """A timestamped transcript ("[1:01:36] ..." one line each): the excerpt keeps whole lines, as saved, around each passage
+    (one line before and after), so that a tool reading the page line by line finds the same lines."""
+    lines = [l for l in _raw_lines(full_path) if l]
+    folded = [fold(l) for l in lines]
+    starts, pos = [], 0
+    for f in folded:
+        starts.append(pos); pos += len(f) + 1
+    joined = ' '.join(folded)
+    import bisect
+    rng = []
+    for c in cands:
+        i = joined.find(c)
+        while i >= 0:
+            a = bisect.bisect_right(starts, i) - 1
+            b = bisect.bisect_right(starts, i + len(c) - 1) - 1
+            rng.append([max(0, a - 1), min(len(lines) - 1, b + 1)])
+            i = joined.find(c, i + len(c))
+    rng.sort()
+    merged = []
+    for a, b in rng:
+        if merged and a <= merged[-1][1] + 1:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    body = '\n[…]\n'.join('\n'.join(lines[a:b + 1]) for a, b in merged)
+    return (header + '\n\n' + (body or '(no passage of this page is quoted or relied on by the current cards)') + '\n').encode('utf-8'), len(merged)
+
+
 def excerpt(full_path, cands, header):
+    if sum(1 for l in _raw_lines(full_path) if TS_LINE.match(l)) >= 20:
+        return excerpt_lines(full_path, cands, header)
     t = page_text(full_path)
     ft = fold(t)
     spans = []

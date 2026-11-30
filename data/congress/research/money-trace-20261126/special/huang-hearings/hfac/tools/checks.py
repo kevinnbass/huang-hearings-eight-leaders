@@ -35,7 +35,18 @@ import facts as FX
 from numfmt import FMT, MON
 from datetime import date
 F, _ = FX.compute()
-cards = rd(B / 'cards_text.tsv'); nums = rd(B / 'card_numbers.tsv')
+ALLC = rd(B / 'cards_text.tsv'); nums = rd(B / 'card_numbers.tsv')
+# v9: the lobbyist card (physical card 5) was inserted after card 4. Checks written for the v8 order read the other eight cards under their v8 numbers
+# (physical 6-9 -> 5-8), so each keeps its meaning and its control; checks over every card (numbers, quotations, sizes, headlines, footers) read ALLC.
+LOBBY = '5'
+def logical(cs):
+    out = []
+    for c in cs:
+        if c['card'] == LOBBY: continue
+        n = int(c['card']); out.append(dict(c, card=str(n - 1 if n > int(LOBBY) else n)))
+    return out
+cards = logical(ALLC)
+def PH(n): n = int(n); return str(n + 1 if n >= int(LOBBY) else n)   # a v8 card number -> its card (file) in this build
 
 MM0 = HERE.parents[2]
 # C1
@@ -55,6 +66,7 @@ check('C1', 'facts fresh; totals agree three ways', c1, lambda: True)
 
 # C2 numbers
 FMT2 = dict(FMT); FMT2['dlong'] = lambda s: f'{MON[date.fromisoformat(str(s)).month - 1]} {date.fromisoformat(str(s)).day}, {date.fromisoformat(str(s)).year}'
+FMT2['my'] = lambda s: f'{MON[date.fromisoformat(str(s)).month - 1]} {date.fromisoformat(str(s)).year}'; FMT2['usd2'] = FMT['usd2']
 FMT2['dshort'] = lambda s: f'{MON[date.fromisoformat(str(s)).month - 1]} {date.fromisoformat(str(s)).day}'; FMT2['vote'] = str
 FMT2['word'] = lambda v: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][int(v)]
 DATE_RX = re.compile(r'\b(?:Jan\.|Feb\.|March|April|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.|January|February|August|September|October|November|December)'
@@ -84,7 +96,7 @@ def rederive(r):
     return r['printed']
 def c2(planted):
     p = []
-    cs = [dict(c) for c in cards]; ns = [dict(n) for n in nums]
+    cs = [dict(c) for c in ALLC]; ns = [dict(n) for n in nums]
     if planted: cs[0]['text'] = cs[0]['text'] + ' 4,321 more'; ns[0] = dict(ns[0], printed='$110,500')
     for n in ns:
         if n['kind'] in ('fact', 'cell', 'date') and rederive(n) != n['printed']: p.append(('rederive', n['card'], n['printed'], n['ref']))
@@ -104,7 +116,7 @@ for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t
 CORPUS = norm(' '.join((PG / 'txt' / f).read_text(errors='replace') for f in os.listdir(PG / 'txt')) + ' ' + ' '.join(PT.values()))
 def quotes_of(text): return [q for q in re.findall(r'“([^”]+)”', text) if len(q.split()) >= 4]
 def c3(planted):
-    p = []; texts = [c['text'] for c in cards]
+    p = []; texts = [c['text'] for c in ALLC]
     if planted: texts = texts + ['“Huang agreed to testify in public on Dec. 1”']
     for t in texts:
         for q in quotes_of(t):
@@ -117,7 +129,7 @@ check('C3', 'quotations word for word in saved pages or posts', c3, lambda: True
 # C4 personal detail
 ADDR = re.compile(r'\b\d{2,5}\s+[A-Z][a-z]+\s+(?:Street|St\.|Avenue|Ave\.|Road|Rd\.|Boulevard|Blvd\.|Lane|Drive|Dr\.)|[\w.]+@[\w.]+\.\w+|\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}')
 def c4(planted):
-    texts = [c['text'] for c in cards] + (['Write to 535 Mission Street or call 415-555-0100'] if planted else [])
+    texts = [c['text'] for c in ALLC] + (['Write to 535 Mission Street or call 415-555-0100'] if planted else [])
     return [m.group(0) for t in texts for m in ADDR.finditer(t)]
 check('C4', 'no street address, email or phone', c4, lambda: True)
 
@@ -127,7 +139,7 @@ def c5(planted):
     pngs = sorted(B.glob('hfac-*.png')); p = []
     sizes = [Image.open(x).size for x in pngs]
     if planted: sizes = sizes + [(1290, 3420)]
-    if not (1 <= len(cards) <= 10) or len(pngs) != len(cards): p.append(('count', len(cards), len(pngs)))
+    if not (1 <= len(ALLC) <= 10) or len(pngs) != len(ALLC): p.append(('count', len(ALLC), len(pngs)))
     p += [s for s in sizes if s[0] != 1290 or s[1] > 3300]
     for x in pngs:
         if x.stat().st_mtime < (B / f'{x.stem}.html').stat().st_mtime - 1: p.append(('png older than html', x.name))
@@ -136,7 +148,7 @@ check('C5', 'card count <= 10; PNGs 1290 wide, <= 3300 tall, newer than their HT
 
 # C6 headlines
 def c6(planted):
-    st = rd(HERE / 'story.tsv'); hs = [c['headline'] for c in cards]
+    st = rd(HERE / 'story.tsv'); hs = [c['headline'] for c in ALLC]
     if planted: hs = hs[:-1] + ['Sources']
     return [(a['card'], a['headline'][:40]) for a, b in zip(st, hs) if a['headline'] != b] + ([('n', len(st), len(hs))] if len(st) != len(hs) else [])
 check('C6', 'headlines equal story.tsv', c6, lambda: True)
@@ -157,7 +169,7 @@ check('C7', 'timeline dots: one per gift, sums equal totals, rings = joint', c7,
 
 # C8 bar labels
 def c8(planted):
-    bl = rd(B / 'bar_labels.tsv'); we = {(r['member'], {'his campaign': 'campaign', 'his leadership PAC': 'lpac', 'party committee': 'party'}[r['recipient_kind']]): float(r['usd']) for r in rd(T / 'where_ended.tsv')}
+    bl = [b for b in rd(B / 'bar_labels.tsv') if b['card'] == '1']; we = {(r['member'], {'his campaign': 'campaign', 'his leadership PAC': 'lpac', 'party committee': 'party'}[r['recipient_kind']]): float(r['usd']) for r in rd(T / 'where_ended.tsv')}
     if planted: bl = [dict(bl[0], label='$48,000')] + bl[1:]
     p = []
     for b in bl:
@@ -204,7 +216,7 @@ check('C12', 'Dec. 1 is never called a hearing (audit A001, A002)', c12, lambda:
 def c13(planted):
     # v7 (rule 1): the bills card states Nvidia's side; its counts equal the nvidia session's LD-2 rows (sha256 pinned), recounted here from those rows
     import hashlib
-    html_ = ((HERE / 'build-v6' / 'hfac-4.html') if planted else (B / 'hfac-5.html')).read_text()
+    html_ = ((HERE / 'build-v6' / 'hfac-4.html') if planted else (B / f'hfac-{PH(5)}.html')).read_text()
     nin = rd(T / 'nvidia_session_input.tsv')[0]; p = []
     if hashlib.sha256(Path(nin['path']).read_bytes()).hexdigest() != nin['sha256']: p.append('nvidia rows changed since the build')
     nv = rd(Path(nin['path'])); appr = ('H.R. 6875', 'H.R. 3447', 'H.R. 8170', 'H.R. 2683'); cnt = {}
@@ -264,7 +276,7 @@ check('C18', 'Senate Banking Dec. 3 from the committee notice (A087)', c18, lamb
 
 # ---- v3 checks (audit-v2 dispositions)
 def c19(planted):
-    texts = dict(TX)
+    texts = {c['card']: c['text'] for c in ALLC}
     if planted: texts['3'] = texts['3'] + ' A record shows dates, not a motive.'
     return [(k, t.count('A record shows dates, not a motive')) for k, t in texts.items() if t.count('A record shows dates, not a motive') != 1]
 check('C19', 'the fairness line once per card (V26)', c19, lambda: True)
@@ -275,7 +287,8 @@ def c20(planted):
     if max(wm, key=lambda r: float(r['usd']))['member'] != 'mast' or abs(float(wm[0]['usd']) - mw) > .01: p.append('Mast not the largest in the window')
     # v7: the House comparison, recomputed from window_members.tsv and M/rankings.tsv chamber (not from window_house.tsv)
     ch = {r['key']: r['chamber'] for r in rd(MM0 / 'rankings.tsv')}
-    wh = [r for r in wm if ch.get(r['member']) == 'H']
+    cand = {r['key'] for r in rd(MM0 / 'rankings.tsv') if r.get('is_candidate') == 'yes'}   # v9 (r4 read_n): the 433 serving members only; a candidate is not one of them
+    wh = [r for r in wm if ch.get(r['member']) == 'H' and r['member'] not in cand]
     if wh[0]['member'] != 'mast' or any(float(r['usd']) >= mw for r in wh[1:]): p.append('Mast not the largest House member in the window')
     want = (f"{len(wh)} had such gifts in those days; next to Mast’s ${mw:,.0f}, {wh[1]['name']}’s ${float(wh[1]['usd']):,.0f}.")
     if want not in TX['2']: p.append('window sentence differs from the House comparison')
@@ -312,7 +325,7 @@ def c24(planted):
     for r in rd(HERE.parents[2] / 'bills' / 'companion_counts.tsv'):
         cc.setdefault(r['bill'], r)
     p = []
-    html_ = (B / 'hfac-5.html').read_text()
+    html_ = (B / f'hfac-{PH(5)}.html').read_text()
     if planted: html_ = re.sub(r'(<span class="bn">H\.R\. 3447</span>.*?data-side="anthropic">)5<', r'\g<1>3<', html_, count=1, flags=re.S)   # the v3 card's 3 for H.R. 3447
     for b in ('H.R. 6875', 'H.R. 3447', 'H.R. 8170', 'H.R. 2683', 'H.R. 6879'):
         want = int(cc[b]['a_either']) if b in cc else 0
@@ -374,7 +387,7 @@ check('C26', 'card 6: Public First Action TV spots equal the stations\' files, r
 # ---- v6 checks (round R200: Meeks's rank; checks' exit status; card 6 re-read; plain words). Controls: the v5 build (build-v5/, story-v5.tsv, tables-v5/) or planted data.
 MM = HERE.parents[2]
 V5 = HERE / 'build-v5'
-def cards_of(planted): return {c['card']: c for c in rd((V5 if planted else B) / 'cards_text.tsv')}
+def cards_of(planted): return {c['card']: c for c in (rd(V5 / 'cards_text.tsv') if planted else cards)}
 def c27(planted):
     rk = {r['key']: r for r in rd(MM / 'rankings.tsv')}; cs = cards_of(planted); p = []
     st = rd(HERE / ('story-v5.tsv' if planted else 'story.tsv')); ps = {r['key']: r for r in rd((HERE / 'tables-v5' if planted else T) / 'pair_summary.tsv')}
@@ -429,7 +442,7 @@ def c29(planted):
     return p
 check('C29', 'plain words: "people who list Anthropic as their employer"; terms defined at first use; no internal labels; one name for the China committee; occupation-field lines on cards 7 and 8 (control: the v5 build)', c29, lambda: True)
 def c30(planted):
-    texts = [c['text'] for c in cards] + [c['headline'] for c in cards]
+    texts = [c['text'] for c in ALLC] + [c['headline'] for c in ALLC]
     if planted: texts = texts + ['“Chairman Mast hosted a full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei”']
     p = []
     for t in texts:
@@ -498,7 +511,7 @@ def c34(planted):
     bad = ['#11 of all', '$5,275', 'The timing shows what the money was meant to buy', 'appear for their hearings']
     p = []
     for old, new in old_new.items():
-        t = htmltext(src(old) if planted else B / f'hfac-{new}.html')
+        t = htmltext(src(old) if planted else B / f'hfac-{PH(new)}.html')
         if true[old] not in t: p.append(('true text missing', new, true[old]))
         p += [('planted text present', new, b) for b in bad if b in t]
     return p
@@ -516,7 +529,7 @@ def c36(planted):
     if re.search(r'\bGIFT\b|gift to either man', c['text']): p.append('a gift row on the contacts card')
     if re.search(r'before|after|months|days|gift', c['headline']): p.append(('headline sets a gift or a sequence', c['headline'][:60]))
     if not ('Amodei' in c['headline'] and 'Huang' in c['headline']): p.append('headline lacks the Nvidia meeting (rule 1)')
-    if 'Mythos' in c['text'] and 'circumvent security' not in c['text']: p.append('Mythos not explained')
+    if 'Mythos' in c['text'] and 'Mythos, an Anthropic AI model that finds security flaws in software' not in c['text']: p.append('Mythos not explained (v9: in plain words from Anthropic’s page)')
     return p
 check('C36', 'contacts card: no gift row; headline without a gift, naming both closed-door meetings; Mythos explained (rule 1; control: the v6 build)', c36, lambda: True)
 def c37(planted):
@@ -548,7 +561,7 @@ def c39(planted):
     if sum(int(r['lines_naming_anthropic']) for r in ng) == 0: p.append('Nvidia scan blind (no Anthropic line found)')
     if sum(int(r['lines_naming_nvidia']) for r in ng) != 0 or len(ng) != 6: p.append('Nvidia lines found')
     if f'gave ${F["pair_usd"]:,.0f} to the committees of the two House Foreign Affairs leaders' not in c['headline']: p.append('card 1 headline: given to their committees')
-    if 'no gift in their filings lists Nvidia' not in c['headline']: p.append('card 1 headline: Nvidia side (rule 1)')
+    if 'those who list Nvidia gave none' not in c['headline']: p.append('card 1 headline: Nvidia side, limited to people who list Nvidia as employer (rule 1; v9)')
     return p
 check('C39', 'card 1 headline: given to their committees; Nvidia side from a scan of the six committees\' filings with its Anthropic control (control: the v6 build)', c39, lambda: True)
 def c40(planted):
@@ -577,7 +590,7 @@ def c41(planted):
 check('C41', 'plain words: ITI, Public First Action and H.R. 6875 explained at first use; "the committee"; one form of Huang\'s titles; each Senate companion beside its bill (control: the v6 build)', c41, lambda: True)
 FOOT = 'Built Nov. 30, 2026. Records, checks and every correction: github.com/kevinnbass/huang-hearings-eight-leaders'
 def c43(planted):
-    cs = rd(V6 / 'cards_text.tsv') if planted else cards; p = []
+    cs = rd(V6 / 'cards_text.tsv') if planted else ALLC; p = []
     for c in cs:
         if FOOT not in c['text']: p.append(('footer', c['card']))
         if 'Independently audited' in c['text'] or re.search(r'\bv\d\b', c['text']): p.append(('version or audit label', c['card']))
@@ -605,9 +618,9 @@ def c45(planted):
         if abs(float(ct[m]['recomputed_usd']) - F[f'{m}_usd']) > .01: p.append((m, 'N control does not reproduce this set'))    # the code can see a hit
     thr = max(r['cov_through'] for r in rd(T / 'conduit_reports.tsv'))
     d = FMT2['dlong'](f'{thr[:4]}-{thr[4:6]}-{thr[6:]}')
-    if f'People who list Nvidia as their employer: no gift to either man’s committees in their reports or in ActBlue’s and WinRed’s earmarks through {d}' not in tx['1']: p.append('card 1 Nvidia-employer line')
-    if 'lists by name carry no employer and are not counted for either company' not in tx['1']: p.append('card 1 limit line')
-    if f'ActBlue’s and WinRed’s earmarks through {d}' not in tx['8']: p.append('card 8 Nvidia-employer line')
+    if f'People who list Nvidia as their employer: no gift to either man’s committees in their reports or among the gifts ActBlue and WinRed report passing on, through {d}' not in tx['1']: p.append('card 1 Nvidia-employer line')
+    if 'lists carry no employer in the record and are counted for neither company' not in tx['1']: p.append('card 1 limit line (v9: the one small-gift sentence)')
+    if f'the gifts ActBlue and WinRed report passing on, through {d}' not in tx['8']: p.append('card 8 Nvidia-employer line')
     return p
 check('C45', 'Nvidia-employer gifts: $0 for both by N (its Anthropic control reproduces this set), conduits through their latest report, stated with its limit on cards 1 and 8', c45, lambda: True)
 def c46(planted):
@@ -675,6 +688,146 @@ def c50(planted):
         elif __import__('hashlib').sha256((NVN / fn).read_bytes()).hexdigest() != have[k]: p.append(('N file changed since cited', fn))
     return p
 check('C50', 'the round\'s new pages and the N files it cites are in pages/SOURCES.tsv with matching sha256 (control: a row removed)', c50, lambda: True)
+# ---- v9 checks (reader round 4; both companies' lobbyists; the one small-gift sentence; stale shared fields). Controls: the v8 build (build-v8/, tables-v8/), the r4 planted copies, or planted data.
+V8 = HERE / 'build-v8'
+def v8(): return {c['card']: c for c in rd(V8 / 'cards_text.tsv')}
+NOW = {c['card']: c for c in ALLC}
+LB = HERE.parents[0] / 'lobbyists-both-20261130'
+def c51(planted):
+    # r4 read_n: card 2's footnote counts the 433 serving members only (Scott Wiener, a candidate, is not one); recomputed from window_members.tsv and rankings.tsv
+    rk = {r['key']: r for r in rd(MM0 / 'rankings.tsv')}
+    n = sum(1 for r in rd(T / 'window_members.tsv') if r['member'] in rk and rk[r['member']]['chamber'] == 'H' and rk[r['member']].get('is_candidate') != 'yes')
+    house = sum(1 for r in rk.values() if r['chamber'] == 'H' and r.get('is_candidate') != 'yes')
+    t = (v8()['2'] if planted else NOW['2'])['text']; p = []
+    if f'Compared over all {house} House members' not in t: p.append(('denominator', house))
+    if f'{n} had such gifts in those days' not in t: p.append(('count of House members with gifts in the 13 days', n))
+    return p
+check('C51', 'card 2 footnote: members with gifts in the 13 days counted among the 433 serving members only (r4 read_n; control: the v8 build prints 21)', c51, lambda: True)
+def c52(planted):
+    # r4 read_s POLISH: the Hudson entry in two sentences; Mythos said in plain words from Anthropic's saved page; the quotation's ends kept
+    t = (v8()['6'] if planted else NOW[PH(6)])['text']; p = []
+    pg = norm((PG / 'txt' / 'anthropic-publicfirst-20260721.html.txt').read_text(errors='replace'))
+    if 'Claude Mythos Preview discovered thousands of high-severity software vulnerabilities' not in pg: p.append('Anthropic page does not describe Mythos')
+    if 'Mythos, an Anthropic AI model that finds security flaws in software.' not in t: p.append('Mythos not said in plain words')
+    if 'circumvent security' in t: p.append('three quotations in one sentence (the Mythos fragment) still present')
+    if 'so we won that.' not in t or 'His answer: “We didn’t win.”' not in t: p.append('Hudson quotation ends')
+    return p
+check('C52', 'contacts card, Hudson entry: Mythos explained from Anthropic\'s saved page, two sentences, ends of the quotation kept (r4 read_s; control: the v8 build)', c52, lambda: True)
+def c53(planted):
+    # the lobbyist card: every figure equals L's by_member.tsv (read here from L itself, not this set's copy) and L's gifts rows re-summed; both companies on one card;
+    # the headline's floor holds with and without the gift in doubt; the limits stated
+    bm = {r['member']: r for r in rd(LB / 'tables' / 'by_member.tsv')}
+    if planted: bm = dict(bm); bm['meeks'] = dict(bm['meeks'], nvidia_total_usd='13623.31')
+    t = NOW[LOBBY]['text']; h = NOW[LOBBY]['headline']; p = []
+    gs = [r for r in rd(LB / 'tables' / 'gifts.tsv') if r['status'] == 'counted']
+    for m in ('mast', 'meeks'):
+        for sd in ('anthropic', 'nvidia'):
+            s = sum(float(r['amount']) for r in gs if r['member'] == m and r['client_side'] == sd)
+            if abs(s - float(bm[m][f'{sd}_total_usd'])) > .01: p.append(('L rows do not sum to by_member', m, sd))
+    bars = {b['bar']: b for b in rd(B / 'bar_labels.tsv') if b['card'] == LOBBY}
+    for m in ('mast', 'meeks'):
+        for sd, k in (('anthropic', 'a'), ('nvidia', 'n')):
+            v = float(bm[m][f'{sd}_total_usd'])
+            if abs(float(bars[f'{m} {k}']['value_usd']) - v) > .01: p.append(('bar', m, sd))
+    nd = {m: float(bm[m]['nvidia_total_usd']) - float(bm[m]['nvidia_doubt_usd']) for m in ('mast', 'meeks')}
+    fl = re.search(r'over \$([\d,]+) each', h)
+    if not fl or not all(v > float(fl.group(1).replace(',', '')) for v in nd.values()): p.append(('headline floor not true under every reading', nd))
+    if f'nothing to Mast and ${float(bm["meeks"]["anthropic_total_usd"]):,.0f} to Meeks' not in h or float(bm['mast']['anthropic_total_usd']) != 0: p.append('headline: Anthropic side')
+    for w in ('A lobbyist’s gift is the lobbyist’s own money; the reports do not show whether a client asked for it.', 'Firms lobby for many clients.',
+              'Their reports for July–Dec. 2026 are not due until Jan. 30, 2027.', 'These sums are not added to the gifts from people who list either company',
+              f'Without it: Mast ${nd["mast"]:,.0f}', 'the day before the firm’s registration for Nvidia took effect'):
+        if w not in t: p.append(('limit or doubt line missing', w[:40]))
+    if f'Mast ${float(bm["mast"]["nvidia_ld203_through_2026_06_30_usd"]):,.0f}, Meeks ${float(bm["meeks"]["nvidia_ld203_through_2026_06_30_usd"]):,.2f} on Nvidia’s side' not in t: p.append('lobbyists\' own reports figure')
+    return p
+check('C53', 'lobbyist card: bars, headline and body equal the lobbyist measurement for both companies (with and without the gift in doubt); limits and dates stated (control: Meeks\'s Nvidia total planted $1,000 lower)', c53, lambda: True)
+def c54(planted):
+    # r4 read_s POLISH: "earmarks" (reads as appropriations) gone from every card; the conduit line in plain words on cards 1 and 9
+    cs = v8() if planted else NOW; p = []
+    for k, c in cs.items():
+        if re.search(r'earmark', c['text'] + c['headline'], re.I): p.append(('earmark', k))
+    return p
+check('C54', 'no "earmark" on any card (r4 read_s; control: the v8 build)', c54, lambda: True)
+SMALL = ('A committee must list a giver by name only once that person’s gifts to it pass $200; smaller givers that neither the committee nor an online giving platform '
+         '(ActBlue, WinRed) lists carry no employer in the record and are counted for neither company.')
+def c55(planted):
+    # item C: the one small-gift sentence, exactly, once in the set; no older variant; each of its parts found on the saved FEC/eCFR pages (sha256 as recorded)
+    cs = v8() if planted else NOW; p = []
+    alltext = ' '.join(c['text'] for c in cs.values())
+    if alltext.count(SMALL) != 1: p.append(('the sentence', alltext.count(SMALL)))
+    if re.search(r'Gifts under \$200|not counted for either company', alltext): p.append('an older variant remains')
+    have = {r['file']: r['sha256'] for r in rd(PG / 'SOURCES.tsv')}
+    for r in rd(T / 'fec_rule.tsv'):
+        tx = norm(htmltext(PG / r['page']))
+        if norm(r['words']) not in tx: p.append(('rule part not on page', r['part']))
+        if have.get(r['page']) != __import__('hashlib').sha256((PG / r['page']).read_bytes()).hexdigest(): p.append(('page sha256', r['page']))
+    return p
+check('C55', 'the one small-gift sentence, exactly and once; no older variant; its parts on the saved FEC pages (control: the v8 build)', c55, lambda: True)
+def c56(planted):
+    # card numbers named in the text point at the right card: 1 lead, 3 givers, 4 every gift (PACs), 5 lobbyists, 6 bills, 9 sources
+    cs = v8() if planted else NOW; p = []
+    kind = {}
+    for k, c in cs.items():
+        h = c['headline']
+        kind[k] = ('lead' if k == '1' else 'givers' if 'givers also gave' in h else 'gifts' if 'gifts came in two waves' in h else 'lobbyists' if h.startswith('Lobbyists at firms')
+                   else 'bills' if 'lobbying reports name' in h else 'sources' if h == 'Sources and method' else 'other')
+    want = {'Both companies’ lobbyists: card': 'lobbyists', 'trade group that sought to block them (card': 'bills', 'saved page or filing (card': 'sources',
+            'own PAC (card': 'gifts', 'Mast’s lines ($14,000; card': 'givers', 'as their employer (card': 'lead'}
+    for k, c in cs.items():
+        for lead, kd in want.items():
+            for m in re.finditer(re.escape(lead) + r' (\d+)', c['text']):
+                if kind.get(m.group(1)) != kd: p.append((k, lead, m.group(1), kind.get(m.group(1))))
+    if not planted and not any('Both companies’ lobbyists: card' in c['text'] for c in cs.values()): p.append('card 1 pointer to the lobbyist card missing')
+    if 'those who list Nvidia gave none' not in cs['1']['headline']: p.append('card 1 headline not limited to people who list Nvidia')
+    return p
+check('C56', 'cross-references point to the right card; card 1 headline limited to people who list Nvidia, with a pointer to the lobbyist card (control: the v8 build)', c56, lambda: True)
+def c57(planted):
+    # item D: pair_summary.tsv (read by the combined set) carries the current Nvidia like-for-like figures and both companies' lobbyists, equal to N and L
+    ps = {r['key']: r for r in rd((HERE / 'tables-v8' if planted else T) / 'pair_summary.tsv')}
+    nb = {r['member']: r for r in rd(NVN / 'tables' / 'by_member.tsv')}; lb = {r['member']: r for r in rd(LB / 'tables' / 'by_member.tsv')}; p = []
+    for m in ('mast', 'meeks'):
+        r = ps[m]
+        for col, v in (('nvidia_employer_usd', nb[m]['nvidia_counted_usd']), ('anthropic_lobbyists_usd', lb[m]['anthropic_total_usd']), ('nvidia_lobbyists_usd', lb[m]['nvidia_total_usd']),
+                       ('nvidia_lobbyists_named_usd', lb[m]['nvidia_named_usd']), ('nvidia_lobbyists_ld203_usd', lb[m]['nvidia_ld203_through_2026_06_30_usd']), ('nvidia_lobbyists_doubt_usd', lb[m]['nvidia_doubt_usd'])):
+            if col not in r or abs(float(r[col] or 'nan') - float(v)) > .01: p.append((m, col))
+        if abs(float(r['counted_usd']) - F[f'{m}_usd']) > .01: p.append((m, 'counted_usd'))
+    return p
+check('C57', 'pair_summary.tsv: Nvidia-employer and both companies\' lobbyist columns equal N and L; money columns equal this set (control: the v8 table lacks them)', c57, lambda: True)
+def c58(planted):
+    # every counted lobbyist line re-read on its report (FEC line and LD-203 item); the three largest per member among them; L's files cited with sha256
+    cf = rd(T / 'lobbyists_confirm.tsv'); src = rd(PG / 'SOURCES.tsv'); p = []
+    if planted: src = [r for r in src if r['file'] != '(not copied) lobbyists-both-20261130/tables/by_member.tsv']
+    if len(cf) != sum(1 for r in rd(LB / 'tables' / 'gifts.tsv') if r['member'] in ('mast', 'meeks') and r['status'] == 'counted'): p.append('not every counted line re-read')
+    for r in cf:
+        if 'NO' in (r['fec_line_confirmed'], r['ld203_item_confirmed']) or not (r['fec_line_confirmed'] == 'yes' or r['ld203_item_confirmed'] == 'yes'): p.append(('not confirmed', r['giver']))
+    for m in ('mast', 'meeks'):
+        top = sorted([r for r in cf if r['member'] == m], key=lambda r: -float(r['amount']))[:3]
+        if len(top) < 3: p.append((m, 'fewer than three lines'))
+    have = {r['file']: r['sha256'] for r in src}
+    for fn in ('READ_SUMMARY.txt', 'tables/by_member.tsv', 'tables/gifts.tsv', 'tables/roster.tsv', 'raw/MANIFEST.tsv'):
+        k = f'(not copied) lobbyists-both-20261130/{fn}'
+        if k not in have: p.append(('L file not cited', fn))
+        elif __import__('hashlib').sha256((LB / fn).read_bytes()).hexdigest() != have[k]: p.append(('L file changed since cited', fn))
+    return p
+check('C58', 'every counted lobbyist line confirmed on its report (three largest per member among them); L\'s files in SOURCES.tsv with sha256 (control: a row removed)', c58, lambda: True)
+def c59(planted):
+    # r4 planted faults (../r4-planted.tsv) are not in the build; each original text stands on its card (control: the planted copies)
+    rows = [r for r in rd(HERE.parents[0] / 'audit-r4-controls' / 'r4-planted.tsv') if r['set'] == 'hfac']; p = []
+    for r in rows:
+        n = re.search(r'hfac-(\d+)', r['page']).group(1)
+        cp = htmltext(HERE / 'audit-r4' / r['copy'] / r['page']); real = htmltext(B / f'hfac-{PH(n)}.html')
+        # the planted passages: windows of the copy around the planted words which, with the original words put back, are in the build
+        wins = []
+        for m in re.finditer(re.escape(r['planted']), cp):
+            w = cp[max(0, m.start() - 40):m.end() + 20]
+            if w.replace(r['planted'], r['original'], 1) in real or r['original'].split()[0] in w: wins.append(w)
+        if not wins: p.append(('planted passage not located in the copy', n, r['planted']))
+        t = cp if planted else real
+        for w in wins:
+            if w in t: p.append(('planted text present', n, r['planted']))
+        if r['original'] not in real: p.append(('original text missing', n, r['original']))
+    return p
+check('C59', 'the r4 readers\' planted faults are not in the build; the true texts stand (control: the planted copies)', c59, lambda: True)
+
 if A.plant_fail:
     check('CP', 'planted FAIL (exit-status control run)', lambda planted: ['planted'], lambda: True)
 else:

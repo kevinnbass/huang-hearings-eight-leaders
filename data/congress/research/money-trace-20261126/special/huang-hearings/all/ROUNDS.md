@@ -190,3 +190,32 @@
 - Dispositions: audit-nvside/dispositions.tsv, 26 rows.
 - Next round must check first: a fresh independent read of cards 1, 3, 4, 7, 11, 12, 16; N's next round (post-general reports Dec. 3, NVPAC's next report);
   whether the pair sets adopt the like-for-like Nvidia figures (pair_compare_nvidia.tsv still shows china 18,069 and banking 0 / 54 on the itemised basis).
+
+## Round 10 (v9), 2026-11-30T21:29Z: reader round 4 (audit-r4), both companies' lobbyists, the one small-gift sentence
+- Aim: dispose of both r4 reads (read_n 6 non-confirmed, read_s 7) and the launch points; add L = ../lobbyists-both-20261130 for all eight; one small-gift
+  sentence; stale fields for other sets. v8 kept: build-v8/, tools-v8/, tables-v8/ (SOURCES-pages-v8.tsv), story-v8.tsv, cards_dropped-v8.tsv.
+- Planted controls (r4-planted.tsv): all four caught (n95 33.8%, n180 $27,260, s2 motive footer, s3 "hearing"); none in the build (new C75).
+- Records read first: transcript line [1:01:36] "it speaks to the question that Chairman Scott also led with, with respect to Alibaba and the" + [1:01:42]
+  "anthropic distillation" (word for word); NVPAC Q3 2022059 starts Aug. 17 because its first transaction is a JPMorgan bank fee (SB21B) that day, first
+  receipts Aug. 27 = Form 1 date; N's 2020-2024 table (Khanna $8,250 holds a $500 gift of Dec. 3, 2019); lake 2020/2022/2024 bulk files: no gift naming
+  Anthropic to the eight's 22 committees (21 substring hits, all "philanthropic"; control 74 Nvidia rows; audit-r4/anthropic_2020_2024_scan.tsv); FEC pages
+  saved with sha256 (pages/fetch-v9: individual contributions, conduits, PAC earmarks; 11 CFR 104.3 via eCFR API): the sentence is not contradicted;
+  L's seven largest lines on the committees' filings (Kuipers Blake $12,000, N. Brownstein $5,000, Keiser $3,500, Hoffmann $3,500, Zaki $2,500, Rosenstock
+  $1,000) and Keelen's Aug. 4, 2025 line on Mast's 1920222 (Vogel registered for Nvidia Aug. 5).
+- Found: L's READ_SUMMARY (and the launch message) gave Anthropic's firms $10,000 for the eight; its rows sum to $9,500. Printed $9,500 by script; C77 (control:
+  the summary's $10,000) asserts both sides' totals = sum of per-member cells and gift rows (coordinator's correction arrived mid-round, same figure).
+- Changed: build_tables.py 898d0ec6 (v9 block: lobbyists.tsv, lobbyists_by_member.tsv, lobbyists_confirmed.tsv, small_gift_rule.tsv, pair_compare_v9.tsv,
+  facts lob_*, nvpac_first_txn, nv_early_*, scott_led_ts; all_summary.tsv + Nvidia-employer and lobbyist columns); build_cards.py f92a5a63 (new card 13
+  card_lob; cards 3, 4, 5, 11, 12, 17 wording; under200() = the one sentence; card 1/4/5/11/17 trims for height); spec_events E06; checks.py 97044fef
+  (current cards read under v8 numbers, page 13 = key L; SKIP_RX and corpus ignore transcript time stamps; C22, C25, C41, C42, C49, C51, C54-C56, C58-C60,
+  C62 adapted; new C65-C77). story.tsv 17 rows. DESIGN.md extended (round-10 note). cards_text 9a12ef26.
+- Checks: "checks: 89, FAIL 0" three runs 2026-11-30T21:29:01Z-21:29:28Z (build/checks/v9run1-3.txt), every control caught.
+- Heights: 3261 3282 3219 3288 3267 2754 3291 2661 2445 2178 3279 3207 3198 2949 2745 2658 3270 (1290 wide). Cards 2, 6-10, 14-16 pixel-identical to v8 but
+  the page counter; 1, 3, 4, 5, 11, 12, 13, 17 looked at whole.
+- Failed on the way (defect): cards 1, 5, 11, 17 over 3,300 after the additions (trims); card 4 "$82.95$709.50" collided in the money row (back to whole
+  dollars, exact cents in the legend); C59's control removed an arbitrary confirmation (flaky; now the largest); C22's X05 pattern hit the new lobbyist card.
+- Pair compare (21:29Z, siblings hfac v9, hpsci v9, banking v8 rounds written; china v9 round entry written): pair_compare 31 same + 4 basis rows; Nvidia 27
+  same; lobbyists/Nvidia-employer 48 same, 8 not yet carried (hpsci and china have no LD-203-only columns). Re-compare those 8 fields if they add them.
+- Dispositions: audit-r4/dispositions.tsv, 13 rows. Delivered <owner's machine>/huang-hearings-all-cards-v9 (17 PNGs).
+- Next round must check first: a fresh read of card 13 and the new card 5, 11, 12 wording; L's next round (LD-203s due Jan. 30, 2027; post-general reports
+  Dec. 3); whether L's READ_SUMMARY is corrected to $9,500.

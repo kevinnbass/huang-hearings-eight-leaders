@@ -1,0 +1,578 @@
+
+
+
+ 
+ 
+   
+    
+
+   
+   
+   
+  
+  
+  
+   
+   
+   
+   
+   
+   
+
+   
+   
+   
+   
+
+  
+  
+   
+
+  
+  
+  
+
+  
+  
+   
+   
+   
+  
+   
+   
+  
+   
+   
+   
+   
+
+  
+  
+
+    
+    
+
+ 
+ 
+
+ 
+
+ 
+ 
+
+    
+
+     Individual contributions 
+
+    
+
+  
+     
+  
+
+
+
+    
+     
+    
+   
+
+   
+     
+       Your web browser is not supported 
+       This site uses features that are not supported by this browser. For a better experience, please switch to a modern browser. 
+     
+     
+
+    
+
+
+        
+
+
+
+    
+     skip navigation 
+     
+    
+    
+  
+
+    
+     
+   
+      Here's how you know 
+       
+       An official website of the United States government 
+       Here's how you know 
+     
+     
+       
+         
+         
+           
+             Official websites use .gov 
+             
+            A  .gov  website belongs to an official government organization in the United States.
+           
+         
+       
+       
+         
+         
+           
+             Secure .gov websites use HTTPS 
+             
+            A  lock  (   Lock  A locked padlock     ) or  https://  means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.
+           
+         
+       
+     
+   
+ 
+
+    
+     
+       
+          
+          Federal Election Commission | United States of America  
+         
+            Calendar  
+             Glossary  
+           
+             
+               
+               
+               
+               Search 
+               
+                 
+                 
+                   Search 
+                 
+               
+             
+           
+         
+       
+       
+  Menu 
+   
+     
+        Menu  
+       
+         
+           Home 
+         
+       
+       
+         
+           
+          Campaign finance data 
+         
+         
+   
+     
+       
+           
+         
+           
+              All data  
+              Raising  
+              Spending  
+              Loans and debts  
+              Filings and reports  
+              Candidates  
+              Committees  
+              Bulk data  
+              Campaign finance statistics  
+           
+         
+         
+           
+              Find elections. Search by state or ZIP code  
+           
+           
+               Look up contributions from specific individuals  
+           
+         
+       
+     
+   
+ 
+
+       
+       
+         
+           Help for candidates and committees 
+         
+         
+   
+     
+       
+           
+         
+           
+              All compliance resources  
+              Guides  
+              Forms  
+              Dates and deadlines  
+              Trainings  
+           
+         
+         
+           
+              Learn about electronic filing  
+           
+           
+               Find and contact your committee's analyst  
+           
+         
+       
+     
+   
+ 
+
+       
+       
+         
+           Legal resources 
+         
+         
+   
+     
+       
+           
+         
+           
+              All legal resources  
+              Advisory opinions  
+              Enforcement  
+              Statutes  
+              Legislation  
+              Regulations and rulemakings
+              
+              Court cases  
+              Policy and other guidance  
+           
+         
+         
+           
+              Search across legal resources  
+           
+           
+              Search guidance documents  
+           
+         
+       
+     
+   
+ 
+
+       
+       
+         
+           About 
+         
+         
+   
+     
+       
+           
+         
+           
+              All about the FEC  
+              News and announcements  
+              Commission meetings  
+              Mission and history  
+              Leadership and structure  
+              Reports about the FEC  
+              Careers  
+              Working with the FEC  
+              Contact  
+           
+         
+         
+           
+              Introduction to campaign finance and elections  
+           
+         
+       
+     
+   
+ 
+
+       
+
+     
+   
+    Federal Election Commission | United States of America  
+ 
+
+     
+    
+
+     
+      
+
+
+ 
+
+   
+      Home  
+    
+      
+      
+    
+      
+      
+    
+      
+       
+         › 
+         Help for candidates and committees 
+       
+      
+      
+    
+      
+       
+         › 
+         Filing candidate reports 
+       
+      
+      
+    
+
+    
+    
+
+     
+       › 
+       Individual contributions 
+     
+   
+ 
+
+
+ 
+   
+     
+      
+       
+        
+           How to report 
+        
+         Individual contributions 
+       
+     
+     
+      
+      
+       
+        
+          Reporting on candidate forms  House and Senate committees report contributions received from individuals on Form 3, Line 11(a). A contribution from an individual is itemized on Schedule A, supporting Line 11(a)(i), when it:   Exceeds $200 or  Aggregates over $200 when added to other contributions received from the same source during the election cycle.   To itemize a contribution, the committee discloses:   Name of the source of receipt  Mailing address  Employer (if from an individual)  Occupation (if from an individual)  Election to which a contribution or loan was designated (indicated by checking “primary,” “general,” or “other” in the election designation box)  Date of receipt  Amount of receipt  Aggregate election-cycle-to-date total of all receipts from the source   
+        
+       
+      
+       
+        
+        
+
+
+
+
+ 
+   
+     The committee reports the contribution from an individual, in this case from Nellie Custis, on Schedule A, supporting Line 11(a)(i). It includes the name, mailing address, employer, and occupation of the individual. It also includes the date of receipt, amount of receipt, election designation, and aggregate election cycle-to-date total for the contributor.   
+ 
+
+        
+       
+      
+       
+        
+          Reporting with FECFile    To enter a contribution from an individual, go to the Summary Page tab, right click on “Line 11(a) Individual contributions,” and select “new.”    
+        
+       
+      
+     
+    
+     
+       Learn more about reporting contributions in FECFile 
+       
+      
+        
+          
+             
+               
+               PDF 
+                FECFile getting started guide (page 13)  
+             
+          
+             
+               
+               Video 
+                FECFile for Authorized Committees: Entering contributions from individuals and PACs (starting at 0:46)  
+             
+          
+        
+      
+       
+     
+    
+   
+ 
+
+
+     
+
+     
+   
+
+     
+
+       
+         
+           
+             About 
+           
+           
+             Careers 
+           
+           
+             Press 
+           
+           
+             Contact 
+           
+         
+       
+
+        
+
+        
+
+       
+         
+           
+             Privacy and security policy 
+           
+           
+             Plain language 
+           
+           
+             Accessibility statement 
+           
+           
+             Strategy, budget and performance 
+           
+         
+       
+
+       
+         
+           
+             No FEAR Act 
+           
+           
+             Open government 
+           
+           
+             USA.gov 
+           
+           
+             Inspector General 
+           
+         
+       
+
+       
+         
+           
+             FOIA 
+           
+           
+             OpenFEC API 
+           
+           
+             GitHub repository 
+           
+           
+             Release notes 
+           
+           
+             FEC.gov status 
+           
+         
+       
+
+     
+   
+ 
+
+     
+       
+         
+           
+           Federal Election Commission 
+         
+         
+           
+             
+               
+                  The FEC's Twitter page  
+               
+             
+             
+               
+                  The FEC's YouTube page  
+               
+             
+           
+           
+             Sign up for FECMail 
+           
+         
+         
+           This information is produced and disseminated at U.S. taxpayer expense. 
+         
+       
+     
+
+     
+    Hide glossary 
+   
+   Glossary 
+   Search terms 
+   
+   Examples: receipt; Hybrid PAC 
+   
+      
+   
+ 
+
+
+     
+
+     
+     
+  
+    
+      
+
+    
+      
+
+    
+
+    
+    
+    
+
+    
+    
+     
+    
+   
+ 

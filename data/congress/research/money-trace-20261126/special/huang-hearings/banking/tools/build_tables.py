@@ -640,7 +640,7 @@ QN2 = {'first_quarter': 1, 'second_quarter': 2, 'third_quarter': 3, 'fourth_quar
 nv_latest = {}
 for u, (x, pth) in NV_SEEN.items():
     yq = (int(x['filing_year']), QN2.get(x['filing_period'], 0))
-    if not ((2025, 4) <= yq <= (2026, 3)):
+    if not ((2025, 1) <= yq <= (2026, 3)):   # v8: all reports on file (2025 Q1 to 2026 Q3), the basis of the other four sets; the earlier window kept as a column
         continue
     k_ = (x['registrant']['id'], yq)
     if k_ not in nv_latest or x['dt_posted'] > nv_latest[k_][0]['dt_posted']:
@@ -655,18 +655,21 @@ nvb = []
 for b in brow:
     pats = [_rx(b['bill'])] + ([_rx(b['house_version'])] if b['house_version'] else [])
     us = sorted(x['filing_uuid'] for x, pth in nv_latest.values() if any(p.search(_nvtext(x)) for p in pats))
-    us_any = sorted(u for u, (x, pth) in NV_SEEN.items() if (2025, 4) <= (int(x['filing_year']), QN2.get(x['filing_period'], 0)) <= (2026, 3)
+    us_any = sorted(u for u, (x, pth) in NV_SEEN.items() if (2025, 1) <= (int(x['filing_year']), QN2.get(x['filing_period'], 0)) <= (2026, 3)
                     and any(p.search(_nvtext(x)) for p in pats))
+    us_win = [u for (rid, yq), (x, pth) in nv_latest.items() if (2025, 4) <= yq <= (2026, 3) and any(p.search(_nvtext(x)) for p in pats)]
     nvb.append({'bill': b['bill'], 'code': b['code'], 'house_version': b['house_version'], 'anthropic_reports_either': b['reports_either'],
-                'nvidia_reports_either': len(us), 'nvidia_filings_any_version': len(us_any), 'nvidia_uuids': ' '.join(u[:8] for u in us),
+                'nvidia_reports_either': len(us), 'nvidia_reports_oct2025_sep2026': len(us_win), 'nvidia_filings_any_version': len(us_any), 'nvidia_uuids': ' '.join(u[:8] for u in us),
                 'by_title_blade_or_distillation': sum(1 for x, pth in nv_latest.values() if re.search(r'BLADE|distillation', _nvtext(x), re.I)) if b['code'] == 's5252' else '',
-                'window': '2025 Q4 to 2026 Q3, latest version per registrant and period', 'source': 'pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json'})
+                'window': 'all on file: 2025 Q1 to 2026 Q3, latest version per registrant and period', 'source': 'pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json'})
 wt('nvidia_reports_bills.tsv', nvb, list(nvb[0].keys()))
 # control: the same scan finds the Chip Security Act in Nvidia's reports (so a zero can be seen as a zero)
 nvd = {r['code']: r for r in nvb}
 assert nvd['s1705']['nvidia_reports_either'] > 0, 'control: Nvidia scan sees S. 1705 / H.R. 3447'
 named5 = [r for r in nvb if int(r['anthropic_reports_either']) > 0]
-fact('nv_reports_n', len(nv_latest), 'tables/nvidia_reports_bills.tsv (Nvidia reports in 2025 Q4 to 2026 Q3, latest versions)')
+fact('nv_reports_n', len(nv_latest), 'tables/nvidia_reports_bills.tsv (Nvidia reports on file, 2025 Q1 to 2026 Q3, latest versions)')
+fact('nv_reports_n_oct2025_sep2026', sum(1 for (rid, yq) in nv_latest if (2025, 4) <= yq <= (2026, 3)), 'v7 basis, kept for the record')
+fact('nv_reports_first_period', min(f'{yq[0]} Q{yq[1]}' for (rid, yq) in nv_latest), 'tables/nvidia_reports_bills.tsv: earliest period on file')
 fact('nv_bills_named_of5', sum(1 for r in named5 if r['nvidia_reports_either'] > 0), 'tables/nvidia_reports_bills.tsv: of the bills Anthropic reports name, those Nvidia reports also name')
 fact('nv_blade_reports', nvd['s5252']['nvidia_reports_either'], 'tables/nvidia_reports_bills.tsv S. 5252 (by number)')
 fact('nv_blade_by_title', nvd['s5252']['by_title_blade_or_distillation'], 'tables/nvidia_reports_bills.tsv S. 5252 (BLADE or distillation by words)')
@@ -697,9 +700,10 @@ wt('nvidia_employer_gifts.tsv', nvg, ['recipient', 'file', 'committee_id', 'line
 assert ctl_anth['scott'] == 9 and ctl_anth['warren'] == 0, ctl_anth   # control: the same reading finds the nine's lines
 for who in ('scott', 'warren', 'nrsc'):
     rows_ = [g for g in nvg if g['recipient'] == who and g['memo'] == 'no']
-    fact(f'nv_{who}_usd', f"{sum(Decimal(g['usd']) for g in rows_):.2f}", f'tables/nvidia_employer_gifts.tsv recipient {who}, not memo lines')
-    fact(f'nv_{who}_people', len({(g['surname'], g['first']) for g in rows_}), f'tables/nvidia_employer_gifts.tsv recipient {who}')
-    fact(f'nv_{who}_gifts', len(rows_), f'tables/nvidia_employer_gifts.tsv recipient {who}')
+    pre = 'nv' if who == 'nrsc' else 'nvown'   # v8 (brief D): the members' like-for-like figures (conduits included) take the nv_<who>_* keys in section 13
+    fact(f'{pre}_{who}_usd', f"{sum(Decimal(g['usd']) for g in rows_):.2f}", f'tables/nvidia_employer_gifts.tsv recipient {who}, not memo lines')
+    fact(f'{pre}_{who}_people', len({(g['surname'], g['first']) for g in rows_}), f'tables/nvidia_employer_gifts.tsv recipient {who}')
+    fact(f'{pre}_{who}_gifts', len(rows_), f'tables/nvidia_employer_gifts.tsv recipient {who}')
 fact('nv_pac_to_nrsc', sum(1 for f, rr, cf, ct in nr_files for r in rr if r[0] == 'SA11C' and NV_RX.search(r[6] if len(r) > 6 else '')), 'NRSC 2026 SA11C lines from a committee named Nvidia')
 # (c) the 14 other Anthropic-named NRSC lines (people not among the nine): memo lines and direct gifts, no addresses
 orows = []
@@ -730,6 +734,7 @@ for f in sorted((FIL / ANTHROPAC).glob('*.fec')):
             apd.append({'file': f.stem, 'line': r[0], 'date': ap[0]['date'], 'recipient': r[6].strip('"'), 'usd': r[20], 'tran_id': r[2]})
 wt('anthropac_same_day.tsv', apd, ['file', 'line', 'date', 'recipient', 'usd', 'tran_id'])
 fact('anthropac_sameday_dscc_usd', sum(Decimal(a['usd']) for a in apd if a['recipient'] == 'DSCC'), 'tables/anthropac_same_day.tsv recipient DSCC')
+fact('anthropac_sameday_other_n', len(apd) - 1, 'v8: AnthroPAC SB lines on the NRSC gift’s day other than the NRSC gift itself')
 fact('anthropac_sameday_n', len(apd), f"tables/anthropac_same_day.tsv (AnthroPAC SB lines dated {ap[0]['date']})")
 # (e) the fund's Aug. 28 transfer: the NRSC's memo lines for it come to at least the transfer, per account (so the transfer is accounted for by other people's gifts)
 NFX = [x for x in nr_files if x[0].stem == '2014360'][0]
@@ -822,6 +827,98 @@ gifts_out = [r for r in q3 if r[0][:4] in ('SB21', 'SB22', 'SB23', 'SB24', 'SB25
 assert sum(1 for r in q3 if r[0].startswith('SB')) > 0   # control: the report has schedule B lines, so a gift line could be seen
 fact('nvpac_gifts_n', len(gifts_out), 'pages/nvpac-q3-2022059.fec: schedule B lines other than operating expenses (SB21)')
 fact('nvpac_sb_lines', sum(1 for r in q3 if r[0].startswith('SB')), 'pages/nvpac-q3-2022059.fec: all schedule B lines (control)')
+
+# ================= 14. v8 (brief B and D): lobbyists' gifts for both companies, one rule (special/huang-hearings/lobbyists-both-20261130, LB), read by script.
+# A gift counts for a company when the giver is a lobbyist at, or the PAC of, a firm registered to lobby for that company on the gift's date, to one of the
+# member's own committees; split named (on the firm's filing for that client that quarter) / other lobbyist at the firm / the firm's PAC; read from the
+# lobbyists' own contribution reports (LD-203, Jan. 2023 to June 2026) or, where none matches, the receiving committee's FEC report (through Sept. 30, 2026 here).
+LB = HERE.parent / 'lobbyists-both-20261130'
+lbm = {r['member']: r for r in rd(LB / 'tables/by_member.tsv')}
+wt('lobbyists_by_member.tsv', [lbm['scott'], lbm['warren']], list(lbm['scott'].keys()))
+lbg_all = rd(LB / 'tables/gifts.tsv')
+lbcols = list(lbg_all[0].keys())
+lbg = [r for r in lbg_all if r['member'] in ('scott', 'warren')]
+assert not any(re.search(r'\d+ [A-Z][A-Z]+ (ST|AVE|RD|DR|LN)\b', ' '.join(r.values())) for r in lbg)   # no addresses copied
+wt('lobbyist_gifts.tsv', lbg, lbcols)
+LBK = {'named': lambda g: g['firm_pac'] != 'yes' and g['named_for_client_that_quarter'] == 'yes',
+       'other': lambda g: g['firm_pac'] != 'yes' and g['named_for_client_that_quarter'] != 'yes',
+       'firmpac': lambda g: g['firm_pac'] == 'yes'}
+for who in ('scott', 'warren'):
+    for side in ('anthropic', 'nvidia'):
+        cg = [g for g in lbg if g['member'] == who and g['client_side'] == side and g['status'] == 'counted']
+        tot = sum(Decimal(g['amount']) for g in cg)
+        b_ = lbm[who]
+        assert f'{tot:.2f}' == b_[f'{side}_total_usd'] and len(cg) == int(b_[f'{side}_total_gifts']), (who, side, tot)
+        for k, fn in LBK.items():
+            v = sum(Decimal(g['amount']) for g in cg if fn(g))
+            assert f'{v:.2f}' == b_[f'{side}_{k}_usd'], (who, side, k, v)
+            fact(f'lb_{who}_{side}_{k}_usd', f'{v:.2f}', f'tables/lobbyist_gifts.tsv member {who}, {side}, counted, {k}; = LB tables/by_member.tsv')
+        cmo = [g for g in cg if g['source'] == 'committee report only']
+        ld = [g for g in cg if g['source'] != 'committee report only']
+        assert f"{sum(Decimal(g['amount']) for g in ld):.2f}" == b_[f'{side}_ld203_through_2026_06_30_usd'] and f"{sum(Decimal(g['amount']) for g in cmo):.2f}" == b_[f'{side}_committee_report_only_usd']
+        assert Decimal(b_[f'{side}_doubt_usd']) == 0
+        fact(f'lb_{who}_{side}_usd', f'{tot:.2f}', f'tables/lobbyist_gifts.tsv member {who}, {side}, counted; = LB tables/by_member.tsv')
+        fact(f'lb_{who}_{side}_gifts', len(cg), f'tables/lobbyist_gifts.tsv member {who}, {side}, counted')
+        fact(f'lb_{who}_{side}_ld203_usd', f"{sum(Decimal(g['amount']) for g in ld):.2f}", 'counted gifts on the lobbyists’ own reports (LD-203, through June 30, 2026)')
+        fact(f'lb_{who}_{side}_cmte_only_usd', f"{sum(Decimal(g['amount']) for g in cmo):.2f}", 'counted gifts on the committees’ reports only (LD-203 for July-Dec. 2026 due Jan. 30, 2027)')
+        if cmo:
+            fact(f'lb_{who}_{side}_cmte_only_first', min(g['committee_date'] for g in cmo), 'tables/lobbyist_gifts.tsv')
+            fact(f'lb_{who}_{side}_cmte_only_last', max(g['committee_date'] for g in cmo), 'tables/lobbyist_gifts.tsv')
+        if cg:
+            fact(f'lb_{who}_{side}_first', min(g['committee_date'] or g['ld203_date'] for g in cg), 'tables/lobbyist_gifts.tsv (committee date)')
+# every counted line with an e-filing pointer, re-read on the committee's own report: name, date and amount (a bulk-file pointer is listed, not re-read)
+conf = []
+for g in lbg:
+    if g['status'] != 'counted':
+        continue
+    m_ = re.match(r'file (\d+) line (\d+) \((SA\w+)[^)]*\) (C\d{8}) ', g['fec_filing_and_line'])
+    if not m_:
+        conf.append({'member': g['member'], 'giver': g['giver'], 'side': g['client_side'], 'amount': g['amount'], 'date': g['committee_date'], 'file': '', 'line': '',
+                     'as_filed': '', 'result': 'bulk-file pointer: ' + g['fec_filing_and_line'][:80]})
+        continue
+    fno, lno, sch, cid = m_.groups()
+    fp = FIL / cid / f'{fno}.fec'
+    if not fp.exists():
+        fp = P / f'fec-{cid}-{fno}.fec'
+    q = [x.strip('"') for x in fp.read_text(encoding='latin-1').split('\n')[int(lno) - 1].split('\x1c')]
+    nm = q[6] if q[5] in ('PAC', 'ORG', 'CCM', 'PTY') else f'{q[7]}, {q[8]}' + (f' {q[9]}' if q[9] else '')
+    dt = f'{q[19][:4]}-{q[19][4:6]}-{q[19][6:]}'
+    sur = g['fec_filing_and_line'].split(f'{cid} ', 1)[1].split(',')[0].split(' (')[0]
+    ok = q[0] == sch and q[1] == cid and Decimal(q[20]) == Decimal(g['amount']) and dt == g['committee_date'] and nm.upper().startswith(sur.upper()[:12])
+    conf.append({'member': g['member'], 'giver': g['giver'], 'side': g['client_side'], 'amount': g['amount'], 'date': g['committee_date'], 'file': fno, 'line': lno,
+                 'as_filed': f'{q[0]} {nm} | employer {q[23] if len(q) > 23 else ""} | occupation {q[24] if len(q) > 24 else ""}', 'result': 'confirmed' if ok else 'MISMATCH'})
+wt('lobbyist_lines_confirmed.tsv', conf, ['member', 'giver', 'side', 'amount', 'date', 'file', 'line', 'as_filed', 'result'])
+assert not [c_ for c_ in conf if c_['result'] == 'MISMATCH'], [c_ for c_ in conf if c_['result'] == 'MISMATCH']
+top3 = sorted((c_ for c_ in conf if c_['member'] == 'scott'), key=lambda c_: -Decimal(c_['amount']))[:3]
+assert all(c_['result'] == 'confirmed' for c_ in top3), top3
+fact('lb_lines_confirmed', sum(1 for c_ in conf if c_['result'] == 'confirmed'), 'tables/lobbyist_lines_confirmed.tsv (re-read on the committee’s own e-filing)')
+fact('lb_lines_bulk', sum(1 for c_ in conf if c_['result'].startswith('bulk')), 'tables/lobbyist_lines_confirmed.tsv (bulk-file pointer only)')
+# the Nvidia-side lines on the same Victory Fund report as the nine's $75,000 (filing 2026545)
+onq3 = [g for g in lbg if g['member'] == 'scott' and g['client_side'] == 'nvidia' and g['status'] == 'counted' and g['fec_filing_and_line'].startswith('file 2026545 ')]
+fact('lb_scott_nvidia_on_fund_q3_usd', f"{sum(Decimal(g['amount']) for g in onq3):.2f}", 'tables/lobbyist_gifts.tsv: counted Nvidia-side lines in filing 2026545')
+fact('lb_scott_nvidia_on_fund_q3_n', len(onq3), 'tables/lobbyist_gifts.tsv: counted Nvidia-side lines in filing 2026545')
+# the dates covered, as LB states them (asserted on its summary text)
+_lbs = re.sub(r'\s+', ' ', (LB / 'READ_SUMMARY.txt').read_text(encoding='utf-8'))
+assert "Sept. 30 for Scott's and Warren's committees; Warren's joint committee, Fight and Win Fund, only to Dec. 31, 2025" in _lbs and 'due Jan. 30, 2027' in _lbs
+fact('lb_cmte_through', '2026-09-30', 'LB READ_SUMMARY.txt: committees’ reports read through Sept. 30, 2026 for Scott’s and Warren’s committees')
+fact('lb_warren_jfc_through', '2025-12-31', 'LB READ_SUMMARY.txt: Warren’s joint committee (Fight and Win Fund) only to Dec. 31, 2025')
+fact('lb_ld203_from', '2023-01-01', 'LB READ_SUMMARY.txt: LD-203s filed Jan. 2023 to the mid-year 2026 reports')
+fact('lb_ld203_through', '2026-06-30', 'LB READ_SUMMARY.txt')
+# brief D: the members' Nvidia figures under the shared keys are the like-for-like ones (conduits included), so a set comparing keys shows no false difference
+for who in ('scott', 'warren'):
+    for k in ('usd', 'people', 'gifts'):
+        fact(f'nv_{who}_{k}', facts[f'nv7_{who}_{k}'][0], f'= nv7_{who}_{k} (v8: like-for-like, conduits included; the committees’ own reports alone: nvown_{who}_{k})')
+# pair summary (read by the combined set): the like-for-like Nvidia figures and the lobbyists' figures beside each member's row
+for r in ps:
+    k = r['key']
+    r['nvidia_employer_usd'] = facts[f'nv7_{k}_usd'][0]
+    r['nvidia_employer_people'] = facts[f'nv7_{k}_people'][0]
+    r['nvidia_employer_gifts'] = facts[f'nv7_{k}_gifts'][0]
+    for side in ('anthropic', 'nvidia'):
+        for part in ('usd', 'named_usd', 'other_usd', 'firmpac_usd', 'ld203_usd', 'cmte_only_usd'):
+            r[f'lobbyists_{side}_firms_{part}'] = facts[f'lb_{k}_{side}_{part}'][0]
+    r['lobbyists_basis'] = 'LD-203 Jan. 2023-June 2026; committees’ reports to Sept. 30, 2026' + ('; joint committee to Dec. 31, 2025' if k == 'warren' else '') + '; special/huang-hearings/lobbyists-both-20261130'
+wt('pair_summary.tsv', ps, list(ps[0].keys()))
 
 # ---------------------------------------------------------------- facts
 wt('facts.tsv', [{'key': k, 'value': v, 'source': s} for k, (v, s) in facts.items()], ['key', 'value', 'source'])

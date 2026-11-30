@@ -1,0 +1,161 @@
+check	status	detail	control
+card count within 10	PASS	9 PNG, 9 text	failed as it must
+banking-1.png 1290 wide, height within 3300	PASS	1290x3273	failed as it must
+banking-2.png 1290 wide, height within 3300	PASS	1290x3279	failed as it must
+banking-3.png 1290 wide, height within 3300	PASS	1290x3111	failed as it must
+banking-4.png 1290 wide, height within 3300	PASS	1290x2910	failed as it must
+banking-5.png 1290 wide, height within 3300	PASS	1290x3165	failed as it must
+banking-6.png 1290 wide, height within 3300	PASS	1290x3231	failed as it must
+banking-7.png 1290 wide, height within 3300	PASS	1290x2877	failed as it must
+banking-8.png 1290 wide, height within 3300	PASS	1290x2499	failed as it must
+banking-9.png 1290 wide, height within 3300	PASS	1290x3261	failed as it must
+Scott $75,000 from 9 lines in the filing	PASS	75000.00 9	
+Warren $0: whole-word test finds 0 in her filings and 9 in the control	PASS	22 filings	failed as it must
+22.4% share printed (cards 3)	PASS	22.4	failed as it must
+all it sent on went to the NRSC ($141,440, Aug. 28)	PASS	141440.00 2	failed as it must
+receiver table: $0 own, $0 party, $75,000 in no report yet	PASS		
+card 2 thread: BLADE Aug. 5 and the gifts of Aug. 4 and Aug. 10 as dates	PASS	2026-08-04 2026-08-05 2026-08-10	failed as it must
+card 4 headline: 5 named, Warren 4, Scott 1, none moved past referral	PASS		failed as it must
+card 4 row S. 1705: 5 reports, 2 own, 3 firm (companion rule)	PASS	 2026   5 2 own, 3 firm   8  approved 42–0 March 26, 2026   	
+card 4 row S. 3150: 2 reports, 1 own, 1 firm (companion rule)	PASS	chips   Warren Nov. 6, 2025   2 1 own, 1 firm   1  no vote  	
+card 4 row S. 4281: 5 reports, 2 own, 3 firm (companion rule)	PASS	 2026   5 2 own, 3 firm   0  approved 36–8 April 22, 2026   	
+card 4 row S. 4456: 8 reports, 3 own, 5 firm (companion rule)	PASS	, 2026   8 3 own, 5 firm   6  approved 42–2 Jan. 21, 2026   	
+card 4 row S. 5252: 1 reports, 1 own, 0 firm (companion rule)	PASS	s   Scott Aug. 5, 2026   1 1 own, 0 firm   0  none on file  	
+card 4: S. 4456 counts 8 under the companion rule (v1 printed 2)	PASS		failed as it must
+card 4: 10 distinct reports and the companion rule stated	PASS		failed as it must
+rank #19 of 100; 38 senators with none	PASS		failed as it must
+card 7 row Neerav Kingsland $3,500	PASS		
+card 7 row Peter Lofgren $12,000	PASS		
+card 7 row Brian Chen $8,500	PASS		
+card 7 row Tao Lin $8,500	PASS		
+card 7 row Daniel Ziegler $8,500	PASS		
+card 7 row Scott Johnston $8,500	PASS		
+card 7 row Todor Markov $8,500	PASS		
+card 7 row Jacob Ehrlich $8,500	PASS		
+card 7 row Elizabeth Edwards Appell $8,500	PASS		
+card 7 headline: $3,500 to $12,000; five on July 13	PASS		failed as it must
+card 5 counts: Warren 5 of 178, Scott 2 of 79	PASS	{'S001184': [79, 2], 'W000817': [178, 5]}	failed as it must
+every money figure and share on the cards is logged with its source	PASS	{}	failed as it must
+logged numbers equal facts.tsv	PASS	[]	
+quotations word for word (20)	PASS	[]	failed as it must
+no street address, email or phone	PASS	{}	failed as it must
+card 1: at most 14 rows in a list or table	PASS	4	failed as it must
+card 1: fairness line and Built date	PASS		
+card 2: at most 14 rows in a list or table	PASS	0	failed as it must
+card 2: fairness line and Built date	PASS		
+card 3: at most 14 rows in a list or table	PASS	0	failed as it must
+card 3: fairness line and Built date	PASS		
+card 4: at most 14 rows in a list or table	PASS	6	failed as it must
+card 4: fairness line and Built date	PASS		
+card 5: at most 14 rows in a list or table	PASS	6	failed as it must
+card 5: fairness line and Built date	PASS		
+card 6: at most 14 rows in a list or table	PASS	0	failed as it must
+card 6: fairness line and Built date	PASS		
+card 7: at most 14 rows in a list or table	PASS	0	failed as it must
+card 7: fairness line and Built date	PASS		
+card 8: at most 14 rows in a list or table	PASS	9	failed as it must
+card 8: fairness line and Built date	PASS		
+card 9: at most 14 rows in a list or table	PASS	0	failed as it must
+card 9: fairness line and Built date	PASS		
+card 2: distinct shapes with a text legend	PASS	4 shape kinds	
+"no ""this card cannot show"" sentences"	PASS		
+pair_summary.tsv has both members and the columns	PASS	set()	
+BK1-05 card 1 prints the period of Warren’s 22 reports	PASS		failed as it must
+BK1-12 card 2 headline: no gifts-bracket framing; the four original sponsors named in the card	PASS	['Hagerty', 'Kim', 'Scott', 'Cortez Masto']	failed as it must
+BK1-12 card 2: 7 of the 9 gifts in July stated; the fairness line in the card body	PASS		failed as it must
+BK1-13 BLADE full title with “of 2026”	PASS		failed as it must
+BK1-15 June 11 words labelled as a machine transcript, speaker by context	PASS		failed as it must
+BK1-20 card 2: a chart shape on every dated row; June 11 a flag; no triangle hidden under a square	PASS	8 rows, 8 icons, 3 flags, overlap []	failed as it must
+BK1-26 card 3: NRSC memo lines name none of the nine, said plainly; headline no longer says the money went to the NRSC	PASS	13 lines, 9 people	failed as it must
+BK1-35 card 5 headline quotes Scott’s words; no “Both say Huang owes”	PASS		failed as it must
+BK1-38 card 6: Axios sentence verbatim	PASS		failed as it must
+BK1-39 no Punchbowl line on any card	PASS		failed as it must
+BK1-40 truncated quotations end with an ellipsis	PASS	[]	failed as it must
+BK1-44 card 7: “Anthropic or Anthropic PBC”; middle name as filed	PASS		failed as it must
+BK1-48 Scott: 22 reports, 9 lines all in one report; card 8 says so with the start date	PASS	9 hits	failed as it must
+BK2-13 card contact: no unsupported topics sentence; Warren’s quoted words and “also spoke about AI safety” in the saved Axios copy	PASS		failed as it must
+BK2-19 card 2: the fairness line once	PASS		failed as it must
+BK2-20 card method: every cited source saved with its sha256 (v5: in plain words)	PASS		failed as it must
+v6 footer (ruling 5): built date and repository on every card; no version label, no “Independently audited”	PASS		failed as it must
+NRSC: Markov $15,000 on Aug. 20 and $15,000 on April 28 ($30,000 aggregate as filed), AnthroPAC $15,000 received Aug. 26	PASS	[('Peter Lofgren', '20260217', Decimal('18300.00'), Decimal('44300.00')), ('Peter Lofgren', '20260218', Decimal('26000.00'), Decimal('44300.00')), ('Daniel Ziegler', '20260205', Decimal('44300.00'), Decimal('44300.00')), ('Todor Markov', '20260428', Decimal('15000.00'), Decimal('15000.00')), ('Todor Markov', '20260820', Decimal('15000.00'), Decimal('30000.00')), ('PAC', '20260826', Decimal('15000.00'))]	
+NRSC: AnthroPAC dated by its own sending date, Aug. 6 (R199), receipt Aug. 26 beside it	PASS		failed as it must
+NRSC card: the nine’s direct total $118,600 from 3 people, every line printed	PASS		failed as it must
+NRSC card cannot be read as the $75,000: “Separately” in the headline, “Separate from the $75,000” kicker, “None of it is part of the $75,000”; money headline unchanged	PASS	Three of the nine gave the NRSC, which Scott chairs, $118,600 of their own; Anthropic’s PAC, $15,000	failed as it must
+NRSC lines agree with donor_other_federal.tsv and network/anthropac_gifts.tsv (both directions)	PASS		failed as it must
+BK3-14 card 4: no “straight”/“themselves”; each line as filed (directly or through WinRed)	PASS		failed as it must
+BK3-16 card 4 says what the NRSC is and that it funds the party’s races, not his campaign	PASS		failed as it must
+BK3-13 card 4: 17 memo lines, 5 of the nine, $292,486.63, none from Scott’s fund	PASS		failed as it must
+BK3-18 card 3 no longer cites AnthroPAC’s report	PASS		failed as it must
+BK3-21 card 7: Warren added AI safety, Axios reports (source: “adding that they also spoke about AI safety”)	PASS		failed as it must
+BK3-14 no “straight” on any card	PASS		failed as it must
+BK3-27 card 9 describes card 4’s sources (all 10 NRSC reports, AnthroPAC 2013792, R199)	PASS		failed as it must
+R2 planted: card 1 rank #19 (control: copy_n)	PASS		failed as it must
+R2 planted: card 3 share 22.4% (control: copy_n)	PASS		failed as it must
+R2 planted: card 2 fairness line (control: copy_s)	PASS		failed as it must
+R2N-02 card 2: one square per bill the member cosponsors that Anthropic’s reports name	PASS	warren 5	failed as it must
+R2N-05 card 3: the only transfer the fund made that quarter	PASS		failed as it must
+R2N-06 card 4: NRSC contributions to candidates, none to Scott’s campaign (v6: no count, reader S 10)	PASS	9	failed as it must
+R2N-07 card 9: the NRSC’s three subscription payments to Anthropic	PASS		failed as it must
+R2N-08 card 5: counting basis and the GAIN AI Act report without a number	PASS	S. 3150: 2, plus 1 that names the GAIN AI Act without a number	failed as it must
+R2S-02 card 2: the June 11 words given to “the chair” (machine transcript), never to Scott by name; headline makes no claim about it	PASS		failed as it must
+R2S-03 card 2: in-card no-link line; gifts in one row	PASS		failed as it must
+R2S-04/R3S-15 card 7 headline: her acts in order, no “pressed”; the $0 as its own sentence in the body	PASS	Warren met Anthropic’s chief executive, wrote to the defense secretary about the Pentagon’s “supply chain risk” label on Anthropic, then wrote to Anthropic about its planned IPO	failed as it must
+R2S-05 card 6 headline in Warren’s own words	PASS		failed as it must
+R2S-06 card 6: resignation and reinstatement dates from the 8-Ks	PASS	on Nov. 11, 2026, and reinstated him on Nov. 22	failed as it must
+R2S-07 card 5 headline: Senate and House stated	PASS		failed as it must
+R2S-08 card 7: card 2 shapes, no per-person shapes	PASS		failed as it must
+R2S-09 card 4: names in card 8 form	PASS		failed as it must
+R2S-10 (v7) WinRed explained at its first use in the set (card 1) and on card 4, never in a headline	PASS		failed as it must
+R2S-11 card 1: terms defined at first use	PASS		failed as it must
+R2S-12 two leadership PACs	PASS		failed as it must
+R2S-13 card 1: both filing windows	PASS		failed as it must
+R2S-14 card 3: one point; US spelling	PASS		failed as it must
+R2S-15/16/17 no internal labels on any card	PASS	[]	failed as it must
+R2S-19 card 7: the announcement stated	PASS		failed as it must
+R2S-20 card 8: one-day line and MTS as filed	PASS		failed as it must
+R2S-21 card 2 kicker	PASS		failed as it must
+RULING-01 no “Anthropic employees” on any card	PASS		failed as it must
+R2 dispositions: one row per non-confirmed finding of both readers	PASS	31 rows	failed as it must
+R3 planted (copy_n banking-4.html): “$116,800” not in the build, the true text is	PASS		failed as it must
+R3 planted (copy_n banking-8.html): “six gave on July 13” not in the build, the true text is	PASS		failed as it must
+R3 planted (copy_s banking-2.html): “The timing shows what the money was meant to buy.” not in the build, the true text is	PASS		failed as it must
+R3N-02 card 4: the 14 other-people lines split into memo lines and direct gifts	PASS	14 more lines naming Anthropic as employer, from other people (12 memo lines, 2 direct gifts)	failed as it must
+R3N-04 every saved source matches its sha256 in SOURCES.tsv	PASS	[]	failed as it must
+R3S-02 card 2 headline: the one bill, Nvidia’s side, no letter -> hearing -> bill sequence	PASS	Scott cosponsors one bill that Anthropic’s lobbying reports name, and Nvidia’s do not: the BLADE Act, against the “distillation attacks” Anthropic wrote to both leaders about	failed as it must
+R3S-03 card 2: the dated list in strict date order; Aug. 4 and Aug. 10 gifts on their own rows	PASS		failed as it must
+R3S-04 card 2: the nine gift rings hang below Scott’s line, clear of Anthropic’s lane and Warren’s, each at least 4 px	PASS		failed as it must
+R3S-05 the money is the givers’ own: “the nine’s $75,000”, never “Scott’s $75,000”	PASS		failed as it must
+R3S-07 card 3: the transfer arrow is drawn as other people’s gifts (none of the nine’s)	PASS		failed as it must
+R3S-06 card 3: one point in the headline (no report yet), the 22.4% as subhead; “that quarter” (earlier transfers exist)	PASS	earlier transfer lines 8; memo cover True	failed as it must
+R3S-18 card 7: Axios’s “followed” marked as Axios’s words	PASS		failed as it must
+R3S-08 card 4 headline: shorter, “of their own”, WinRed moved to the body	PASS	Three of the nine gave the NRSC, which Scott chairs, $118,600 of their own; Anthropic’s PAC, $15,000	failed as it must
+R3S-09 card 4 deck: no count of contributions beside “the nine”	PASS		failed as it must
+R3S-10 card 4: $292,486.63 stated plainly, as the five’s own money	PASS		failed as it must
+R3S-16 card 7 note: no “money side by side”; contact is not agreement	PASS		failed as it must
+R3S-17/19/20 card 7: Warren’s contacts only; June 10/11 point to card 2; no “Claude”, no “shapes as on card 2”	PASS		failed as it must
+ruling: card 1 states Warren’s $0 from people who list Anthropic as their employer	PASS		
+R3S-11 card 5 table: one cosponsor column; Anthropic’s and Nvidia’s reports side by side	PASS	['Bill in Banking', 'Cosponsor', 'Reports naming it*', 'House version', '', '', 'Anthropic', 'Nvidia', '']	failed as it must
+R3S-12/13/23 plain words: no “read twice”, “their committee”, form numbers	PASS		failed as it must
+R3S-14 card 6: Scott first in the counts, as in the headline and quotes	PASS		failed as it must
+R3S-21 terms defined at first use (leadership PAC, itemized, House version, WinRed, NRSC, SEC)	PASS		failed as it must
+R3S-24 card 9: plain description of the employer test	PASS		failed as it must
+ruling 1 (v7): Nvidia’s side in the lobbying headlines (cards 2, 5), small figures in the bodies (cards 4, 8); numbers recomputed from the saved pages	PASS	blade 0, S.1705 control 8, of5 3, fec {'scott': Decimal('0'), 'warren': Decimal('54.00'), 'nrsc': Decimal('226.82')}	failed as it must
+ruling 2: AnthroPAC row gives the receipt date and the number of gifts its report lists that day	PASS	17 15000.00	failed as it must
+rule 6: no internal or version labels on any card	PASS		failed as it must
+rule 9: card 2 labels clear of the marks; both axis years labelled	PASS		failed as it must
+rule 7: card 7 lists only Warren’s own acts, none of them a row on card 2	PASS	['Feb. 10', 'March 23', 'Oct. 27', 'Nov. 18']	failed as it must
+R3 dispositions: one row per non-confirmed finding of both readers	PASS	28 rows	failed as it must
+v7 card 1: Anthropic and Nvidia side by side, counted the same way, earlier years apart (recomputed from N’s line table)	PASS	(Decimal('82.95'), 2, 3) (Decimal('709.50'), 5, 57) (Decimal('54.00'), 2, 9) (Decimal('655.50'), 5, 48)	failed as it must
+v7 Warren’s $54 on her campaign’s reports = this set’s own reading of her filings; Scott’s committees’ reports list none	PASS	54.00 vs 54.00	failed as it must
+v7 the limit sentence stands beside the Nvidia figures (card 1)	PASS		failed as it must
+v7 the v6 statements the measurement contradicts are gone from every card	PASS		failed as it must
+v7 placement: Nvidia in headlines only where a like comparison (cards 2, 5), no Nvidia dollar figure in any headline	PASS	['bills', 'timeline']	failed as it must
+v7 card 4: Nvidia figure in the body, not the headline; Nvidia’s PAC beside AnthroPAC (date and zero from its own filings)	PASS	2026-08-27 0	failed as it must
+v7 no card claims Nvidia has no PAC or connected committee	PASS		failed as it must
+v7 card 8: Nvidia out of the headline; body gives Scott’s $82.95, every line confirmed on the WinRed e-filings	PASS	[('2026143', 'A6F865F1A363F495F862', Decimal('12.75')), ('2026143', 'A71C909327CA74D82903', Decimal('24.30')), ('2038450', 'A291FBDE3A57F40B985E', Decimal('45.90'))]	failed as it must
+v7 Warren’s largest Nvidia lines ($100 x3) and two campaign-report lines confirmed on the e-filings	PASS	[(('1909062', 'SA11AI_688765568'), Decimal('100.00')), (('1909062', 'SA11AI_690354721'), Decimal('100.00')), (('1953256', 'SA11AI_741370415'), Decimal('100.00')), (('1994840', '15103795'), Decimal('4.00')), (('2048590', '15128094'), Decimal('10.00'))]	failed as it must
+v7 confirmation control: the same archive reading finds the nine’s lines in the fund’s report	PASS		failed as it must
+v7 card 7: Nvidia’s side beside Warren’s Anthropic $0	PASS		failed as it must
+v7 card 9: method states conduits, notices and the Anthropic control (N control PASS for both)	PASS		failed as it must
+v7 SOURCES.tsv lists the measurement files cited and the Nvidia PAC filings (hashes checked by R3N-04)	PASS		failed as it must
+v7 dispositions: one row per statement added or corrected	PASS	11 rows	failed as it must

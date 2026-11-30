@@ -1,6 +1,6 @@
 family	house	senate	anthropic_reports	nvidia_reports	nvidia_filings_any_version	nvidia_uuids	sibling_tables	nvidia_in_house	nvidia_outside
 AI OVERWATCH Act	H.R. 6875	S. 4456	8	6	6	00bbd66f 017c32c9 4caec807 6228b1d5 e3bcdce8 f0e5f186	banking (Oct. 2025 to Sept. 2026 only)=6; china=6; hfac=6; hpsci=6	3	3
-Chip Security Act	H.R. 3447	S. 1705	5	11	13	00bbd66f 017c32c9 4caec807 528e6285 6228b1d5 65879724 adf866b5 cfd97d85 e3bcdce8 e76ce48d f0e5f186	banking (Oct. 2025 to Sept. 2026 only)=8; china=11; hfac=11; hpsci=11	6	5
+Chip Security Act	H.R. 3447	S. 1705	5	11	13	00bbd66f 017c32c9 4caec807 528e6285 6228b1d5 65879724 adf866b5 cfd97d85 e3bcdce8 e76ce48d f0e5f186	banking (Oct. 2025 to Sept. 2026 only)=11; china=11; hfac=11; hpsci=11	6	5
 MATCH Act	H.R. 8170	S. 4281	5	0	0		banking (Oct. 2025 to Sept. 2026 only)=0; china=0; hfac=0; hpsci=0	0	0
 Remote Access Security Act	H.R. 2683	S. 3519	0	5	5	00bbd66f 017c32c9 4caec807 6228b1d5 e3bcdce8	banking (Oct. 2025 to Sept. 2026 only)=5; china=5; hfac=5; hpsci=5	3	2
 GAIN AI Act	H.R. 5885	S. 3150	2	1	1	4da03236	banking (Oct. 2025 to Sept. 2026 only)=1; china=1	0	1

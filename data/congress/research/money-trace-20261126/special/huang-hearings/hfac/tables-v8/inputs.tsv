@@ -1,0 +1,11 @@
+path	sha256	bytes
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/members.sqlite	cb414e5330ff50a0c45cf3471e0b4172a287a19e1b3dd0d47b54b4d05891613e	1174888448
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/rankings.tsv	97cf6914978bd9ae819a9b88f7b67dea3268644863b2609d2fefc36efdf323a3	153469
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/jfc_all/jfc_member_shares.tsv	513a654bbb81e589203ae0937e768a902908f861eb766da4a93da7604ded7c69	120834
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/bills/committee_approved_chip_bills.tsv	ff48af4d41ecd5db77974293283e14979122eff791fe1b141c98ab2c7ad4d29f	1011
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/bills/member_named_bills.tsv	509d168ad62c50e53a047b5f7b66356a95e499f23475a380aff0e836299f3133	157922
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/bills/member_subject_bills.tsv	95f570a8c3d571c265dbe69445dc43e5c82142b813d62c14a38593505063a932	1246098
+/mnt/data/projects/anthropic/congress/research/posts-study-20261126/posts_all.tsv	a8f967f67d11f8809a52cabf1e0a40b45fe375f6e88d4d8318a1bfafa769d412	30059780
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/lanes/mt6-mast/rows.tsv	cfea43d52ba0ce9e9fd11a0b2391f1a23581a79f36e66b07bbdaef0e113469f6	21884
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/lanes/mt6-meeks/rows.tsv	b893fa4394259d66a680e3630addfd8d1fed9a14039e4a23622fe30759fb69b7	42620
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/members.sqlite.buildinfo	8f988cb5618ff66962e56ae0b18be1ca3ec781cf7dd6164c35d7e01f0337f430	187

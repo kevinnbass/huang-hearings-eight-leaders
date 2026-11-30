@@ -323,8 +323,10 @@ w('pfa_release_list.tsv', ['n', 'name', 'district', 'stated_n'], [[i + 1, n, d, 
 
 # ------------------------------------------------------------------ v7 (reader round 3): the records behind this round's rewordings
 # (a) the House comparison for Mast's 13 days: every member in window_members.tsv with chamber H in rankings.tsv (counted basis, gifts_card)
-wh = [[a, b, c, d, rk[a]['chamber'] if a in rk else ''] for a, b, c, d in [(r['member'], r['name'], r['usd'], r['gifts']) for r in rd(T / 'window_members.tsv')]]
-w('window_house.tsv', ['member', 'name', 'usd', 'gifts', 'chamber'], [r for r in wh if r[4] == 'H'])
+# v9 (reader round 4, read_n): the card compares the 433 serving House members, so a candidate in rankings.tsv (is_candidate=yes: Scott Wiener) is listed apart, not counted
+wh = [[a, b, c, d, rk[a]['chamber'] if a in rk else '', rk[a].get('is_candidate', '') if a in rk else ''] for a, b, c, d in [(r['member'], r['name'], r['usd'], r['gifts']) for r in rd(T / 'window_members.tsv')]]
+w('window_house.tsv', ['member', 'name', 'usd', 'gifts', 'chamber'], [r[:5] for r in wh if r[4] == 'H' and r[5] != 'yes'])
+w('window_house_candidates.tsv', ['member', 'name', 'usd', 'gifts', 'chamber', 'is_candidate'], [r for r in wh if r[4] == 'H' and r[5] == 'yes'])
 # (b) AnthroPAC's own report for June 2026 (pages/anthropac-1999114.fec, Schedule B): every gift dated June 29, 2026; members' rows by the committees in anthropac_first_day.tsv
 first_rcp = {r['recipient_as_filed'].upper() for r in rd(T / 'anthropac_first_day.tsv')}
 jun = []

@@ -113,18 +113,20 @@ huang_reinstated	2026-11-22	pages/nvda-20261122-8k.htm Item 5.02
 june11_led_by	Scott	pages/banking_ai_release_20260611.html: “Chairman Scott Leads AI Hearing”, June 11, 2026
 nine_employer_forms	ANTHROPIC; ANTHROPIC PBC	tables/gifts.tsv employer_as_filed
 nine_occupations	MACHINE LEARNING RESEARCHER; MEMBER OF OPERATIONS STAFF; MEMBER OF TECHNICAL STAFF; MTS; RESEARCH ENGINEER; TECHNOLOGY	tables/gifts.tsv occupation_as_filed
-nv_reports_n	24	tables/nvidia_reports_bills.tsv (Nvidia reports in 2025 Q4 to 2026 Q3, latest versions)
+nv_reports_n	36	tables/nvidia_reports_bills.tsv (Nvidia reports on file, 2025 Q1 to 2026 Q3, latest versions)
+nv_reports_n_oct2025_sep2026	24	v7 basis, kept for the record
+nv_reports_first_period	2025 Q1	tables/nvidia_reports_bills.tsv: earliest period on file
 nv_bills_named_of5	3	tables/nvidia_reports_bills.tsv: of the bills Anthropic reports name, those Nvidia reports also name
 nv_blade_reports	0	tables/nvidia_reports_bills.tsv S. 5252 (by number)
 nv_blade_by_title	0	tables/nvidia_reports_bills.tsv S. 5252 (BLADE or distillation by words)
-nv_s1705_control	8	control: the scan sees Nvidia reports naming S. 1705 or H.R. 3447
+nv_s1705_control	11	control: the scan sees Nvidia reports naming S. 1705 or H.R. 3447
 nv_last_posted	2026-10-20	pages/lda-api-nvidia-2026.json
-nv_scott_usd	0.00	tables/nvidia_employer_gifts.tsv recipient scott, not memo lines
-nv_scott_people	0	tables/nvidia_employer_gifts.tsv recipient scott
-nv_scott_gifts	0	tables/nvidia_employer_gifts.tsv recipient scott
-nv_warren_usd	54.00	tables/nvidia_employer_gifts.tsv recipient warren, not memo lines
-nv_warren_people	2	tables/nvidia_employer_gifts.tsv recipient warren
-nv_warren_gifts	9	tables/nvidia_employer_gifts.tsv recipient warren
+nvown_scott_usd	0.00	tables/nvidia_employer_gifts.tsv recipient scott, not memo lines
+nvown_scott_people	0	tables/nvidia_employer_gifts.tsv recipient scott
+nvown_scott_gifts	0	tables/nvidia_employer_gifts.tsv recipient scott
+nvown_warren_usd	54.00	tables/nvidia_employer_gifts.tsv recipient warren, not memo lines
+nvown_warren_people	2	tables/nvidia_employer_gifts.tsv recipient warren
+nvown_warren_gifts	9	tables/nvidia_employer_gifts.tsv recipient warren
 nv_nrsc_usd	226.82	tables/nvidia_employer_gifts.tsv recipient nrsc, not memo lines
 nv_nrsc_people	1	tables/nvidia_employer_gifts.tsv recipient nrsc
 nv_nrsc_gifts	4	tables/nvidia_employer_gifts.tsv recipient nrsc
@@ -132,6 +134,7 @@ nv_pac_to_nrsc	0	NRSC 2026 SA11C lines from a committee named Nvidia
 nrsc_rest_memo	12	tables/nrsc_other_people_lines.tsv
 nrsc_rest_direct	2	tables/nrsc_other_people_lines.tsv
 anthropac_sameday_dscc_usd	15000.00	tables/anthropac_same_day.tsv recipient DSCC
+anthropac_sameday_other_n	16	v8: AnthroPAC SB lines on the NRSC gift’s day other than the NRSC gift itself
 anthropac_sameday_n	17	tables/anthropac_same_day.tsv (AnthroPAC SB lines dated 2026-08-06)
 fund_transfer_memo_cover	yes	NRSC filing 2014360: per account, the memo lines under the fund transfer sum to at least the transfer
 nv7_scott_usd	82.95	tables/nvidia_side_gifts.tsv member scott, kind counted*; = N tables/by_member.tsv
@@ -185,3 +188,51 @@ nvpac_report_from	2026-08-17	pages/nvpac-q3-2022059.fec F3XN coverage from
 nvpac_report_to	2026-09-30	pages/nvpac-q3-2022059.fec F3XN coverage through
 nvpac_gifts_n	0	pages/nvpac-q3-2022059.fec: schedule B lines other than operating expenses (SB21)
 nvpac_sb_lines	15	pages/nvpac-q3-2022059.fec: all schedule B lines (control)
+lb_scott_anthropic_named_usd	0.00	tables/lobbyist_gifts.tsv member scott, anthropic, counted, named; = LB tables/by_member.tsv
+lb_scott_anthropic_other_usd	1500.00	tables/lobbyist_gifts.tsv member scott, anthropic, counted, other; = LB tables/by_member.tsv
+lb_scott_anthropic_firmpac_usd	0.00	tables/lobbyist_gifts.tsv member scott, anthropic, counted, firmpac; = LB tables/by_member.tsv
+lb_scott_anthropic_usd	1500.00	tables/lobbyist_gifts.tsv member scott, anthropic, counted; = LB tables/by_member.tsv
+lb_scott_anthropic_gifts	2	tables/lobbyist_gifts.tsv member scott, anthropic, counted
+lb_scott_anthropic_ld203_usd	500.00	counted gifts on the lobbyists’ own reports (LD-203, through June 30, 2026)
+lb_scott_anthropic_cmte_only_usd	1000.00	counted gifts on the committees’ reports only (LD-203 for July-Dec. 2026 due Jan. 30, 2027)
+lb_scott_anthropic_cmte_only_first	2026-09-21	tables/lobbyist_gifts.tsv
+lb_scott_anthropic_cmte_only_last	2026-09-21	tables/lobbyist_gifts.tsv
+lb_scott_anthropic_first	2026-04-20	tables/lobbyist_gifts.tsv (committee date)
+lb_scott_nvidia_named_usd	2500.00	tables/lobbyist_gifts.tsv member scott, nvidia, counted, named; = LB tables/by_member.tsv
+lb_scott_nvidia_other_usd	23000.00	tables/lobbyist_gifts.tsv member scott, nvidia, counted, other; = LB tables/by_member.tsv
+lb_scott_nvidia_firmpac_usd	2500.00	tables/lobbyist_gifts.tsv member scott, nvidia, counted, firmpac; = LB tables/by_member.tsv
+lb_scott_nvidia_usd	28000.00	tables/lobbyist_gifts.tsv member scott, nvidia, counted; = LB tables/by_member.tsv
+lb_scott_nvidia_gifts	8	tables/lobbyist_gifts.tsv member scott, nvidia, counted
+lb_scott_nvidia_ld203_usd	5000.00	counted gifts on the lobbyists’ own reports (LD-203, through June 30, 2026)
+lb_scott_nvidia_cmte_only_usd	23000.00	counted gifts on the committees’ reports only (LD-203 for July-Dec. 2026 due Jan. 30, 2027)
+lb_scott_nvidia_cmte_only_first	2026-08-12	tables/lobbyist_gifts.tsv
+lb_scott_nvidia_cmte_only_last	2026-09-16	tables/lobbyist_gifts.tsv
+lb_scott_nvidia_first	2023-06-28	tables/lobbyist_gifts.tsv (committee date)
+lb_warren_anthropic_named_usd	0.00	tables/lobbyist_gifts.tsv member warren, anthropic, counted, named; = LB tables/by_member.tsv
+lb_warren_anthropic_other_usd	0.00	tables/lobbyist_gifts.tsv member warren, anthropic, counted, other; = LB tables/by_member.tsv
+lb_warren_anthropic_firmpac_usd	0.00	tables/lobbyist_gifts.tsv member warren, anthropic, counted, firmpac; = LB tables/by_member.tsv
+lb_warren_anthropic_usd	0.00	tables/lobbyist_gifts.tsv member warren, anthropic, counted; = LB tables/by_member.tsv
+lb_warren_anthropic_gifts	0	tables/lobbyist_gifts.tsv member warren, anthropic, counted
+lb_warren_anthropic_ld203_usd	0.00	counted gifts on the lobbyists’ own reports (LD-203, through June 30, 2026)
+lb_warren_anthropic_cmte_only_usd	0.00	counted gifts on the committees’ reports only (LD-203 for July-Dec. 2026 due Jan. 30, 2027)
+lb_warren_nvidia_named_usd	0.00	tables/lobbyist_gifts.tsv member warren, nvidia, counted, named; = LB tables/by_member.tsv
+lb_warren_nvidia_other_usd	0.00	tables/lobbyist_gifts.tsv member warren, nvidia, counted, other; = LB tables/by_member.tsv
+lb_warren_nvidia_firmpac_usd	0.00	tables/lobbyist_gifts.tsv member warren, nvidia, counted, firmpac; = LB tables/by_member.tsv
+lb_warren_nvidia_usd	0.00	tables/lobbyist_gifts.tsv member warren, nvidia, counted; = LB tables/by_member.tsv
+lb_warren_nvidia_gifts	0	tables/lobbyist_gifts.tsv member warren, nvidia, counted
+lb_warren_nvidia_ld203_usd	0.00	counted gifts on the lobbyists’ own reports (LD-203, through June 30, 2026)
+lb_warren_nvidia_cmte_only_usd	0.00	counted gifts on the committees’ reports only (LD-203 for July-Dec. 2026 due Jan. 30, 2027)
+lb_lines_confirmed	9	tables/lobbyist_lines_confirmed.tsv (re-read on the committee’s own e-filing)
+lb_lines_bulk	1	tables/lobbyist_lines_confirmed.tsv (bulk-file pointer only)
+lb_scott_nvidia_on_fund_q3_usd	20500.00	tables/lobbyist_gifts.tsv: counted Nvidia-side lines in filing 2026545
+lb_scott_nvidia_on_fund_q3_n	3	tables/lobbyist_gifts.tsv: counted Nvidia-side lines in filing 2026545
+lb_cmte_through	2026-09-30	LB READ_SUMMARY.txt: committees’ reports read through Sept. 30, 2026 for Scott’s and Warren’s committees
+lb_warren_jfc_through	2025-12-31	LB READ_SUMMARY.txt: Warren’s joint committee (Fight and Win Fund) only to Dec. 31, 2025
+lb_ld203_from	2023-01-01	LB READ_SUMMARY.txt: LD-203s filed Jan. 2023 to the mid-year 2026 reports
+lb_ld203_through	2026-06-30	LB READ_SUMMARY.txt
+nv_scott_usd	82.95	= nv7_scott_usd (v8: like-for-like, conduits included; the committees’ own reports alone: nvown_scott_usd)
+nv_scott_people	2	= nv7_scott_people (v8: like-for-like, conduits included; the committees’ own reports alone: nvown_scott_people)
+nv_scott_gifts	3	= nv7_scott_gifts (v8: like-for-like, conduits included; the committees’ own reports alone: nvown_scott_gifts)
+nv_warren_usd	709.50	= nv7_warren_usd (v8: like-for-like, conduits included; the committees’ own reports alone: nvown_warren_usd)
+nv_warren_people	5	= nv7_warren_people (v8: like-for-like, conduits included; the committees’ own reports alone: nvown_warren_people)
+nv_warren_gifts	57	= nv7_warren_gifts (v8: like-for-like, conduits included; the committees’ own reports alone: nvown_warren_gifts)

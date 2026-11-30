@@ -30,7 +30,9 @@ committee's account; C27/C47 Nvidia's filings once; C31 internal labels widened;
 C43 card 2 bunching headline; C44 card 5 incident; C46 one fill/shape one meaning; C48 Tao Lin, Oct. 21; C49 basis difference stated; C50 plain words, chairs' order;
 C51 the r3 planted faults absent; C52 tables not stale; C53 every lane mark inside its lane
 v8 (Nvidia's side; controls v7 unless stated): C23/C37/C42/C48/C51/F28 adapted to the fold of v7 card 12 and the new card 7 phrase; C54 card 1 Nvidia; C55 Nvidia figures = N;
-C56 Nvidia PAC; C57 trade-group PACs; C58 bills, Nvidia reports; C59 largest lines on filings; C60 fold; C61 no "independent audit"; C62 pair_compare re-run; C63 Khanna place; C64 NRSC"""
+C56 Nvidia PAC; C57 trade-group PACs; C58 bills, Nvidia reports; C59 largest lines on filings; C60 fold; C61 no "independent audit"; C62 pair_compare re-run; C63 Khanna place; C64 NRSC
+v9 (reader round 4, lobbyists, small-gift sentence; controls v8 unless stated): current cards read under v8 numbers (page 13 = key L); C65 card 4; C66 card 3; C67 transcript;
+C68 card 11; C69 cycles; C70 card 9 pointer; C71 lobbyists card; C72 small-gift sentence; C73 lobbyist lines, $9,500; C74 all_summary; C75 r4 planted; C76 r4 dispositions; C77 lobbyist totals = sum of per-member cells"""
 import pathlib as _rp; _RC = str(_rp.Path(__file__).resolve().parents[6]); _RNV = str(_rp.Path(__file__).resolve().parents[7] / 'nvidia'); _RCH = str(_rp.Path(__file__).resolve().parents[7] / 'huang-three-chairmen-ties')  # repository paths (scripts/repo_paths.py)
 import argparse, csv, html, os, re, sys, time
 from datetime import date
@@ -60,6 +62,11 @@ for r in rd(T / 'facts.tsv'):
     try: F[r['key']] = int(v) if re.fullmatch(r'-?\d+', v) else float(v)
     except ValueError: F[r['key']] = v
 cards = rd(B / 'cards_text.tsv'); nums = rd(B / 'card_numbers.tsv'); MEM = {r['key']: r for r in rd(T / 'members.tsv')}; KEYS = list(MEM)
+# v9: the lobbyists' card is page 13; the checks written for 16 cards keep their numbering by reading the current cards under their v8 numbers
+# (page 13 -> key 'L'; pages 14-17 -> 13-16), so every older control (v3-v8 builds, numbered as then) compares like with like
+def _old(n): n = int(n); return str(n) if n < 13 else ('L' if n == 13 else str(n - 1))
+def newpage(name): n = int(name.split('-')[1].split('.')[0]); return f'all-{n if n < 13 else n + 1}.html'
+CT = {_old(c['card']): c['text'] for c in cards}; CH = {_old(c['card']): c['headline'] for c in cards}
 
 def c1(pl):
     g = rd(T / 'gifts.tsv'); ff = dict(F); p = []
@@ -82,7 +89,7 @@ FMT2['word'] = lambda v: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 
 FMT2['Word'] = lambda v: FMT2['word'](v).capitalize(); FMT2['pct0'] = lambda v: f'{100 * float(v):.0f}%'
 DATE_RX = re.compile(r'\b(?:Jan\.|Feb\.|March|April|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.|January|February|August|September|October|November|December)'
                      r'(?:\s+\d{1,2}(?!\d)(?:\s*(?:[–-]|&|and)\s*(?:[A-Z][a-z]+\.?\s+)?\d{1,2}(?!\d))?)?(?:(?:st|nd|rd|th))?(?:,?\s+\d{4}(?!\d))?')
-SKIP_RX = re.compile(r'H\.R\.\s*\d+|S\.\s*\d+|\bQ\d\b|\bcards? \d+(?: and \d+)?|\d+ / \d+|x\.com/\S+|\b(?:19|20)\d\d\b|\d+(?:st|nd|rd|th)\b|\bF3X\b|Schedule [AB]|\b\d{1,2}:\d\d\b')
+SKIP_RX = re.compile(r'H\.R\.\s*\d+|S\.\s*\d+|\bQ\d\b|\bcards? \d+(?: and \d+)?|\d+ / \d+|x\.com/\S+|\b(?:19|20)\d\d\b|\d+(?:st|nd|rd|th)\b|\bF3X\b|Schedule [AB]|\b\d{1,2}:\d\d(?::\d\d)?\b')
 TOKEN_RX = re.compile(r'(?<![A-Za-z\d])[$−-]?\d[\d,]*(?:\.\d+)?(?:%|k\b| million\b)?')
 def tokens(text):
     t = re.sub(r'“[^”]*”', ' ', text); t = DATE_RX.sub(' ', t); t = SKIP_RX.sub(' ', t)
@@ -114,7 +121,7 @@ check('C2', 'every printed number registered and re-derived', c2)
 PT = {}
 for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t'):
     if r['bioguide'] in {m['bioguide'] for m in MEM.values()}: PT[r['url']] = r['text']
-CORPUS = norm(' | '.join((PG / 'txt' / f).read_text(errors='replace') for f in os.listdir(PG / 'txt')) + ' | ' + ' | '.join(PT.values()))
+CORPUS = norm(re.sub(r'\s*\[\d{1,2}:\d\d:\d\d\]\s*', ' ', ' | '.join((PG / 'txt' / f).read_text(errors='replace') for f in os.listdir(PG / 'txt'))) + ' | ' + ' | '.join(PT.values()))   # v9: transcript time stamps are not words
 def c3(pl):
     p = []; texts = [c['text'] for c in cards] + (['“Huang agreed to testify in public on Dec. 1”'] if pl else [])
     for t in texts:
@@ -311,7 +318,7 @@ check('C19', 'every drawn timeline mark within 7 days of its date (control: the 
 
 V3 = {c['card']: c['text'] for c in rd(HERE / 'build-v3' / 'cards_text.tsv')}
 def c20(pl):
-    t = {c['card']: c['text'] for c in cards} if not pl else V3; p = []
+    t = CT if not pl else V3; p = []
     for c, x in t.items():
         for rx in (r'First letter to Huang', r'\bSecond letter\b', r'The letters to Huang were', r'\bfirst letter\b'):
             if re.search(rx, x): p.append((c, rx))
@@ -325,7 +332,7 @@ check('C20', 'Nov. 4/5 letter is the chairmen’s first joint letter; the April 
 V5 = {c['card']: c['text'] for c in rd(HERE / 'build-v5' / 'cards_text.tsv')}; V5H = {c['card']: c['headline'] for c in rd(HERE / 'build-v5' / 'cards_text.tsv')}
 V6 = {c['card']: c['text'] for c in rd(HERE / 'build-v6' / 'cards_text.tsv')}; V6H = {c['card']: c['headline'] for c in rd(HERE / 'build-v6' / 'cards_text.tsv')}
 V4 = {c['card']: c['text'] for c in rd(HERE / 'build-v4' / 'cards_text.tsv')}; V4H = {c['card']: c['headline'] for c in rd(HERE / 'build-v4' / 'cards_text.tsv')}
-CT = {c['card']: c['text'] for c in cards}; CH = {c['card']: c['headline'] for c in cards}
+# v9: CT, CH defined at the top under the v8 card numbers
 def c21(pl):
     t = V4['5'] if pl else CT['5']; p = []
     if 'Nearby on the record' in t: p.append('Nearby on the record')
@@ -339,7 +346,7 @@ def c21(pl):
 check('C21', 'card 5 Crawford note short and plainly not counted (audit F07; control: v4 build)', c21)
 
 def c22(pl):
-    texts = [c['text'] for c in cards] + (['Moolenaar has no joint fundraising committee; Nvidia’s lobbyists gave him $2,625'] if pl else [])
+    texts = [x for k, x in CT.items() if k != 'L'] + (['Moolenaar has no joint fundraising committee; Nvidia’s lobbyists gave him $2,625'] if pl else [])   # v9: card 13 (key L) prints the lobbyist measure by script; C71/C77 check it
     p = [m.group(0) for x in texts for m in re.finditer(r'2,625|2,875|Victory Fund|no joint fundraising committee|neither has a joint|Nvidia’s (?:registered )?lobbyists', x)]
     rows = rd(T / 'records.tsv') + ([{'rid': 'X', 'pages': 'repo--119472.html', 'passage': 'Anthropic witness'}] if pl else [])
     for r in rows:
@@ -381,11 +388,11 @@ def c25(pl):
     wa = sum(1 for a in acts if a['member'] == 'warren' and a['act'] != 'recipient')
     want = f'Before Huang, Anthropic: {FMT2["word"](len(who_))} of the eight have met, questioned, written to or spoken about the company (Scott by the committee’s account); Warren {FMT2["word"](wa)} times, and Anthropic wrote to her'
     if h['5'] != want: p.append('headline')
-    if 'Scott is counted by the committee’s account: its June 11 release says he led the hearing; the automatic transcript names no speaker.' not in t['5']: p.append('Scott basis in the body')
-    if 'at the committee’s AI hearing that Scott led, by the committee’s account, the speaker who opens the questions cites the letter (the automatic transcript names no speaker)' not in t['5']: p.append('June 10 line')
+    if 'Scott is counted by the committee’s account and the transcript: the release says he led the hearing; the automatic transcript has no speaker labels, but the witness’s words above, at 1:01:36, name him.' not in t['5']: p.append('Scott basis in the body')   # v9 (audit-r4 n, transcript 1:01:36)
+    if 'at the committee’s AI hearing that Scott led, by the committee’s account, the opening questioner cites the letter; a witness later refers to “the question that Chairman Scott also led with, with respect to Alibaba and the anthropic distillation”' not in t['5']: p.append('June 10 line')
     if norm('Senate Banking Committee Chairman Tim Scott (R-S.C.) led a hearing') not in norm((PG / 'txt' / 'banking--banking_ai_release_20260611.html.txt').read_text(errors='replace')): p.append('release passage')
     return p
-check('C25', 'card 5 headline read at once; Scott by the committee’s account, the release passage on its page, the transcript limit in the body (ruling d; control: v6)', c25)
+check('C25', 'card 5 headline read at once; Scott by the committee’s account and the transcript’s 1:01:36 line, the release passage on its page (ruling d; v9; control: v6)', c25)
 
 def c27(pl):
     t = V6 if pl else CT; p = []
@@ -568,7 +575,7 @@ def c41(pl):
             if not f.exists() or tran not in f.read_text(errors='replace'): p.append(('line not on saved page', fil, tran))
         for w in (dlong(r['sent']), dlong(r['received']), FMT['usd'](r['usd'])):
             if w not in t.get('11', ''): p.append(('card 11 lacks', r['member'], w))
-    if not h.get('11', '').startswith('Anthropic’s own PAC gave $8,000 to both Foreign Affairs and both Intelligence leaders, none to the China or Banking leaders') and \
+    if not h.get('11', '').startswith(('Anthropic’s own PAC gave $8,000 to both Foreign Affairs and both Intelligence leaders, none to the China or Banking leaders', 'Anthropic’s own PAC gave $8,000 in all to the Foreign Affairs and Intelligence leaders, none to the China or Banking leaders')) and \
        'Anthropic’s own PAC gave $8,000 to both Foreign Affairs leaders and both Intelligence leaders, and nothing to the China committee’s or Banking’s' != h.get('11'): p.append('card 11 headline')
     if 'none of it is in the $347,050' not in t.get('11', ''): p.append('not in the total, said')
     if 'ANTHROPAC' in t['10'] or 'Anthropic’s PAC gave it' in h['10']: p.append('PAC row still on card 10')
@@ -584,9 +591,9 @@ def c42(pl):
     d = (HERE / 'cards_dropped.tsv').read_text()
     if 'both the chair, a Republican, and the ranking member, a Democrat' not in d: p.append('cards_dropped row')
     if 'The four chairs, $209,250; the four ranking members, $137,800.' not in t['12'] and not (not pl and 'chairs $209,250 / ranking members $137,800' in d): p.append('fold line on card 12')   # v8: the card holding it folded; recorded in cards_dropped.tsv
-    if len(h) > 16: p.append('more than 16 cards')
+    if len(h) > 20: p.append('more than 20 cards')
     return p
-check('C42', 'card 11 (committees compared) folded through cards_dropped.tsv; its fact on card 12; 16 cards or fewer (ruling b; control: v6)', c42)
+check('C42', 'card 11 (committees compared) folded through cards_dropped.tsv; its fact on card 12; 20 cards or fewer (ruling b; v9 limit 16-20; control: v6)', c42)
 
 def c43(pl):
     h = V6H if pl else CH; p = []
@@ -640,7 +647,8 @@ check('C48', 'Tao Lin’s two lines named as filed; the third-quarter reports da
 
 def c49(pl):
     t = V6 if pl else CT; p = []
-    if 'the Foreign Affairs cards split it between campaign and leadership PAC by the joint fundraising committees’ reports. The totals agree; only the split differs.' not in t['16']: p.append('basis sentence')
+    if 'card 9’s last paragraph splits Mast’s and Meeks’s share by their joint fundraising committees’ reports. The totals agree; only the split differs.' not in t['16'] and \
+       'the Foreign Affairs cards split it between campaign and leadership PAC by the joint fundraising committees’ reports. The totals agree; only the split differs.' not in t['16']: p.append('basis sentence')   # v9: card 16 points to card 9 (audit-r4 s7)
     pc = rd(T / 'pair_compare.tsv')
     if not all(r['result'].startswith('same') for r in pc if not r['field'].startswith('where:')): p.append('a total differs from a pair set')
     if not [r for r in pc if r['field'].startswith('where:') and r['result'].startswith('DIFFERENT (basis')]: p.append('basis difference not measured')
@@ -659,7 +667,7 @@ check('C50', 'plain words: terms defined at first use, chairs in one order (rule
 def c51(pl):
     pt = [r for r in rd(HERE.parent / 'audit-r3-controls' / 'r3-planted.tsv') if r['set'] == 'all']; p = []
     for r in pt:
-        f = (HERE / 'audit-r3' / r['copy'] / r['page']) if pl else (B / r['page'])
+        f = (HERE / 'audit-r3' / r['copy'] / r['page']) if pl else (B / newpage(r['page']))
         x = html.unescape(re.sub(r'<[^>]+>', ' ', f.read_text())); x = re.sub(r'\s+', ' ', x)
         if r['page'] == 'all-14.html':   # the planted word is "hearing" in the headline; the card rightly says "public hearing" elsewhere
             if 'says the hearing “should not replace' in x: p.append(('planted present', r['page']))
@@ -707,7 +715,7 @@ def c54(pl):
     for k in KEYS:
         if f'From people listing Nvidia: {nvp(k)}' not in t['1']: p.append(('card 1 member line', k))
     if f'people who list Nvidia as their employer gave the eight {FMT["usd"](tot)} from {len(rd(NVD / "tables" / "by_giver.tsv"))} people, {nvp("khanna")} of it to Khanna' not in t['1']: p.append('card 1 body')
-    if 'Gifts under $200 that neither the committee nor a conduit lists by name carry no employer and are not counted for either company.' not in t['1']: p.append('card 1 limit')
+    if F['small_gift_sentence'] not in t['1'] and 'Gifts under $200 that neither the committee nor a conduit lists by name carry no employer and are not counted for either company.' not in t['1']: p.append('card 1 limit')   # v9: the one sentence (C72)
     return p
 check('C54', 'card 1: Nvidia’s total in the headline, each leader’s Nvidia figure under the Anthropic one, the body sentence and the under-$200 limit, all equal to N/by_member.tsv (control: v7)', c54)
 
@@ -718,7 +726,7 @@ def c55(pl):
     want = {'12': [f'Khanna: {u("khanna")} from {bm["khanna"]["nvidia_people"]} people in {bm["khanna"]["nvidia_gifts"]} gifts', f'Scott {u("scott")}', f'Warren {u("warren")}',
                    FMT['usd'](float(bm['khanna']['nvidia_from_committee_reports_usd'])), FMT['usd'](float(bm['khanna']['nvidia_conduit_only_usd'])),
                    f'Khanna {FMT["usd"](float(bm["khanna"]["nvidia_2020_2024_usd"]))}', f'Warren {FMT["usd"](float(bm["warren"]["nvidia_2020_2024_usd"]))}', f'Scott {FMT["usd"](float(bm["scott"]["nvidia_2020_2024_usd"]))}'],
-            '4': [f'{u("warren")} from people who list Nvidia'], '8': [f'Scott only ({u("scott")})', f'Warren only ({u("warren")})'],
+            '4': [f'From people listing Nvidia as employer', u('warren')],   # v9: out of the headline (audit-r4 s4), in the table row '8': [f'Scott only ({u("scott")})', f'Warren only ({u("warren")})'],
             '7': [f'{bm["khanna"]["nvidia_people"]} who list Nvidia gave to him'], '9': [f'Of the {FMT["usd"](sum(float(x["nvidia_counted_usd"]) for x in bm.values()))} from people who list Nvidia, none went to a joint fundraising committee']}
     for c, ws in want.items():
         for w in ws:
@@ -739,7 +747,7 @@ def c56(pl):
     if '20260827' not in f1 or 'NVIDIA Corporation Employees Federal Political Action Committee' not in f1: p.append('Form 1 page')
     sb = [l.split('\x1c')[0].upper() for l in f3.split('\n') if l.upper().startswith('SB')]
     if not sb or any(x.startswith(('SB23', 'SB22', 'SB24')) for x in sb): p.append(('Q3 report gift lines', sorted(set(sb))))
-    if 'Nvidia’s PAC, registered Aug. 27, 2026, reported none through Sept. 30' not in h['11'] or 'filed its statement of organization on Aug. 27, 2026' not in t['11'] or 'Aug. 17 to Sept. 30, 2026, shows no gift to any candidate or committee' not in t['11']: p.append('card 11 Nvidia PAC')
+    if 'Nvidia’s PAC, registered Aug. 27, 2026, reported none through Sept. 30' not in h['11'] or 'filed its statement of organization on Aug. 27, 2026' not in t['11'] or ('Aug. 17 to Sept. 30, 2026, shows no gift to any candidate or committee' not in t['11'] and 'to Sept. 30, 2026, and shows no gift to any candidate or committee' not in t['11']): p.append('card 11 Nvidia PAC')
     return p
 check('C56', 'no claim that Nvidia has no PAC; card 11 states its registration (Aug. 27, 2026) and its one report with no gift, from the saved filings (control: v7)', c56)
 
@@ -764,7 +772,7 @@ def c58(pl):
     mine = {r['house']: int(r['nvidia_reports']) for r in rd(T / 'nvidia_bill_reports.tsv') if r['house']}
     for b, v in sib.items():
         if b in mine and mine[b] != v: p.append(('this set != china', b, mine[b], v))
-    if 'Anthropic’s lobbying reports name three of them and Nvidia’s three, two in common' not in h['3']: p.append('card 3 headline')
+    if 'Anthropic’s lobbying reports name three of them and Nvidia’s three, two in common' not in h['3'] and 'Anthropic’s lobbying reports name three of them and Nvidia’s three, two named by both' not in h['3']: p.append('card 3 headline')
     if 'Nvidia’s three of them' not in h['4']: p.append('card 4 headline')
     if 'NVIDIA REPORTS' not in t['3'].upper() or 'Nvidia reports' not in t['3']: p.append('card 3 column')
     if 'name Senate amendment 3505 without the act’s name; listed apart too' not in t['4'] or 'name Senate amendment 3505 without the act’s name; listed apart too' not in t['16']: p.append('Nvidia GAIN apart')
@@ -774,7 +782,7 @@ check('C58', 'cards 3, 4: Nvidia’s report counts for the same bills equal the 
 def c59(pl):
     p = []; g = sorted([r for r in rd(NVD / 'tables' / 'gifts_nvidia.tsv') if r['kind'].startswith('counted')], key=lambda r: -float(r['amount']))[:3]
     conf = {(r['filing'], r['tran']) for r in rd(T / 'nvidia_confirmed.tsv')}
-    if pl: conf = set(list(conf)[1:])
+    if pl: conf = conf - {(g[0]['filing'], g[0]['tran'])}   # v9: remove the largest one (removing an arbitrary one could miss the top three)
     for r in g:
         if (r['filing'], r['tran']) not in conf: p.append(('largest line not confirmed', r['filing'], r['tran']))
     for r in rd(T / 'nvidia_confirmed.tsv'):
@@ -786,7 +794,7 @@ check('C59', 'the three largest Nvidia lines are read on the filings themselves 
 def c60(pl):
     t, h = (V7, V7H) if pl else (CT, CH); p = []
     st = rd(HERE / 'story.tsv')
-    if len(h) != 16 or len(st) != 16: p.append(('cards', len(h), len(st)))
+    if len(h) not in (16, 17) or len(st) != len(h): p.append(('cards', len(h), len(st)))   # v9: 17 with the lobbyists' card
     if not h['12'].startswith('People who list Nvidia as their employer gave the eight'): p.append('card 12 is not Nvidia’s side')
     if '283 received nothing' in ' '.join(t.values()): p.append('folded card still built')
     if 'Of 433 House members, 283 received nothing' not in (HERE / 'cards_dropped.tsv').read_text(): p.append('fold not recorded')
@@ -800,7 +808,7 @@ def c61(pl):
 check('C61', 'no card says “independent audit” (launch point f; control: planted on card 16)', c61)
 
 def c62(pl):
-    p = []; pc = rd(T / 'pair_compare.tsv'); pn = rd(T / 'pair_compare_nvidia.tsv')
+    p = []; pc = rd(T / 'pair_compare.tsv'); pn = rd(T / 'pair_compare_nvidia.tsv') + rd(T / 'pair_compare_v9.tsv')   # v9: lobbyist and Nvidia-employer columns too
     mt = (T / 'pair_compare.tsv').stat().st_mtime
     if pl: mt = 0
     for s_ in ('hfac', 'hpsci', 'china', 'banking'):
@@ -831,6 +839,169 @@ def c64(pl):
     if f'one person who lists Nvidia as employer gave the NRSC {FMT["usd2"](sum(float(r["usd"]) for r in nr))}, not one of the two who list Nvidia and gave to Scott' not in t['10']: p.append('card 10 note')
     return p
 check('C64', 'card 10: the NRSC’s lines filed with employer Nvidia stated, none from Scott’s two Nvidia givers (control: v7)', c64)
+
+# ---------------------------------------------------------------- v9 (round 10: reader round 4, both companies' lobbyists, the small-gift sentence); each control is the v8 build unless stated
+V8 = {c['card']: c['text'] for c in rd(HERE / 'build-v8' / 'cards_text.tsv')}; V8H = {c['card']: c['headline'] for c in rd(HERE / 'build-v8' / 'cards_text.tsv')}
+LBD = HERE.parent / 'lobbyists-both-20261130'
+def c65(pl):
+    t, h = (V8, V8H) if pl else (CT, CH); p = []
+    if '$709.50' in h['4']: p.append('card 4 headline carries Warren’s Nvidia figure')
+    if not h['4'].endswith('Warren received nothing from people who list Anthropic as their employer'): p.append('card 4 headline end')
+    if 'From people listing Nvidia as employer' not in t['4'] or '$709.50' not in t['4']: p.append('table lost the Nvidia row')
+    return p
+check('C65', 'card 4: Warren’s $709.50 out of the headline, kept in the table (audit-r4 s3; control: v8)', c65)
+def c66(pl):
+    h = V8H if pl else CH; p = []
+    if 'in common' in h['3'] or 'two named by both' not in h['3']: p.append('card 3 “in common”')
+    return p
+check('C66', 'card 3: “two named by both”, not “in common” (audit-r4 s4; control: v8)', c66)
+def c67(pl):
+    t = V8 if pl else CT; p = []
+    raw = (PG / 'banking--ai_hearing_transcript.html').read_text(errors='replace').split('\n')
+    i = [j for j, l in enumerate(raw) if l.startswith('[1:01:36] ')]
+    if len(i) != 1 or 'it speaks to the question that Chairman Scott also led with, with respect to Alibaba and the' not in raw[i[0]] or not raw[i[0] + 1].startswith('[1:01:42] anthropic distillation,'): p.append('transcript line')
+    if '“the question that Chairman Scott also led with, with respect to Alibaba and the anthropic distillation”' not in t['5']: p.append('card 5 quotes the line')
+    if 'names no speaker' in t['5']: p.append('old “names no speaker”')
+    return p
+check('C67', 'card 5: the transcript’s own words at 1:01:36 cited for Scott, word for word on the saved page (audit-r4 n4; control: v8)', c67)
+def c68(pl):
+    t, h = (V8, V8H) if pl else (CT, CH); p = []
+    if not h['11'].startswith('Anthropic’s own PAC gave $8,000 in all to the Foreign Affairs and Intelligence leaders'): p.append('card 11 headline')
+    q3 = [[x.strip() for x in l.split('\x1c')] for l in (PG / 'nvidia-side-20261130--2022059.fec').read_bytes().decode('latin-1').split('\n')]
+    hd = q3[1]; tx = [q for q in q3[2:] if q[0][:2] in ('SA', 'SB')]
+    first = min(x for q in tx for x in q if re.fullmatch(r'2026\d{4}', x))
+    if hd[13] != '20260817' or first != '20260817' or not any(q[0].upper() == 'SB21B' and '20260817' in q and 'Bank Fee' in q for q in tx): p.append('Aug. 17 = first transaction, a bank fee')
+    if 'runs from Aug. 17, the day of its first transaction (a bank fee), to Sept. 30, 2026' not in t['11']: p.append('card 11 says why')
+    return p
+check('C68', 'card 11: “$8,000 in all”; why NVPAC’s report starts Aug. 17 (its first transaction, a bank fee) though it registered Aug. 27, read on the filing (audit-r4 s5, s6; control: v8)', c68)
+def c69(pl):
+    t = V8 if pl else CT; p = []
+    e = [r for r in rd(NVD / 'tables' / 'gifts_nvidia_2020_2024.tsv') if r['kind'].startswith('counted') and r['member'] == 'khanna']
+    if not any(r['date'] == '2019-12-03' and r['cycle_table'] == '2020' for r in e) or abs(sum(float(r['amount']) for r in e) - 8250) > .01: p.append('Khanna earlier rows')
+    if '(the FEC’s bulk files for the 2020–2024 election cycles)' not in t['12']: p.append('card 12 says election cycles')
+    return p
+check('C69', 'card 12: earlier years named as the 2020–2024 election cycles (the $8,250 holds a gift of Dec. 3, 2019) (audit-r4 n3; control: v8)', c69)
+def c70(pl):
+    t = V8 if pl else CT; p = []
+    if 'Foreign Affairs cards' in t['16'] or 'card 9’s last paragraph splits' not in t['16']: p.append('card 16 points elsewhere')
+    if 'Followed one step further' not in t['9']: p.append('card 9 split paragraph')
+    return p
+check('C70', 'card 16 points to this set’s own card 9 for the split (audit-r4 s7; control: v8)', c70)
+LBM = {r['member']: r for r in rd(LBD / 'tables' / 'by_member.tsv')}
+def lv(v): v = float(v); return FMT['usd'](v) if abs(v - round(v)) < .001 else FMT['usd2'](v)
+def c71(pl):
+    t, h = (V8, V8H) if pl else (CT, CH); p = []
+    x = t.get('L', ''); hh = h.get('L', '')
+    a = sum(float(r['anthropic_total_usd']) for r in LBM.values()); n = sum(float(r['nvidia_total_usd']) for r in LBM.values())
+    if f'firms registered to lobby for Nvidia gave six of the eight {FMT["usd"](n)}; for Anthropic, four of them {FMT["usd"](a)}' not in hh: p.append('headline')
+    for k, r in LBM.items():
+        for s_ in ('anthropic', 'nvidia'):
+            v = float(r[f'{s_}_total_usd'])
+            if f'{MEM[k]["short"]} ' not in x or (lv(v) if v else '$0') not in x: p.append((k, s_))
+    lb = rd(B / 'lob_bars.tsv') if not pl else []
+    for k, r in LBM.items():
+        for s_ in ('anthropic', 'nvidia'):
+            for part_ in ('named', 'other', 'firmpac'):
+                got = [float(b['usd']) for b in lb if b['member'] == k and b['side'] == s_ and b['part'] == part_]
+                if got != [float(r[f'{s_}_{part_}_usd'])]: p.append(('bar', k, s_, part_))
+    for w in ('A lobbyist’s gift is the lobbyist’s own money; the reports do not show whether a client asked for it.', 'Most of these lobbyists were not named on the firm’s filings for that company.',
+              'Firms lobby for many clients.', 'Lobbyists’ reports for July to December 2026 are not due until Jan. 30, 2027.', 'Jan. 2023 to June 2026', 'through Oct. 14, 2026',
+              f'Not added to the {FMT["usd"](F["all_usd"])} or the {FMT["usd"](F["nv_all_usd"])} from people who list a company as their employer.'):
+        if w not in x: p.append(('limit', w[:40]))
+    if 'Neither company’s PAC nor lobbyists’ gifts for either company (card 13) are added to the totals.' not in t['16']: p.append('card 16 statement')
+    if re.search(r'lobbyists?[^.]{0,80}not searched|not searched[^.]{0,80}lobbyist', ' '.join(t.values()), re.I): p.append('a “not searched” statement')
+    return p
+check('C71', 'card 13: both companies’ lobbyists by one rule, every leader’s figure and bar equal to L/by_member.tsv read directly, both sides together, the limits and dates; card 16 states both (launch point 2; control: v8, no card)', c71)
+def c72(pl):
+    t = V8 if pl else CT; p = []
+    sent = 'A committee must list a giver by name only once that person’s gifts to it pass $200; smaller givers that neither the committee nor an online giving platform (ActBlue, WinRed) lists carry no employer in the record and are counted for neither company.'
+    if F['small_gift_sentence'] != sent: p.append('facts sentence')
+    for c in ('1', '12'):
+        if sent not in t[c]: p.append(('sentence missing', c))
+    allx = ' '.join(t.values())
+    if re.search(r'Gifts under \$200|neither the committee nor a conduit', allx): p.append('an old variant')
+    if allx.count(sent) != 2: p.append(('count', allx.count(sent)))
+    for r in rd(T / 'small_gift_rule.tsv'):
+        f = PG / 'fetch-v9' / r['page']
+        import hashlib
+        if hashlib.sha256(f.read_bytes()).hexdigest() != r['sha256']: p.append(('sha', r['page']))
+        raw = re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>', ' ', f.read_text(errors='replace'))
+        if norm(r['passage']) not in norm(re.sub(r'<[^>]+>', ' ', raw)): p.append(('passage', r['page']))
+    return p
+check('C72', 'the one small-gift sentence, word for word, on cards 1 and 12 and no other variant; its rule on the FEC’s saved pages (launch point C; control: v8)', c72)
+def c73(pl):
+    p = []; conf = rd(T / 'lobbyists_confirmed.tsv')
+    if pl: conf = conf[1:]
+    g = sorted([r for r in rd(LBD / 'tables' / 'gifts.tsv') if r['status'] == 'counted' and 'file ' in r['fec_filing_and_line']], key=lambda r: -float(r['amount']))[:3]
+    have = {(r['giver'], r['committee_date']) for r in conf}
+    for r in g:
+        if (r['giver'], r['committee_date']) not in have: p.append(('largest lobbyist line not confirmed', r['giver']))
+    for r in conf:
+        raw = (PG / r['page']).read_bytes().decode('latin-1').split('\n')
+        q = [x.strip().strip('"') for x in raw[int(r['line']) - 1].split('\x1c')]
+        if r['usd_on_line'] not in q or r['committee_date'].replace('-', '') not in q: p.append(('not on line', r['page'], r['line']))
+    a = sum(float(x['anthropic_total_usd']) for x in LBM.values())
+    if abs(a - 9500) > .01 or '$10,000' in ' '.join(CT.values()): p.append(('Anthropic side', a))
+    return p
+check('C73', 'the three largest lobbyist lines read on the committees’ filings; Anthropic’s side is the rows’ sum, $9,500, not the summary’s $10,000 (control: one confirmation removed)', c73)
+def c74(pl):
+    p = []; rows = {r['key']: r for r in rd((HERE / 'tables-v8' / 'all_summary.tsv') if pl else (T / 'all_summary.tsv'))}
+    for k in KEYS:
+        r = rows[k]
+        try:
+            if abs(float(r['nvidia_employer_usd']) - F[f'nv_{k}_usd']) > .01: p.append((k, 'nvidia'))
+            for s_ in ('anthropic', 'nvidia'):
+                if abs(float(r[f'lobbyists_{s_}_usd']) - float(LBM[k][f'{s_}_total_usd'])) > .01 or abs(float(r[f'lobbyists_{s_}_named_usd']) - float(LBM[k][f'{s_}_named_usd'])) > .01: p.append((k, s_))
+        except KeyError as e: p.append((k, 'missing column', str(e)))
+    return p
+check('C74', 'all_summary.tsv (the table other sets read) carries the like-for-like Nvidia figures and both companies’ lobbyist figures (launch point D; control: tables-v8)', c74)
+def c75(pl):
+    pt = [r for r in rd(HERE.parent / 'audit-r4-controls' / 'r4-planted.tsv') if r['set'] == 'all']; p = []
+    if len(pt) != 4: p.append(('planted rows', len(pt)))
+    for r in pt:
+        f = (HERE / 'audit-r4' / r['copy'] / r['page']) if pl else (B / newpage(r['page']))
+        x = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', f.read_text())))
+        if r['page'] == 'all-1.html':   # the planted word replaces the quoted interview words
+            if '“a hearing on December 1, 2026.”' in x: p.append(('planted present', r['page']))
+            if '“a closed-door, transcribed interview on December 1, 2026.”' not in x: p.append(('true text missing', r['page']))
+            continue
+        if r['planted'] in x: p.append(('planted present', r['page'], r['planted']))
+        if r['original'] not in x: p.append(('true text missing', r['page'], r['original']))
+    return p
+check('C75', 'the audit-r4 planted faults absent from the build, the true text present (control: the audit-r4 copies)', c75)
+def c76(pl):
+    p = []; d = rd(HERE / 'audit-r4' / 'dispositions.tsv')
+    want = set()
+    for rdr in ('n', 's'):
+        for i, r in enumerate(rd(HERE / 'audit-r4' / f'read_{rdr}' / 'findings.tsv'), 2):
+            if r['verdict'] != 'confirmed': want.add((rdr, i))
+    got = [(x['reader'], int(x['reader_row'])) for x in d]
+    if pl: got = got[1:]
+    if sorted(got) != sorted(want): p.append(('dispositions', len(got), len(want)))
+    if any(not x['check'] for x in d): p.append('a row without its check')
+    return p
+check('C76', 'every non-confirmed audit-r4 finding has exactly one disposition row with its check (control: one row removed)', c76)
+
+def c77(pl):
+    """coordinator 2026-11-30: the eight's lobbyist totals, both sides, equal the sum of L/by_member.tsv's per-member cells (and its gift rows); printed figures from that sum, never from the summary text."""
+    p = []; ff = dict(F)
+    if pl: ff['lob_anthropic_all_usd'] = 10000.0   # the summary text's figure
+    gl = [r for r in rd(LBD / 'tables' / 'gifts.tsv') if r['status'] == 'counted']
+    x = CT.get('L', '')
+    for s_ in ('anthropic', 'nvidia'):
+        for part_ in ('named', 'other', 'firmpac', 'total'):
+            cells = round(sum(float(r[f'{s_}_{part_}_usd']) for r in LBM.values()), 2)
+            key = f'lob_{s_}_all_usd' if part_ == 'total' else f'lob_{s_}_all_{part_}_usd'
+            if abs(ff[key] - cells) > .005: p.append((s_, part_, ff[key], cells))
+        rows = round(sum(float(r['amount']) for r in gl if r['client_side'] == s_), 2)
+        cells = round(sum(float(r[f'{s_}_total_usd']) for r in LBM.values()), 2)
+        if abs(rows - cells) > .005: p.append((s_, 'gift rows', rows, cells))
+        if sum(int(r[f'{s_}_total_gifts']) for r in LBM.values()) != sum(1 for r in gl if r['client_side'] == s_): p.append((s_, 'gift count'))
+        v = ff[f'lob_{s_}_all_usd']
+        if FMT['usd'](v) not in CH.get('L', '') or (FMT['usd2'](v) if abs(v - round(v)) > .001 else FMT['usd'](v)) not in x: p.append((s_, 'printed', v))
+    if (round(ff['lob_anthropic_all_usd'], 2), round(ff['lob_nvidia_all_usd'], 2)) != (9500.0, 64123.31): p.append(('totals', ff['lob_anthropic_all_usd'], ff['lob_nvidia_all_usd']))
+    return p
+check('C77', 'the eight’s lobbyist totals, both sides and each part, equal the sum of L/by_member.tsv’s per-member cells and of its gift rows; card 13 prints that sum (coordinator; control: the summary text’s $10,000)', c77)
 
 with open(OUT / 'checks_result.tsv', 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['check', 'what', 'result', 'problems', 'control', 'detail']); w.writerows(RES)

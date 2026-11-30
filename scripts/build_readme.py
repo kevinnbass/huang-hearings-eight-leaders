@@ -73,6 +73,15 @@ def status_line():
             + ' what people who list Nvidia as their employer gave, beside Anthropic\'s.**')
     ip = rd(REPO / 'docs' / 'IN_PROGRESS.tsv') if (REPO / 'docs' / 'IN_PROGRESS.tsv').exists() else []
     out = [lead]
+    # the last reader round every set has had: its blocking findings (planted faults excepted) and its planted faults
+    num = lambda r: int(re.sub(r'\D', '', r['round']) or 0) if re.fullmatch(r'audit-r\d+', r['round']) else -1
+    last = max((num(r) for s in order for r in rs[s] if r['kind'] == 'reader round'), default=-1)
+    lr = {s: next((r for r in rs[s] if r['kind'] == 'reader round' and num(r) == last), None) for s in order}
+    if last > 0 and all(lr.values()):
+        bl = ', '.join(f'{short[s]} {lr[s]["blocking_real"]}' for s in order)
+        pl, mi = sum(lr[s]['planted'] for s in order), sum(lr[s]['missed'] for s in order)
+        out.append(f'In reader round {last}, the readers\' blocking findings that were not planted faults: {bl}, each fixed in these versions; '
+                   + (f'every planted fault was caught ({pl - mi} of {pl}).' if not mi else f'{pl - mi} of {pl} planted faults were caught.'))
     if ip:
         folders = sorted({r['folder'] for r in ip})
         sets = [s for s in order if any(r['set'] == s for r in ip)]
@@ -141,6 +150,24 @@ def main():
         lines.append(f"| {r['committee']} | {r['title_as_listed']} | {r['name']} ({r['party']}-{r['state']}) | {usd(r['counted_usd'])} | {r['people']} | "
                      f"{nvcell(r['key'])} | {rank_of(r)} | {F.get('bills_' + r['key'], '–')} |")
     nv_total = sum(float(r['nvidia_counted_usd']) for r in nvm.values())
+    LB = HH / 'lobbyists-both-20261130' / 'tables' / 'by_member.tsv'
+    lb = {r['member']: r for r in rd(LB)}
+    lt = ['| Leader | From lobbyists and PACs of Anthropic\'s firms | From lobbyists and PACs of Nvidia\'s firms |', '|---|---|---|']
+    tot_a = tot_n = 0.0
+    for r in mem:
+        x = lb[r['key']]
+        tot_a += float(x['anthropic_total_usd']); tot_n += float(x['nvidia_total_usd'])
+        cell = lambda u, g: cents(u) + (f' ({g} gift{"s" if int(g) != 1 else ""})' if int(g) else '')
+        lt.append(f"| {r['name']} | {cell(x['anthropic_total_usd'], x['anthropic_total_gifts'])} | {cell(x['nvidia_total_usd'], x['nvidia_total_gifts'])} |")
+    lt.append(f'| **The eight** | **{cents(round(tot_a, 2))}** | **{cents(round(tot_n, 2))}** |')
+    vals['LOBBYISTS'] = '\n'.join(lt)
+    common = None
+    for s_ in SETS:
+        ss = {m.strip() for m in re.findall(r'[^.]*\$200[^.]*\.', card_text(s_))}
+        common = ss if common is None else common & ss
+    if not common or len(common) != 1:
+        raise SystemExit(f'build_readme: the five sets do not print one common small-gift sentence ({len(common or [])} in common)')
+    vals['SMALL_GIFT'] = next(iter(common))
     vals['NV_TOTAL'] = f'${nv_total:,.0f}'
     vals['NV_PEOPLE'] = str(len({r['person_key'] for r in nvg}))
     vals['NV_WITH'] = str(sum(1 for r in nvm.values() if float(r['nvidia_counted_usd'])))

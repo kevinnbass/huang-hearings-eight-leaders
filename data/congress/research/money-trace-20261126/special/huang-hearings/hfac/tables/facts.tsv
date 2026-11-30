@@ -145,7 +145,7 @@ hr6879_a_inhouse	0	companion rule, in-house
 hr6879_a_outside	0	companion rule, outside
 hr6879_a_componly	0	reports naming only the companion
 three_a_either	8	distinct reports naming any of the three or its companion
-win_house_n	21	window_house.tsv rows (House members with gifts dated in the 13 days)
+win_house_n	20	window_house.tsv rows (House members with gifts dated in the 13 days)
 win_house_next_usd	29000.0	window_house.tsv second row
 win_house_next_name	Adam Smith	window_house.tsv second row
 pac_jun29_n	13	anthropac_jun29.tsv rows (the PAC's report, gifts dated June 29, 2026)
@@ -182,4 +182,60 @@ iti_mast_usd	1000.0	trade_pac_gifts.tsv iti mast
 iti_mast_date	2025-12-30	trade_pac_gifts.tsv
 technet_gifts	0	trade_groups.tsv technet
 lists_saved	2026-11-14	trade_groups.tsv list_saved
+lob_mast_a_total	0.0	lobbyists.tsv mast anthropic_total_usd
+lob_mast_a_named	0.0	lobbyists.tsv mast anthropic_named_usd
+lob_mast_a_other	0.0	lobbyists.tsv mast anthropic_other_usd
+lob_mast_a_firmpac	0.0	lobbyists.tsv mast anthropic_firmpac_usd
+lob_mast_a_ld203	0.0	lobbyists.tsv mast anthropic_ld203_through_2026_06_30_usd
+lob_mast_a_doubt	0.0	lobbyists.tsv mast anthropic_doubt_usd
+lob_mast_a_committee	0.0	lobbyists.tsv mast anthropic_committee_report_only_usd
+lob_mast_a_gifts	0	lobbyists.tsv mast anthropic_total_gifts
+lob_mast_a_nodoubt	0.0	total less the gift whose date is in doubt
+lob_mast_a_ld203nd	0.0	lobbyists' own reports less the gift in doubt
+lob_mast_a_people	0	distinct lobbyists counted (firm PACs apart)
+lob_mast_a_named_people	0	distinct lobbyists named for the company that quarter
+lob_mast_n_total	15125.0	lobbyists.tsv mast nvidia_total_usd
+lob_mast_n_named	1500.0	lobbyists.tsv mast nvidia_named_usd
+lob_mast_n_other	9125.0	lobbyists.tsv mast nvidia_other_usd
+lob_mast_n_firmpac	4500.0	lobbyists.tsv mast nvidia_firmpac_usd
+lob_mast_n_ld203	13625.0	lobbyists.tsv mast nvidia_ld203_through_2026_06_30_usd
+lob_mast_n_doubt	1000.0	lobbyists.tsv mast nvidia_doubt_usd
+lob_mast_n_committee	1500.0	lobbyists.tsv mast nvidia_committee_report_only_usd
+lob_mast_n_gifts	19	lobbyists.tsv mast nvidia_total_gifts
+lob_mast_n_nodoubt	14125.0	total less the gift whose date is in doubt
+lob_mast_n_ld203nd	12625.0	lobbyists' own reports less the gift in doubt
+lob_mast_n_people	16	distinct lobbyists counted (firm PACs apart)
+lob_mast_n_named_people	3	distinct lobbyists named for the company that quarter
+lob_meeks_a_total	1500.0	lobbyists.tsv meeks anthropic_total_usd
+lob_meeks_a_named	0.0	lobbyists.tsv meeks anthropic_named_usd
+lob_meeks_a_other	1500.0	lobbyists.tsv meeks anthropic_other_usd
+lob_meeks_a_firmpac	0.0	lobbyists.tsv meeks anthropic_firmpac_usd
+lob_meeks_a_ld203	0.0	lobbyists.tsv meeks anthropic_ld203_through_2026_06_30_usd
+lob_meeks_a_doubt	0.0	lobbyists.tsv meeks anthropic_doubt_usd
+lob_meeks_a_committee	1500.0	lobbyists.tsv meeks anthropic_committee_report_only_usd
+lob_meeks_a_gifts	2	lobbyists.tsv meeks anthropic_total_gifts
+lob_meeks_a_nodoubt	1500.0	total less the gift whose date is in doubt
+lob_meeks_a_ld203nd	0.0	lobbyists' own reports less the gift in doubt
+lob_meeks_a_people	2	distinct lobbyists counted (firm PACs apart)
+lob_meeks_a_named_people	0	distinct lobbyists named for the company that quarter
+lob_meeks_n_total	14623.31	lobbyists.tsv meeks nvidia_total_usd
+lob_meeks_n_named	0.0	lobbyists.tsv meeks nvidia_named_usd
+lob_meeks_n_other	13650.0	lobbyists.tsv meeks nvidia_other_usd
+lob_meeks_n_firmpac	973.31	lobbyists.tsv meeks nvidia_firmpac_usd
+lob_meeks_n_ld203	14123.31	lobbyists.tsv meeks nvidia_ld203_through_2026_06_30_usd
+lob_meeks_n_doubt	0.0	lobbyists.tsv meeks nvidia_doubt_usd
+lob_meeks_n_committee	500.0	lobbyists.tsv meeks nvidia_committee_report_only_usd
+lob_meeks_n_gifts	18	lobbyists.tsv meeks nvidia_total_gifts
+lob_meeks_n_nodoubt	14623.31	total less the gift whose date is in doubt
+lob_meeks_n_ld203nd	14123.31	lobbyists' own reports less the gift in doubt
+lob_meeks_n_people	13	distinct lobbyists counted (firm PACs apart)
+lob_meeks_n_named_people	0	distinct lobbyists named for the company that quarter
+lob_nv_floor	14000.0	thousands below the smaller Nvidia-side sum, gift in doubt left out
+lob_people_all	31	lobbyists counted for either company, both members
+lob_named_all	3	of them, named for that company
+lob_doubt_ld203_date	2025-12-31	lobbyists_rows.tsv: the LD-203 date of the gift in doubt
+lob_doubt_fec_date	2025-08-04	lobbyists_rows.tsv note: the committee's line (file 1920222 line 1209), confirmed in tools/lobbyists.py
+lob_vogel_from	2025-08-05	lobbyists_firm_reg.tsv (L roster.tsv): Vogel Group registered for Nvidia from
+comm_cover_max	2026-10-14	nvidia_side.tsv: the latest coverage date of the six committees' reports on file
+lob_confirm_n	39	lobbyists_confirm.tsv rows (every counted line re-read)
 meeks_letter_date	2025-07-28	quotes.tsv row 7 date (Meeks-Krishnamoorthi letter)

@@ -1,0 +1,3 @@
+member	pac_date	recipient_date	gifts_that_day	members_that_day	gifts_to_members	to_campaign_committees	to_leadership_pacs	gifts_to_other_committees	other_committees	hard_money_rows_that_day	hard_money_distinct_members	source
+crawford	2026-07-07	2026-08-05	8	7	8	7	1	0		80	7	tables/anthropac_days.tsv (pages/anthropac-2007147.fec)
+himes	2026-09-25	2026-09-30	46	43	43	41	2	3	House Conservatives Fund; DCCC; New Democrat Coalition Action Fund	46	43	tables/anthropac_days.tsv (pages/anthropac-2031402.fec)

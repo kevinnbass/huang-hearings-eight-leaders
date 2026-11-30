@@ -51,3 +51,11 @@ Cards now carry a stable key (build/cards_text.tsv column `key`); the NRSC card 
 | `nrsc_other_people_lines.tsv` | 14 | The other Anthropic-named NRSC lines (people not among the nine): 12 memo lines and 2 direct gifts (one through WinRed); name as filed, line, date, dollars; no address. |
 | `anthropac_same_day.tsv` | 17 | AnthroPAC's own report (filing 2013792): every gift dated Aug. 6, 2026, the day it sent the NRSC's $15,000 (ruling 2); includes $15,000 to the DSCC. |
 facts gain nv_* (Nvidia side), nrsc_rest_memo, nrsc_rest_direct, anthropac_sameday_n, anthropac_sameday_dscc_usd, fund_transfer_memo_cover. pages/SOURCES.tsv re-hashed by tools/refresh_sources.py (rankings.tsv, donor_other_federal.tsv) and gains the two Nvidia LDA pages (120 rows). v5 kept in build-v5/, tools-v5/, tables-v5/, story-v5.tsv.
+
+## v8 tables (2026-11-30)
+- tables/lobbyists_by_member.tsv: Scott's and Warren's rows of lobbyists-both-20261130/tables/by_member.tsv (both companies, named / other / firm PAC).
+- tables/lobbyist_gifts.tsv: every lobbyist gift that measurement read for Scott and Warren, counted or not, with LD-203 and FEC pointers (no addresses).
+- tables/lobbyist_lines_confirmed.tsv: each counted line with an e-filing pointer re-read on the committee's own report (9 confirmed, 1 bulk-file pointer: Savary Taylor 2023).
+- tables/nvidia_reports_bills.tsv: now all Nvidia reports on file (2025 Q1-2026 Q3, 36); the v7 window kept in nvidia_reports_oct2025_sep2026.
+- facts.tsv: nv_scott_* / nv_warren_* now the like-for-like figures (82.95, 709.50); the committees'-own-reports reading under nvown_*; lb_* lobbyist facts.
+- pair_summary.tsv: adds nvidia_employer_* and lobbyists_{anthropic,nvidia}_firms_* columns and lobbyists_basis.

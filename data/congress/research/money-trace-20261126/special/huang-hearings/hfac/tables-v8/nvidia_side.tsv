@@ -1,0 +1,3 @@
+member	nvidia_usd	nvidia_people	nvidia_gifts	nvidia_from_committee_reports_usd	nvidia_conduit_only_usd	nvidia_notice_only_usd	nvidia_2020_2024_usd	nvpac_usd	trade_pacs_listing_nvidia_usd	committees_read	reports_read	committee_reports_cover_to	committee_reports_cover_to_max	anthropic_control_usd	anthropic_this_set_usd	anthropic_control_result	source
+mast	0.00	0	0	0.00	0.00	0.00	0.00	0.00	4500.00	3	29	2026-10-14	2026-10-14	57000.00	57000.00	PASS	nvidia-side-20261130/tables/by_member.tsv; control_anthropic.tsv; committees_read.tsv
+meeks	0.00	0	0	0.00	0.00	0.00	0.00	0.00	2500.00	3	26	2026-09-30	2026-10-14	53000.00	53000.00	PASS	nvidia-side-20261130/tables/by_member.tsv; control_anthropic.tsv; committees_read.tsv

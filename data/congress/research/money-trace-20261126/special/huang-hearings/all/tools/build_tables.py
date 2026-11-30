@@ -1,4 +1,5 @@
-"""v8 (2026-11-30): adds Nvidia's side, counted the same way (N = ../nvidia-side-20261130), Nvidia's PAC, trade-group PACs, Nvidia's lobbying reports for the same bills.
+"""v9 (2026-11-30, round 10): both companies' lobbyists (L = ../lobbyists-both-20261130), Nvidia PAC first transaction, the FEC small-gift pages, transcript line for Scott.
+v8 (2026-11-30): adds Nvidia's side, counted the same way (N = ../nvidia-side-20261130), Nvidia's PAC, trade-group PACs, Nvidia's lobbying reports for the same bills.
 Build the combined hearing set's tables (all eight leaders of the four committees before which Jensen Huang appears, Dec. 1 and Dec. 3, 2026).
 Run: python3 -I tools/build_tables.py      (read-only on the project; writes only tables/ and pages/ of this folder)
 Inputs (sha256 in tables/inputs.tsv): M/rankings.tsv, M/members.sqlite (gifts_card), M/bills/companion_counts.tsv, companion_reports.tsv,
@@ -44,7 +45,10 @@ INPUTS = [M / 'rankings.tsv', M / 'members.sqlite', M / 'bills' / 'companion_cou
           HH / 'nvidia-side-20261130' / 'tables' / 'pac_gifts.tsv', HH / 'nvidia-side-20261130' / 'tables' / 'pac_reports_read.tsv', HH / 'nvidia-side-20261130' / 'CHECKS.txt',
           HH / 'china' / 'tables' / 'bills.tsv', HH / 'china' / 'tables' / 'gain_no_number.tsv', HH / 'hfac' / 'tables' / 'bill_reports.tsv', HH / 'hfac' / 'tables' / 'nvidia_gifts_check.tsv',
           HH / 'hpsci' / 'tables' / 'chairmen_four_both_sides.tsv', HH / 'banking' / 'tables' / 'nvidia_reports_bills.tsv', HH / 'banking' / 'tables' / 'facts.tsv',
-          ROOT / 'research' / 'roster_serving.csv', M / 'fec-efile-bulk' / 'index.tsv']
+          ROOT / 'research' / 'roster_serving.csv', M / 'fec-efile-bulk' / 'index.tsv',
+          # v9: both companies' lobbyists (L = lobbyists-both-20261130) and N's earlier-years table
+          HH / 'lobbyists-both-20261130' / 'tables' / 'by_member.tsv', HH / 'lobbyists-both-20261130' / 'tables' / 'gifts.tsv', HH / 'lobbyists-both-20261130' / 'READ_SUMMARY.txt',
+          HH / 'nvidia-side-20261130' / 'tables' / 'gifts_nvidia_2020_2024.tsv']
 wr('inputs.tsv', ['path', 'sha256', 'bytes'], [(str(p), sha(p), p.stat().st_size) for p in INPUTS])
 
 # ---------------------------------------------------------------- pages: copy what the cards quote (no fetches)
@@ -822,6 +826,146 @@ for r in nbr:
         pcn.append([r[0], a, 'nvidia lobbying reports naming the bill', str(r[4]), v, 'same' if int(v) == r[4] else ('DIFFERENT (basis: Oct. 2025 to Sept. 2026 only)' if a.startswith('banking') else 'DIFFERENT')])
 wr('pair_compare_nvidia.tsv', ['member_or_bill', 'pair', 'field', 'this_set', 'pair_set', 'result'], pcn)
 
+# ---------------------------------------------------------------- v9 (round 10): reader round 4 points, both companies' lobbyists, the small-gift sentence
+# (a) Nvidia's PAC: why its one report starts Aug. 17 while its statement of organization is dated Aug. 27: the report's first transaction is a bank fee of Aug. 17
+q3t = [[x.strip() for x in l.split('\x1c')] for l in q3[2:] if l[:2] in ('SA', 'SB')]
+d_all = sorted(x for q in q3t for x in q if re.fullmatch(r'2026\d{4}', x))
+first = [q for q in q3t if '20260817' in q]
+assert d_all[0] == '20260817' and len(first) == 1 and first[0][0].upper() == 'SB21B' and 'Bank Fee' in first[0], first
+F['nvpac_first_txn'] = '2026-08-17'; F['nvpac_first_txn_kind'] = 'bank fee'
+assert min(x for q in q3t if q[0].upper().startswith('SA11') for x in q if re.fullmatch(r'2026\d{4}', x)) == '20260827'   # its first gifts received are dated the day it registered
+F['nvpac_first_receipt'] = '2026-08-27'
+# (b) earlier years: the FEC's bulk files by election cycle; Khanna's $8,250 includes one $500 gift dated Dec. 3, 2019 (2020-cycle file)
+NE = [r for r in rd(NV / 'tables' / 'gifts_nvidia_2020_2024.tsv') if r['kind'].startswith('counted')]
+page('nvidia-side-20261130/tables/gifts_nvidia_2020_2024.tsv')
+for k in ('khanna', 'warren', 'scott'):
+    assert abs(sum(float(r['amount']) for r in NE if r['member'] == k) - F[f'nv_{k}_early_usd']) < .01
+assert sorted({r['cycle_table'] for r in NE}) == ['2020', '2022', '2024']
+pre = [r for r in NE if r['date'] < '2020-01-01']; assert [(r['member'], r['date'], r['amount']) for r in pre] == [('khanna', '2019-12-03', '500')]
+F['nv_early_cycles'] = '2020–2024'; F['nv_khanna_early_pre2020_usd'] = 500.0; F['nv_khanna_early_pre2020_date'] = '2019-12-03'
+F['nv_early_first_date'] = min(r['date'] for r in NE); F['nv_early_last_date'] = max(r['date'] for r in NE)
+# (c) the Banking transcript names Scott as the one who led with the Alibaba / distillation question (a witness, at 1:01:36); exact line on the saved page
+tr = (PG / 'banking--ai_hearing_transcript.html').read_text(errors='replace')
+ln = [l for l in tr.split('\n') if 'the question that Chairman Scott also led with' in l]
+assert len(ln) == 1 and ln[0].startswith('[1:01:36] Alibaba, it speaks to the question that Chairman Scott also led with, with respect to Alibaba and the'), ln
+nxt = tr.split('\n')[tr.split('\n').index(ln[0]) + 1]; assert nxt.startswith('[1:01:42] anthropic distillation,'), nxt
+F['scott_led_ts'] = '1:01:36'
+# (d) the FEC's own pages for the small-gift limit (fetched this round; read as data)
+FECP = {}
+for n_, url, must in (('fecgov--help-candidates-and-committees_filing-reports_individual-contributions.html', 'https://www.fec.gov/help-candidates-and-committees/filing-reports/individual-contributions/',
+                       ['Aggregates over $200 when added to other contributions received from the same source during the election cycle', 'Employer (if from an individual)']),
+                      ('fecgov--help-candidates-and-committees_filing-reports_contributions-received-through-conduits.html', 'https://www.fec.gov/help-candidates-and-committees/filing-reports/contributions-received-through-conduits/',
+                       ['Committees report information about both the original contributor and the conduit that handled the contribution']),
+                      ('fecgov--help-candidates-and-committees_filing-pac-reports_earmarked-contributions.html', 'https://www.fec.gov/help-candidates-and-committees/filing-pac-reports/earmarked-contributions/',
+                       ['The name and mailing address of each person making an earmarked contribution, including earmarked contributions of $200 or less', 'The occupation and employer of each individual making an earmarked contribution exceeding $200']),
+                      ('ecfr--title-11-section-104.3.xml', 'https://www.ecfr.gov/api/versioner/v1/full/2026-11-01/title-11.xml?part=104&section=104.3 (11 CFR 104.3, the FEC regulation)',
+                       ['whose contribution or contributions aggregate in excess of $200 per calendar year (or per election cycle in the case of an authorized committee)'])):
+    p_ = PG / 'fetch-v9' / n_; raw = p_.read_text(errors='replace'); raw = re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>', ' ', raw); t_ = norm(re.sub(r'<[^>]+>', ' ', raw))
+    for m_ in must: assert norm(m_) in t_, (n_, m_)
+    (TX / ('fetch-v9--' + n_ + '.txt')).write_text(t_)
+    SRC.append(('fetch-v9/' + n_, sha(p_), p_.stat().st_size, url + ' (fetched 2026-11-30T21:11-21:12Z by round v9)')); FECP[n_] = must
+wr('small_gift_rule.tsv', ['page', 'passage', 'sha256'], [[n_, m_, sha(PG / 'fetch-v9' / n_)] for n_, ms in FECP.items() for m_ in ms])
+F['small_gift_sentence'] = ('A committee must list a giver by name only once that person’s gifts to it pass $200; smaller givers that neither the committee nor an online giving platform '
+                            '(ActBlue, WinRed) lists carry no employer in the record and are counted for neither company.')
+# (e) both companies' lobbyists, one rule (L = ../lobbyists-both-20261130, read-only; its checks: 0 FAIL)
+LB = HH / 'lobbyists-both-20261130'
+for rel in ('READ_SUMMARY.txt', 'tables/by_member.tsv', 'tables/gifts.tsv', 'tables/roster.tsv', 'tools/checks.py', 'raw/MANIFEST.tsv', 'work/checks_final3.out'):
+    page('lobbyists-both-20261130/' + rel)
+assert (LB / 'work' / 'checks_final3.out').read_text().strip().endswith('0 FAIL')
+LBM = {r['member']: r for r in rd(LB / 'tables' / 'by_member.tsv')}; assert list(LBM) == KEYS
+LG = [r for r in rd(LB / 'tables' / 'gifts.tsv') if r['status'] == 'counted']
+def lpart(r):
+    b = r['counted_on_basis']
+    return 'named' if b.startswith('lobbyist named') else 'other' if b.startswith('lobbyist at a firm') else 'firmpac' if b.startswith('firm PAC') else None
+lobrows = []
+# NB: L's READ_SUMMARY.txt and the launch message give Anthropic's firms $10,000 for the eight; its own by_member.tsv rows sum to $9,500 (named 3,500 + other 6,000 + firm PAC 0;
+# LD-203 7,000 + committee-only 2,500). This set prints the sum of the rows, $9,500 (asserted below).
+for side in ('anthropic', 'nvidia'):
+    for k in KEYS:
+        rows = [r for r in LG if r['member'] == k and r['client_side'] == side]
+        for part_ in ('named', 'other', 'firmpac'):
+            v = round(sum(float(r['amount']) for r in rows if lpart(r) == part_), 2); n = sum(1 for r in rows if lpart(r) == part_)
+            assert abs(v - float(LBM[k][f'{side}_{part_}_usd'])) < .01 and n == int(LBM[k][f'{side}_{part_}_gifts']), (side, k, part_, v, n)   # the gift rows re-sum to L's table
+            F[f'lob_{side}_{k}_{part_}_usd'] = v
+        assert all(lpart(r) for r in rows)
+        tot = round(sum(float(r['amount']) for r in rows), 2); assert abs(tot - float(LBM[k][f'{side}_total_usd'])) < .01
+        F[f'lob_{side}_{k}_usd'] = tot; F[f'lob_{side}_{k}_gifts'] = len(rows)
+        F[f'lob_{side}_{k}_ld203_usd'] = float(LBM[k][f'{side}_ld203_through_2026_06_30_usd']); F[f'lob_{side}_{k}_cmte_only_usd'] = float(LBM[k][f'{side}_committee_report_only_usd'])
+        F[f'lob_{side}_{k}_doubt_usd'] = float(LBM[k][f'{side}_doubt_usd'])
+        for r in rows:
+            lobrows.append([k, side, lpart(r), r['giver'], r['firm'], r['committee'], r['ld203_date'], r['committee_date'], r['amount'], r['ld203_filing_uuid'], r['ld203_report'], r['fec_filing_and_line'], r['note']])
+    for part_ in ('named', 'other', 'firmpac', ''):
+        key = f'lob_{side}_all_{part_}_usd' if part_ else f'lob_{side}_all_usd'
+        F[key] = round(sum(F[f'lob_{side}_{k}_{part_}_usd' if part_ else f'lob_{side}_{k}_usd'] for k in KEYS), 2)
+    F[f'lob_{side}_all_gifts'] = sum(F[f'lob_{side}_{k}_gifts'] for k in KEYS)
+    F[f'lob_{side}_n'] = sum(1 for k in KEYS if F[f'lob_{side}_{k}_usd'] > 0)
+    F[f'lob_{side}_all_ld203_usd'] = round(sum(F[f'lob_{side}_{k}_ld203_usd'] for k in KEYS), 2); F[f'lob_{side}_all_cmte_only_usd'] = round(sum(F[f'lob_{side}_{k}_cmte_only_usd'] for k in KEYS), 2)
+    F[f'lob_{side}_notnamed_share'] = 1 - F[f'lob_{side}_all_named_usd'] / F[f'lob_{side}_all_usd']
+assert (F['lob_anthropic_all_usd'], F['lob_anthropic_all_named_usd'], F['lob_nvidia_all_usd'], F['lob_nvidia_all_named_usd']) == (9500.0, 3500.0, 64123.31, 6625.0), (F['lob_anthropic_all_usd'], F['lob_anthropic_all_named_usd'], F['lob_nvidia_all_usd'], F['lob_nvidia_all_named_usd'])
+assert (F['lob_anthropic_n'], F['lob_nvidia_n']) == (4, 6) and F['lob_anthropic_notnamed_share'] > .5 and F['lob_nvidia_notnamed_share'] > .5
+assert F['lob_anthropic_khanna_usd'] == F['lob_nvidia_khanna_usd'] == F['lob_anthropic_warren_usd'] == F['lob_nvidia_warren_usd'] == 0
+assert (F['lob_nvidia_scott_cmte_only_usd'], F['lob_nvidia_scott_ld203_usd'], F['lob_nvidia_mast_doubt_usd'], F['lob_anthropic_meeks_cmte_only_usd']) == (23000.0, 5000.0, 1000.0, 1500.0)
+lobrows.sort(key=lambda x: (x[1], KEYS.index(x[0]), -float(x[8]), x[3]))
+wr('lobbyists.tsv', ['member', 'side', 'part', 'giver', 'firm', 'committee', 'lobbyist_report_date', 'committee_date', 'usd', 'lobbyist_report_uuid', 'lobbyist_report', 'fec_filing_and_line', 'note'], lobrows)
+wr('lobbyists_by_member.tsv', ['member'] + [f'{s}_{p}' for s in ('anthropic', 'nvidia') for p in ('named_usd', 'other_usd', 'firmpac_usd', 'usd', 'gifts', 'ld203_usd', 'cmte_only_usd', 'doubt_usd')],
+   [[k] + [F[f'lob_{s}_{k}_{p}'] for s in ('anthropic', 'nvidia') for p in ('named_usd', 'other_usd', 'firmpac_usd', 'usd', 'gifts', 'ld203_usd', 'cmte_only_usd', 'doubt_usd')] for k in KEYS])
+# Meeks's Anthropic side: two Thorn Run Partners lobbyists, Sept. 2026, on his committee's report only
+mk = [r for r in LG if r['member'] == 'meeks' and r['client_side'] == 'anthropic']
+assert len(mk) == 2 and {r['firm'] for r in mk} == {'THORN RUN PARTNERS'} and all(r['committee_date'][:7] == '2026-09' and not r['ld203_date'] for r in mk)
+F['lob_meeks_anthropic_firm'] = 'Thorn Run Partners'
+# the date in doubt (Mast, Nvidia side): Vogel's Matthew Keelen, $1,000 on his report of Dec. 31, 2025; Mast's committee shows $1,000 from him on Aug. 4, 2025, before Vogel registered for Nvidia
+kl = [r for r in LG if r['member'] == 'mast' and 'KEELEN' in r['giver']]; assert len(kl) == 1 and float(kl[0]['amount']) == 1000 and kl[0]['ld203_date'] == '2025-12-31'
+assert 'Aug. 4, 2025' in (LB / 'READ_SUMMARY.txt').read_text() or '2025-08-04' in kl[0]['note'], kl[0]['note']
+name, _ = page('M:filings/C00632257/1920222.fec'); q = [x.strip().strip('"') for x in (PG / name).read_bytes().decode('latin-1').split('\n')[1208].split('\x1c')]
+assert q[0] == 'SA11AI' and q[7] == 'KEELEN' and q[19] == '20250804' and q[20] == '1000.00', q[:22]      # Mast's committee: Keelen, $1,000, Aug. 4, 2025
+vg = [r for r in rd(LB / 'tables' / 'roster.tsv') if r['side'] == 'nvidia' and r['registrant'] == 'THE VOGEL GROUP']; assert {r['registered_from'] for r in vg} == {'2025-08-05'}
+F['lob_doubt_cmte_date'] = '2025-08-04'; F['lob_doubt_reg_date'] = '2025-08-05'; F['lob_doubt_ld203_date'] = '2025-12-31'
+sc = [r for r in LG if r['member'] == 'scott' and r['client_side'] == 'nvidia' and not r['ld203_date']]
+assert abs(sum(float(r['amount']) for r in sc) - 23000) < .01 and all('2026-08' <= r['committee_date'][:7] <= '2026-09' for r in sc)
+F['lob_scott_cmte_from'] = min(r['committee_date'] for r in sc); F['lob_scott_cmte_to'] = max(r['committee_date'] for r in sc)
+# the largest lines read on the saved committee reports themselves (the project's filings on file)
+lconf = []
+big = sorted([r for r in LG if 'file ' in r['fec_filing_and_line']], key=lambda r: (-float(r['amount']), r['giver']))
+pick = big[:4] + [r for r in big if r['client_side'] == 'anthropic'][:3]
+seen_ = set()
+for r in pick:
+    if id(r) in seen_: continue
+    seen_.add(id(r))
+    cm = re.search(r'\b(C\d{8})\b', r['fec_filing_and_line']).group(1); tot = 0.0
+    for fn, lno in re.findall(r'file (\d+) line (\d+)', r['fec_filing_and_line']):
+        name, _ = page(f'M:filings/{cm}/{fn}.fec'); raw = (PG / name).read_bytes().decode('latin-1').split('\n')
+        q = [x.strip().strip('"') for x in raw[int(lno) - 1].split('\x1c')]
+        last = r['giver'].split()[-1].upper()
+        assert q[0].upper().startswith('SA11') and any(last in x.upper() for x in q[5:9]) and r['committee_date'].replace('-', '') in q, (fn, lno, q[:12])
+        amt = [x for x in q if re.fullmatch(r'\d+\.\d\d', x)][0]; tot += float(amt)
+        lconf.append([r['member'], r['client_side'], r['giver'], r['committee_date'], amt, fn, lno, q[0], name, sha(PG / name)])
+    assert abs(tot - float(r['amount'])) < .01, (r['giver'], tot, r['amount'])
+wr('lobbyists_confirmed.tsv', ['member', 'side', 'giver', 'committee_date', 'usd_on_line', 'filing', 'line', 'line_type', 'page', 'sha256'], lconf)
+F['lob_confirmed_n'] = len({(x[2], x[3]) for x in lconf})
+F['lob_reports_from'] = '2023-01'; F['lob_ld203_to'] = '2026-06-30'; F['lob_cmte_to'] = '2026-10-14'; F['lob_ld203_next_due'] = '2027-01-30'
+
+# v9 (launch point 3): the pair sets' lobbyist and Nvidia-employer columns beside this set's (read only; a field the pair table does not carry yet is listed, not failed)
+PCL = []
+ALIAS = {('anthropic', 'usd'): ('anthropic_lobbyists_usd', 'lobbyists_anthropic_firms_usd', 'lobbyists_anthropic_usd'),
+         ('anthropic', 'named_usd'): ('anthropic_lobbyists_named_usd', 'lobbyists_anthropic_firms_named_usd', 'lobbyists_anthropic_named_usd'),
+         ('nvidia', 'usd'): ('nvidia_lobbyists_usd', 'lobbyists_nvidia_firms_usd', 'lobbyists_nvidia_usd'),
+         ('nvidia', 'named_usd'): ('nvidia_lobbyists_named_usd', 'lobbyists_nvidia_firms_named_usd', 'lobbyists_nvidia_named_usd'),
+         ('nvidia', 'ld203_usd'): ('nvidia_lobbyists_ld203_usd', 'lobbyists_nvidia_firms_ld203_usd', 'lobbyists_nvidia_ld203_usd'),
+         ('anthropic', 'ld203_usd'): ('anthropic_lobbyists_ld203_usd', 'lobbyists_anthropic_firms_ld203_usd', 'lobbyists_anthropic_ld203_usd')}
+for k in KEYS:
+    p = CMTE[k][2]; row = {r['key']: r for r in rd(HH / p / 'tables' / 'pair_summary.tsv')}.get(k, {})
+    for (side, fld), names in ALIAS.items():
+        mine = F[f'lob_{side}_{k}_{fld}']; col = next((c for c in names if c in row), None)
+        if col is None:
+            res = 'not in the pair table yet' + (f" (it carries lobbyist_usd = {row['lobbyist_usd']})" if 'lobbyist_usd' in row else '')
+            PCL.append([k, p, f'lobbyists {side} {fld}', f'{mine:.2f}', '', res]); continue
+        v = row[col]; PCL.append([k, p, f'lobbyists {side} {fld} ({col})', f'{mine:.2f}', v, 'same' if v and abs(float(v) - mine) < .01 else 'DIFFERENT'])
+    col = next((c for c in ('nvidia_employer_usd', 'nvidia_employees_usd') if c in row), None)
+    PCL.append([k, p, f'nvidia employer usd ({col or "-"})', f"{F['nv_' + k + '_usd']:.2f}", row.get(col, '') if col else '',
+                ('same' if abs(float(row[col]) - F['nv_' + k + '_usd']) < .01 else 'DIFFERENT') if col and row.get(col) else 'not in the pair table yet'])
+wr('pair_compare_v9.tsv', ['member', 'pair', 'field', 'this_set', 'pair_set', 'result'], PCL)
+F['pcl_same'] = sum(1 for r in PCL if r[5] == 'same'); F['pcl_missing'] = sum(1 for r in PCL if r[5].startswith('not in')); F['pcl_diff'] = sum(1 for r in PCL if r[5] == 'DIFFERENT')
+
 with open(T / 'facts.tsv', 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['key', 'value'])
     for k, v in F.items(): w.writerow([k, v])
@@ -830,9 +974,18 @@ with open(PG / 'SOURCES.tsv', 'w', newline='') as f:
     w.writerows(sorted(SRC))
 # the pair summary for this set
 wr('all_summary.tsv', ['key', 'name', 'party', 'state', 'committee', 'post', 'hearing_date', 'counted_usd', 'rank', 'rank_of', 'people', 'gifts', 'first_date', 'last_date',
-                       'posts_huang_nvidia', 'posts_huang_nvidia_own', 'bills_named_by_anthropic_reports'],
+                       'posts_huang_nvidia', 'posts_huang_nvidia_own', 'bills_named_by_anthropic_reports',
+                       # v9 (launch point D): the like-for-like Nvidia figures and both companies' lobbyists, so a set reading this table sees no false difference
+                       'nvidia_employer_usd', 'nvidia_employer_people', 'nvidia_employer_gifts', 'nvidia_employer_basis',
+                       'lobbyists_anthropic_usd', 'lobbyists_anthropic_named_usd', 'lobbyists_anthropic_other_usd', 'lobbyists_anthropic_firmpac_usd', 'lobbyists_anthropic_ld203_to_2026_06_30_usd',
+                       'lobbyists_nvidia_usd', 'lobbyists_nvidia_named_usd', 'lobbyists_nvidia_other_usd', 'lobbyists_nvidia_firmpac_usd', 'lobbyists_nvidia_ld203_to_2026_06_30_usd', 'lobbyists_nvidia_doubt_usd', 'lobbyists_basis'],
    [[k, MEM[k]['name'], MEM[k]['party'], MEM[k]['state'], MEM[k]['committee'], MEM[k]['post'], MEM[k]['hearing_date'], MEM[k]['counted_usd'], MEM[k]['rank'],
      MEM[k]['rank_of'], MEM[k]['people'], MEM[k]['gifts'], MEM[k]['first_date'], MEM[k]['last_date'], F[f'posts_{k}'], F[f'posts_own_{k}'],
-     '; '.join(b[0] for b in brows if int(b[5]) > 0 and b[12 + KEYS.index(k)])] for k in KEYS])
+     '; '.join(b[0] for b in brows if int(b[5]) > 0 and b[12 + KEYS.index(k)]),
+     f"{F['nv_' + k + '_usd']:.2f}", F['nv_' + k + '_people'], F['nv_' + k + '_gifts'], 'same rule as counted_usd: campaign, leadership PAC, joint fundraising committee; committee reports, ActBlue/WinRed earmarks, 48-hour notices; Jan. 2025 on (nvidia-side-20261130)',
+     f"{F['lob_anthropic_' + k + '_usd']:.2f}", f"{F['lob_anthropic_' + k + '_named_usd']:.2f}", f"{F['lob_anthropic_' + k + '_other_usd']:.2f}", f"{F['lob_anthropic_' + k + '_firmpac_usd']:.2f}", f"{F['lob_anthropic_' + k + '_ld203_usd']:.2f}",
+     f"{F['lob_nvidia_' + k + '_usd']:.2f}", f"{F['lob_nvidia_' + k + '_named_usd']:.2f}", f"{F['lob_nvidia_' + k + '_other_usd']:.2f}", f"{F['lob_nvidia_' + k + '_firmpac_usd']:.2f}", f"{F['lob_nvidia_' + k + '_ld203_usd']:.2f}", f"{F['lob_nvidia_' + k + '_doubt_usd']:.2f}",
+     'lobbyists at, or PACs of, firms registered for the company on the gift date, to the member own committees; lobbyists reports Jan. 2023 to June 2026, committees reports to Oct. 14, 2026 (lobbyists-both-20261130); never added to counted_usd']
+    for k in KEYS])
 print(json.dumps({k: F[k] for k in ('all_usd', 'with_money_n', 'gifts_n', 'people_n', 'bills_n', 'reports_n', 'multi_givers_n', 'top3_usd', 'contacts_members_n', 'posts_n')}))
 print('pair_compare DIFFERENT:', sum(1 for r in cmp_rows if r[5] != 'same'))

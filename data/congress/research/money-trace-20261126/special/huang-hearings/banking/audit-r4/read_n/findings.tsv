@@ -1,0 +1,130 @@
+key	card	element	card_value	source_value	source	verdict	note
+banking	1	title/date	Huang before Scott and Warren Dec. 3	Thursday, Dec. 3, 2026, 10:00 AM, open session	pages/banking_huang_scheduled.html	confirmed	
+banking	1	hearing title	Protecting America’s AI Advantage: Oversight of U.S. Export Controls	same	pages/banking_huang_scheduled.html	confirmed	
+banking	1	witness title	Nvidia president and chief executive	President and Chief Executive Officer, NVIDIA	pages/banking_huang_scheduled.html	confirmed	
+banking	1	roles	Scott chair, Warren ranking member	letterhead: Tim Scott Chairman; Elizabeth Warren Ranking Member	pages/scott_letters_20261112_p1.jpg	confirmed	
+banking	1	Lutnick Dec. 10	asked Nov. 12 to appear Dec. 10	letter Nov. 12, 2026: appear December 10, 2026	pages/scott_letters_20261112_p3.jpg	confirmed	
+banking	1	Scott Anthropic total	$75,000	9 SA11AI lines employer ANTHROPIC/ANTHROPIC PBC sum 75000.00	pages/fec-C00776526-2026545.fec	confirmed	
+banking	1	Scott people / gifts	9 people, 9 gifts, one committee	9 names, 9 lines, all C00776526	pages/fec-C00776526-2026545.fec	confirmed	
+banking	1	Scott reports	22 reports, 4 committees, Jan. 1 2025-Sept. 30 2026	7+5+5+5 = 22 reports (C00540302, C00776526, C00827519, C00495887); only 2026545 has Anthropic lines	filings/C00540302,C00776526,C00827519,C00495887	confirmed	
+banking	1	Scott rank	#19 of 100 senators	rank 19 among 100 serving senators by counted (El-Sayed candidate excluded); 20th incl. candidate	rankings.tsv	confirmed	
+banking	1	Warren Anthropic	$0	0 lines with Anthropic in 22 reports; 0 Anthropic earmarks in ActBlue in-force versions (bulk raw scan)	filings/C00500843,C00916700,C00912543; nvidia-side raw/	confirmed	
+banking	1	Warren reports	22 reports, 3 committees, to Oct. 14 2026	7+4+11 = 22; Fight PAC 12G covers to 2026-10-14	filings/C00500843,C00916700,C00912543	confirmed	
+banking	1	senators with none	one of 38	38 of 100 serving senators at 0	rankings.tsv	confirmed	
+banking	1	where it ended up	all to Victory Fund; none shown reaching campaign, LPACs or party	fund Q3: only transfer 2 SB22 lines to NRSC Aug. 28; NRSC memo lines name none of the nine; no transfer to campaign	pages/fec-C00776526-2026545.fec; filings/C00027466/2014360.fec	confirmed	
+banking	1	bills count	5 Banking bills (or House versions) named; Nvidia 3 of them; Warren cosponsors 4, Scott 1	Anthropic reports name S4456/HR6875, S1705/HR3447, S4281/HR8170, S3150, S5252; Nvidia names S4456,S1705,S3150; Warren cosponsors S4456,S1705,S4281,S3150; T. Scott S5252	pages/lda-anthropic-*.json; pages/lda-api-nvidia-*.json; pages/BILLSTATUS-*.xml	confirmed	
+banking	1	Nvidia to Scott	$82.95, two people, three gifts via WinRed	DU WEIPING 24.30 (9/5) + 12.75 (9/30), GREEN JENNIFER 45.90 (10/6) = 82.95, earmarked for C00540302	fec-efile-bulk 20261015.zip:2026143.fec; 20261022.zip:2038450.fec	confirmed	
+banking	1	Nvidia to Warren total	$790.50	$709.50 ($54.00 campaign reports + $655.50 ActBlue earmarks); card 7 prints $709.50	filings/C00500843/1994840.fec, 2048590.fec; ActBlue 1909062 (read), 2038132 (read), others via nvidia-side tables/gifts_nvidia.tsv	wrong	BLOCKING: $790.50 is a digit transposition; the card's own parts ($54 + $655.50) sum to $709.50 and card 7 prints $709.50. Fix: "$790.50" -> "$709.50".
+banking	1	Nvidia to Warren people/gifts	five people, 57 gifts	5 names (Berling, Guza, Levites, McGee, Sarkar); 9 campaign lines + 48 ActBlue earmarks = 57	as above	confirmed	
+banking	1	Nvidia Warren parts	$54 campaign; $655.50 ActBlue	30+12+12 = 54.00 in 1994840/2048590; ActBlue counted 655.50 (48)	filings/C00500843; nvidia-side tables/gifts_nvidia.tsv (spot-read 1909062, 2038132)	confirmed	
+banking	1	2020-2024 Nvidia	Warren $6,560; Scott $50	lake bulk 2020/2022/2024: Warren own lines 1744+12+4804 = 6560; Scott WinRed earmark 50 (2022)	lake.fec_individual_contributions_2020/2022/2024	confirmed	
+banking	1	2020-2024 Anthropic	neither anything	0 Anthropic-employer rows for both members' committees or earmarks	lake.fec_individual_contributions_2020/2022/2024	confirmed	
+banking	1	no address / no Dec. 1 hearing	-	no street address; Dec. 1 not mentioned	copy_n/*.html	confirmed	
+banking	2	headline	Scott cosponsors one bill Anthropic's reports name, Nvidia's do not: BLADE	T. Scott original cosponsor S.5252 only; named by number in Anthropic in-house Q3 report (Oct. 20); none of Nvidia's 24 reports names S.5252, BLADE or distillation	pages/BILLSTATUS-119s5252.xml; pages/lda-anthropic-2026-p2.json; pages/lda-api-nvidia-*.json	confirmed	
+banking	2	June 10 letter quote	“penalize PRC labs responsible for distillation attacks.”	verbatim	pages/anthropic_scott_letter_20260610.pdf	confirmed	
+banking	2	June 11 quote	“we received a letter just recently today from Anthropic …”	"However, we received a letter just recently today from Anthropic that Alibaba..." (ellipsis marks cut)	pages/ai_hearing_transcript.html	confirmed	
+banking	2	Scott led June 11	committee says Scott led	"Chairman Tim Scott (R-S.C.) led a hearing"	pages/banking_ai_release_20260611.html	confirmed	
+banking	2	July 13-17	7 gifts, $59,500	7 x 8,500 July 13 (5), 14 (1), 17 (1)	pages/fec-C00776526-2026545.fec	confirmed	
+banking	2	Aug. 4	$3,500	KINGSLAND 20260804 3500	pages/fec-C00776526-2026545.fec	confirmed	
+banking	2	Aug. 5 BLADE	Hagerty intro with Kim, Scott, Cortez Masto original; to Banking	sponsor Hagerty; originals Kim, Scott Tim, Cortez Masto 2026-08-05; referred Banking	pages/BILLSTATUS-119s5252.xml	confirmed	
+banking	2	Aug. 10	$12,000	LOFGREN 20260810 12000	pages/fec-C00776526-2026545.fec	confirmed	
+banking	2	Oct. 20	Anthropic own report names BLADE	d0b9f104 ANTHROPIC Q3 2026 posted 2026-10-20: "S.5252 - BLADE Act"	pages/lda-anthropic-2026-p2.json	confirmed	
+banking	2	Nov. 12	asks Huang Dec. 3, Lutnick Dec. 10	letters Nov. 12	pages/scott_letters_20261112_p1.jpg, p3.jpg	confirmed	
+banking	2	BLADE full title	Blocking Large-scale Adversarial Distillation Efforts Act of 2026 (S. 5252)	same	pages/BILLSTATUS-119s5252.xml	confirmed	
+banking	2	Nvidia 24 reports	do not name it	24 latest-version reports Q4 2025-Q3 2026; no S.5252/BLADE/distillation	pages/lda-api-nvidia-2025.json, -2026.json	confirmed	
+banking	2	Warren square Dec. 9 2025 KOSA	S.1748 outside Banking, named in Oct. 20 report	Warren cosponsor 2025-12-09; Commerce Committee; "S.1748 - Kids Online Safety Act" in Anthropic Oct. 20 report	pages/BILLSTATUS-119s1748.xml; lda-anthropic-2026-p2.json	confirmed	
+banking	2	figure gift dots	9 dots July 13-Aug. 10	x positions map to 7/13 (5), 7/14, 7/16-17, 8/4, 8/10 (scale 0.728 px/day); within 1 day	copy_n/banking-2.html svg	confirmed	
+banking	2	figure Warren squares	cosponsor dates	Nov. 6 2025, Dec. 9 2025, Feb. 12, Apr. 30, May 18 2026 map within 1 day	copy_n/banking-2.html svg; BILLSTATUS	confirmed	
+banking	2	figure Scott square / triangles / star / flags	Aug. 5; Nov. 12; June 10; June 11, Dec. 3	all within 1 day	copy_n/banking-2.html svg	confirmed	
+banking	2	figure Warren triangles	Feb. 10, Mar. 23, Oct. 27	within 1 day	copy_n/banking-2.html svg	confirmed	
+banking	2	figure report diamonds	Jan. 20, Apr. 19/20, Jul. 19/20, Oct. 18/20	report filing dates of reports naming Warren/Scott bills: Jan. 20 (2), Apr. 19, Apr. 20, Jul. 19, Jul. 20 (2), Oct. 18, Oct. 20 (2)	lda json	confirmed	
+banking	3	headline	none of the $75,000 in the only transfer that quarter	2 SB22 lines Aug. 28 to NRSC; NRSC memo lines (SA12/SA17) name 9 other people, none of the nine	pages/fec-C00776526-2026545.fec; filings/C00027466/2014360.fec	confirmed	
+banking	3	share	22.4% of itemized gifts	75000/335494.52 = 22.36%	pages/fec-C00776526-2026545.fec	confirmed	
+banking	3	itemized total	$335,494.52 (53 gifts)	F3X line 11a(i) 335494.52; 53 IND SA11AI lines	pages/fec-C00776526-2026545.fec	confirmed	
+banking	3	other people	38 other people	47 distinct names - 9 = 38	pages/fec-C00776526-2026545.fec	confirmed	
+banking	3	transfer	$141,440, Aug. 28, 2 lines general and legal	107,015 (general) + 34,425 (legal) = 141,440	pages/fec-C00776526-2026545.fec	confirmed	
+banking	3	NRSC memo lines	9 other people in 13 memo lines, account for all of it	8 SA12 + 5 SA17 memo lines, 9 people (Dwyer, Hegyi, Powell, Ripley, Roszak, Samani, Scaramucci, Sethi, Zinn); memo amounts total 166,400 (gross attributions) against 141,440 transferred	filings/C00027466/2014360.fec	confirmed	"account for all of it" holds as attribution of the whole transfer; the memo amounts are gross and exceed the net transfer.
+banking	3	NRSC chair	Scott chairs it	"National Republican Senatorial Committee Chair Tim Scott (R-SC)"	pages/gop_leadership.html	confirmed	
+banking	3	campaign $0	nothing to campaign that quarter	no SB line to C00540302	pages/fec-C00776526-2026545.fec	confirmed	
+banking	3	cash on hand	$236,724.57 Sept. 30	F3X cash on hand close 236724.57	pages/fec-C00776526-2026545.fec	confirmed	
+banking	3	$0/$0/$0/$75,000 panel	$75,000 in no report yet	no receiving-committee line attributes any of the nine's Victory Fund gifts (NRSC 10 reports scanned; no other transfer)	filings/C00027466/*.fec 2026	confirmed	
+banking	4	headline	Three of the nine gave the NRSC $181,600 of their own	Ziegler 44,300 + Lofgren 18,300 + 26,000 + Markov 15,000 + 15,000 = $118,600; the card body says $118,600	filings/C00027466/1955499.fec, 1977833.fec, 2014360.fec	wrong	BLOCKING: headline $181,600 is a digit transposition of $118,600 and contradicts the body line of the same card. Fix: "$181,600" -> "$118,600".
+banking	4	Feb. 5 Ziegler	$44,300 direct	SA11AI 20260205 44300 ANTHROPIC PBC	filings/C00027466/1955499.fec	confirmed	
+banking	4	Feb. 17 Lofgren	$18,300 direct	SA11AI 20260217 18300	filings/C00027466/1955499.fec	confirmed	
+banking	4	Feb. 18 Lofgren	$26,000 direct	SA11AI 20260218 26000	filings/C00027466/1955499.fec	confirmed	
+banking	4	April 28 Markov	$15,000 direct	SA11AI 20260428 15000	filings/C00027466/1977833.fec	confirmed	
+banking	4	Aug. 6 AnthroPAC	$15,000, sent Aug. 6; NRSC dates Aug. 26	AnthroPAC SB23 NRSC 20260806 15000; NRSC SA11C 20260826 15000	filings/C00946111/2013792.fec; filings/C00027466/2014360.fec	confirmed	
+banking	4	AnthroPAC Aug. 6 list	17 gifts, among them $15,000 DSCC	17 SB23 lines dated 20260806 (one later voided), DSCC 15000	filings/C00946111/2013792.fec	confirmed	
+banking	4	Aug. 20 Markov	$15,000 via WinRed	SA11AI 20260820 15000 EARMARKED FROM WINRED	filings/C00027466/2014360.fec	confirmed	
+banking	4	body total	3 of the nine $118,600; AnthroPAC $15,000	sum 118,600	filings/C00027466/2026 reports	confirmed	
+banking	4	none to Scott	contributions to other candidates, none to his	no SB23/SB24 line to C00540302/C00776526/C00827519/C00495887 in 10 reports	filings/C00027466/2026 reports	confirmed	
+banking	4	other JFCs	$292,486.63, five of the nine, 9 JFCs, 17 memo lines	17 lines (Ehrlich 7, Lofgren 7, Edwards-Appell 1, Lin 1, Ziegler 1) via Ricketts VF, One Team Senate Majority, Thune Victory, Banks VF, Sullivan Victory, Cotton Majority, Winning for America, Team Husted, Ted Budd 2028; sum 292,486.63	filings/C00027466/2000421, 2008793, 2032982, 2038496	confirmed	
+banking	4	other Anthropic lines	14 more lines (12 memo, 2 direct)	Gupta 6, Denison 3, Merrill 1, Sellitto 1, Jones 1 (memo) = 12; Bricken 44,300, Burns 5,000 direct = 2	filings/C00027466/2026 reports	confirmed	
+banking	4	Nvidia to NRSC	one person, $226.82, four gifts	CHANG JUNG NVIDIA 3.00+15.62+104.10+104.10 = 226.82	filings/C00027466/1949363.fec	confirmed	
+banking	4	NVPAC	registered Aug. 27, 2026; one report Aug. 17-Sept. 30 lists no gift	Form 1 dated 20260827; Q3 2026 F3XN 20260817-20260930, SB lines only bank/PayPal fees	pages/nvpac-form1-2009877.fec; pages/nvpac-q3-2022059.fec	confirmed	
+banking	4	NRSC reports count	10 reports Jan. 1-Oct. 14 2026	M2..M10 + 12G = 10	filings/C00027466/	confirmed	
+banking	5	S. 4456 AI OVERWATCH cosponsor/date	Warren April 30, 2026	bill status cosponsor date matches	pages/BILLSTATUS	confirmed	
+banking	5	S. 4456 AI OVERWATCH Anthropic reports	8 (3 own, 5 firm)	recounted by number (Senate or House version) over 10 reports filed Jan. 20-Oct. 20, 2026: same	pages/lda-anthropic-2026-p1/p2.json; lda-anthropic-from-2025-10-lake.json	confirmed	
+banking	5	S. 4456 AI OVERWATCH Nvidia reports	6	recounted over 24 latest-version reports: same	pages/lda-api-nvidia-2025/2026.json	confirmed	
+banking	5	S. 4456 AI OVERWATCH House version	approved 42-2 Jan. 21, 2026	House bill status: same	pages/BILLSTATUS-119hr*.xml	confirmed	
+banking	5	S. 1705 Chip Security cosponsor/date	Warren Feb. 12, 2026	bill status cosponsor date matches	pages/BILLSTATUS	confirmed	
+banking	5	S. 1705 Chip Security Anthropic reports	5 (2 own, 3 firm)	recounted by number (Senate or House version) over 10 reports filed Jan. 20-Oct. 20, 2026: same	pages/lda-anthropic-2026-p1/p2.json; lda-anthropic-from-2025-10-lake.json	confirmed	
+banking	5	S. 1705 Chip Security Nvidia reports	8	recounted over 24 latest-version reports: same	pages/lda-api-nvidia-2025/2026.json	confirmed	
+banking	5	S. 1705 Chip Security House version	approved 42-0 March 26, 2026	House bill status: same	pages/BILLSTATUS-119hr*.xml	confirmed	
+banking	5	S. 4281 MATCH cosponsor/date	Warren May 18, 2026	bill status cosponsor date matches	pages/BILLSTATUS	confirmed	
+banking	5	S. 4281 MATCH Anthropic reports	5 (2 own, 3 firm)	recounted by number (Senate or House version) over 10 reports filed Jan. 20-Oct. 20, 2026: same	pages/lda-anthropic-2026-p1/p2.json; lda-anthropic-from-2025-10-lake.json	confirmed	
+banking	5	S. 4281 MATCH Nvidia reports	0	recounted over 24 latest-version reports: same	pages/lda-api-nvidia-2025/2026.json	confirmed	
+banking	5	S. 4281 MATCH House version	approved 36-8 April 22, 2026	House bill status: same	pages/BILLSTATUS-119hr*.xml	confirmed	
+banking	5	S. 3150 GAIN AI cosponsor/date	Warren Nov. 6, 2025	bill status cosponsor date matches	pages/BILLSTATUS	confirmed	
+banking	5	S. 3150 GAIN AI Anthropic reports	2 (1 own, 1 firm)	recounted by number (Senate or House version) over 10 reports filed Jan. 20-Oct. 20, 2026: same	pages/lda-anthropic-2026-p1/p2.json; lda-anthropic-from-2025-10-lake.json	confirmed	
+banking	5	S. 3150 GAIN AI Nvidia reports	1	recounted over 24 latest-version reports: same	pages/lda-api-nvidia-2025/2026.json	confirmed	
+banking	5	S. 3150 GAIN AI House version	no vote 	House bill status: same	pages/BILLSTATUS-119hr*.xml	confirmed	
+banking	5	S. 5252 BLADE cosponsor/date	Scott Aug. 5, 2026	bill status cosponsor date matches	pages/BILLSTATUS	confirmed	
+banking	5	S. 5252 BLADE Anthropic reports	1 (1 own, 0 firm)	recounted by number (Senate or House version) over 10 reports filed Jan. 20-Oct. 20, 2026: same	pages/lda-anthropic-2026-p1/p2.json; lda-anthropic-from-2025-10-lake.json	confirmed	
+banking	5	S. 5252 BLADE Nvidia reports	0	recounted over 24 latest-version reports: same	pages/lda-api-nvidia-2025/2026.json	confirmed	
+banking	5	S. 5252 BLADE House version	none on file 	House bill status: same	pages/BILLSTATUS-119hr*.xml	confirmed	
+banking	5	no Senate action	none past referral	each Senate bill: only Introduced/referred to Banking	pages/BILLSTATUS-119s*.xml	confirmed	
+banking	5	GAIN unnumbered	Aquia Group, LLC, filed Jan. 20, 2026	7d16065c AQUIA GROUP, LLC 2026-01-20 names GAIN AI, no number	pages/lda-anthropic-from-2025-10-lake.json	confirmed	
+banking	5	10 reports	10 reports filed Jan. 20-Oct. 20 2026	10 distinct reports name one of the five	lda json	confirmed	
+banking	5	only 5 Banking bills	5 bills sent to Banking named	other Senate bills named (S.3062, 3108, 3741, 4046, 4476, 4615, 4656, 4707, 4728, 4784, 5028, 5051, 5061, 5105, S.1748) are in other committees	bills/member_named_bills.tsv status_source BILLSTATUS files	confirmed	H.R.7688 (DPA Modernization) is named; a Senate DPA bill would go to Banking but no Senate version was checked (cannot check from saved files).
+banking	5	S. 3374 / S. 3519	not named by Anthropic; Warren cosponsors S.3374; HR2683 passed House Jan. 12, 2026; 5 Nvidia reports name S.3519/HR2683	same	BILLSTATUS-119s3374, s3519, hr2683; lda json	confirmed	
+banking	5	KOSA	Warren cosponsors S.1748 outside Banking, named Oct. 20	same	BILLSTATUS-119s1748.xml; lda json	confirmed	
+banking	5	HFAC approved 3	House Foreign Affairs approved 3	HR6875, HR3447, HR8170 ordered reported (HR2683 too, but not a House version in the table)	BILLSTATUS-119hr*.xml	confirmed	
+banking	6	Scott posts count	2 of 79	79 non-repost posts (@SenatorTimScott, @votetimscott), 2 name Nvidia/Huang	research/posts-study-20261126/posts_all.tsv	confirmed	
+banking	6	Warren posts count	5 of 178	178 non-repost posts (@SenWarren, @ewarren), 5 name Nvidia/Huang	posts_all.tsv	confirmed	
+banking	6	Scott Nov. 12 quote	verbatim	verbatim (line breaks shown as spaces)	posts_all.tsv	confirmed	
+banking	6	Scott Nov. 19 quote	verbatim	verbatim; trailing link dropped	posts_all.tsv	confirmed	
+banking	6	Warren Oct. 29 quote	verbatim	verbatim (inner double quotes rendered as single)	posts_all.tsv	confirmed	
+banking	6	Warren Nov. 12 quote	verbatim	verbatim	posts_all.tsv	confirmed	
+banking	6	Warren Nov. 23 quote	verbatim	verbatim	posts_all.tsv	confirmed	
+banking	6	headline quotes	“The American people deserve answers.” / “Huang and NVIDIA still owe Congress answers.”	Nov. 12 Scott; Nov. 23 Warren (sentence fragment from "does not change the fact that Huang and NVIDIA still owe Congress answers.")	posts_all.tsv	confirmed	
+banking	6	8-K dates	resignation accepted Nov. 11; reinstated Nov. 22	8-K Item 5.02: Nov. 11, 2026 accepted resignation; Nov. 22, 2026 reinstated	pages/nvda-20261111-8k.htm; nvda-20261122-8k.htm	confirmed	
+banking	7	Feb. 10 Axios	meeting; Warren-Banks bill; Senate version of AI OVERWATCH; quotes	verbatim: "Warren's announcement followed a meeting with Anthropic CEO Dario Amodei on Tuesday."; "We had a good conversation about the importance of keeping high-tech chips here in the U.S."; adding they spoke about AI safety	pages/axios-amodei-banking-rendered.txt	confirmed	
+banking	7	March 23 letter	to defense secretary; “what appears to be retaliation by the Department of Defense …”	Warren to Hegseth Mar. 23, 2026, verbatim; letter cites "supply chain risk" label	pages/pentagon-anthropic-letters.pdf	confirmed	
+banking	7	Oct. 27 letter	to Amodei on IPO; “I believe the risks presented by this technology demand greater scrutiny …”	Warren to Amodei Oct. 27, 2026, verbatim	pages/warren-ipo-letter.pdf	confirmed	
+banking	7	Nov. 18 post	“The SEC must protect investors and Congress must act quickly to put in place safeguards on advanced AI development.”	@SenWarren 2026-11-18, final sentence verbatim	posts_all.tsv	confirmed	
+banking	7	Nvidia to Warren	$709.50 (card 1)	709.50 correct; card 1 prints $790.50	as card 1	wrong	BLOCKING (same defect as card 1, cross-card disagreement): card 7 is right; fix card 1.
+banking	7	Warren Anthropic zero	no gifts from Anthropic-listing people	0	filings/C00500843 etc.	confirmed	
+banking	8	Jacob Ehrlich	MTS; July 13; $8,500	same as filed	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	Scott Johnston	Member of technical staff; July 13; $8,500	same as filed	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	Tao Lin	Member of technical staff; July 13; $8,500	same as filed	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	Todor Markov	Member of technical staff; July 13; $8,500	same as filed	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	Daniel Ziegler	Machine learning researcher; July 13; $8,500	same as filed	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	Brian Chen	Research engineer; July 14; $8,500	same as filed	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	Elizabeth Edwards Appell	Member of operations staff; July 17; $8,500	same as filed	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	Neerav Kingsland	Technology; Aug. 4; $3,500	same as filed	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	Peter Lofgren	Member of technical staff; Aug. 10; $12,000	same as filed	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	total	All 9 $75,000	75000.00	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	headline	$3,500 to $12,000 each, five on July 13	min 3500, max 12000; 5 lines dated 20260713	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	WinRed/direct	7 via WinRed, 2 direct	7 lines "EARMARKED THROUGH WINRED"; Kingsland, Lofgren direct	pages/fec-C00776526-2026545.fec	confirmed	
+banking	8	Nvidia	two people, $82.95, three gifts via WinRed, Sept. 5-Oct. 6, only WinRed lists	same; 0 Nvidia lines in Scott committees' reports	fec-efile-bulk 2026143, 2038450; filings/C00540302	confirmed	
+banking	9	Scott 22 reports / 9 lines	all in joint committee Q3	same	filings/ Scott committees	confirmed	
+banking	9	Warren 22 reports none	none names Anthropic	same	filings/ Warren committees	confirmed	
+banking	9	AnthroPAC to members	paid neither	no SB line to either member's committees in 7 AnthroPAC files	filings/C00946111/*.fec	confirmed	
+banking	9	occupations	job titles; MTS; Technology	same	pages/fec-C00776526-2026545.fec	confirmed	
+banking	9	ActBlue/WinRed 21 reports	21 reports to Oct. 14 2026	21 latest-version conduit F3X reports in archive index (18 covering 2025-26 plus ActBlue M8 2024 amendment, ActBlue and WinRed YE 2024)	fec-efile-bulk/index.tsv	confirmed	
+banking	9	Nvidia lobbying 24	24 for Oct. 2025-Sept. 2026, latest version	25 filings, 24 after latest-version collapse	pages/lda-api-nvidia-*.json	confirmed	
+banking	9	rank basis	100 serving senators, 62 received some	62	rankings.tsv	confirmed	
+banking	9	NRSC subscriptions	three payments Apr. 3-May 6, $192.01	128.41 (4/3) + 21.20 (4/30) + 42.40 (5/6) = 192.01	filings/C00027466/1977833.fec, 1986046.fec	confirmed	
+banking	9	transcript	ScribeHawk machine transcript, no speaker labels	page names ScribeHawk; no speaker labels	pages/ai_hearing_transcript.html	confirmed	
+banking	9	bill files fetched	Nov. 29, 2026	Senate files fetched 2026-11-30T04:02Z (Nov. 29 Chicago)	pages/SOURCES.tsv	confirmed	

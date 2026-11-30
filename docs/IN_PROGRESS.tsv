@@ -1,6 +1,6 @@
 set	folder	readers_done
-hfac	audit-r4	2
-hpsci	audit-r4	2
-china	audit-r4	1
-banking	audit-r4	2
-all	audit-r4	1
+hfac	audit-r5	1
+hpsci	audit-r5	1
+china	audit-r5	1
+banking	audit-r5	1
+all	audit-r5	1

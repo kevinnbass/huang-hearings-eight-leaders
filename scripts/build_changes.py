@@ -107,6 +107,54 @@ def main():
                     L.append(f'- {dict(SETS)[s_]}, correction: ' + clean(t))
                     break
         L.append('')
+    LBD = MT / 'special/huang-hearings/lobbyists-both-20261130'
+    if (LBD / 'tables/by_member.tsv').exists():
+        hh = MT / 'special/huang-hearings'
+        short = {'all': 'combined', 'hfac': 'Foreign Affairs', 'hpsci': 'Intelligence', 'china': 'China', 'banking': 'Banking'}
+        r4 = {s_: next((r for r in RR.rounds(s_) if r['round'] == 'audit-r4'), None) for s_, _ in SETS}
+        if all(r4.values()):
+            L += ['## Reader round 4 (Nov. 30, 2026)', '',
+                  'Two independent readers per set (numbers and quotations; story and fairness), each reading a copy of the cards with faults '
+                  'planted in it (`audit-r4-controls/r4-planted.tsv`).', '',
+                  '| Set | Numbers reader: findings | Story reader: findings | Blocking findings, planted faults excepted (fixed) | Planted faults caught | Dispositions |',
+                  '|---|---|---|---|---|---|']
+            for s_, _ in SETS:
+                r = r4[s_]
+                vc = {n.split(' ')[1]: f'{k}: ' + ', '.join(f'{c} {v}' for v, c in vv) for n, k, vv in r['readers']}
+                L.append(f'| {short[s_]} | {vc.get("N", "–")} | {vc.get("S", "–")} | {r["blocking_real"]} | {r["caught"]} of {r["planted"]} | {r["dispositions"]} |')
+            L += ['', 'Each set\'s dispositions are listed under the set below (`audit-r4`).', '']
+        rs = RR.rd(LBD / 'tables/by_member.tsv')
+        summ = (LBD / 'READ_SUMMARY.txt').read_text(encoding='utf-8')
+        rule = re.search(r'Rule \(one rule, both companies, all eight\)\.(.*?)\n\n', summ, re.S).group(1)
+        names = {r['member']: r['name'] for r in rs}
+        c2 = lambda x: (f'${float(x):,.2f}' if float(x) != int(float(x)) else f'${float(x):,.0f}')
+        L += ['## Lobbyists at both companies\' firms, counted the same way (Nov. 30, 2026)', '',
+              'The current versions state what lobbyists and the PACs of firms registered to lobby for Anthropic, and for Nvidia, gave the eight. '
+              'The measurement is in `data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/` (`READ_SUMMARY.txt`, '
+              '`tables/`, `tools/`, the saved LD-203 and filing responses in `raw/` with `raw/MANIFEST.tsv`).', '',
+              '**What was counted:** ' + clean(' '.join(rule.split())), '',
+              '| Leader | Anthropic\'s firms: named | other | firm PAC | total (gifts) | Nvidia\'s firms: named | other | firm PAC | total (gifts) |',
+              '|---|---|---|---|---|---|---|---|---|']
+        tots = [0.0] * 8
+        for r in rs:
+            v = [r['anthropic_named_usd'], r['anthropic_other_usd'], r['anthropic_firmpac_usd'], r['anthropic_total_usd'],
+                 r['nvidia_named_usd'], r['nvidia_other_usd'], r['nvidia_firmpac_usd'], r['nvidia_total_usd']]
+            tots = [a + float(b) for a, b in zip(tots, v)]
+            L.append(f'| {names[r["member"]]} | {c2(v[0])} | {c2(v[1])} | {c2(v[2])} | {c2(v[3])} ({r["anthropic_total_gifts"]}) | '
+                     f'{c2(v[4])} | {c2(v[5])} | {c2(v[6])} | {c2(v[7])} ({r["nvidia_total_gifts"]}) |')
+        L.append('| **The eight** | ' + ' | '.join(f'**{c2(round(t, 2))}**' for t in tots) + ' |')
+        corr = (LBD / 'READ_SUMMARY_CORRECTION.txt')
+        chk = (hh / 'all/tools/checks.py').read_text(encoding='utf-8')
+        guards = re.findall(r"check\('(C7[37])', '([^']*)'", chk)
+        L += ['', '**A total the measurement\'s summary misstated.** Its summary gives Anthropic\'s side for the eight as $10,000; its own table sums '
+              f'to {c2(round(tots[3], 2))} (named {c2(tots[0])} + other {c2(tots[1])}). The correction appended to the summary: '
+              + (clean(corr.read_text(encoding='utf-8').strip()) if corr.exists() else '(none)') + ' The cards print the table\'s sum. '
+              'The sets cite the summary as it stood before the correction (its sha256 in their `pages/SOURCES.tsv`), so this repository keeps that '
+              'version as `READ_SUMMARY.txt` and the correction beside it as `READ_SUMMARY_CORRECTION.txt`. The checks that now guard the figure '
+              '(the combined set\'s `tools/checks.py`): ' + '; '.join(f'{k}: {clean(d)}' for k, d in guards) + '.', '',
+              '**Limits** (as the cards state them): a lobbyist\'s gift is the lobbyist\'s own money; most of these lobbyists were not named on the '
+              'firm\'s filings for that company; firms lobby for many clients; these sums are never added to the employer-listed totals; lobbyists\' '
+              'reports for July to December 2026 are due Jan. 30, 2027.', '']
     for s, title in SETS:
         L += [f'## {title}', '', '### Versions', '']
         for head, items in rounds(s):

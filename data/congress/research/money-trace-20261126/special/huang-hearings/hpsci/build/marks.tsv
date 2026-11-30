@@ -11,8 +11,13 @@ gift	crawford	2026-07-22	3500.00	circle	gifts.tsv 2025883 SA11A.16588	0.00	main	
 gift	crawford	2026-10-05	20000.00	ring	gifts.tsv 2038375 SA11AI.4131	0.00	main	376.0	94.0	8.3
 gift	crawford	2026-10-05	15000.00	ring	gifts.tsv 2038375 SA11AI.4129	0.00	main	376.0	79.0	7.2
 other money	crawford	2026-07-07	1000.00	square	other_money.tsv HM326	0.00	main	322.5	94.0	3.6
-other money	crawford	2026-04-14	3500.00	diamond	other_money.tsv LD-203 person 65212	0.00	main	272.6	94.0	3.6
 other money	himes	2026-09-25	2000.00	square	other_money.tsv HM20523	0.00	main	370.0	130.0	3.6
+lobbyist gift	himes	2026-02-02	1000.00	hex	lobby_confirm.tsv ROBERT JOHN ROBILLIARD (nvidia)	0.00	main	230.5	130.0	3.6
+lobbyist gift	himes	2026-02-09	1000.00	hex	lobby_confirm.tsv BROWNSTEIN HYATT FARBER SCHRECK, LLP (organization report) (nvidia)	0.00	main	234.6	139.0	3.6
+lobbyist gift	crawford	2026-03-31	1000.00	hex	lobby_confirm.tsv MATTHEW LEFFINGWELL (nvidia)	0.00	main	264.3	94.0	3.6
+lobbyist gift	crawford	2026-04-14	3500.00	diamond	lobby_confirm.tsv ANDY KEISER (anthropic)	0.00	main	272.6	103.0	3.6
+lobbyist gift	himes	2026-04-23	500.00	diamond	lobby_confirm.tsv JASON M ROSENSTOCK (anthropic)	0.00	main	278.0	130.0	3.6
+lobbyist gift	crawford	2026-04-30	2500.00	diamond	lobby_confirm.tsv JASMINE ZAKI (anthropic)	0.00	main	282.1	94.0	3.6
 landmark	ca	2025-05-15		tri	bills.tsv H.R. 3447	0.00	main	74.3	161.0	4.0
 landmark	ha	2025-05-16		plus	quotes.tsv H1	0.00	main	74.9	187.0	4.0
 landmark	ca	2025-11-18		tri	bills.tsv H.R. 5885	0.00	main	185.4	161.0	4.0

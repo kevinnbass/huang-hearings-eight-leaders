@@ -1,0 +1,5 @@
+group	name	pac_id	reports_read	first_from	last_through	sb_lines_nonmemo	gifts_to_mast	gifts_to_meeks	lists_nvidia	lists_anthropic	list_saved	list_file
+sia	Semiconductor Industry Association	C00613521	23	20241126	20261014	24	2	1	yes	no	2026-11-14	sia-members.txt
+iti	Information Technology Industry Council (ITI)	C00419036	9	20241126	20261014	47	1	0	yes	no	2026-11-14	iti-members.txt
+technet	TechNet	C00328369	24	20241126	20261123	63	0	0	yes	yes	2026-11-14	technet-members.txt
+nvpac	NVIDIA Corporation Employees Federal PAC	C00960070	1	20260817	20260930	15	0	0				

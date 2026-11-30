@@ -116,3 +116,21 @@ One entry per round: what it set out to do, what changed, what failed and why, w
   and nv_warren_usd (0, 54) still hold the committee-report-only figures while their cards print the like-for-like ones; the combined
   set's `pair_compare_nvidia.tsv` reads those fields and says DIFFERENT.
 - Result: `--check` green with the three source folders hidden; card pages and card text equal the project's.
+
+## Round 6 (2026-11-30): v9 sets (Banking v8): reader round 4, lobbyists at both companies' firms
+
+- Set out to: re-import with reader round 4 (findings, reports, dispositions; `r4-planted.tsv` as its control record) and the
+  lobbyist measurement `lobbyists-both-20261130/`; leave out round 5 (`audit-r5/`, `r5-planted.tsv`); README lobbyist table, status
+  with round 4's results, CHANGES sections; AGENTS on rerunning the lobbyist count.
+- Changed: the lobbyist folder imported as a sibling with `raw/` (56 MB of lda.gov responses, each small, with their manifest), its
+  264 MB FEC-line cache left out (hashes and final check runs kept); `r4-planted.tsv` under `audit-r4-controls/` (checks' paths
+  follow); excerpts of timestamped transcripts keep whole lines (the combined set reads the ScribeHawk transcript line by line);
+  `reader_rounds.py` counts blocking findings; README quotes the sets' one small-gift sentence by script and fails if they differ.
+- Failed on the way (defect each): the combined set's transcript test found no line (the excerpt had folded the lines); the sets cite
+  the lobbyist summary by a sha256 taken before a correction was appended to it (Foreign Affairs C58 and a Banking source check
+  failed; the repository keeps the cited version and the correction beside it); a Banking check looked for absolute paths.
+- Found in the project: the summary's appended correction changes the file the five sets cite, so the project's own checks of those
+  citations (Foreign Affairs C58, Banking "v8 SOURCES.tsv lists...") would fail on a rerun there (their logged runs, 15:24-15:25 local, predate the correction, 15:30) until the sets cite it again. `r4-planted.tsv` lists 18
+  plants (Banking's dispositions mark the same plant caught twice: 19 rows). The combined set's `pair_compare_v9.tsv` notes that the
+  China and Intelligence pair tables do not yet carry the lobbyist columns.
+- Result: `--check` green with the three source folders hidden; card pages and card text equal the project's.

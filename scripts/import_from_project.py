@@ -22,7 +22,7 @@ REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / 'data'
 HHREL = 'research/money-trace-20261126/special/huang-hearings'
 SETS = ['hfac', 'hpsci', 'china', 'banking', 'all']
-SIBLINGS = ['common', 'xcheck-20261130', 'nvidia-side-20261130']
+SIBLINGS = ['common', 'xcheck-20261130', 'nvidia-side-20261130', 'lobbyists-both-20261130']
 NOW = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 ROOTS = {'C': ('/mnt/data/projects/anthropic/congress', DATA / 'congress'),
          'NV': ('/home/kevin/nvidia', DATA / 'nvidia'),
@@ -56,18 +56,23 @@ def skip_set_file(rel):
     return False
 
 
-IN_PROGRESS = ('audit-r4',)            # reader rounds still running: their copies hold planted faults and they have no dispositions yet
+IN_PROGRESS = ('audit-r5',)            # reader rounds still running: their copies hold planted faults and they have no dispositions yet
 # a control file a check reads, moved under the audit folder it belongs to (its name says it holds planted faults); the check's path follows
 RELOCATE = {'audit-v4-planted.tsv': 'audit-v4/audit-v4-planted.tsv'}
 CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-planted.tsv'"),
               ("HERE.parent / 'r2-planted.tsv'", "HERE.parent / 'audit-r2-controls' / 'r2-planted.tsv'"),
               ("HERE.parent / 'r3-planted.tsv'", "HERE.parent / 'audit-r3-controls' / 'r3-planted.tsv'"),
+              ("HERE.parent / 'r4-planted.tsv'", "HERE.parent / 'audit-r4-controls' / 'r4-planted.tsv'"),
+              ("HERE.parents[0] / 'r4-planted.tsv'", "HERE.parents[0] / 'audit-r4-controls' / 'r4-planted.tsv'"),
               # SOURCES.tsv rows that named a file by its absolute project path name the repository's copy relative to the set
               # (localize_sources): the check that looks for the absolute path also accepts the relative row it became
               ("srcs7 = lambda pth: {r['file'] for r in rd(pth)}",
-               "srcs7 = lambda pth: {v for r in rd(pth) for v in (r['file'], __import__('os').path.normpath(str(HERE / r['file'])))}")]
+               "srcs7 = lambda pth: {v for r in rd(pth) for v in (r['file'], __import__('os').path.normpath(str(HERE / r['file'])))}"),
+              ("    d = {r[0]: r[1] for r in rows[1:]}\n    return all(n in d and d[n] == hashlib.sha256(",
+               "    d = {k: r[1] for r in rows[1:] for k in (r[0], __import__('os').path.normpath(str(HERE / r[0])))}\n    return all(n in d and d[n] == hashlib.sha256(")]
 # control tables at the top of the sets' folder that a check reads: imported into a labelled audit folder (the check's path follows)
-ROOT_CONTROLS = {'r2-planted.tsv': 'audit-r2-controls/r2-planted.tsv', 'r3-planted.tsv': 'audit-r3-controls/r3-planted.tsv'}
+ROOT_CONTROLS = {'r2-planted.tsv': 'audit-r2-controls/r2-planted.tsv', 'r3-planted.tsv': 'audit-r3-controls/r3-planted.tsv',
+                 'r4-planted.tsv': 'audit-r4-controls/r4-planted.tsv'}
 ROOT_CONTROL_LABEL = ('CONTROL TABLE, NOT CARD CONTENT. The table in this folder lists the faults planted on purpose in a reader round\'s\n'
                       'copies of the cards (each set\'s audit-rN/copy_n and copy_s), so that a check can test that the readers caught them.\n')
 CONTROL_LABEL = ('CONTROL COPIES, NOT THE CARDS. The pages in this folder are an independent reader\'s copy of this set\'s cards with\n'
@@ -177,8 +182,10 @@ def import_sets(project, excerpts):
                 rel = p.relative_to(src).as_posix()
                 if skip_set_file(rel):
                     continue
-                if s == 'nvidia-side-20261130' and rel.startswith('work/') and rel != 'work/SHA256SUMS.txt':
-                    continue                  # the measurement's intermediate files (a pickle of its run, logs): not needed, hashes kept
+                if s in ('nvidia-side-20261130', 'lobbyists-both-20261130') and rel.startswith('work/') and not (
+                        rel == 'work/SHA256SUMS.txt' or re.fullmatch(r'work/checks_final\d+\.out', rel)):
+                    continue                  # a measurement's intermediate files (a pickle, a 264 MB cache of FEC lines, logs): not needed;
+                                              # its hashes and its final check runs are kept
                 if rel.startswith('pages/txt/') and rel[len('pages/txt/'):-4] in ex_files:
                     old_txt = dst / rel          # the text copy of an excerpted page: never the project's (whole) one; the build
                     if old_txt.exists():         # writes it again, from the current excerpt (one set writes it only when absent)
@@ -186,6 +193,14 @@ def import_sets(project, excerpts):
                         changed += 1
                     continue
                 b = p.read_bytes()
+                if s == 'lobbyists-both-20261130' and rel == 'READ_SUMMARY.txt' and b'\nCORRECTION ' in b:
+                    # the sets cite (sha256 in their SOURCES.tsv) the summary as it stood before a correction was appended to it: the
+                    # repository keeps that version under the name they cite, and the appended correction beside it
+                    i = b.index(b'\nCORRECTION ')
+                    corr = b[i + 1:]
+                    changed += write_if_changed(dst / 'READ_SUMMARY_CORRECTION.txt', corr)
+                    want.add('READ_SUMMARY_CORRECTION.txt')
+                    b = b[:i]
                 if rel.startswith('pages/') and rel[len('pages/'):] in ex_files:
                     b = excerpts[(s, rel[len('pages/'):])][0]
                 if rel == 'pages/SOURCES.tsv' and ex_rows:

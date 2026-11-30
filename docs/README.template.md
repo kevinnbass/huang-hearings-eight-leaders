@@ -49,8 +49,18 @@ the scripts that rebuild it all, and the audits the cards went through.
 
 - {{N_WITH}} of the eight received gifts from people who list Anthropic as their employer: {{TOTAL}} in {{N_GIFTS}} gifts from {{N_PEOPLE}} people, by
   the FEC filings on file {{FILED}}. Warren received none. Counted the same way, people who list Nvidia as their employer gave
-  {{NV_TOTAL}} from {{NV_PEOPLE}} people, to {{NV_WITH}} of the eight. Both totals have the same limit: a gift under $200 that neither the
-  member's committee nor a conduit (ActBlue, WinRed) lists by name carries no employer, and is counted for neither company.
+  {{NV_TOTAL}} from {{NV_PEOPLE}} people, to {{NV_WITH}} of the eight. Both totals have the same limit, in the words all five sets print:
+  "{{SMALL_GIFT}}"
+
+Gifts from lobbyists and PACs of firms registered to lobby for each company (from
+`data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/tables/by_member.tsv`):
+
+{{LOBBYISTS}}
+
+A lobbyist's gift is the lobbyist's own money; most of these lobbyists were not named on the firm's filings for that company; a firm
+lobbies for many clients; these sums are never added to the employer-listed totals above; and the lobbyists' reports for July to
+December 2026 are due Jan. 30, 2027.
+
 - Anthropic's lobbying reports, through the {{LOBBY_THROUGH}}, name {{N_BILLS}} bills that one or more of the eight sponsor or
   cosponsor, in {{N_REPORTS}} reports.
 - "Rank" is the member's place among every serving member of the same chamber, by the same count, members with nothing included.

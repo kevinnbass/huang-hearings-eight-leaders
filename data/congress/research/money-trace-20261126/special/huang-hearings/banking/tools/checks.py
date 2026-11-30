@@ -3,7 +3,7 @@ not from the builder's own log; checks quotations word for word; sizes; card cou
 Each check runs a planted control that must fail. Writes only to build/checks/ (this folder). Last line: "checks: N, FAIL k".
 Run: python3 -I tools/checks.py"""
 import pathlib as _rp; _RC = str(_rp.Path(__file__).resolve().parents[6]); _RNV = str(_rp.Path(__file__).resolve().parents[7] / 'nvidia'); _RCH = str(_rp.Path(__file__).resolve().parents[7] / 'huang-three-chairmen-ties')  # repository paths (scripts/repo_paths.py)
-import csv, html, re, struct, subprocess, sys
+import csv, html, json, re, struct, subprocess, sys
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -430,7 +430,7 @@ def lane_squares(h):
 mnb_all = [r for r in rd(Path((_RC + '/research/money-trace-20261126/bills/member_named_bills.tsv'))) if r['key'] in ('warren', 'scott') and int(r['reports']) > 0]
 def sq_ok(h):
     ys = lane_squares(h)
-    return sum(1 for y in ys if abs(y - 168) < 2) == sum(1 for r in mnb_all if r['key'] == 'warren') and sum(1 for y in ys if abs(y - 70) < 2) == sum(1 for r in mnb_all if r['key'] == 'scott')   # v6 lanes
+    return sum(1 for y in ys if abs(y - 168) < 2) == sum(1 for r in mnb_all if r['key'] == 'warren') and sum(1 for y in ys if abs(y - 56) < 2) == sum(1 for r in mnb_all if r['key'] == 'scott')   # v8 lanes (Scott's line moved up, r4 reader S polish)
 check('R2N-02 card 2: one square per bill the member cosponsors that Anthropic’s reports name', sq_ok(H2) and 'Kids Online Safety Act (S. 1748)' in TXT[2],
       f"warren {sum(1 for r in mnb_all if r['key'] == 'warren')}", control_ok=sq_ok((HERE / 'build-v4/banking-2.html').read_text(encoding='utf-8')))
 # R2N-05: the only transfer; recomputed (all SB22/SB18 lines are the Aug. 28 lines to the NRSC)
@@ -492,7 +492,8 @@ check('R2S-06 card 6: resignation and reinstatement dates from the 8-Ks', r8 and
 # R2S-07
 hm = sum(1 for b in named if b['house_ordered_reported'] or b['house_passed'])
 s7 = f'none has moved past referral in the Senate, and a House committee approved the House versions of {["no", "one", "two", "three", "four", "five"][hm]}'
-check('R2S-07 card 5 headline: Senate and House stated', s7 in K5['bills']['headline'] and hm == 3, control_ok=(s7 in V4K['bills']['headline']))
+s7n = lambda t: 'show no action on any since' in t and f'the House Foreign Affairs Committee approved {hm}' in t
+check('R2S-07 (v8) card 5: Senate and House status stated in the note (headline: one point)', s7n(K5['bills']['text']) and hm == 3, control_ok=s7n(K5['bills']['text'].replace('show no action on any since', '')))
 # R2S-08: card 7 uses card 2's shapes (by kind), never per-person CSS shapes
 H7 = (B / f"banking-{POS['contact']}.html").read_text(encoding='utf-8')
 def shapes_ok(h7, h2):
@@ -714,16 +715,16 @@ for who, fs in (('scott', [Path(f"{_RC}/research/money-trace-20261126/filings/{r
             if q[0].startswith('SA') and len(q) > 24 and (who != 'nrsc' or q[19] >= '20260101') and re.search(r'\bNVIDIA\b', q[23] + ' ' + q[24], re.I) and not (len(q) > 42 and q[42] == 'X'):
                 nv_fec[who] += Decimal(q[20])
 rd_v6k = lambda: {r['key']: r for r in rd(HERE / 'build-v6/cards_text.tsv')}
-nv_heads = lambda hs: 'Nvidia’s do not' in hs['timeline'] and 'Nvidia’s name three' in hs['bills'] and 'Nvidia' not in hs['nrsc'] and 'Nvidia' not in hs['givers']   # v7: the small figures moved to the body (session ruling)
+nv_heads = lambda hs: 'Nvidia’s do not' in hs['timeline'] and re.search(r'Nvidia’s (name )?three', hs['bills']) and 'Nvidia' not in hs['nrsc'] and 'Nvidia' not in hs['givers']   # v7: the small figures moved to the body (session ruling)
 check('ruling 1 (v7): Nvidia’s side in the lobbying headlines (cards 2, 5), small figures in the bodies (cards 4, 8); numbers recomputed from the saved pages',
       nv_heads({k: K6[k]['headline'] for k in K6}) and blade_hits == 0 and chip_hits > 0 and of5 == 3 and nv_fec == {'scott': Decimal('0'), 'warren': Decimal('54.00'), 'nrsc': Decimal('226.82')}
-      and '$709.50' in TXT_ALL[POS['lead']] and '$82.95' in TXT_ALL[POS['lead']] and 'Gifts from lobbyists for either company were not searched' in TXT_ALL[POS['method']],
+      and '$709.50' in TXT_ALL[POS['lead']] and '$82.95' in TXT_ALL[POS['lead']] and 'Lobbyists’ gifts, both companies: one rule, on card 9.' in TXT_ALL[POS['method']],   # v8: was 'not searched'
       f'blade {blade_hits}, S.1705 control {chip_hits}, of5 {of5}, fec {nv_fec}', control_ok=nv_heads({k: r['headline'] for k, r in rd_v6k().items()}))
 # ruling 2: AnthroPAC's gift dated the day it sent it; the body gives the NRSC's receipt date and how many gifts the PAC's report lists that day (recomputed)
 apl = [l.split('\x1c') for f_ in (FD / 'C00946111').glob('*.fec') for l in f_.read_text(encoding='latin-1').split('\n') if l.startswith('SB')]
 same = [q for q in apl if len(q) > 20 and q[19] == '20260806']
 dscc = sum(Decimal(q[20]) for q in same if q[6].strip('"') == 'DSCC')
-r2 = lambda t: f'the NRSC dates receipt Aug. 26. That day AnthroPAC’s report lists {len(same)} gifts, among them ${dscc:,.0f} to the DSCC' in t
+r2 = lambda t: f'sent Aug. 6, by its own report; the NRSC dates receipt Aug. 26. On Aug. 6 AnthroPAC’s report also lists {len(same) - 1} other gifts, among them ${dscc:,.0f} to the DSCC' in t   # v8
 check('ruling 2: AnthroPAC row gives the receipt date and the number of gifts its report lists that day', r2(K6['nrsc']['text']) and len(same) == 17, f'{len(same)} {dscc}', control_ok=r2(V5K['nrsc']['text']))
 # rule 6: no internal labels or version labels on any card
 INT6 = re.compile(r'R199|project’s|pages/|SOURCES|\.tsv|rankings table|receiver table|where-it-went|companion rule|LD-2|\bv\d\b|Independently audited')
@@ -786,7 +787,8 @@ check('v7 card 1: Anthropic and Nvidia side by side, counted the same way, earli
 # the own-report part equals this set's own reading of the filings (nv_fec, recomputed above from the FEC files): Warren $54, Scott $0
 check('v7 Warren’s $54 on her campaign’s reports = this set’s own reading of her filings; Scott’s committees’ reports list none', wOwn[0] == nv_fec['warren'] and nv_fec['scott'] == 0 and nsum('scott', ('counted',))[0] == 0,
       f'{wOwn[0]} vs {nv_fec["warren"]}', control_ok=(Decimal('54.00') + Decimal('1') == nv_fec['warren']))
-LIM = 'Gifts under $200 that neither the committee nor a conduit itemizes carry no employer and are not counted for either company.'
+LIM = ('A committee must list a giver by name only once that person’s gifts to it pass $200; smaller givers that neither the committee nor an online giving platform '
+       '(ActBlue, WinRed) lists carry no employer in the record and are counted for neither company.')   # v8 (brief C)
 check('v7 the limit sentence stands beside the Nvidia figures (card 1)', LIM in K7['lead']['text'], control_ok=(LIM in V6K['lead']['text']))
 # corrections: no card prints the v6 Nvidia figures or "no one who lists Nvidia gave"
 BAD = re.compile(r'no one who lists Nvidia|Scott’s committees \$0 and Warren’s \$54|Scott \$0, Warren \$54')
@@ -795,7 +797,7 @@ check('v7 the v6 statements the measurement contradicts are gone from every card
 # placement: Nvidia in headlines only on cards 2 and 5 (lobbying reports); no Nvidia dollar figure in any headline
 nvh = lambda K: sorted(k for k, r in K.items() if re.search(r'Nvidia', r['headline'], re.I) and k != 'posts')
 nvd = lambda K: any(re.search(r'Nvidia[^.]*\$\d', r['headline']) for r in K.values())
-check('v7 placement: Nvidia in headlines only where a like comparison (cards 2, 5), no Nvidia dollar figure in any headline', nvh(K7) == ['bills', 'timeline'] and not nvd(K7),
+check('v8 placement: Nvidia in headlines only where a like comparison (cards 2, 5, and the lobbyists card 9), no Nvidia dollar figure in any other headline', nvh(K7) == ['bills', 'lobbyists', 'timeline'] and not nvd({k: r for k, r in K7.items() if k != 'lobbyists'}),
       str(nvh(K7)), control_ok=(nvh(V6K) == ['bills', 'timeline'] and not nvd(V6K)))
 # card 4: Nvidia's $226.82 in the body; Nvidia's PAC beside AnthroPAC, its date and its zero recomputed from the saved FEC files
 f1_ = [l.split('\x1c') for l in (P / 'nvpac-form1-2009877.fec').read_text(encoding='latin-1').split('\n') if l.startswith('F1')][0]
@@ -837,6 +839,149 @@ check('v7 SOURCES.tsv lists the measurement files cited and the Nvidia PAC filin
 DNV = rd(HERE / 'audit-nvside/dispositions.tsv') if (HERE / 'audit-nvside/dispositions.tsv').exists() else []
 dok = lambda d: len(d) >= 9 and all(x['what'] and x['record'] and x['check'] for x in d) and len({x['id'] for x in d}) == len(d)
 check('v7 dispositions: one row per statement added or corrected', dok(DNV), f'{len(DNV)} rows', control_ok=dok(DNV[:3]))
+
+# ------------------------------------------------ v8: reader round 4, both companies' lobbyists, one small-gift sentence, like-for-like fields; controls on build-v7 or planted copies
+V7K = {r['key']: r for r in rd(HERE / 'build-v7/cards_text.tsv')}
+A4 = HERE / 'audit-r4'
+K8 = BYKEY
+H8 = lambda k: (B / f"banking-{POS[k]}.html").read_text(encoding='utf-8')
+# r4 planted controls: each planted text is in its copy and not in the real build; the true text is in the build
+PL4 = [r for r in rd(HERE.parent / 'audit-r4-controls' / 'r4-planted.tsv') if r['set'] == 'banking']
+def pl_ok(get):
+    return all((r['planted'] not in get(r['page'])) and (r['original'] in get(r['page'])) for r in PL4)
+real_page = lambda pg: vis(B / pg) if pg != 'banking-9.html' else ''
+copy_page = lambda r_: vis(A4 / r_['copy'] / r_['page'])
+check('v8 r4 planted controls: the build has the true text, not the planted', len(PL4) == 3 and pl_ok(real_page) and all(r['planted'] in copy_page(r) for r in PL4),
+      f'{len(PL4)} planted', control_ok=pl_ok(lambda pg: vis(A4 / [r['copy'] for r in PL4 if r['page'] == pg][0] / pg)))
+# card 4: the AnthroPAC row names the day it means (R4S-02)
+a4 = lambda t: 'sent Aug. 6, by its own report; the NRSC dates receipt Aug. 26. On Aug. 6 AnthroPAC’s report also lists 16 other gifts' in t and 'That day AnthroPAC' not in t
+check('v8 card 4 AnthroPAC day named (R4S-02); 16 = 17 lines that day less the NRSC gift', a4(K8['nrsc']['text']) and len(same) == 17 and sum(1 for q in same if q[6].strip('"') == 'NRSC') == 1,
+      control_ok=a4(V7K['nrsc']['text']))
+# card 5: one point in the headline (R4S-03)
+h5 = 'Anthropic’s lobbying reports name 5 bills before Banking, Nvidia’s three of them; Warren cosponsors 4, Scott 1'
+check('v8 card 5 headline one point (R4S-03)', K8['bills']['headline'] == h5 and len(h5) < 120, control_ok=(V7K['bills']['headline'] == h5))
+# card 2: the ring stack ends clear of Warren's row (R4S-04): lowest ring bottom at least 15 px above her line
+def stack_gap(h):
+    ch = h[h.index('<svg width="390"'):]
+    ch = ch[:ch.index('</svg>')]
+    rings = [(float(y), float(r_)) for x, y, r_ in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', ch)]
+    yw = [float(y) for y in re.findall(r'<text x="0" y="([\d.]+)" font-size="9.4" font-weight="700" fill="#141413">Warren</text>', ch)][0] - 3
+    return yw - max(y + r_ for y, r_ in rings)
+g8 = stack_gap(H8('timeline'))
+check('v8 card 2 ring stack clear of Warren’s row (R4S-04)', g8 >= 15, f'gap {g8:.1f}px', control_ok=(stack_gap((HERE / 'build-v7/banking-2.html').read_text(encoding='utf-8')) >= 15))
+# lobbyists: the figures recomputed here from the measurement's own line table (not from this set's tables), both sides, both members
+LBD = HERE.parent / 'lobbyists-both-20261130'
+LG = rd(LBD / 'tables/gifts.tsv')
+def lsum(who, side, fn=lambda g: True, rows=None):
+    rr = [g for g in (rows or LG) if g['member'] == who and g['client_side'] == side and g['status'] == 'counted' and fn(g)]
+    return sum(Decimal(g['amount']) for g in rr), len(rr)
+ls = {(w, sd): lsum(w, sd) for w in ('scott', 'warren') for sd in ('anthropic', 'nvidia')}
+want = {('scott', 'nvidia'): (Decimal(28000), 8), ('scott', 'anthropic'): (Decimal(1500), 2), ('warren', 'nvidia'): (Decimal(0), 0), ('warren', 'anthropic'): (Decimal(0), 0)}
+hl = 'Lobbyists at firms registered for Nvidia gave Scott’s committees $28,000; at Anthropic’s firms, $1,500. Warren: nothing from either'
+check('v8 card 9 headline and totals recomputed from the measurement’s line table (Scott $28,000 / $1,500; Warren $0 / $0)',
+      ls == want and K8.get('lobbyists', {}).get('headline') == hl, str(ls), control_ok=(V7K.get('lobbyists', {}).get('headline') == hl))
+parts = (lsum('scott', 'nvidia', lambda g: g['named_for_client_that_quarter'] == 'yes')[0], lsum('scott', 'nvidia', lambda g: g['firm_pac'] == 'yes')[0],
+         lsum('scott', 'nvidia', lambda g: g['source'] == 'committee report only')[0], lsum('scott', 'nvidia', lambda g: g['fec_filing_and_line'].startswith('file 2026545 '))[0])
+p9 = lambda t: all(x in t for x in ('$2,500 from a lobbyist the firm’s filing names for Nvidia that quarter', '$23,000 from other lobbyists at the firms', '$2,500 from the Brownstein firm’s PAC',
+                                     '$5,000 is on the lobbyists’ own contribution reports through June 2026', '$23,000 more on his committees’ reports for Aug.–Sept. 2026',
+                                     '$20,500 of it on the same Victory Fund report as the nine’s $75,000', '$1,500 in two gifts, neither lobbyist named for Anthropic'))
+check('v8 card 9 parts: named, other, firm PAC, by source, same report (recomputed)', parts == (Decimal(2500), Decimal(2500), Decimal(23000), Decimal(20500)) and p9(K8['lobbyists']['text']),
+      str(parts), control_ok=p9(V7K['method']['text']))
+# the counted lines re-read here on the committees' own e-filings (independent of build_tables): name, date, amount; the three largest must be among them
+FD8 = Path((_RC + '/research/money-trace-20261126/filings'))
+def reread(g):
+    m_ = re.match(r'file (\d+) line (\d+) \((SA\w+)', g['fec_filing_and_line'])
+    cid = re.search(r'(C\d{8})', g['fec_filing_and_line']).group(1)
+    f_ = FD8 / cid / f'{m_.group(1)}.fec'
+    q = f_.read_text(encoding='latin-1').split('\n')[int(m_.group(2)) - 1].split('\x1c')
+    return q[0] == m_.group(3) and Decimal(q[20]) == Decimal(g['amount']) and q[19] == g['committee_date'].replace('-', '')
+sc = sorted((g for g in LG if g['member'] == 'scott' and g['status'] == 'counted' and g['fec_filing_and_line'].startswith('file ')), key=lambda g: -Decimal(g['amount']))
+rr8 = [reread(g) for g in sc]
+bad = dict(sc[0], amount=str(Decimal(sc[0]['amount']) + 1))
+check('v8 lobbyists: every counted Scott line with an e-filing re-read on the committee’s report (three largest: $12,000, $5,000, $3,500)',
+      all(rr8) and len(rr8) == 9 and [Decimal(g['amount']) for g in sc[:3]] == [Decimal(12000), Decimal(5000), Decimal(3500)], f'{sum(rr8)} of {len(rr8)}', control_ok=reread(bad))
+# names as the filings print them: each name on card 9 is the committee report's SURNAME, FIRST turned round
+nm9 = re.findall(r'<div class="gn">([^<]+)<i', H8('lobbyists'))
+cf8 = rd(T / 'lobbyist_lines_confirmed.tsv')
+def nm_ok(names):
+    for n_, c_ in zip(names, sorted(cf8, key=lambda r: r['date'])):
+        af = c_['as_filed'].split(' | ')[0] if c_['as_filed'] else 'SA11AI SAVARY TAYLOR, MARY'
+        sur = af.split(' ', 1)[1].split(',')[0]
+        if c_['as_filed'].startswith('SA11C'):
+            if not n_.startswith('BHFS-E'):
+                return False
+        elif sur.title() not in n_:
+            return False
+    return len(names) == 10
+check('v8 card 9 names as the committees’ reports file them', nm_ok(nm9), str(nm9[:3]), control_ok=nm_ok([n_.replace('Kuipers Blake', 'Blake') for n_ in nm9]))
+# limits beside the figures; dates covered; never added
+L9 = ('A lobbyist’s gift is the lobbyist’s own money; the reports do not show whether a client asked for it.', 'Firms lobby for many clients',
+      'most of these lobbyists were not named on their firm’s filings for the company', 'Jan. 2023 to June 2026', 'due Jan. 30, 2027', 'through Sept. 30, 2026',
+      'Warren’s joint fundraising committee, only through Dec. 31, 2025', 'Never added to the $75,000')
+l9 = lambda t: all(x in t for x in L9)
+check('v8 card 9 limits and dates covered stated beside the figures', l9(K8['lobbyists']['text']), control_ok=l9(V7K['method']['text']))
+NEVER = re.compile(r'\$(103,000|76,500|101,500|78,000)')
+check('v8 lobbyists’ dollars never added to the $75,000 (no summed figure printed; card 1 still $75,000)', not any(NEVER.search(t) for t in TXT_ALL.values()) and '$75,000 from 9 people' in K8['lead']['text'],
+      control_ok=not NEVER.search(K8['lobbyists']['text'] + ' $103,000'))
+NS8 = re.compile(r'not searched', re.I)
+check('v8 no “not searched” statement on any card', not any(NS8.search(t) for t in TXT_ALL.values()), control_ok=not any(NS8.search(r['text']) for r in V7K.values()))
+# one small-gift sentence, on every card that states the limit; no variant left; the FEC's own pages saved and say what the sentence relies on
+VAR = re.compile(r'Gifts under \$200|need not be itemized|FEC requires a name once')
+sm = lambda K: all(LIM in K[k]['text'] for k in ('lead', 'money', 'method')) and not any(VAR.search(r['text']) for r in K.values())
+def fec_rule_ok():
+    t = {n: page_text(P / n) for n in ('fec-rule-candidate-individual-contributions.html', 'fec-rule-pac-earmarked-contributions.html')}
+    pdf = subprocess.run(['pdftotext', '-layout', str(P / 'fec-rule-trade26-pac-operations-pt1.pdf'), '-'], capture_output=True, text=True).stdout
+    return ('Aggregates over $200 when added to other contributions received from the same source during the election cycle' in t['fec-rule-candidate-individual-contributions.html']
+            and 'including earmarked contributions of $200 or less' in t['fec-rule-pac-earmarked-contributions.html'] and re.search(r'calendar year to\s+date received exceeds \$200', pdf) is not None)
+check('v8 one small-gift sentence on cards 1, 3, 10, no variant; FEC pages saved say: cycle (campaigns), calendar year (PACs), conduits list each earmarked gift',
+      sm(K8) and fec_rule_ok(), control_ok=sm(V7K))
+# Nvidia's lobbying-report counts on the basis of the other four sets: all reports on file (2025 Q1 to 2026 Q3), latest version per registrant and period
+nvall = {}
+for pth in ('lda-api-nvidia-2025.json', 'lda-api-nvidia-2026.json'):
+    for x in json.loads((P / pth).read_text(encoding='utf-8'))['results']:
+        k_ = (x['registrant']['id'], int(x['filing_year']), x['filing_period'])
+        if x['filing_period'] in ('first_quarter', 'second_quarter', 'third_quarter', 'fourth_quarter') and (k_ not in nvall or x['dt_posted'] > nvall[k_]['dt_posted']):
+            nvall[k_] = x
+chip_all = sum(1 for x in nvall.values() if re.search(r'(?<![A-Za-z.])S\.?\s?1705\b|H\.?\s?R\.?\s?3447\b', ' '.join(a.get('description') or '' for a in x['lobbying_activities'])))
+b5 = lambda t, n: f'S. 1705 Chip Security Act standards for chip security mechanisms Warren Feb. 12, 2026 5 2 own, 3 firm {n} ' in t and f'all {len(nvall)} of its reports on file, Jan. 2025 to Sept. 2026' in t
+check('v8 Nvidia report counts on the other sets’ basis (all on file): Chip Security Act 11, recomputed from the saved lists', chip_all == 11 and b5(K8['bills']['text'], chip_all)
+      and 'reports on file (2025 to Sept. 2026) do not name it' in K8['timeline']['text'], f'{chip_all} of {len(nvall)}', control_ok=b5(V7K['bills']['text'], 8))
+# stale fields (brief D): the shared keys carry the like-for-like Nvidia figures; pair_summary carries them and the lobbyists' figures, equal to the measurements
+F8 = {r['key']: r['value'] for r in rd(T / 'facts.tsv')}
+PS8 = {r['key']: r for r in rd(T / 'pair_summary.tsv')}
+LBM = {r['member']: r for r in rd(LBD / 'tables/by_member.tsv')}
+NBM = {r['member']: r for r in rd(HERE.parent / 'nvidia-side-20261130/tables/by_member.tsv')}
+def stale_ok(F, PS):
+    try:
+        return (F['nv_scott_usd'] == '82.95' and F['nv_warren_usd'] == '709.50' and all(PS[k]['nvidia_employer_usd'] == NBM[k]['nvidia_counted_usd'] for k in ('scott', 'warren'))
+                and all(PS[k][f'lobbyists_{sd}_firms_usd'] == LBM[k][f'{sd}_total_usd'] for k in ('scott', 'warren') for sd in ('anthropic', 'nvidia')))
+    except KeyError:
+        return False
+check('v8 facts and pair_summary carry the like-for-like Nvidia figures ($82.95, $709.50) and the lobbyists’ figures', stale_ok(F8, PS8),
+      control_ok=stale_ok({r['key']: r['value'] for r in rd(HERE / 'tables-v7/facts.tsv')}, {r['key']: r for r in rd(HERE / 'tables-v7/pair_summary.tsv')}))
+# SOURCES: the measurement files cited and the FEC pages, each with a correct sha256
+import hashlib
+SRC8 = list(csv.reader(open(P / 'SOURCES.tsv', encoding='utf-8'), delimiter='\t'))
+need8 = [str(LBD / 'READ_SUMMARY.txt'), str(LBD / 'tables/gifts.tsv'), str(LBD / 'tables/by_member.tsv'), 'pages/fec-rule-candidate-individual-contributions.html',
+         'pages/fec-rule-pac-earmarked-contributions.html', 'pages/fec-rule-trade26-pac-operations-pt1.pdf']
+def src_ok(rows):
+    d = {k: r[1] for r in rows[1:] for k in (r[0], __import__('os').path.normpath(str(HERE / r[0])))}
+    return all(n in d and d[n] == hashlib.sha256((Path(n) if n.startswith('/') else HERE / n).read_bytes()).hexdigest() for n in need8)
+check('v8 SOURCES.tsv lists the lobbyists’ files and the FEC rule pages with correct sha256', src_ok(SRC8), control_ok=src_ok(SRC8[:138]))
+# story: ten rows, the headlines as built
+ST8 = rd(HERE / 'story.tsv')
+st_ok = lambda st: len(st) == len(cards) == 10 and all(st[i]['headline'] == cards[i]['headline'] or (cards[i]['key'] == 'lead' and st[i]['headline'].startswith('Huang comes before')) for i in range(10))
+check('v8 story.tsv has the ten cards and their headlines as built', st_ok(ST8), control_ok=st_ok(rd(HERE / 'story-v7.tsv')))
+# r4 dispositions: one row per non-confirmed finding of both readers
+def disp4_ok(drows):
+    want = []
+    for rdr, pre in (('read_n', 'R4N'), ('read_s', 'R4S')):
+        nc = [r for r in rd(A4 / rdr / 'findings.tsv') if r['verdict'] != 'confirmed' and r['key'] != 'key']
+        want += [(f'{pre}-{i:02d}', rdr) for i, r in enumerate(nc, 1)]
+    got = [(d['finding_key'], d['reader']) for d in drows]
+    return sorted(got) == sorted(want) and all(d['what_was_done'] and d['check'] for d in drows)
+DR4 = rd(A4 / 'dispositions.tsv') if (A4 / 'dispositions.tsv').exists() else []
+check('v8 R4 dispositions: one row per non-confirmed finding of both readers', disp4_ok(DR4), f'{len(DR4)} rows', control_ok=disp4_ok(DR4[1:]))
 
 # ------------------------------------------------ write
 with open(OUTD / 'checks_result.tsv', 'w', newline='', encoding='utf-8') as f:

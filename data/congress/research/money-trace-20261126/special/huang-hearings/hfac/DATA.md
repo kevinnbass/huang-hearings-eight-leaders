@@ -46,3 +46,10 @@ Superseded (A089): reconcile_repo.tsv and pages/repo-employee_gifts.csv record t
 | trade_groups.tsv (v8) | SIA, ITI, TechNet, NVPAC: reports read, lines seen, gifts to each member, member list (Nvidia/Anthropic listed) | N pac_reports_read.tsv; pages/<group>-members.txt |
 | nvpac.tsv (v8) | Nvidia's PAC: Form 1 date, its one report's coverage, Schedule B lines by kind | pages/fec-nvpac-2009877.fec, fec-nvpac-2022059.fec |
 | letter_image_read.tsv (v8) | each quoted phrase of the Nov. 12 letter, read against the scan's image | pages/hfac-letter-huang-20261112.pdf |
+| lobbyists.tsv (v9) | lobbyist measurement's by_member rows for Mast, Meeks and the eight summed (both companies: named, other, firm PAC, LD-203 through June 2026, committee-report-only, doubt) | L = lobbyists-both-20261130/tables/by_member.tsv |
+| lobbyists_rows.tsv (v9) | L's gifts.tsv rows for Mast and Meeks, every status (counted, not counted, shown apart), with LD-203 uuids and FEC file/line pointers | L tables/gifts.tsv |
+| lobbyists_firms.tsv (v9) | counted rows by member, company and firm: gifts, lobbyists, named / other / firm PAC dollars, first and last date, LD-203 and doubt dollars | lobbyists_rows.tsv |
+| lobbyists_firm_reg.tsv (v9) | each firm's registration for the company (effective date, termination) | L tables/roster.tsv |
+| lobbyists_confirm.tsv (v9) | every counted lobbyist gift re-read: the committee's FEC line (M/filings) and the lobbyist's LD-203 item (L raw/ld203) | M/filings; L raw/ld203 |
+| fec_rule.tsv (v9) | each part of the small-gift sentence, found on a saved FEC or eCFR page (sha256) | pages/fec-help-*.html, pages/ecfr-11cfr104.3.html |
+| window_house_candidates.tsv (v9) | House candidates (rankings.tsv is_candidate=yes) with gifts in Mast's 13 days, listed apart from the 433 | window_members.tsv; M/rankings.tsv |

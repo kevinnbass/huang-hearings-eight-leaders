@@ -28,6 +28,18 @@ nvpac_reg	2026-08-27
 nvpac_from	2026-08-17
 nvpac_through	2026-09-30
 nvpac_gifts	0
+lob_crawford_anthropic_usd	6000.000000
+lob_crawford_anthropic_named_usd	3500.000000
+lob_crawford_anthropic_from2024_usd	6000.000000
+lob_crawford_nvidia_usd	1500.000000
+lob_crawford_nvidia_named_usd	0.000000
+lob_crawford_nvidia_from2024_usd	1000.000000
+lob_himes_anthropic_usd	500.000000
+lob_himes_anthropic_named_usd	0.000000
+lob_himes_anthropic_from2024_usd	500.000000
+lob_himes_nvidia_usd	2000.000000
+lob_himes_nvidia_named_usd	0.000000
+lob_himes_nvidia_from2024_usd	2000.000000
 pair_people	6
 pair_gifts	11
 com_n	26
@@ -73,3 +85,4 @@ himes_posts_hit	1
 himes_posts_hit_own	0
 posts_first	2026-10-30
 posts_last	2026-11-25
+lob_off_axis	1
