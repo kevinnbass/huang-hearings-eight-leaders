@@ -105,3 +105,26 @@
 - Delivered: <owner's machine>/huang-hearing-hpsci-cards-v6 (7 PNGs + cards_text.tsv).
 - Next round must check first: a fresh read of the v6 changes (card order, cards 3-4 headlines, card 7 lobbyist and memo text, card 5 clusters) has not been done;
   PREP.md open questions; Crawford Victory Committee post-general report (due Dec. 3).
+
+## Round 7 (2026-11-30, hpsci pair set v7; audit-r3 fix round)
+- Set out to: disposition every non-confirmed finding of the two audit-r3 readers (read_n 5, read_s 23) under the session's rulings for this set and the nine set-wide rules.
+- Records opened first: lda-api-anthropic-2026-p2.json (7b077098 posted 2026-10-21T19:45-04:00, names only H.R. 8800/S. 4784); FEC 1976862 (Keiser SA11A.16427, Apr. 14, 2026; copied to pages/);
+  KUNC transcript ("He" = Huang); Crawford's X post (C4); MeriTalk (Politico Security Summit; "conflict between the Trump administration and Anthropic"); The Hill/AOL (Megaspeed
+  International, Singapore-based); chairmen repo README (title; draft, fourth version, Nov 30, 2026; copied); lda-api-nvidia (H.R. 2683 in 5 reports); hard_money.csv (AnthroPAC same-day members 7 and 43).
+- Changed: card 3 headline (no sequence; Anthropic's reports named three of the four since July 20, 2026, Nvidia's three since April 20, 2026), its bills paragraph folded into card 4, a
+  "Named in lobbying reports" box for both companies, NDAA defined; card 4 headline (Nvidia's side; neither company names a Himes bill), plain meta and footnote; card 5 rebuilt: November
+  drawn day by day in its own strip, Crawford's Nov. 13/22/23 acts drawn, May 12 label off the figure (row with occasion and limit), First joint letter label off the gift axis, lobbyist
+  diamond Apr. 14, svg text 9.8 px, marks stacked by collision, PAC days with receipt dates and same-day member counts, Moolenaar-Krishnamoorthi line dropped, headline shortened (no
+  election framing); card 6 leads with Himes on Huang and Crawford on Nvidia in their own words, Lutnick second; cards 1/5 shared phrase "people who list Anthropic as their employer";
+  "the 433 serving House members"; on file through Oct. 21, 2026; card 7 names the published report, "filed as employees" once, plain convention wording; footer rule 5 on every card.
+  tools: collect.py (2 pages), build_tables.py (THROUGH Oct. 21; v7 section: lda_on_file, chairmen_four_both_sides, himes_bills_vs_nvidia, anthropac_same_day, terms; other_money date),
+  build_cards.py (card 4 function rewritten; marks.tsv gains svg/x/y/r), checks.py (75: C55-C71 new incl. C61b; C3/C18/C20/C27/C30/C31/C33/C38-C46/C48/C49/C51/C53/C54 updated to v7 wording,
+  controls = the v6 build); story.tsv. v6 kept: build-v6/, tools-v6/, tables-v6/, story-v6.tsv, pages/SOURCES_v6.tsv.txt.
+- Dispositions: audit-r3/dispositions.tsv, 28 rows: 3 planted controls caught (all three caught by their readers; none in the build), 22 taken, 1 checked-not-a-fault with legend
+  clarified (read_s-020), 2 reader proposals refused as breaching rule 1 (read_s-004 election framing; the "since late 2025" date in read_s-002 is the GAIN AI Act, not the chairmen's three).
+- Checks: checks: 75, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 912e8e7d...). Heights 3273, 2619, 3276, 3285, 3288, 3276, 3222 (width 1290).
+- Failed in round and fixed (defect): card 5 at 4443 px with the strip -> lanes tightened, dated rows shortened, dated record moved into the chart box, legend regrouped;
+  cards 1, 4, 6 over 3,300 -> trims; strip lane labels overlapped (single line); C42 first "Lutnick" fell on card 5 (wording changed); disposition keys numbered over all rows of read_n.
+- Did not work: the first strip layout (two-line lane labels, 4,443 px card) - see "Failed in round".
+- Next round must check first: a fresh read of card 5 (strip, key row, PAC sentence) and the card 3 / card 4 headlines (both companies' counts); PREP.md open questions;
+  Crawford Victory Committee post-general report (due Dec. 3).

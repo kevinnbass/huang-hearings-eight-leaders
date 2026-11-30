@@ -3,6 +3,8 @@ dispositions.tsv (every finding that was not a plain confirmation, and what was 
     python3 scripts/build_changes.py [--check]"""
 import csv, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import reader_rounds as RR
 
 REPO = Path(__file__).resolve().parents[1]
 HH = REPO / 'data/congress/research/money-trace-20261126/special/huang-hearings'
@@ -45,8 +47,8 @@ def main():
          'Each set was built, audited element by element, corrected, and audited again. Below, for each set: every version (from the set\'s',
          'own log of rounds: what the round set out to do, what failed on the way and why, the checks\' result), then every audit finding that',
          'was not a plain confirmation, with its disposition (from the audit\'s `dispositions.tsv`; the full findings, confirmations included,',
-         'are in the set\'s `audit*/findings.tsv`). Paths on the owner\'s machine are shortened to the file name. A reader round still in '
-         'progress when this copy was made (its folders `audit-r3/`) is not included.', '']
+         'are in the set\'s `audit*/findings.tsv`). Paths on the owner\'s machine are shortened to the file name. The cards carry no '
+         'version label; the versions are recorded here and in the README. Dates are in UTC.', '']
     MT = REPO / 'data/congress/research/money-trace-20261126'
     rp = MT / 'rulings.tsv'
     if rp.exists():
@@ -75,33 +77,31 @@ def main():
             for it in items:
                 L.append(f'  - {clean(it)}')
         L.append('')
-        for d in sorted(p for p in (HH / s).glob('audit*') if p.is_dir()):
-            if not (d / 'dispositions.tsv').exists():
+        for r in RR.rounds(s):
+            if not r['has_disp']:
                 continue
+            d = HH / s / r['round']
             h, rows = disp_rows(d / 'dispositions.tsv')
-            L += [f'### {d.name}: {len(rows)} dispositions', '']
-            readers = sorted(x for x in d.iterdir() if x.is_dir() and (x / 'findings.tsv').exists())
-            if readers:
-                names = {'read_n': 'the numbers reader', 'read_s': 'the story and fairness reader'}
-                L.append(f'A round of {len(readers)} independent readers, each reading every card with faults planted in a copy of the cards for a control:')
-                for x in readers:
-                    fr = list(csv.DictReader(open(x / 'findings.tsv', encoding='utf-8', newline=''), delimiter='\t'))
-                    vc = {}
-                    for r in fr:
-                        v = (r.get('verdict') or '').split(' ')[0].lower() or '(none)'
-                        vc[v] = vc.get(v, 0) + 1
-                    L.append(f'- {names.get(x.name, x.name)} ({x.name}): {len(fr)} findings: ' + ', '.join(f'{n} {k}' for k, n in sorted(vc.items(), key=lambda t: -t[1])))
-                hi = {k: i for i, k in enumerate(h)}
-                done_col = next((c for c in ('done', 'disposition', 'what_changed') if c in hi), None)
-                if done_col:
-                    pc = sum(1 for r in rows if r[hi[done_col]].lower().startswith('planted control, caught'))
-                    pn = sum(1 for r in rows if r[hi[done_col]].lower().startswith('planted control') and not r[hi[done_col]].lower().startswith('planted control, caught'))
-                    L.append(f'- planted controls caught by the readers: {pc}' + (f'; planted controls not caught: {pn}' if pn else ''))
-                L.append('')
-            L += [ '| ' + ' | '.join(clean(x) for x in h) + ' |', '|' + '---|' * len(h)]
-            for r in rows:
-                r = (r + [''] * len(h))[:len(h)]
-                L.append('| ' + ' | '.join(clean(x) for x in r) + ' |')
+            what = {'reader round': 'reader round', 'audit': 'audit', 'cross-check': 'cross-check', 'counting rule': 'counting-rule check'}[r['kind']]
+            L += [f'### {r["round"]}: {what}' + (f', {r["date"]}' if r['date'] else '') + f'; {len(rows)} dispositions', '']
+            for name, n, vc in r['readers']:
+                L.append(f'- {name}: {n} findings: ' + ', '.join(f'{c} {k}' for k, c in vc))
+            if r['kind'] == 'reader round':
+                L.append(f'- planted controls (faults planted on purpose in the readers\' copies of the cards): {r["planted"]}; '
+                         f'caught {r["caught"]}; missed {r["missed"]}')
+                for m in r['missed_rows']:
+                    L.append('  - missed: ' + clean(' — '.join(v for k, v in m.items() if k not in ('record', 'check') and v)))
+                if r['real_wrong_n'] is not None:
+                    L.append(f'- wrong numbers reader N reported, other than the planted ones: {r["real_wrong_n"]}')
+            for f in r['reverify']:
+                rv = RR.rd(d / f)
+                res = ', '.join(f'{c} {k}' for k, c in sorted(__import__('collections').Counter(x.get('result', '') for x in rv).items()))
+                L.append(f'- re-verification ({r["round"]}/{f}): {len(rv)} numbers re-read from the records: {res}')
+            L.append('')
+            L += ['| ' + ' | '.join(clean(x) for x in h) + ' |', '|' + '---|' * len(h)]
+            for row in rows:
+                row = (row + [''] * len(h))[:len(h)]
+                L.append('| ' + ' | '.join(clean(x) for x in row) + ' |')
             L.append('')
     t = '\n'.join(L) + '\n'
     if '--check' in sys.argv:

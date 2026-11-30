@@ -46,12 +46,13 @@ REPO_ROOT = Path(_RCH)
 def page(rel):
     """Copy a pair folder's saved page here (once); return its local name and its text version."""
     # 'M:' the money-trace folder; 'R:' the three-chairmen repository (read-only; its saved primary records only); otherwise a pair folder
-    src = (M / rel[2:]) if rel.startswith('M:') else (REPO_ROOT / rel[2:]) if rel.startswith('R:') else HH / rel
-    name = ('M' if rel.startswith('M:') else 'repo' if rel.startswith('R:') else rel.split('/')[0]) + '--' + rel.split('/')[-1]; dst = PG / name
+    src = (M / rel[2:]) if rel.startswith('M:') else (REPO_ROOT / rel[2:]) if rel.startswith('R:') else (ROOT / 'research' / 'primary' / rel[2:]) if rel.startswith('P:') else HH / rel
+    name = ('M' if rel.startswith('M:') else 'repo' if rel.startswith('R:') else 'primary' if rel.startswith('P:') else rel.split('/')[0]) + '--' + rel.split('/')[-1]; dst = PG / name
     if not dst.exists() or sha(dst) != sha(src): shutil.copyfile(src, dst)
     txt = TX / (name + '.txt')
     if not txt.exists():
         if name.endswith('.pdf'): out = subprocess.run(['pdftotext', '-layout', str(dst), '-'], capture_output=True, text=True, check=True).stdout
+        elif name.endswith('.json'): out = dst.read_text(errors='replace')
         elif name.endswith('.fec'): out = dst.read_text(errors='replace').replace('\x1c', ' | ')
         elif name.endswith(('.html', '.htm', '.xml')):
             raw = dst.read_text(errors='replace'); raw = re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>', ' ', raw); out = re.sub(r'<[^>]+>', ' ', raw)
@@ -70,6 +71,12 @@ for r in csv.DictReader(open(POSTS, newline='', encoding='utf-8'), delimiter='\t
 yaml = norm((TX / 'china--cl-committee-membership-current.txt.txt').read_text(errors='replace'))
 rk = {r['key']: r for r in rd(M / 'rankings.tsv')}
 serving = [r for r in rk.values() if not r['is_candidate']]
+# v7 (ruling h): every rank is recomputed here from the counted totals (ties share a rank: 1 + the number of members of the chamber with more) and must equal
+# rankings.tsv rank_counted; the printed-rank text columns of rankings.tsv are never read (they can be stale)
+for r in serving:
+    if float(r['counted']) > 0:
+        want = 1 + sum(1 for x in serving if x['chamber'] == r['chamber'] and float(x['counted']) > float(r['counted']) + 1e-9)
+        assert int(r['rank_counted']) == want, (r['key'], r['rank_counted'], want)
 house_n = sum(1 for r in serving if r['chamber'] == 'H'); senate_n = sum(1 for r in serving if r['chamber'] == 'S')
 senate_zero = sum(1 for r in serving if r['chamber'] == 'S' and float(r['counted']) == 0)
 house_zero = sum(1 for r in serving if r['chamber'] == 'H' and float(r['counted']) == 0)
@@ -103,7 +110,7 @@ for k in KEYS:
     nm, sn, party, st = DISPLAY[k]
     tied = sum(1 for x in serving if x['chamber'] == r['chamber'] and x['rank_counted'] == r['rank_counted']) > 1 and float(r['counted']) > 0
     mem.append([k, BIO[k], nm, sn, party, st, r['chamber'], code, short, hearing, m.group(1), 'chair' if m.group(1) != 'Ranking Member' else 'ranking',
-                '2026-12-01' if hearing != 'banking' else '2026-12-03', f'{float(r["counted"]):.2f}', r['rank_counted'], r['printed_rank_text'],
+                '2026-12-01' if hearing != 'banking' else '2026-12-03', f'{float(r["counted"]):.2f}', r['rank_counted'], '#' + r['rank_counted'] + (' (tied)' if tied else '') if float(r['counted']) > 0 else '',
                 house_n if r['chamber'] == 'H' else senate_n, r['people'], r['gifts'], min((g[2] for g in gk), default=''), max((g[2] for g in gk), default=''),
                 r['largest_gift'], r['own_campaign'], r['own_lpac'], r['own_share_unplaced'], r['party_doc'], r['other_doc'], r['in_no_report'], r['placement'], 'yes' if tied else ''])
 MH = ['key', 'bioguide', 'name', 'short', 'party', 'state', 'chamber', 'committee_code', 'committee', 'hearing', 'title_as_listed', 'post', 'hearing_date', 'counted_usd',
@@ -445,6 +452,7 @@ for e in rd(HERE / 'tools' / 'spec_events.tsv'):
 wr('contact_acts.tsv', ['eid', 'date', 'member', 'act', 'basis'], acts)
 firm = {a[2] for a in acts if a[3] != 'recipient' and a[4] == 'record'}; ctx = {a[2] for a in acts if a[3] != 'recipient' and a[4] == 'context'} - firm
 F['acts_firm_n'] = len(firm); F['acts_context_n'] = len(ctx); F['acts_context_member'] = '; '.join(sorted(ctx))
+F['acts_n'] = len(firm | ctx)   # v7: Scott counted by the committee's account (its release says he led the June 11 hearing; records E06 passage)
 for k in KEYS:
     F[f'acts_{k}'] = sum(1 for a in acts if a[2] == k and a[3] != 'recipient'); F[f'written_to_{k}'] = sum(1 for a in acts if a[2] == k and a[3] == 'recipient')
 # card 11: House committees where both the chair and the ranking member received money
@@ -452,6 +460,126 @@ F['house_both_n'] = sum(1 for c in ('Foreign Affairs', 'Intelligence', 'China') 
 F['house_cmte_n'] = 3
 F['chairs_party'] = ''.join(sorted({MEM[k]['party'] for k in KEYS if MEM[k]['post'] == 'chair' and MEM[k]['chamber'] == 'H'}))
 F['ranking_party'] = ''.join(sorted({MEM[k]['party'] for k in KEYS if MEM[k]['post'] == 'ranking' and MEM[k]['chamber'] == 'H'}))
+# ---------------------------------------------------------------- v7 (round 8): Anthropic's PAC and the eight; gift concentration; Q3 2026 reports; lines under another employer
+# the eight's committees (campaign, joint fundraising committee, leadership PAC), each verified by the committee name in its own latest filing
+CMTES = {'mast': ['C00632257', 'C00583161', 'C00583153'], 'meeks': ['C00430991', 'C00833319', 'C00377143'], 'crawford': ['C00462374', 'C00927939', 'C00570770'],
+         'himes': ['C00434191', 'C00494112'], 'moolenaar': ['C00561530', 'C00938795', 'C00583526'], 'khanna': ['C00503185'],
+         'scott': ['C00540302', 'C00776526', 'C00827519'], 'warren': ['C00500843']}
+for k in KEYS: assert set(g[11] for g in G if g[0] == k and g[11]) <= set(CMTES[k]), k        # every counted gift's committee is in the list
+CNAME = {}
+for k, cs in CMTES.items():
+    for c in cs:
+        f = sorted((M / 'filings' / c).glob('*.fec'))[-1]; CNAME[c] = f.read_text(errors='replace').split('\n')[1].split('\x1c')[2].strip('"')
+PACID = 'C00946111'
+# the PAC's side: every contribution line (SB23) in its reports on file, with its sent date, payee and candidate id
+pac_lines, pac_files = [], []
+for f in sorted((M / 'filings' / PACID).glob('*.fec')):
+    lines = f.read_text(errors='replace').split('\n'); h = lines[1].split('\x1c'); pac_files.append((f.stem, h[13], h[14]))
+    for l in lines:
+        q = [x.strip('"') for x in l.split('\x1c')]
+        if q[0].startswith('SB23'): pac_lines.append(dict(filing=f.stem, tran=q[2], kind=q[5], payee=q[6], date=q[19], usd=float(q[20]), purpose=q[22], cand=q[26] if len(q) > 26 else ''))
+F['pac_reports_from'] = min(x[1] for x in pac_files); F['pac_reports_to'] = max(x[2] for x in pac_files); F['pac_reports_n'] = len(pac_files)
+F['pac_reports_from'] = F['pac_reports_from'][:4] + '-' + F['pac_reports_from'][4:6] + '-' + F['pac_reports_from'][6:]; F['pac_reports_to'] = F['pac_reports_to'][:4] + '-' + F['pac_reports_to'][4:6] + '-' + F['pac_reports_to'][6:]
+# the receiving side: every line naming the PAC (its id or name) on any report of the eight's committees, and any receipt line naming Nvidia (control-equipped negative)
+ANTHPAC = re.compile(r'C00946111|ANTHROPIC PBC (?:POLITICAL ACTION COMMITTEE|PAC)', re.I)
+recv, nv_recv = {}, []
+for k, cs in CMTES.items():
+    for c in cs:
+        for f in sorted((M / 'filings' / c).glob('*.fec')):
+            for l in f.read_text(errors='replace').split('\n'):
+                q = [x.strip('"') for x in l.split('\x1c')]
+                if not q[0].startswith('SA'): continue
+                if ANTHPAC.search(l): recv.setdefault((c, q[2]), (k, c, f.stem, q[2], q[19], float(q[20]), q[6]))
+                if q[5] != 'IND' and re.search(r'nvidia', l, re.I): nv_recv.append((k, c, f.stem, q[2]))   # a committee or organisation naming Nvidia (people who list Nvidia as employer are another measure)
+assert not nv_recv, nv_recv
+rows = []
+for (c, t), (k, c_, fil, tran, rdate, usd, nm) in sorted(recv.items(), key=lambda x: x[1][4]):
+    # the PAC's own line for it: same candidate committee name (case-insensitive) and amount
+    m = [x for x in pac_lines if x['payee'].casefold() == CNAME[c].casefold() and abs(x['usd'] - usd) < .01]
+    assert len(m) == 1, (k, c, m)
+    m = m[0]; same = [x for x in pac_lines if x['date'] == m['date'] and x['kind'] == 'CCM' and x['usd'] > 0]
+    rows.append([k, CNAME[c], c, m['filing'], m['tran'], m['date'][:4] + '-' + m['date'][4:6] + '-' + m['date'][6:], fil, tran, rdate[:4] + '-' + rdate[4:6] + '-' + rdate[6:],
+                 f'{usd:.2f}', nm, len(same), m['cand']])
+wr('pac_gifts.tsv', ['member', 'committee', 'committee_id', 'pac_filing', 'pac_tran', 'sent', 'receiving_filing', 'receiving_tran', 'received', 'usd', 'pac_name_as_filed',
+                     'pac_candidate_committees_same_day', 'candidate_id'], rows)
+# the PAC's lines to the eight, read from its side: by candidate id or by any of the eight's committee names; must equal the receiving side
+CAND = {r[0]: r[12] for r in rows}
+by_pac = [x for x in pac_lines if x['usd'] > 0 and (x['payee'].casefold() in {v.casefold() for v in CNAME.values()} or x['cand'] in CAND.values())]
+assert sorted((x['filing'], x['tran']) for x in by_pac) == sorted((r[3], r[4]) for r in rows), (by_pac, rows)
+assert not [x for x in pac_lines if re.search(r'moolenaar|khanna|ro for congress|tim scott|warren|tomorrow is meaningful|tulip', x['payee'], re.I)], 'a PAC line to one of the other four'
+F['pac_members_n'] = len({r[0] for r in rows}); F['pac_usd'] = sum(float(r[9]) for r in rows); F['pac_lines'] = len(rows)
+F['pac_members'] = '; '.join(r[0] for r in rows); F['pac_none'] = '; '.join(k for k in KEYS if k not in {r[0] for r in rows})
+for r in rows: F[f'pac_{r[0]}_usd'] = float(r[9]); F[f'pac_{r[0]}_sent'] = r[5]; F[f'pac_{r[0]}_received'] = r[8]; F[f'pac_{r[0]}_sameday'] = r[11]
+# the PAC's gifts to the four party committees on the same footing (each $15,000), and the NRSC's own receipt line
+party = [x for x in pac_lines if x['kind'] == 'PTY' and x['usd'] > 0]
+wr('pac_party.tsv', ['pac_filing', 'pac_tran', 'payee', 'sent', 'usd'], [[x['filing'], x['tran'], x['payee'], x['date'][:4] + '-' + x['date'][4:6] + '-' + x['date'][6:], f"{x['usd']:.2f}"] for x in party])
+for x in party: F[f'pac_party_{x["payee"].lower()}_usd'] = x['usd']; F[f'pac_party_{x["payee"].lower()}_sent'] = x['date'][:4] + '-' + x['date'][4:6] + '-' + x['date'][6:]
+assert F['pac_party_nrsc_usd'] == F['nrsc_pac_usd'] and F['pac_party_nrsc_sent'] == F['nrsc_pac_date'], (F['pac_party_nrsc_sent'], F['nrsc_pac_date'])
+F['nrsc_pac_received'] = [r['nrsc_date'] for r in nd if r['one_of_the_nine'] == 'no'][0]
+for f_ in [f'filings/{PACID}/{x[0]}.fec' for x in pac_files] + [f'filings/{r[2]}/{r[6]}.fec' for r in rows]:
+    page('M:' + f_)
+# Nvidia: no committee connected to it in the FEC's committee lists (tables/nvidia_pac_search.tsv, queried from the lake with a control: AnthroPAC found in 2026)
+nps = rd(T / 'nvidia_pac_search.tsv')
+assert all(r['nvidia_name_or_connected_org'] == '0' for r in nps) and [r for r in nps if r['cycle'] == '2026'][0]['anthropic_name_control'] == '1'
+F['nvidia_pac_cycles'] = f"{min(r['cycle'] for r in nps)}-{max(r['cycle'] for r in nps)}"; F['nvidia_pac_list_date'] = max(r['list_ingested'] for r in nps)
+
+# card 2: how bunched the gifts are in time (the fewest days that hold more than half the dollars), true on three readings of the reattributed gift
+def bunch(gl):
+    day = defaultdict(float)
+    for d, usd in gl: day[d] += usd
+    tot_ = sum(day.values()); v = sorted(day.values(), reverse=True); c = 0
+    for i, x in enumerate(v, 1):
+        c += x
+        if c > tot_ / 2: return i, c, tot_, len(day)
+base = [(g[2], g[3]) for g in G]
+F['bunch_days'], F['bunch_usd'], _, F['gift_days'] = bunch(base); F['bunch_share'] = F['bunch_usd'] / tot
+ra_ids = {(str(g[12]), str(g[14])) for g in G if (str(g[12]), str(g[14])) in RA_IN}
+alt_orig = [(F['reattr_from_date'] if (str(g[12]), str(g[14])) in ra_ids else g[2], g[3]) for g in G]        # dated by the spouse's original gift
+alt_none = [(g[2], g[3]) for g in G if (str(g[12]), str(g[14])) not in ra_ids]                                  # not counted at all (the v5 basis)
+for alt in (alt_orig, alt_none):
+    n_, u_, t_, _ = bunch(alt); assert n_ == F['bunch_days'], ('bunch days differ under another reading', n_)
+for k in ('crawford', 'scott'):
+    n_, u_, t_, _ = bunch([(g[2], g[3]) for g in G if g[0] == k]); top = max(defaultdict(float, {d: sum(g[3] for g in G if g[0] == k and g[2] == d) for d in {g[2] for g in G if g[0] == k}}).values())
+    F[f'topday_share_{k}'] = top / F[f'{k}_counted_usd']
+assert F['topday_share_crawford'] > .5 and F['topday_share_scott'] > .5
+
+# cards 3 and 4: the last of Anthropic's third-quarter 2026 reports, by its posting date in the Senate's listings (saved Oct. 22, 2026)
+LQ = []
+for rel in ('P:C181-lda-q3/B_ANTHROPIC-PBC-751ebb87__p01.json', 'P:C181-lda-q3/B_ANTHROPIC-458c30bd__p01.json', 'P:C181-lda-q3/B_AQUIA-GROUP-ON-BEHALF-OF-ANTHROPIC-PBC-70a491d9__p01.json'):
+    name, _ = page(rel)
+    for it in json.load(open(PG / name))['results']:
+        if it['filing_year'] == 2026 and it['filing_period'] == 'third_quarter' and 'ANTHROPIC' in it['client']['name'].upper():
+            LQ.append([it['filing_uuid'], it['registrant']['name'], it['client']['name'], it['filing_type'], it['dt_posted'], it['dt_posted'][:10], name])
+LQ = sorted({r[0]: r for r in LQ}.values(), key=lambda r: r[4])
+wr('lda_q3_2026.tsv', ['uuid', 'registrant', 'client', 'type', 'posted_ts', 'posted', 'page'], LQ)
+F['q3_last_posted'] = LQ[-1][5]; F['q3_reports_n'] = len(LQ)
+assert F['q3_last_posted'] == '2026-10-21' and LQ[-1][0] not in rep_rows      # Navigators Global's report names none of these bills (bills.tsv uuids)
+
+# lines filed under a counted giver's name with another employer, on any report of the eight's committees (not counted)
+gnames = {}
+for r in grows: gnames[r[0]] = r[0]
+other_emp = {}
+for k, cs in CMTES.items():
+    for c in cs:
+        for f in sorted((M / 'filings' / c).glob('*.fec')):
+            for l in f.read_text(errors='replace').split('\n'):
+                q = [x.strip('"') for x in l.split('\x1c')]
+                if not q[0].startswith('SA11A') or len(q) < 44 or q[42] == 'X': continue
+                pk = re.sub(r'[^A-Z]', '', q[7].upper()) + ',' + q[8].upper().split(' ')[0] if q[7] else ''
+                if pk in gnames and not ANTH.search(q[23] + ' ' + q[24]):
+                    other_emp.setdefault((c, q[2]), [k, CNAME[c], c, f.stem, q[2], q[19][:4] + '-' + q[19][4:6] + '-' + q[19][6:], f'{float(q[20]):.2f}', q[17], f'{q[8].title()} {q[7].title()}', q[23], q[24]])
+OE = sorted(other_emp.values(), key=lambda r: (r[5], r[4]))
+wr('other_employer_lines.tsv', ['member', 'committee', 'committee_id', 'filing', 'tran', 'date', 'usd', 'election', 'name_as_filed', 'employer_as_filed', 'occupation_as_filed'], OE)
+TL = [r for r in OE if r[8] == 'Tao Lin']; TB = [r for r in OE if r[8] != 'Tao Lin']
+# Tao Lin's two lines to Crawford's campaign (employer METR); four small lines to Warren under the name Thomas Brown, filed as not employed (a name only: not joined to
+# the counted giver of that name, who filed with Anthropic); nothing else
+assert len(TL) == 2 and {r[0] for r in TL} == {'crawford'} and {r[9] for r in TL} == {'METR'}, TL
+assert len(TB) == 4 and {r[8] for r in TB} == {'Thomas Brown'} and {r[0] for r in TB} == {'warren'} and {r[10] for r in TB} == {'Not Employed'}, TB
+F['oe_lines'] = len(TL); F['oe_usd'] = sum(float(r[6]) for r in TL); F['oe_date'] = TL[0][5]; F['oe_employer'] = TL[0][9]; F['oe_occupation'] = TL[0][10].lower()
+F['oe_a_usd'] = float(TL[0][6]); F['oe_b_usd'] = float(TL[1][6]); F['oe_filing'] = TL[0][3]
+F['tb_lines'] = len(TB); F['tb_usd'] = sum(float(r[6]) for r in TB)
+page(f'M:filings/{TL[0][2]}/{TL[0][3]}.fec')
+
 with open(T / 'facts.tsv', 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['key', 'value'])
     for k, v in F.items(): w.writerow([k, v])

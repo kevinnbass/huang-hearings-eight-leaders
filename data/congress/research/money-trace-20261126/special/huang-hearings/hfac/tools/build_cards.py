@@ -40,7 +40,7 @@ h1.hd{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:22px;line
 .callout .t{font-size:8.6px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:#141413}
 .callout .x{font-size:11.6px;line-height:1.42;margin-top:3px}
 .key{list-style:none;margin:4px 13px 2px;padding:0}
-.key li{display:grid;grid-template-columns:14px 92px 1fr;gap:0 6px;align-items:baseline;font-size:10px;line-height:1.3;padding:2px 0;border-top:1px solid #EEEBE2}
+.key li{display:grid;grid-template-columns:14px 108px 1fr;gap:0 6px;align-items:baseline;font-size:9.8px;line-height:1.25;padding:1px 0;border-top:1px solid #EEEBE2}
 .key .no{font-weight:700;font-size:9.4px;color:#141413}
 .key .dt{font-weight:700;color:#4A4843;font-size:9.6px}
 .gl2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin:6px 13px 0}
@@ -57,12 +57,12 @@ table.gv td:first-child{font-weight:600}
 table.gv td .oc{display:block;font-size:8.8px;color:#77736A;font-weight:400;margin-top:1px}
 table.gv td.ol{text-align:left;font-weight:400;font-size:9.8px;line-height:1.3}
 table.gv th{font-size:8px}
-table.bl td{font-size:11px;padding:7px 0 7px 6px}
-table.bl td .bn{font-size:11.8px}
+table.bl td{font-size:11px;padding:5px 0 5px 6px}
+table.bl td .bn{font-size:11.8px;white-space:nowrap}
 table.bl td .nm{font-size:10.2px}
 .src{font-size:10.2px;line-height:1.42;color:#4A4843;padding:5px 0;border-top:1px solid #EEEBE2}
 .src b{color:#141413}
-.g3{display:grid;grid-template-columns:96px 1fr auto;gap:0 6px;font-size:11px;line-height:1.5;padding:3px 0;border-top:1px solid #EEEBE2;align-items:baseline}
+.g3{display:grid;grid-template-columns:96px 1fr auto;gap:0 6px;font-size:11px;line-height:1.5;padding:2px 0;border-top:1px solid #EEEBE2;align-items:baseline}
 .g3 .dt{font-weight:700;color:#4A4843;font-size:10.4px}
 .g3 .a{font-weight:700;text-align:right}
 """
@@ -88,7 +88,7 @@ BAR_LABELS = []; DOTS = []
 def foot():
     return ('<b>A person’s gift is that person’s own money; employer or occupation as filed. A record shows dates, not a motive. A gift is not a vote. '
             'A lobbying report names a bill, not a position.</b><br>'
-            f'Sources: FEC filings on file Nov. 26, 2026; Senate lobbying filings; committee letters and releases; posts on X. Built {BUILT}. Independently audited; v6.')
+            f'Built {BUILT}. Records, checks and every correction: github.com/kevinnbass/huang-hearings-eight-leaders')
 def page(i, kicker, head, body):
     part('body'); pg = f'{lit(str(i), "page number")} / {lit(str(N), "page count")}'; ft = foot()
     h = f'<div class="kk">{esc(kicker)}</div><h1 class="hd">{esc(head)}</h1>' if head else ''
@@ -116,7 +116,7 @@ def mark(kind, x, y, r, col, hollow=False):
     raise ValueError(kind)
 def icon(kind, col, r=4.6, hollow=False): return f'<svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px">{mark(kind, 6.5, 6.5, r, col, hollow)}</svg>'
 KSHAPE = {'bill': 'tri', 'contact': 'plus', 'lobbying': 'doc', 'ads': 'pent', 'company': 'star', 'election': 'flag', 'hearing': 'down'}
-KWORD = {'bill': 'bill introduced or approved', 'contact': 'meeting, letter or statement', 'lobbying': 'Anthropic lobbying report naming H.R. 6875',
+KWORD = {'bill': 'bill introduced or approved', 'contact': 'meeting, letter or statement', 'lobbying': 'Anthropic lobbying report naming H.R. 6875 (Mast’s AI OVERWATCH Act, on chip exports)',
          'ads': 'ads by a group Anthropic funds', 'company': 'Anthropic’s own step', 'election': 'election', 'hearing': 'Huang’s interview'}
 SOLID, HATCH, DOTF = (f'background:{INK}', f'background:repeating-linear-gradient(135deg,{INK} 0 2px,#E8E4DA 2px 4px)',
                       'background:radial-gradient(#141413 1.2px,#ECE9E1 1.4px) 0 0/4px 4px')
@@ -124,11 +124,12 @@ SOLID, HATCH, DOTF = (f'background:{INK}', f'background:repeating-linear-gradien
 # 1 ------------------------------------------------------------------ lead
 def card1():
     start(1, 'head')
-    head = (f'The two leaders of House Foreign Affairs, set to question Jensen Huang in a closed-door, transcribed interview on Dec. 1, '
-            f'received {fv("pair_usd", "usd")} from people who list Anthropic as their employer')
+    assert F['nvidia_lines'] == 0
+    head = (f'People who list Anthropic as their employer gave {fv("pair_usd", "usd")} to the committees of the two House Foreign Affairs leaders questioning '
+            f'Jensen Huang on Dec. 1; no gift in their filings lists Nvidia')
     part('body')
     def member(m, name, post, cls):
-        segs = [('campaign', SOLID, 'his campaign'), ('lpac', HATCH, 'his leadership PAC'), ('party', DOTF, 'not reported by his committees; attributed to the NRCC')]
+        segs = [('campaign', SOLID, 'his campaign'), ('lpac', HATCH, 'his leadership PAC'), ('party', DOTF, 'to the NRCC, by its own report')]
         bar, rows = '', ''
         for k, sty, word in segs:
             key = f'{m}_to_{k}'
@@ -140,33 +141,34 @@ def card1():
         rk = cell('ranks.tsv', {'member': m}, 'rank_counted', 'int')
         return (f'<div class="pm {cls}"><div class="nm">{esc(name)}</div><div class="po">{esc(post)}</div>'
                 f'<div class="hv">{fv(m + "_usd", "usd")}</div>'
-                f'<div class="hl">from {fv(m + "_people", "int")} <em>people who list Anthropic as employer</em></div>'
-                f'<div class="hs">{fv(m + "_gifts", "int")} gifts, {fv(m + "_first", "dlong")} to {fv(m + "_last", "dlong")} · #{rk} of all {fv("house_n", "int")} House members in such gifts</div>'
+                f'<div class="hl">from {fv(m + "_people", "int")} <em>people who list Anthropic as their employer</em></div>'
+                f'<div class="hs">{fv(m + "_gifts", "int")} gifts, {fv(m + "_first", "dlong")} to {fv(m + "_last", "dlong")} · #{rk} of all {fv("house_n", "int")} House members</div>'
                 f'<div class="wb"><div class="t">Where it ended up</div><div class="bar">{bar}</div>{rows}</div>'
                 f'<div class="hs" style="margin-top:6px">Anthropic’s PAC: {fv(m + "_pac", "usd")}, reported sent {fv(m + "_pac_date", "dlong")}.</div></div>')
     pm = cell('committee_posts.tsv', {'member': 'mast'}, 'title', 'str'); pk = cell('committee_posts.tsv', {'member': 'meeks'}, 'title', 'str')
     two = (f'<div class="two">{member("mast", "Rep. Brian Mast", f"R-Fla. · {pm}, House Foreign Affairs Committee", "")}'
            f'{member("meeks", "Rep. Gregory Meeks", f"D-N.Y. · {pk}, House Foreign Affairs Committee", "d")}</div>')
     call = ('<div class="callout"><div class="t">Dec. 1, 2026 · behind closed doors</div>'
-            '<div class="x">On Nov. 12 Mast and the chairmen of the House Select Committee on the CCP (the China committee) and the House Intelligence Committee asked Jensen Huang to '
+            '<div class="x">On Nov. 12 Mast and the chairmen of the House Select Committee on the Chinese Communist Party (CCP; the China committee) and the House Intelligence Committee asked Jensen Huang to '
             '“appear for a closed-door, transcribed interview on December 1, 2026,” and to confirm by Nov. 13 “or a subpoena will be issued.” '
             'Nvidia’s filings: its board accepted Huang’s resignation as president, chief executive and director on Nov. 11, 2026, and reinstated him on Nov. 22. '
-            'On Nov. 23 the three chairmen said Huang had confirmed. The committee’s letterhead names Meeks as ranking member; '
-            'his office says the interview is with “the House Foreign Affairs Committee’s Ranking Member and Chairman”.</div></div>')
+            'On Nov. 23 the three chairmen said Huang had confirmed. Meeks’s office says the interview is with “the House Foreign Affairs Committee’s Ranking Member and Chairman”.</div></div>')
     assert F['both_people'] == 1
     pts = (f'<ul class="pts" style="margin-top:10px"><li>{fv("pair_people", "int")} people gave the {fv("pair_gifts", "int")} gifts; '
-           f'{fv("both_people", "word")} of them, Daniel Ziegler, gave to both.</li>'
-           f'<li>Lobbying reports filed for Anthropic name {fv("approved_named_n", "word")} bills their committee approved, '
-           f'first among them Mast’s AI OVERWATCH Act, which Meeks cosponsors.</li></ul>'
-           '<p class="note" style="margin-top:8px">Ranking member: the minority party’s senior member on a committee. Leadership PAC: a member’s own political committee, apart from his campaign. '
-           'NRCC: the National Republican Congressional Committee.</p>')
+           f'{fv("both_people", "word")}, Daniel Ziegler, gave to both.</li>'
+           f'<li>Lobbying reports filed for Anthropic name {fv("approved_named_n", "word")} bills the committee approved, '
+           f'first among them Mast’s AI OVERWATCH Act, which Meeks cosponsors; Nvidia’s name {fv("nv_approved_named_n", "word")}, {fv("both_approved_named_n", "word")} the same.</li></ul>'
+           f'<p class="note" style="margin-top:8px">People who list Anthropic as their employer: Anthropic in the employer field of the FEC filing or, on {fv("swap_lines", "word")} of Mast’s lines ({fv("swap_usd", "usd")}), in the occupation field. '
+           'Joint fundraising committee (it splits gifts among committees). NRCC: the National Republican Congressional Committee. '
+           'Ranking member: the minority party’s senior member on a committee. Leadership PAC: a member’s own political committee, apart from his campaign. '
+           'Anthropic’s PAC (AnthroPAC): the company’s political action committee.</p>')
     return page(1, 'The Huang inquiry · House Foreign Affairs', head, two + call + pts), head
 
 # 2 ------------------------------------------------------------------ dot timeline, both members on one axis
 def card2():
     start(2, 'head')
-    head = (f'{fv("mast_win_usd", "usd")} of Mast’s {fv("mast_usd", "usd")} is dated April 29 to May 11, 2026; his committee’s invitation, '
-            f'reported by Axios on May 1, set a May 4 gathering with tech firms')
+    head = (f'{fv("mast_win_usd", "usd")} of Mast’s {fv("mast_usd", "usd")} is dated within {fv("mast_win_days", "int")} days, April 29 to May 11, 2026: in those days no other House member’s '
+            f'committees got over {fv("win_house_next_usd", "usd")} from people who list Anthropic as their employer')
     part('body')
     g = rd('gifts.tsv'); lm = rd('landmarks.tsv'); pac = rd('anthropac.tsv'); rdts = rd('hr6875_report_dates.tsv')
     d0, d1 = date(2025, 2, 1), date(2026, 12, 20)
@@ -182,15 +184,17 @@ def card2():
     yB = yL0 + 80
     mo = date(2025, 2, 1)
     while mo <= d1:
-        x = X(mo); strong = mo.month == 1
+        x = X(mo); strong = mo.month == 1 or mo == d0
         svg.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{yT}" y2="{yB}" stroke="{"#D9D4C7" if strong else "#F1EEE6"}" stroke-width="{1 if strong else 0.8}"/>')
-        if mo.month in (1, 4, 7, 10):
-            lab = lit(str(mo.year), 'axis year') if mo.month == 1 else ['', '', '', 'Apr', '', '', 'Jul', '', '', 'Oct'][mo.month - 1]
-            svg.append(f'<text x="{x + 2:.1f}" y="{yB + 11}" font-size="8.6" fill="{MUT2 if mo.month != 1 else INK}" font-weight="{700 if mo.month == 1 else 400}">{lab}</text>')
+        if mo.month in (1, 4, 7, 10) or mo == d0:
+            # v7: every year on the axis is labelled (the axis opens in Feb. 2025, so 2025 is written at its start)
+            lab = lit(str(mo.year), 'axis year') if (mo.month == 1 or mo == d0) else ['', '', '', 'Apr', '', '', 'Jul', '', '', 'Oct'][mo.month - 1]
+            svg.append(f'<text x="{x + 2:.1f}" y="{yB + 11}" font-size="8.6" fill="{MUT2 if not strong else INK}" font-weight="{700 if strong else 400}">{lab}</text>')
         mo = date(mo.year + (mo.month == 12), mo.month % 12 + 1, 1)
     # Mast's window
     xa, xb = X('2026-04-29'), X('2026-05-11')
-    svg.append(f'<rect x="{xa - 1:.1f}" y="{yT}" width="{xb - xa + 2:.1f}" height="{yB - yT}" fill="{ACC}" fill-opacity="0.13"/>')
+    # v7: the band covers Mast's gift lane only, not the landmark rows (no figure placement sets the gifts beside an act)
+    svg.append(f'<rect data-band="mast" x="{xa - 1:.1f}" y="{yT}" width="{xb - xa + 2:.1f}" height="{lanes[0][3] + 4 - yT}" fill="{ACC}" fill-opacity="0.13"/>')
     svg.append(f'<text x="{xa - 4:.1f}" y="{yT + 9}" font-size="9" font-weight="700" text-anchor="end" fill="{ACCD}">{fv("mast_win_usd", "usd")} in {fv("mast_win_days", "int")} days</text>')
     # gifts: one dot per gift sized by dollars, ring = to his joint fundraising committee; PAC = square
     for m, name, ya, yb in lanes:
@@ -226,7 +230,7 @@ def card2():
         if r['kind'] == 'lobbying':
             for d in sorted({x['posted'] for x in rdts}):
                 svg.append(mark('doc', X(d), y, 4.2, col))
-            xs = X(rdts[0]['posted'])
+            xs = X(rdts[0]['posted']) - 16   # v7: number set left of the first report mark, clear of landmark 6 above it
         else:
             xs = X(r['date']); svg.append(mark(sh, xs, y, 4.6, col))
             if r['date_to']: svg.append(mark(sh, X(r['date_to']), y, 4.6, col))
@@ -235,8 +239,8 @@ def card2():
         svg.append(f'<text x="{xs + 6:.1f}" y="{y - 3:.1f}" font-size="7.6" font-weight="700" fill="{INK}">{num}</text>')
     fig = f'<svg width="{W}" height="{yB + 18}" viewBox="0 0 {W} {yB + 18}" font-family="Inter">{"".join(svg)}</svg>'
     legend = (f'<div class="rgk" style="margin:4px 13px 0;font-size:9.4px;gap:2px 10px">'
-              f'<span>{icon("circle", ACC)} gift, sized by dollars</span><span>{icon("ring", ACC)} gift to his joint fundraising committee (it splits gifts among committees)</span>'
-              f'<span>{icon("square", INK, 3.6)} Anthropic’s PAC</span>'
+              f'<span>{icon("circle", ACC)} gift, sized by dollars</span><span>{icon("ring", ACC)} gift to his joint fundraising committee</span>'
+              f'<span>{icon("square", INK, 3.6)} Anthropic’s PAC (AnthroPAC)</span>'
               + ''.join(f'<span>{icon(KSHAPE[k], NAVY if k not in ("lobbying", "ads", "company") else ACCD)} {esc(KWORD[k])}</span>' for k in ('bill', 'contact', 'hearing', 'lobbying', 'ads', 'company', 'election'))
               + '</div>')
     key = '<ul class="key">'
@@ -245,14 +249,13 @@ def card2():
         key += (f'<li><span class="no">{lit(r["n"], "landmark number")}</span><span class="dt">{dd}</span>'
                 f'<span>{icon(KSHAPE[r["kind"]], NAVY if r["lane"] != "anthropic" else ACCD, 4.2)} {esc(label_text(r))}</span></li>')
     key += '</ul>'
-    note = (f'<p class="note in" style="font-size:10px">May 4: as invited (Axios, May 1; firms on card 6); who attended is not shown. '
-            f'Of the {fv("win_members_n", "int")} members with gifts dated April 29 to May 11, 2026 from people who list Anthropic as employer, Mast’s {fv("mast_win_usd", "usd")} is the most; next, {esc(F["win_next_name"])}, {fv("win_next_usd", "usd")}. '
-            f'Dates: individuals’, received; the PAC’s, sent (card 3).</p>')
+    note = (f'<p class="note in" style="font-size:10px">Compared over all {fv("house_n", "int")} House members, gifts counted as on card 1, dated the day the receiving committee reported them: '
+            f'{fv("win_house_n", "int")} had such gifts in those days; next to Mast’s {fv("mast_win_usd", "usd")}, {esc(F["win_house_next_name"])}’s {fv("win_house_next_usd", "usd")}. PAC gifts: the day it reported sending them.</p>')
     return page(2, 'The record on one axis', head, f'<div class="box chart">{fig}{legend}{key}{note}</div>'), head
 
 # 3 ------------------------------------------------------------------ every gift, date by date (the figure's text version)
 def card_gifts():
-    start(3, 'head')
+    start(4, 'head')
     assert F['meeks_pac_date'] == '2026-06-29' and F['meeks_last'] == '2026-06-29'
     head = (f'Meeks’s gifts came in two waves: {fv("meeks_oct_usd", "usd")} in October 2025, then {fv("meeks_jun_usd", "usd")} on June 29, 2026, '
             f'the day Anthropic’s PAC gave him {fv("meeks_pac", "usd")}')
@@ -269,14 +272,18 @@ def card_gifts():
         return out
     mast = (f'<div class="qh" style="margin-top:2px">Mast <span>{fv("mast_gifts", "int")} gifts · {fv("mast_usd", "usd")}</span></div>{glist("mast")}')
     meeks = (f'<div class="qh">Meeks <span>{fv("meeks_gifts", "int")} gifts · {fv("meeks_usd", "usd")}</span></div>{glist("meeks")}'
-             f'<div class="g3" style="border-top:1.5px solid #E1DCD0"><span class="dt">{fv("meeks_pac_date", "dlong")}</span><span>Anthropic’s PAC, the day it reported sending it (his campaign reported receiving it {_reg(dlong(rd('anthropac.tsv')[1]['receipt_date']), 'cell', 'anthropac.tsv :: member=meeks :: receipt_date', 'dlong')})</span><span class="a">{fv("meeks_pac", "usd")}</span></div>')
+             f'<div class="g3" style="border-top:1.5px solid #E1DCD0"><span class="dt">{fv("meeks_pac_date", "dlong")}</span><span>Anthropic’s PAC, the day it reported sending it; his campaign reports receiving it on {_reg(dlong(rd('anthropac.tsv')[1]['receipt_date']), 'cell', 'anthropac.tsv :: member=meeks :: receipt_date', 'dlong')}</span><span class="a">{fv("meeks_pac", "usd")}</span></div>')
     note = (f'<p class="note">“Joint”: given to his joint fundraising committee (Mast Victory Committee; Meeks Victory), which passed the shares to his campaign and leadership PAC'
-            f' (of one of Mast’s, {fv("mast_to_party", "usd")} is not reported by his committees and is attributed to the NRCC; card 1). Mast’s run: {fv("mast_win_gifts", "int")} gifts from {fv("mast_win_people", "int")} people, '
-            f'{fv("mast_win_usd", "usd")}, April 29 to May 11, 2026. Anthropic’s PAC reported sending Mast {fv("mast_pac", "usd")} on {fv("mast_pac_date", "dlong")}. '
+            f'; of one of Mast’s, {fv("nrcc_memo_usd", "usd")} went on to the NRCC, whose own report names it as its share (card 1). '
+            f'Anthropic’s PAC reported sending Mast {fv("mast_pac", "usd")} on {fv("mast_pac_date", "dlong")}. '
             f'PAC gifts are dated the day the PAC reported sending them; individuals’ gifts the day the committee reported receiving them. '
-            f'{fv("pac_first_date", "dlong")} is the first date Anthropic’s PAC reported sending any gift; it reported {fv("pac_first_n", "word")} that day, to {esc(F["pac_first_names"])}.</p>')
-    return page(3, 'Every gift', head, f'<div class="box">{mast}{meeks}{note}</div>'), head
+            f'{fv("pac_first_date", "dlong")} is the first date Anthropic’s PAC reported sending any gift. Its own report lists {fv("pac_jun29_n", "int")} gifts that day: '
+            f'{fv("pac_jun29_members", "word")} to members ({esc(F["pac_first_names"])}; Moore’s to Expect More Leadership PAC) and {fv("pac_jun29_other", "word")} to other committees ({esc(other_names())}).</p>')
+    return page(4, 'Every gift', head, f'<div class="box">{mast}{meeks}{note}</div>'), head
 
+def other_names():
+    o = [r['recipient_as_filed'] for r in rd('anthropac_jun29.tsv') if r['kind'] != 'member']
+    return ', '.join(o[:-1]) + ' and ' + o[-1]
 def label_text(r):
     return r['label']
 def fd(d, d2, lob, rdts):
@@ -290,9 +297,9 @@ def fd(d, d2, lob, rdts):
 
 # 3 ------------------------------------------------------------------ the bills
 def card3():
-    start(4, 'head')
-    head = (f'Anthropic’s lobbying reports name {fv("approved_named_n", "word")} bills their committee approved, '
-            f'led by Mast’s own, which Meeks cosponsors')
+    start(5, 'head')
+    head = (f'Anthropic’s lobbying reports name {fv("approved_named_n", "word")} bills the committee approved, '
+            f'led by Mast’s own, which Meeks cosponsors; Nvidia’s name {fv("nv_approved_named_n", "word")}, {fv("both_approved_named_n", "word")} the same')
     part('body')
     names = {'H.R. 6875': 'AI OVERWATCH Act', 'H.R. 3447': 'Chip Security Act', 'H.R. 8170': 'MATCH Act', 'H.R. 2683': 'Remote Access Security Act',
              'H.R. 6879': 'RESTRICT Act'}
@@ -300,7 +307,7 @@ def card3():
             'H.R. 3447': 'standards for security mechanisms in chips',
             'H.R. 8170': 'export limits on chipmaking equipment',
             'H.R. 2683': 'export control of remote access to controlled items',
-            'H.R. 6879': 'bars sales of the most advanced AI chips to countries of concern'}
+            'H.R. 6879': 'bars sales of top AI chips to countries of concern'}
     pill = {('H.R. 6875', 'mast'): 'Mast: sponsor', ('H.R. 6875', 'meeks'): 'Meeks: cosponsor', ('H.R. 6879', 'meeks'): 'Meeks: sponsor'}
     rows = ''
     for b in ('H.R. 6875', 'H.R. 3447', 'H.R. 8170', 'H.R. 2683', 'H.R. 6879'):
@@ -310,27 +317,29 @@ def card3():
             act = f'introduced {_reg(dlong("2025-12-18"), "date", "landmarks.tsv :: n=3 :: date", "dlong")}'
         else:
             act = f'approved {fv(c + "_vote", "vote")}, {fv(c + "_date", "dlong")}'
-        a = fv(c + '_a_either', 'int')
+        a = fv(c + '_a_either', 'int'); nv = fv(c + '_n_either', 'int')
+        co = rd('bill_reports_companion.tsv'); comp = next(x['companion'] for x in co if x['bill'] == b)
+        sen = f' · Senate version: {comp.replace(" ", "\u00a0")}' if comp else ' · no Senate version'
         sub = ''
         if F[c + '_a_either']:
-            co = rd('bill_reports_companion.tsv'); comp = next(x['companion'] for x in co if x['bill'] == b)
             only = f'; {fv(c + "_a_componly", "int")} name only {comp.replace(" ", "\u00a0")}' if F[c + '_a_componly'] else ''
             sub = f'<span class="hw">Anthropic: {fv(c + "_a_inhouse", "int")} its own, {fv(c + "_a_outside", "int")} by firms it hired{only}</span>'
-        rows += (f'<tr><td>{ps}<span class="bn">{esc(b)}</span> <span class="nm">{esc(names[b])} · {esc(what[b])} · {act}</span>{sub}</td>'
-                 f'<td class="{"a" if F[c + "_a_either"] else "z"}">{a}</td></tr>')
-    rows += (f'<tr class="tot"><td>Reports naming at least one of the first three, each counted once</td><td class="a">{fv("three_a_either", "int")}</td></tr>')
-    table = (f'<div class="box"><div class="sec">Export-control bills before the committee and the lobbying reports that name each</div>'
-             f'<table class="bl"><tr><th>Bill</th><th style="width:76px">Anthropic reports</th></tr>{rows}</table></div>')
+        rows += (f'<tr><td>{ps}<span class="bn">{esc(b)}</span> <span class="nm">{esc(names[b])} · {esc(what[b])} · {act}{sen}</span>{sub}</td>'
+                 f'<td class="{"a" if F[c + "_a_either"] else "z"}" data-side="anthropic">{a}</td><td class="{"a" if F[c + "_n_either"] else "z"}" data-side="nvidia">{nv}</td></tr>')
+    rows += (f'<tr class="tot"><td>Any of the first three, each report counted once</td><td class="a" data-side="anthropic">{fv("three_a_either", "int")}</td><td class="a" data-side="nvidia">{fv("three_n_either", "int")}</td></tr>')
+    table = (f'<div class="box"><div class="sec">Chip bills before the committee, and reports naming each</div>'
+             f'<table class="bl"><tr><th>Bill</th><th style="width:62px">Anthropic reports</th><th style="width:52px">Nvidia reports</th></tr>{rows}</table></div>')
     ax = ('<div class="box"><div class="sec">What Anthropic said it supported</div>'
           '<div class="q" style="border-left-color:#9A3E20">“Anthropic supports all three bills and is ending its membership in ITI over the group\'s efforts to block them from passing.”'
-          '<span class="w">Axios, Sept. 8, 2026 (as republished by Yahoo Finance); the three are H.R. 6875, H.R. 3447 and H.R. 8170. ITI is the Information Technology Industry Council, a trade group.</span></div>'
-          '<p class="note">A lobbying report names a bill. It does not say which office was contacted or what position was taken. Counts are reports filed for Anthropic, in-house or by firms it hired, that name the bill or its Senate companion (S. 4456, S. 1705, S. 4281, S. 3519; '
-          'H.R. 6879 has none on file), Senate lobbying filings through the third quarter of 2026.</p></div>')
-    return page(4, 'The bills', head, table + ax), head
+          '<span class="w">Axios, Sept. 8, 2026 (via Yahoo Finance): H.R. 6875, H.R. 3447 and H.R. 8170. ITI: the Information Technology Industry Council, a trade group.</span></div>'
+          '<p class="note">A lobbying report names a bill, not the office contacted or the position taken. Counts: reports for each company, in-house or by firms it hired, naming the bill or its Senate version '
+          '(its companion; a report naming only the companion counts), through the third quarter of 2026. '
+          'Nvidia’s counts: a second, separate reading of the same filings, which finds the same Anthropic reports.</p></div>')
+    return page(5, 'The bills', head, table + ax), head
 
 # 4 ------------------------------------------------------------------ closed door or public
 def card4():
-    start(5, 'head')
+    start(7, 'head')
     head = 'Huang’s Dec. 1 interview is behind closed doors; Meeks says it “should not replace a public hearing”'
     part('body')
     Q = rd('quotes.tsv')
@@ -339,40 +348,41 @@ def card4():
         return (f'<div class="q {cls}">“{esc(r["text"].rstrip(","))}”<span class="w">{_reg(dlong(r["date"]), "date", f"quotes.tsv :: row {i} :: date", "dlong")} · {esc(r["kind"])}, {esc(r["where"] if not r["where"].startswith("http") else r["where"].replace("https://", ""))}</span></div>')
     mast = (f'<div class="qh">Mast <span>Chair</span></div>{q(2, "")}{q(0, "")}{q(3, "")}{q(4, "")}')
     meeks = (f'<div class="qh">Meeks <span>Ranking member</span></div>{q(5, "d")}{q(6, "d")}{q(7, "d")}')
-    note = (f'<p class="note">Nvidia’s filings: its board accepted Huang’s resignation as chief executive on Nov. 11, 2026, and reinstated him on Nov. 22; '
-            f'both statements above followed it. '
-            f'Their X posts in the project’s collection, {fv("posts_first", "dshort")} to {fv("posts_last", "dlong")}, '
+    note = (f'<p class="note">Nvidia’s filings: its board accepted Huang’s resignation as president, chief executive and director on Nov. 11, 2026, and reinstated him on Nov. 22; '
+            f'the Nov. 23 and Nov. 24 statements above came after the reinstatement. '
+            f'Their X posts collected for this record, {fv("posts_first", "dshort")} to {fv("posts_last", "dlong")}, '
             f'naming Huang, Nvidia or chips: Mast {fv("mast_posts_huang", "int")} (the Nov. 23 post above and a week-in-review on Nov. 21); Meeks {fv("meeks_posts_huang", "int")}, all reposts of committee accounts, one the call for a public hearing. '
-            f'Meeks’s July 2025 letter came before anyone who lists Anthropic as employer gave to either man; '
-            f'Mast’s committee held roundtables on DeepSeek and export controls on Feb. 12 and March 11, 2025.</p>')
-    return page(5, 'In their words', head, f'<div class="box">{mast}{meeks}{note}</div>'), head
+            f'Meeks’s July 2025 letter came before anyone who lists Anthropic as their employer gave to either man.</p>')
+    return page(7, 'In their words', head, f'<div class="box">{mast}{meeks}{note}</div>'), head
 
 # 5 ------------------------------------------------------------------ Anthropic and the committee
 def card5():
     start(6, 'head')
-    head = 'Anthropic’s chief executive met Mast’s committee behind closed doors on March 11, 2025'
+    head = 'Anthropic’s Dario Amodei and Nvidia’s Jensen Huang each met Mast’s committee behind closed doors in 2025'
     part('body')
     Q = rd('quotes.tsv'); lm = {r['n']: r for r in rd('landmarks.tsv')}
     def d(n): return _reg(dlong(lm[n]['date']), 'date', f'landmarks.tsv :: n={n} :: date', 'dlong')
     items = [
-        (d('1'), 'MEETING', 'Mast “hosted a full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei” on DeepSeek and export controls (Majority Leader’s weekly recap).', ''),
-        (fv('pair_first', 'dlong'), 'GIFT', f'The first gift to either man from a person who lists Anthropic as employer: {cell("gifts.tsv", {"member": "mast", "seq": "1"}, "usd", "usd")} to Mast.', 'money'),
+        (d('1'), 'MEETING', 'Mast “hosted a full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei” on DeepSeek and export controls.', ''),
+        (_reg(dlong(Q[13]['date']), 'date', 'quotes.tsv :: row 13 :: date', 'dlong'), 'MEETING', f'Fortune: Huang “{esc(Q[13]["text"][Q[13]["text"].index("addressed"):].rstrip("."))}”; '
+         f'Reuters calls it “{esc(Q[14]["text"][Q[14]["text"].index("a closed-door"):Q[14]["text"].index(" on Thursday")])}”. Neither gives the date.', ''),
         (d('6'), 'TRIP', 'Axios, May 1: members head to Silicon Valley; a source lists Google, Anthropic, Meta, Tesla, Intel, Applied Materials and Nvidia; '
-         'the invitation sets a gathering for May 4; a staffer says Mast and Meeks will go.', ''),
-        (_reg(dlong(Q[8]['date']), 'date', 'quotes.tsv :: row 8 :: date', 'dlong'), 'EVENT', f'Mast at the Hudson Institute, arguing the AI race is not over, voices and rejects the view that Anthropic’s Mythos episode settled it: “{esc(Q[8]["text"])}” Then: “{esc(Q[10]["text"])}”', ''),
-        (d('7'), 'ADS', f'Public First Action announces ads on the records of {fv("pfa_stated_n", "int")} Republicans (it lists {fv("pfa_listed_n", "int")}, Mast among them). Anthropic announced {lit("$20 million", "page:anthropic-publicfirst-20260721.html")} for the group on Feb. 12, 2026 and {lit("$20 million", "page:anthropic-publicfirst-20260721.html")} more on July 21. '
-         f'Google lists the group’s video aimed at {fv("ad_zips", "int")} zip codes, each wholly or partly in his district ({fv("ad_zips_whole", "int")} wholly), {fv("ad_start", "dshort")} to {fv("ad_end", "dlong")}: {fv("ad_min", "usd")} to {fv("ad_max", "usd")} spent. '
-         f'Stations in his market: {fv("tv_ordered_n", "int")} TV spots ordered ({fv("tv_ordered_usd", "usd")} gross); invoices show {fv("tv_aired_n", "int")} aired ({fv("tv_aired_usd", "usd")}), {fv("tv_first_air", "dshort")}–{_reg(str(date.fromisoformat(F["tv_last_air"]).day), "literal", "day of fact tv_last_air", "")}. Anthropic says its gifts “{esc(Q[11]["text"])}.”', 'anth'),
-        (d('8'), 'PRESS', 'Axios: Anthropic backs H.R. 6875, H.R. 3447 and H.R. 8170 and quits a trade group that sought to block them (card 4).', 'anth'),
+         'the invitation sets a gathering for May 4; a staffer says Mast and Meeks will go. Who attended is not shown.', ''),
+        (_reg(dlong(Q[8]['date']), 'date', 'quotes.tsv :: row 8 :: date', 'dlong'), 'EVENT', f'At the Hudson Institute, Mast called the AI race endless. On Mythos (“{esc(Q[12]["text"])}”) he set out the view '
+         f'“…{esc(Q[8]["text"].replace(", and they alerted the United States of America ahead of time,", " …"))}” and answered: “{esc(Q[10]["text"])}”', ''),
+        (d('7'), 'ADS', f'Public First Action, a group Anthropic has given {lit("$40 million", "page:anthropic-publicfirst-20260721.html")}, named Mast in its ad plan. Its ads ran in his area '
+         f'{fv("ad_start", "dshort")} to {fv("ad_end", "dlong")}: a Google video aimed at {fv("ad_zips", "int")} zip codes, each wholly or partly in his district ({fv("ad_min", "usd")} to {fv("ad_max", "usd")}), '
+         f'and {fv("tv_aired_n", "int")} local TV spots ({fv("tv_aired_usd", "usd")} as invoiced). Anthropic says its gifts “{esc(Q[11]["text"])}.”', 'anth'),
+        (d('8'), 'PRESS', 'Axios: Anthropic backs H.R. 6875, H.R. 3447 and H.R. 8170 and quits a trade group that sought to block them (card 5).', 'anth'),
         (d('9'), 'LETTER', 'Meeks and colleagues urge U.S.–China AI talks: “…researchers from Anthropic and Open AI — America’s top two AI labs — warned the world …”', ''),
     ]
     feed = '<ul class="feed">' + ''.join(f'<li class="{c}"><span class="d">{a}</span><span class="x"><span class="tg">{t}</span>{b}</span></li>' for a, t, b, c in items) + '</ul>'
-    note = ('<p class="note">Each line rests on a saved page or filing (card 8). A meeting, trip or letter records contact, not what was said or agreed. Public First Action’s ads are not in the totals.</p>')
+    note = ('<p class="note">Each line rests on a saved page or filing (card 8). A meeting, trip or letter records contact, not what was said or agreed. The ads are not in the totals.</p>')
     return page(6, 'Anthropic and the committee', head, f'<div class="box">{feed}{note}</div>'), head
 
 # 6 ------------------------------------------------------------------ the givers
 def card6():
-    start(7, 'head')
+    start(3, 'head')
     head = f'{fv("givers_other_n", "int")} of the {fv("pair_people", "int")} givers also gave to leaders of the other committees Huang faces'
     part('body')
     NM = {'crawford': 'Crawford', 'himes': 'Himes', 'moolenaar': 'Moolenaar', 'khanna': 'Khanna', 'scott': 'Tim Scott', 'warren': 'Warren'}
@@ -388,34 +398,38 @@ def card6():
     table = (f'<div class="box"><table class="gv"><tr><th style="width:118px">Giver, job title as filed</th><th style="width:54px">To Mast</th><th style="width:54px">To Meeks</th><th>Also gave to</th></tr>{rows}</table>'
              f'<p class="note">Counted: Anthropic in the employer or occupation field, as filed. On {fv("swap_lines", "word")} of Mast’s lines ({fv("swap_usd", "usd")}; Daniel Ziegler, Scott Johnston) his campaign committee filed Anthropic in the occupation field and the job title in the employer field. '
              f'The other leaders: Crawford and Himes (Intelligence), Moolenaar and Khanna (China committee), Tim Scott and Warren (Senate Banking, whose notice sets '
-             f'a hearing with Huang for Dec. 3). Daniel Ziegler gave to {fv("ziegler_leaders", "int")} of the eight leaders. One person is one name as filed, joined across committees by the project’s record; '
+             f'a hearing with Huang for Dec. 3). Daniel Ziegler gave to {fv("ziegler_leaders", "int")} of the eight leaders. One person is one name as filed, matched by name across the committees’ filings; '
              f'names are as the filings give them; no other detail is shown. Totals per person are that person’s gifts to each member’s committees.</p></div>')
-    return page(7, 'Who gave', head, table), head
+    return page(3, 'Who gave', head, table), head
 
 # 7 ------------------------------------------------------------------ sources
 def card7():
     start(8, 'head'); head = 'Sources and method'; part('body')
-    s = [('Money', f'Gifts with Anthropic in the employer or occupation field, to each member’s campaign committee and joint fundraising committee, net of refunds, in the FEC filings on file Nov. 26, 2026, as the project counts them '
-          f'(its ranking of all {fv("house_n", "int")} House members on the same basis). Where it ended up: the recipients’ own memo lines for the joint committees’ shares (Mast Victory Committee, Meeks Victory). '
-          f'Of one gift to Mast’s joint committee, {fv("mast_to_party", "usd")} is reported by none of his committees; the project attributes it to the NRCC, to which the joint committee transfers lump sums (no line names the gift). '
+    s = [('Money', f'Gifts with Anthropic in the employer or occupation field, to each member’s campaign committee and joint fundraising committee, net of refunds, in the FEC filings on file Nov. 26, 2026, counted the same way for every member '
+          f'(the ranking of all {fv("house_n", "int")} House members uses this basis). Where it ended up: the recipients’ own memo lines for the joint committees’ shares (Mast Victory Committee, Meeks Victory). '
+          f'Of one gift to Mast’s joint committee, {fv("mast_to_party", "usd")} is reported by none of his committees; the NRCC’s own report lists it as its share of that gift (a memo line, FEC file {lit("2000696", "FEC file number, nrcc_memo_mast.tsv")}). '
           f'Anthropic’s PAC is shown apart and not added. PAC gifts are dated the day the PAC reported sending them; individuals’ gifts the day the committee reported receiving them. '
-          f'On {fv("swap_lines", "word")} of Mast’s lines ({fv("swap_usd", "usd")}; Daniel Ziegler, Scott Johnston) his campaign committee filed “Anthropic” in the occupation field and the job title in the employer field; they are counted.'),
+          f'On {fv("swap_lines", "word")} of Mast’s lines ({fv("swap_usd", "usd")}; Daniel Ziegler, Scott Johnston) his campaign committee filed “Anthropic” in the occupation field and the job title in the employer field; they are counted. '
+          f'Nvidia: no line in the {fv("six_committees_n", "word")} committees’ filings on file names Nvidia (the same scan finds the Anthropic lines).'),
          ('The interview', 'The joint letters of Mast, Moolenaar and Crawford to Jensen Huang: the first, dated Nov. 4 and released Nov. 5, asked for a closed-door briefing on Nov. 18; the second, of Nov. 12, '
           'asked for the Dec. 1 interview or a subpoena. With the chairmen’s statement of Nov. 23, saved from foreignaffairs.house.gov and the China committee’s site; Meeks’s release of Nov. 24 '
-          'from democrats-foreignaffairs.house.gov; Nvidia’s Form 8-K filings for Huang’s resignation (Nov. 11, 2026) and reinstatement (Nov. 22). The Nov. 12 letter is a scan; the words quoted were checked against its image by the independent audit. The Senate Banking Committee’s notice sets its hearing with Huang for Dec. 3.'),
-         ('Bills and votes', 'Bill records (BILLSTATUS, govinfo.gov) for H.R. 6875, H.R. 3447, H.R. 8170, H.R. 2683 and H.R. 6879: sponsors, cosponsors, the committee’s recorded votes. Lobbying reports: Senate filings '
-          'for Anthropic that name each bill or its Senate companion (a report naming only the companion counts); a second, separate reading of the same filings finds the same reports.'),
+          'from democrats-foreignaffairs.house.gov; Nvidia’s reports to the Securities and Exchange Commission (Form 8-K) for Huang’s resignation (Nov. 11, 2026) and reinstatement (Nov. 22). The Nov. 12 letter is a scan; the words quoted were checked against its image by the independent audit. The Senate Banking Committee’s notice sets its hearing with Huang for Dec. 3.'),
+         ('Bills and votes', 'Congress’s bill status records (govinfo.gov) for H.R. 6875, H.R. 3447, H.R. 8170, H.R. 2683 and H.R. 6879: sponsors, cosponsors, the committee’s recorded votes. Lobbying reports: Senate filings '
+          'for Anthropic and for Nvidia that name each bill or its Senate companion (a report naming only the companion counts); a second, separate reading of the same filings gives Nvidia’s counts and finds the same Anthropic reports.'),
          ('Words and contacts', 'Quotations word for word from saved pages (committee releases, Roll Call, Fox News, the Hudson Institute, Axios via its reader and Yahoo Finance, the Majority Leader’s recap, '
-          'the Sept. 18 letter) and from the posts on X in the project’s collection; the topic and stance tags of that collection are not used. '
-          'Ads: Public First Action’s and Anthropic’s pages, Google’s political ads report, the stations’ public files at the FCC (orders and invoices), the Census Bureau’s district-by-zip table.'),
-         ('Givers', 'Names and job titles as filed (on four of Mast’s lines the title is in the employer field); each giver’s gifts to the other six leaders from the project’s record of every counted gift. Private individuals appear only as their filings show them.'),
+          'Fortune, Reuters as republished by Dunya News, the Sept. 18 letter) and from the posts on X collected for this record; their topic and stance tags are not used.'),
+         ('Ads', f'Public First Action’s July 17 release says it will run ads on the records of {fv("pfa_stated_n", "int")} Republicans and lists {fv("pfa_listed_n", "int")}, Mast among them. '
+          f'Anthropic announced {lit("$20 million", "page:anthropic-publicfirst-20260721.html")} for the group on Feb. 12, 2026 and {lit("$20 million", "page:anthropic-publicfirst-20260721.html")} more on July 21. '
+          f'Google’s political ads report: the group’s video, {fv("ad_start", "dshort")} to {fv("ad_end", "dlong")}, {fv("ad_min", "usd")} to {fv("ad_max", "usd")} spent, aimed at {fv("ad_zips", "int")} zip codes; by the Census Bureau’s district-by-zip table all are wholly or partly in his district ({fv("ad_zips_whole", "int")} wholly). '
+          f'The stations’ public files at the FCC (West Palm Beach market): {fv("tv_ordered_n", "int")} TV spots ordered ({fv("tv_ordered_usd", "usd")} gross); invoices show {fv("tv_aired_n", "int")} aired ({fv("tv_aired_usd", "usd")}), {fv("tv_first_air", "dshort")}–{_reg(str(date.fromisoformat(F["tv_last_air"]).day), "literal", "day of fact tv_last_air", "")}; one station’s invoice is not on file.'),
+         ('Givers', 'Names and job titles as filed (on four of Mast’s lines the title is in the employer field); each giver’s gifts to the other six leaders from the record of every counted gift. Private individuals appear only as their filings show them.'),
          ('Not shown', 'Why anyone gave or acted; what was said at the roundtable, the trip or the interview; who attended on May 4. A gift is not a vote; a joint fundraising committee shares what it '
           'receives; a lobbying report names a bill, not a position.')]
     body = '<div class="box">' + ''.join(f'<div class="src"><b>{esc(a)}.</b> {b}</div>' for a, b in s) + '</div>'
     return page(8, 'Sources', head, body), head
 
 def main():
-    cards = [fn() for fn in (card1, card2, card_gifts, card3, card4, card5, card6, card7)]
+    cards = [fn() for fn in (card1, card2, card6, card_gifts, card3, card5, card4, card7)]   # v7 order: lead, timeline, givers, every gift, bills, contacts, words, sources
     assert len(cards) == N
     jobs, text = [], []
     for i, (h, head) in enumerate(cards, 1):

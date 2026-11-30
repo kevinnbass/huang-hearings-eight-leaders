@@ -89,3 +89,19 @@
   from its start (corpus join; whole-post starts now accepted). Cause class: defect.
 - Note for siblings: tables/pair_summary.tsv changed (meeks rank 13); the all set will see the drift in its inputs. build/checks/try1 is a pre-final run (one false C30 FAIL), kept.
 - Next round must check first: rankings.tsv rank_counted for mast/meeks (C27); the fresh read of v6's wording (dispositions D03-D26).
+
+## Round 7 (2026-11-30, hearing set v7: reader round 3 and the session's rulings)
+- Set out to: dispose of the r3 readers' findings (audit-r3/read_n: 152 rows, 145 confirmed; read_s: 23 rows, 4 confirmed) and apply the session's nine standing rulings and this set's rulings.
+- Planted controls: "#11" (card 1), the motive line (card 2) and "hearings" (card 5 quote) caught by their readers; the number reader did NOT report the planted "$5,275" on card 6 (true $5,725).
+  Every card 6 number re-read from the stations' files, Google's report and Anthropic's page: audit-r3/card6_reverify.tsv, 15 of 15 confirmed (audit-r3/tools/card6_reverify.py).
+- Records read before changing: FEC 2000696 (NRCC memo SA12.29609109, $3,000, "JFC ATTRIB: MAST VICTORY COMMITTEE"); AnthroPAC 1999114 (13 gifts dated June 29: 7 members, 6 other committees);
+  the six committees' filings (0 lines naming Nvidia, 41 naming Anthropic); the nvidia session's LD-2 rows and raw JSON (Nvidia: H.R. 6875 6, 3447 11, 8170 0, 2683 5); Fortune May 2, 2025 and Reuters (Dunya copy) on Huang's closed-door meeting with the committee; the Hudson transcript (Mythos).
+- Changed: build_tables.py (window_house, anthropac_jun29, nrcc_memo_mast, nvidia_gifts_check, nvidia_bill_reports; FEC lines split on newline only: str.splitlines() splits on \x1c), facts.py (v7 facts),
+  landmarks.py (three labels, three quotes), build_cards.py (order 1 lead, 2 timeline, 3 givers, 4 every gift, 5 bills, 6 contacts, 7 words, 8 sources; headlines 1, 2, 5, 6; footer rule 5; plain words; Nvidia side;
+  window band on Mast's lane; 2025 axis label), checks.py (C13 rewritten for Nvidia counts; C14, C16, C17, C20, C22, C23, C24, C26, C29, C32 updated for the new order and words; new C34-C41, C43, C44, controls the v6 build or the planted copies).
+  pages/: anthropac-1999114.fec, fortune-nvidia-hfac-20250502.txt, reuters-dunya-nvidia-hfac.txt (sha256 in SOURCES.tsv). v6 kept: build-v6/, tools-v6/, tables-v6/, story-v6.tsv. pair_summary.tsv unchanged.
+- Refused: read_s's card 3 headline (rule 2, R199; body now gives the July 14 receipt and the PAC's 13 gifts); read_s's card 6 headline "seven months before the first gift" (rule 1). "Party and caucus committees" not printed for the six (the report files two as a joint fundraiser and a PAC): "other committees", named.
+- Checks: checks: 43, FAIL 0, exit 0, three runs on the final files (build/checks/checks_v7_run1-3.txt). Heights: 3300, 3294, 2994, 3255, 3279, 3261, 3261, 3282.
+- Cards: <owner's machine>/huang-hearing-hfac-cards-v7 (cards_text.tsv fb256328d96f...).
+- Failed in round and fixed: all cards over 3,300 px after the footer and new lines (footer's sources sentence dropped, notes cut); FEC parse returned 0 rows (splitlines on \x1c); C30 fragment after a colon (Reuters wording). Cause class: defect.
+- Next round must check first: a fresh read of v7 (new headlines 1, 2, 5, 6; the Nvidia rows on cards 1, 5, 6; the card 4 PAC-day note); card 1 sits at exactly 3,300 px; card 7 still says Meeks's July 2025 letter "came before anyone ... gave" (an act-before-gift line kept as exculpatory; needs the reader's eye under rule 1).

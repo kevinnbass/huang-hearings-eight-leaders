@@ -316,7 +316,7 @@ w('reconcile_nvidia_read.tsv', ['item', 'this_set', 'nvidia_read', 'difference',
 
 
 # ================= v6 (audit-r2 fix round): tables behind the v6 wording, each from a saved page
-THROUGH = '2026-10-20'
+THROUGH = '2026-10-21'   # v7 (audit-r3 read_n): the last filing on file, Navigators Global's Q3 2026 report for Anthropic (7b077098), posted Oct. 21, 2026
 def _api(side):
     seen = {}
     for f in sorted(P.glob(f'lda-api-{side}-*.json')):
@@ -416,3 +416,88 @@ PEOPLE = [('Brian Mast', 'Chairman, House Committee on Foreign Affairs', 'chinas
           ('Howard Lutnick', 'Commerce Secretary', 'fox-20261122-live.html', 'Commerce Secretary Howard Lutnick')]
 w('people_named.tsv', ['name', 'title_as_printed', 'page', 'phrase', 'found'],
   [[a, b, c, d, 'yes' if norm(d) in norm(page_text(P / c)) else 'no'] for a, b, c, d in PEOPLE])
+
+
+# ================= v7 (audit-r3 fix round): tables behind the v7 wording, each from a saved page
+# (a) the lobbyist's gift dated by the receiving committee (the set's rule for a person's gift): Rural America Counts PAC's own report, FEC 1976862
+fec = (P / 'fec-1976862.fec').read_bytes().decode('latin-1').split('\n')
+kl = [l.split('\x1c') for l in fec if l.startswith('SA11A') and '"KEISER"' in l]
+assert len(kl) == 1, 'one Keiser line in FEC 1976862'
+k_date = f'{kl[0][19][:4]}-{kl[0][19][4:6]}-{kl[0][19][6:]}'
+assert abs(float(kl[0][20]) - 3500) < 0.01 and 'NAVIGATORS' in kl[0][23]
+om = rd(T / 'other_money.tsv')
+for o in om:
+    o['ld203_date'] = o['date'] if o['channel'].startswith('lobbyist') else ''
+    if o['channel'].startswith('lobbyist'):
+        o['date'] = k_date
+        o['recipient_date'] = k_date
+        o['source'] = (o['source'] + ' | receiving committee: Rural America Counts PAC, FEC 1976862 ' + kl[0][2] + ', dated ' + k_date).strip(' |')
+w('other_money.tsv', list(om[0].keys()), [list(o.values()) for o in om])
+
+# (b) the lobbying filings on file, each side: count and the last posted
+def _onfile(side):
+    seen = {}
+    for f in sorted(P.glob(f'lda-api-{side}-*.json')):
+        for r in json.loads(f.read_text())['results']:
+            seen[r['filing_uuid']] = r
+    last = max(seen.values(), key=lambda r: r['dt_posted'])
+    return [side, len(seen), last['dt_posted'], last['dt_posted'][:10], last['filing_uuid'], last['registrant']['name'], last['filing_type']]
+w('lda_on_file.tsv', ['side', 'filings_in_api_listing', 'last_posted_as_printed', 'last_posted_date', 'last_uuid', 'last_registrant', 'last_type'],
+  [_onfile('anthropic'), _onfile('nvidia')])
+
+# (c) the chairmen's four bills (Nov. 12 release), both companies' lobbying reports naming each by number or companion number
+#     (latest version of each report; the first posted date of a report naming it)
+QT = {r['qid']: r['quote'] for r in rd(T / 'quotes.tsv')}
+FOURB = [('AI OVERWATCH Act', 'H.R. 6875', 'S. 4456'), ('Chip Security Act', 'H.R. 3447', 'S. 1705'), ('MATCH Act', 'H.R. 8170', 'S. 4281'),
+         ('Remote Access Security Act', 'H.R. 2683', 'S. 3519')]   # S. 3519: the companion as Nvidia's reports pair it ("H.R. 2683/S. 3519"); H.R. 2683's status file lists no related bill
+anl = _latest(_api('anthropic')); nvl2 = _latest(_api('nvidia'))
+four = []
+for fam, num, comp in FOURB:
+    a = [r for r in anl if _pat(num).search(_atext(r)) or _pat(comp).search(_atext(r))]
+    n = [r for r in nvl2 if _pat(num).search(_atext(r)) or _pat(comp).search(_atext(r))]
+    cr = next((b for b in bills if b[0] == 'crawford' and b[1] == num), None)
+    four.append([fam, num, comp, 'yes' if fam in QT['C2'] else 'no', 'yes' if fam in QT['A1'] else 'no', 'yes' if cr else 'no',
+                 len(a), min((r['dt_posted'][:10] for r in a), default=''), len(n), min((r['dt_posted'][:10] for r in n), default=''),
+                 cr[12] if cr else '', cr[16] if cr else ''])
+for r in four:   # the API count equals the project table for Crawford's bills
+    if r[5] == 'yes':
+        assert str(r[6]) == str(r[10]) and str(r[8]) == str(r[11]), r
+w('chairmen_four_both_sides.tsv', ['family', 'bill', 'companion', 'in_chairmen_nov12', 'in_heck_nov22', 'crawford_cosponsor', 'anthropic_reports', 'anthropic_first_posted',
+                                   'nvidia_reports', 'nvidia_first_posted', 'bills_tsv_anthropic', 'bills_tsv_nvidia'], four)
+
+# (d) Himes's bills (own number and related bills) against Nvidia's reports too (rule: Nvidia's side stated or said not searched)
+nnamed = {}
+for r in _api('nvidia'):
+    for m in BILLRX.finditer(_atext(r)):
+        nnamed.setdefault(_key(m.group(1), m.group(2)), set()).add(r['filing_uuid'])
+hbn = []
+for r in rd(T / 'himes_bills_vs_reports.tsv'):
+    keys = [r['code'].lower()] + r['related_bills_119'].split()
+    hbn.append([r['bill'], len({u for k in keys for u in nnamed.get(k, ())})])
+cbn = sorted({u for b in bills if b[0] == 'crawford' for k in (b[2], re.sub(r'[\s.]', '', b[9]).lower()) for u in nnamed.get(k, ())})   # control: Crawford's bills are found
+w('himes_bills_vs_nvidia.tsv', ['bill', 'nvidia_filings_naming_it_or_a_related_bill'], hbn + [['CONTROL: Crawford’s four chip-export bills', len(cbn)]])
+
+# (e) Anthropic's PAC: members it gave to on each day it gave to these two (pack table hard_money.csv, distinct member ids)
+HMF = ROOT / 'research/hard_money.csv'
+with open(HMF, newline='') as f:
+    next(f)
+    hm = [r for r in csv.DictReader(f) if r['payer_id'] == 'C00946111']
+apd = []
+for o in om:
+    if o['channel'].startswith('AnthroPAC'):
+        ms = sorted({r['member_bioguide'] for r in hm if r['date'] == o['date'] and r['member_bioguide']})
+        apd.append([o['member'], o['date'], o['usd'], o['recipient_date'], len(ms), ' '.join(ms), f'research/hard_money.csv sha256 {sha(HMF)[:16]}'])
+        assert KEYS[o['member']] in ms
+w('anthropac_same_day.tsv', ['member', 'pac_date', 'usd', 'recipient_date', 'members_given_that_day', 'bioguides', 'source'], apd)
+
+# (f) plain words: terms defined on the cards, each from a saved page
+TERMS = [('Megaspeed', 'Megaspeed International, a Singapore-based company formerly led by Alice Huang', 'aol-20261115-crawford-thehill.html'),
+         ('CCP', 'Select Committee on the Chinese Communist Party', 'hfac-20261117-huang-agree.html'),
+         ('NDAA', 'National Defense Authorization Act', 'ld2-d0b9f104-2212-4fcc-8304-5c978c366768.html'),
+         ('chairmen report', 'The three chairmen who summoned Huang: the records that tie them to Anthropic', 'chairmen-repo-README.md'),
+         ('chairmen report date', 'fourth version (Nov 30, 2026)', 'chairmen-repo-README.md'),
+         ('Himes May 12 occasion', 'at the Politico Security Summit', 'meritalk-20260512-himes.html'),
+         ('Himes May 12 occasion', 'conflict between the Trump administration and Anthropic', 'meritalk-20260512-himes.html'),
+         ('Himes May 12 occasion', 'Rep. Jim Himes, D-Conn., ranking member of the House Intelligence Committee, said at the same event', 'meritalk-20260512-himes.html')]
+w('terms.tsv', ['term', 'phrase', 'page', 'found'], [[a, b, c, 'yes' if norm(b) in norm(page_text(P / c)) else 'no'] for a, b, c in TERMS])
+print('v7 tables written')

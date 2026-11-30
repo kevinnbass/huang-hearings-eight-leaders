@@ -1,0 +1,174 @@
+<!doctype html><html><head><meta charset="utf-8"><style>/* copied 2026-11-29 from <owner's machine>/member-ricketts-2.html (the project card style; shared builder not edited) */
+@font-face{font-family:'Inter';font-weight:400;font-style:normal;src:url('file:///usr/share/fonts/opentype/inter/Inter-Regular.otf');}@font-face{font-family:'Inter';font-weight:500;font-style:normal;src:url('file:///usr/share/fonts/opentype/inter/Inter-Medium.otf');}@font-face{font-family:'Inter';font-weight:600;font-style:normal;src:url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf');}@font-face{font-family:'Inter';font-weight:700;font-style:normal;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf');}@font-face{font-family:'Noto Serif';font-weight:400;font-style:normal;src:url('file:///usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf');}@font-face{font-family:'Noto Serif';font-weight:700;font-style:normal;src:url('file:///usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf');}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:430px;background:#FAF9F5;color:#141413;font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+body{padding:17px 20px 15px;display:flex;flex-direction:column}
+body.card{min-height:538px}
+body.lead{height:538px}
+body.lead .foot{margin-top:auto}
+svg{display:block}
+b{font-weight:700}
+.mast{display:flex;justify-content:space-between;align-items:baseline;font-size:8.8px;letter-spacing:1.5px;font-weight:700;color:#77736A;text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid #E1DCD0}
+.mast .pg{letter-spacing:0.6px;color:#4A4843}
+.who{margin-top:15px}
+.name{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:28px;letter-spacing:-0.5px;line-height:1.1}
+.role{font-size:11.5px;color:#4A4843;margin-top:6px;line-height:1.35;font-weight:500}
+.hero{margin-top:22px;padding-left:13px;border-left:3px solid #C96442}
+.hero .n{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:66px;letter-spacing:-2px;line-height:0.98}
+.hero .l{font-size:15.5px;font-weight:600;margin-top:8px;line-height:1.28}
+.hero .l em{font-style:normal;color:#9A3E20}
+.hero .s{font-size:11px;color:#4A4843;margin-top:6px;line-height:1.4}
+.rk{margin-top:9px}
+.rkh{display:flex;justify-content:space-between;align-items:baseline;font-size:8.4px;letter-spacing:1.2px;font-weight:700;color:#77736A;text-transform:uppercase;padding-bottom:3px}
+.rkh .rks{letter-spacing:0;text-transform:none;font-weight:500;font-size:9.4px}
+.rkg{display:grid;grid-template-columns:0.9fr auto 1.2fr auto 1.2fr;align-items:start;border-top:1px solid #E1DCD0;border-bottom:1px solid #E1DCD0}
+.rkc{padding:3px 0}
+.rko{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:16px;line-height:1.1;color:#77736A;padding:4px 8px 0}
+.rkn{white-space:nowrap;line-height:1.1}
+.rkr{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:18px;letter-spacing:-0.4px;color:#141413}
+.rkt{font-family:'Inter',system-ui,sans-serif;font-size:9px;font-weight:600;letter-spacing:0;color:#77736A}
+.rkv{font-size:11.5px;font-weight:700;color:#9A3E20}
+.rkl{font-size:9.4px;line-height:1.25;color:#4A4843;margin-top:1px}
+.rkx{color:#77736A}
+.rk+.pts{margin-top:1px;border-top:0}
+.pts{list-style:none;margin-top:18px;border-top:1px solid #E1DCD0;padding-top:4px}
+.pts li{position:relative;padding:9px 0 9px 15px;font-size:12.8px;line-height:1.42;color:#141413;border-bottom:1px solid #EEEBE2}
+.pts li:last-child{border-bottom:0}
+.pts li:before{content:"";position:absolute;left:0;top:15px;width:5.5px;height:5.5px;background:#C96442;border-radius:1px}
+.foot{margin-top:12px;padding-top:9px;border-top:1px solid #E1DCD0;font-size:9.4px;line-height:1.45;color:#77736A}
+.foot b{color:#4A4843;font-weight:600}
+.ph{margin-top:12px}
+.ph .k{font-size:9.2px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:#9A3E20}
+.ph h2{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:20.5px;line-height:1.18;letter-spacing:-0.3px;margin-top:5px}
+.box{background:#FFFFFF;border:1px solid #E1DCD0;border-radius:9px;padding:12px 13px 10px;margin-top:11px}
+.box.chart{padding:9px 0 5px}
+.sec{font-size:9.2px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:#77736A;margin-bottom:7px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding-top:8px}
+.row:first-of-type{padding-top:0}
+.row .l{font-size:13px;font-weight:600;line-height:1.3}
+.row .v{font-size:13.2px;font-weight:700;white-space:nowrap}
+.row.zero .l,.row.zero .v{color:#77736A;font-weight:500}
+.det{font-size:11.4px;color:#4A4843;line-height:1.44;padding:3px 0 9px;border-bottom:1px solid #EEEBE2}
+.det:last-child{border-bottom:0;padding-bottom:1px}
+.split{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:6px 0 4px;background:#EEEBE2}
+.split i{display:block;height:100%;background:#C96442}
+.split i.j{background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+.mo{display:grid;grid-template-columns:58px 1fr auto;gap:0 7px;align-items:center;font-size:11px;line-height:1.9}
+.mo.wide{grid-template-columns:78px 1fr 70px;font-size:11.6px}
+.mo2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+.mo.g{grid-template-columns:auto 1fr auto;font-size:11.2px}
+.mo .b i.j{background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+tr.tot td{border-top:1.5px solid #E1DCD0;font-size:11.2px;color:#4A4843;padding-top:8px} tr.tot td.a{color:#9A3E20;font-size:12.6px} tr.tot td.nv{color:#6F7B62;font-size:12.6px}
+.sec.in,.note.in{padding:0 13px}
+.under{margin:9px 13px 5px;padding-top:10px;border-top:1px solid #EEEBE2} .note.in{margin-top:2px;padding-bottom:4px}
+td .hw{display:block;color:#77736A;font-size:10.2px;margin-top:2px;line-height:1.3;font-weight:400}
+.mo .m{color:#4A4843;font-weight:500}
+.mo .b{height:7px;background:#EEEBE2;border-radius:2px;overflow:hidden}
+.mo .b i{display:block;height:100%;background:#C96442;border-radius:2px}
+.mo .a{text-align:right;font-weight:600}
+.mo .a span{color:#77736A;font-weight:400}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+table.txt th+th{width:104px}
+th{font-size:8.6px;letter-spacing:0.8px;text-transform:uppercase;color:#77736A;font-weight:700;text-align:right;padding:0 0 5px 6px;vertical-align:bottom;line-height:1.25}
+th:first-child{text-align:left;padding-left:0}
+th+th{width:60px}
+td{font-size:12.2px;padding:8px 0 8px 6px;border-top:1px solid #EEEBE2;vertical-align:top;text-align:right;font-weight:700}
+td:first-child{text-align:left;padding-left:0;font-weight:400}
+td .bn{font-weight:700;font-size:12.6px}
+td .nm{color:#4A4843;font-size:11.2px;display:block;margin-top:2px;line-height:1.3}
+td.a{color:#9A3E20} td.z{color:#77736A;font-weight:400} td.nv{color:#6F7B62}
+.pill{display:inline-block;font-size:7.8px;letter-spacing:0.7px;font-weight:700;text-transform:uppercase;padding:1.5px 5px;border-radius:3px;margin-right:6px;vertical-align:1.5px;border:1px solid #E1DCD0;color:#4A4843;background:#FAF9F5}
+.pill.s{background:#C96442;border-color:#C96442;color:#fff}
+.feed{list-style:none;position:relative;margin-left:4px}
+.feed:before{content:"";position:absolute;left:3.5px;top:8px;bottom:10px;width:1.2px;background:#E1DCD0}
+.feed li{position:relative;padding:0 0 9px 17px;display:grid;grid-template-columns:90px 1fr;gap:0 6px;align-items:baseline}
+.feed li:last-child{padding-bottom:0}
+.feed li:before{content:"";position:absolute;left:0;top:3px;width:8px;height:8px;border-radius:50%;background:#FFFFFF;border:1.8px solid #3B4A5E}
+.feed li.money:before{background:#C96442;border-color:#C96442}
+.feed li.pfa:before{border-color:#9A3E20;background:#F8ECE6}
+.feed li.anth:before{border-color:#C96442}
+.feed .d{font-size:10.4px;font-weight:700;color:#4A4843;line-height:1.4}
+.feed .tg{font-size:7.4px;letter-spacing:0.6px;font-weight:700;padding:1.2px 4px;border-radius:3px;margin-right:5px;vertical-align:1.2px;background:#EEF1F4;color:#3B4A5E}
+.feed li.money .tg,.feed li.pfa .tg,.feed li.anth .tg{background:#F8ECE6;color:#9A3E20}
+.feed .x{font-size:11.8px;line-height:1.38}
+.note{font-size:10.8px;line-height:1.45;color:#4A4843;margin-top:8px}
+.lim{font-size:10.8px;line-height:1.48;color:#4A4843}
+.lim b{color:#141413}
+.gl{display:grid;grid-template-columns:54px 1fr auto;gap:0 8px;align-items:baseline;padding:4.5px 0;border-bottom:1px solid #EEEBE2}
+.gl:last-of-type{border-bottom:0}
+.gl .gd{font-size:10.4px;font-weight:700;color:#4A4843}
+.gl .gn{font-size:12.2px;font-weight:600;line-height:1.3}
+.gl .gn i{font-style:normal;font-weight:400;color:#4A4843;font-size:11.2px}
+.gl .gv{font-size:12.6px;font-weight:700;white-space:nowrap}
+.gl.a .gn,.gl.a .gv{color:#9A3E20}
+.gl.t{border-top:1.5px solid #E1DCD0;border-bottom:0;padding-top:6px;margin-top:2px}
+.gl.t .gn,.gl.t .gv{font-weight:700}
+.qb{display:grid;grid-template-columns:88px 1fr 128px;gap:0 8px;align-items:center;padding:3px 0}
+.qb .ql{font-size:10.6px;color:#4A4843;font-weight:600}
+.qb .qt{height:9px;background:#EEEBE2;border-radius:2px;position:relative;overflow:hidden}
+.qb .qt b{position:absolute;left:0;top:0;bottom:0;background:#3B4A5E;opacity:.38;border-radius:2px}
+.qb .qt i{position:absolute;left:0;top:0;bottom:0;background:#C96442;border-radius:2px}
+.qb .qv{font-size:10.6px;font-weight:700;text-align:right;white-space:nowrap}
+.qb .qv.z{color:#77736A;font-weight:500}
+.node{border:1px solid #E1DCD0;border-radius:8px;padding:8px 11px;background:#FAF9F5}
+.node.a{border-color:#C96442;background:#F8ECE6}
+.node .nn{font-size:13.6px;font-weight:700;line-height:1.25}
+.node .nd{font-size:11.2px;color:#4A4843;line-height:1.44;margin-top:3px}
+.node .nd b{color:#141413}
+.arr{position:relative;padding:8px 0 11px 34px}
+.arr:before{content:"";position:absolute;left:15px;top:0;bottom:6px;width:2px;background:#77736A}
+.arr:after{content:"";position:absolute;left:10.5px;bottom:0;border-left:5.5px solid transparent;border-right:5.5px solid transparent;border-top:7px solid #77736A}
+.arr.a:before{background:#C96442} .arr.a:after{border-top-color:#C96442}
+.arr.end{padding-bottom:2px} .arr.end:after{display:none} .arr.end:before{bottom:auto;height:14px}
+.arr .amt{font-family:'Noto Serif',Georgia,serif;font-weight:700;font-size:19px;letter-spacing:-0.4px;line-height:1.1}
+.arr.a .amt{color:#9A3E20}
+.arr .how{font-size:10.8px;color:#4A4843;line-height:1.4;margin-top:2px}
+.split3{display:flex;gap:2px;height:9px;border-radius:3px;overflow:hidden;margin:1px 0 7px}
+.split3 i{display:block;height:100%}
+.lg{display:grid;grid-template-columns:10px 1fr auto;gap:0 7px;align-items:center;font-size:11.6px;line-height:1.75}
+.lg .sw{width:9px;height:9px;border-radius:2px}
+.lg .lv{font-weight:700}
+.bl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 0 5px;border-top:1px solid #EEEBE2;align-items:baseline}
+.sec+.bl{border-top:0;padding-top:0}
+.bl .bn2{font-size:12.2px;font-weight:600}
+.bl .bv{font-size:12.4px;font-weight:700}
+.bl .bb{grid-column:1 / 3;height:6px;background:#EEEBE2;border-radius:3px;overflow:hidden}
+.bl .bb i{display:block;height:100%;border-radius:3px;background:#3B4A5E}
+.bl .bb i.a{background:#C96442}
+.bl .bq{grid-column:1 / 3;font-size:10.6px;color:#4A4843;line-height:1.35}
+.bl.ref .bn2,.bl.ref .bv{font-weight:500;color:#4A4843} .bl.ref .bb i{background:#77736A}
+.rg{display:flex;gap:2px;height:15px;border-radius:4px;overflow:hidden;background:#EEEBE2;margin:2px 0 7px}
+.rg i{display:block;height:100%} .rg i.d{background:#9A3E20} .rg i.m{background:#C96442}
+.rg i.p{background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+.rgk{display:flex;flex-wrap:wrap;gap:3px 13px;font-size:10.4px;color:#4A4843;margin-bottom:9px}
+.rgk .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:#EEEBE2}
+.rgk .sw.d{background:#9A3E20} .rgk .sw.m{background:#C96442} .rgk .sw.p{background:repeating-linear-gradient(135deg,#C96442 0 3px,#F8ECE6 3px 6px)}
+.sp{flex:1 1 auto}
+.stack{display:block;padding:0;background:#FAF9F5}
+
+.q{font-size:12px;line-height:1.45;padding:7px 0 7px 11px;border-left:2.5px solid #E1DCD0;margin-top:9px}
+.q.c{border-left-color:#9A3E20}.q.a{border-left-color:#3D4F6B}
+.q .w{display:block;font-size:9.6px;color:#77736A;margin-top:3px;line-height:1.35}
+.q .who{display:block;font-size:9px;letter-spacing:0.9px;text-transform:uppercase;font-weight:700;color:#4A4843;margin-bottom:3px}
+.lgd{display:flex;flex-wrap:wrap;gap:3px 11px;font-size:9.6px;color:#4A4843;margin:6px 13px 0;line-height:1.35}
+.lgd span{display:inline-flex;align-items:center;gap:4px}
+.cb{display:grid;grid-template-columns:150px 1fr 52px;gap:0 7px;align-items:center;font-size:10.8px;line-height:1.25;padding:2.6px 0}
+.cb .n{font-weight:500;white-space:nowrap}
+.cb.k .n{font-weight:700}
+.cb .t{font-size:7.6px;letter-spacing:0.6px;font-weight:700;text-transform:uppercase;border:1px solid #9A3E20;color:#9A3E20;border-radius:3px;padding:0.5px 3px;margin-left:4px;vertical-align:1px}
+.cb .b{height:9px;background:#EEEBE2;border-radius:2px;overflow:hidden}
+.cb .b i{display:block;height:100%;background:#B9B3A6;border-radius:2px}
+.cb.k .b i{background:#C96442}
+.cb .v{text-align:right;font-weight:600}
+.cb.k .v{font-weight:700;color:#9A3E20}
+.dl{display:grid;grid-template-columns:16px 74px 1fr;gap:0 6px;align-items:baseline;font-size:10.6px;line-height:1.36;padding:3px 0;border-top:1px solid #EEEBE2}
+.dl .d{font-weight:700;color:#4A4843;font-size:10px}
+.gv{display:grid;grid-template-columns:1fr 62px;gap:0 8px;padding:6px 0;border-top:1px solid #EEEBE2;align-items:baseline}
+.gv .g{font-size:12.2px;font-weight:600;line-height:1.3}
+.gv .g i{display:block;font-style:normal;font-weight:400;color:#4A4843;font-size:10.4px;margin-top:1px}
+.gv .a{text-align:right;font-size:12.6px;font-weight:700}
+.gv.top .g,.gv.top .a{color:#9A3E20}
+.gv.z .g,.gv.z .a{color:#77736A;font-weight:500}
+.src{font-size:10.4px;line-height:1.45;color:#4A4843;padding:6px 0;border-top:1px solid #EEEBE2}.src:first-child{border-top:0;padding-top:0}.src b{color:#141413}
+.mini{font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#77736A;margin:10px 0 3px}
+</style></head><body class="card"><div class="mast"><span>House Intelligence · Anthropic &amp; Congress</span><span class="pg">5 / 7</span></div><div class="ph"><div class="k">The record on one axis</div><h2>81% of the $74,500 arrived from July 14 to Oct. 5, 2026; the other $16,000 came in Aug.–Sept. 2025</h2></div><div class="box chart"><div class="sec in">Employees’ gifts and the record around them</div><svg width="404" height="328" viewBox="0 0 404 328" font-family="Inter" font-size="8.6"><rect x="306.3" y="14" width="46.2" height="178" fill="#F8ECE6" opacity="0.8"/><line x1="95.9" y1="22" x2="95.9" y2="304" stroke="#EEEBE2" stroke-width="0.8"/><text x="95.9" y="317" text-anchor="middle" fill="#4A4843" font-weight="400">July</text><line x1="147.1" y1="22" x2="147.1" y2="304" stroke="#EEEBE2" stroke-width="0.8"/><text x="147.1" y="317" text-anchor="middle" fill="#4A4843" font-weight="400">Oct</text><line x1="198.3" y1="22" x2="198.3" y2="304" stroke="#EEEBE2" stroke-width="0.8"/><text x="198.3" y="317" text-anchor="middle" fill="#4A4843" font-weight="700">2026</text><line x1="248.4" y1="22" x2="248.4" y2="304" stroke="#EEEBE2" stroke-width="0.8"/><text x="248.4" y="317" text-anchor="middle" fill="#4A4843" font-weight="400">April</text><line x1="299.1" y1="22" x2="299.1" y2="304" stroke="#EEEBE2" stroke-width="0.8"/><text x="299.1" y="317" text-anchor="middle" fill="#4A4843" font-weight="400">July</text><line x1="350.3" y1="22" x2="350.3" y2="304" stroke="#EEEBE2" stroke-width="0.8"/><text x="350.3" y="317" text-anchor="middle" fill="#4A4843" font-weight="400">Oct</text><text x="302.3" y="109" text-anchor="end" font-weight="700" fill="#9A3E20" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">$60,500 shaded</text><line x1="62" y1="96" x2="392" y2="96" stroke="#E1DCD0"/><polyline points="62,96.0 136.0,96.0 136.0,90.6 136.0,90.6 136.0,85.2 310.8,85.2 310.8,79.8 352.5,79.8 352.5,49.1 352.5,49.1 352.5,26.0 383.1,26.0" fill="none" stroke="#C96442" stroke-width="1.8"/><line x1="66" y1="25" x2="82" y2="25" stroke="#C96442" stroke-width="1.8"/><text x="86" y="28" font-weight="700" fill="#C96442">Crawford $45,500</text><polyline points="62,96.0 128.2,96.0 128.2,85.2 306.3,85.2 306.3,79.8 306.9,79.8 306.9,72.2 306.9,72.2 306.9,66.8 307.4,66.8 307.4,59.1 309.6,59.1 309.6,51.4 383.1,51.4" fill="none" stroke="#3D4F6B" stroke-width="1.8" stroke-dasharray="4 2.5"/><line x1="66" y1="38" x2="82" y2="38" stroke="#3D4F6B" stroke-width="1.8" stroke-dasharray="4 2.5"/><text x="86" y="41" font-weight="700" fill="#3D4F6B">Himes $29,000</text><text x="58" y="29" text-anchor="end" fill="#4A4843">running</text><text x="58" y="39" text-anchor="end" fill="#4A4843">totals</text><line x1="62" y1="122" x2="392" y2="122" stroke="#EEEBE2" stroke-width="0.8"/><text x="56" y="122" text-anchor="end" font-weight="700" fill="#141413">Crawford</text><text x="56" y="131" text-anchor="end" fill="#4A4843">gifts</text><line x1="62" y1="170" x2="392" y2="170" stroke="#EEEBE2" stroke-width="0.8"/><text x="56" y="170" text-anchor="end" font-weight="700" fill="#141413">Himes</text><text x="56" y="179" text-anchor="end" fill="#4A4843">gifts</text><line x1="62" y1="214" x2="392" y2="214" stroke="#EEEBE2" stroke-width="0.8"/><text x="56" y="214" text-anchor="end" font-weight="700" fill="#141413">Crawford</text><text x="56" y="223" text-anchor="end" fill="#4A4843">acts</text><line x1="62" y1="240" x2="392" y2="240" stroke="#EEEBE2" stroke-width="0.8"/><text x="56" y="240" text-anchor="end" font-weight="700" fill="#141413">Himes</text><text x="56" y="249" text-anchor="end" fill="#4A4843">acts</text><line x1="62" y1="268" x2="392" y2="268" stroke="#EEEBE2" stroke-width="0.8"/><text x="56" y="271" text-anchor="end" font-weight="700" fill="#141413">Anthropic</text><line x1="62" y1="294" x2="392" y2="294" stroke="#EEEBE2" stroke-width="0.8"/><text x="56" y="297" text-anchor="end" font-weight="700" fill="#141413">Dates</text><line x1="62" y1="198" x2="392" y2="198" stroke="#E1DCD0" stroke-width="1"/><circle cx="128.2" cy="170.0" r="4.9" fill="#3D4F6B" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="136.0" cy="122.0" r="3.5" fill="#C96442" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="136.0" cy="114.0" r="3.5" fill="#C96442" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="306.3" cy="170.0" r="3.5" fill="#3D4F6B" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="306.9" cy="162.0" r="4.2" fill="#3D4F6B" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="306.9" cy="162.0" r="1.6" fill="#fff"/><circle cx="306.9" cy="178.0" r="3.5" fill="#3D4F6B" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="307.4" cy="154.0" r="4.2" fill="#3D4F6B" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="307.4" cy="154.0" r="1.6" fill="#fff"/><circle cx="309.6" cy="186.0" r="4.2" fill="#3D4F6B" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="309.6" cy="186.0" r="1.6" fill="#fff"/><circle cx="310.8" cy="122.0" r="3.5" fill="#C96442" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="352.5" cy="122.0" r="8.3" fill="#fff" fill-opacity="0.7" stroke="#C96442" stroke-width="1.6"/><circle cx="352.5" cy="106.0" r="7.2" fill="#fff" fill-opacity="0.7" stroke="#C96442" stroke-width="1.6"/><rect x="299.0" y="118.6" width="6.8" height="6.8" fill="#141413"/><path d="M256.2,117.8 L260.5,122.0 L256.2,126.2 L252.0,122.0 Z" fill="#141413"/><rect x="343.5" y="166.6" width="6.8" height="6.8" fill="#141413"/><path d="M69.8,208.0 L73.8,215.4 L65.8,215.4 Z" fill="#9A3E20"/><path d="M66.3,238.0 H74.3 M70.3,234.0 V242.0" stroke="#3D4F6B" stroke-width="2.2"/><path d="M173.9,208.0 L177.9,215.4 L169.9,215.4 Z" fill="#9A3E20"/><polygon points="173.9,261.2 175.0,264.4 178.4,264.5 175.8,266.6 176.7,269.9 173.9,268.0 171.0,269.9 172.0,266.6 169.3,264.5 172.7,264.4" fill="#4A4843"/><path d="M190.5,208.0 L194.5,215.4 L186.5,215.4 Z" fill="#9A3E20"/><path d="M187.1,212.0 H195.1 M191.1,208.0 V216.0" stroke="#9A3E20" stroke-width="2.2"/><rect x="205.9" y="262.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M207.3,264.6 H210.5 M207.3,266.8 H210.5" stroke="#4A4843" stroke-width="0.9"/><rect x="205.9" y="256.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M207.3,258.6 H210.5 M207.3,260.8 H210.5" stroke="#4A4843" stroke-width="0.9"/><rect x="255.4" y="262.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M256.8,264.6 H260.0 M256.8,266.8 H260.0" stroke="#4A4843" stroke-width="0.9"/><rect x="256.0" y="262.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M257.4,264.6 H260.6 M257.4,266.8 H260.6" stroke="#4A4843" stroke-width="0.9"/><path d="M259.6,208.0 L263.6,215.4 L255.6,215.4 Z" fill="#9A3E20"/><path d="M267.2,238.0 H275.2 M271.2,234.0 V242.0" stroke="#3D4F6B" stroke-width="2.2"/><path d="M303.5,208.0 L307.5,215.4 L299.5,215.4 Z" fill="#9A3E20"/><rect x="306.1" y="262.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M307.5,264.6 H310.7 M307.5,266.8 H310.7" stroke="#4A4843" stroke-width="0.9"/><rect x="306.6" y="262.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M308.0,264.6 H311.2 M308.0,266.8 H311.2" stroke="#4A4843" stroke-width="0.9"/><rect x="306.6" y="256.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M308.0,258.6 H311.2 M308.0,260.8 H311.2" stroke="#4A4843" stroke-width="0.9"/><rect x="356.7" y="262.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M358.1,264.6 H361.3 M358.1,266.8 H361.3" stroke="#4A4843" stroke-width="0.9"/><rect x="357.8" y="262.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M359.2,264.6 H362.4 M359.2,266.8 H362.4" stroke="#4A4843" stroke-width="0.9"/><rect x="357.8" y="256.0" width="6.0" height="8.0" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M359.2,258.6 H362.4 M359.2,260.8 H362.4" stroke="#4A4843" stroke-width="0.9"/><path d="M368.6,296.0 L368.6,288.0 L373.8,290.0 L368.6,292.0" fill="#141413" stroke="#141413" stroke-width="1"/><path d="M366.0,212.0 H372.4 M369.2,208.8 V215.2" stroke="#9A3E20" stroke-width="2.2"/><path d="M369.3,238.0 H375.7 M372.5,234.8 V241.2" stroke="#3D4F6B" stroke-width="2.2"/><path d="M370.4,205.0 H376.8 M373.6,201.8 V208.2" stroke="#9A3E20" stroke-width="2.2"/><path d="M371.0,231.0 H377.4 M374.2,227.8 V234.2" stroke="#3D4F6B" stroke-width="2.2"/><path d="M372.1,219.0 H378.5 M375.3,215.8 V222.2" stroke="#9A3E20" stroke-width="2.2"/><path d="M372.1,245.0 H378.5 M375.3,241.8 V248.2" stroke="#3D4F6B" stroke-width="2.2"/><path d="M372.7,212.0 H379.1 M375.9,208.8 V215.2" stroke="#9A3E20" stroke-width="2.2"/><path d="M373.2,205.0 H379.6 M376.4,201.8 V208.2" stroke="#9A3E20" stroke-width="2.2"/><polygon points="379.2,261.2 380.4,264.4 383.8,264.5 381.1,266.6 382.0,269.9 379.2,268.0 376.4,269.9 377.3,266.6 374.6,264.5 378.0,264.4" fill="#4A4843"/><path d="M376.6,238.0 H383.0 M379.8,234.8 V241.2" stroke="#3D4F6B" stroke-width="2.2"/><path d="M384.2,296.0 L388.2,288.6 L380.2,288.6 Z" fill="#141413"/><text x="362.2" y="227.0" text-anchor="end" font-weight="600" fill="#9A3E20" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" data-cluster="ca 5">5 in Nov. 4–17</text><text x="365.5" y="241.0" text-anchor="end" font-weight="600" fill="#3D4F6B" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" data-cluster="ha 4">4 in Nov. 10–23</text><text x="264.2" y="243.0" text-anchor="end" font-weight="600" fill="#141413" data-mark-x="271.2">May 12: Himes on Anthropic</text><line x1="369.2" y1="208" x2="369.2" y2="24" stroke="#141413" stroke-width="0.6" stroke-dasharray="2 2"/><text x="372.2" y="22" text-anchor="end" font-weight="600" fill="#141413">First joint letter, Nov. 4 (released Nov. 5)</text><text x="375.2" y="280" text-anchor="end" font-weight="600" fill="#141413">Heck, Nov. 22</text><text x="380.2" y="306" text-anchor="end" font-weight="600" fill="#141413">Interview, Dec. 1</text></svg><div class="lgd"><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><circle cx="6.5" cy="6.5" r="4.2" fill="#C96442" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/></svg> gift to his campaign</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><circle cx="6.5" cy="6.5" r="4.2" fill="#fff" fill-opacity="0.7" stroke="#C96442" stroke-width="1.6"/></svg> to his joint fundraising committee</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><circle cx="6.5" cy="6.5" r="4.2" fill="#3D4F6B" fill-opacity="0.92" stroke="#fff" stroke-width="0.8"/><circle cx="6.5" cy="6.5" r="1.6" fill="#fff"/></svg> to his leadership PAC</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><rect x="3.1" y="3.1" width="6.8" height="6.8" fill="#141413"/></svg> Anthropic’s PAC (on the day it reported sending)</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M6.5,2.2 L10.8,6.5 L6.5,10.8 L2.2,6.5 Z" fill="#141413"/></svg> lobbyist for Anthropic</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M6.5,2.3 L10.7,10.1 L2.3,10.1 Z" fill="#9A3E20"/></svg> bill cosponsored or introduced</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M2.3,6.5 H10.7 M6.5,2.3 V10.7" stroke="#3D4F6B" stroke-width="2.2"/></svg> letter or statement</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><rect x="3.3" y="2.3" width="6.3" height="8.4" fill="#fff" stroke="#4A4843" stroke-width="1.3"/><path d="M4.8,5.0 H8.2 M4.8,7.3 H8.2" stroke="#4A4843" stroke-width="0.9"/></svg> Anthropic lobbying report naming his bills</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><polygon points="6.5,1.5 7.7,4.8 11.3,4.9 8.5,7.1 9.5,10.6 6.5,8.6 3.5,10.6 4.5,7.1 1.7,4.9 5.3,4.8" fill="#4A4843"/></svg> Anthropic statement</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M6.5,10.7 L6.5,2.3 L12.0,4.4 L6.5,6.5" fill="#141413" stroke="#141413" stroke-width="1"/></svg> election</span><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M6.5,10.7 L10.7,2.9 L2.3,2.9 Z" fill="#141413"/></svg> interview</span></div></div><div class="box"><div class="sec">The dated record</div><div class="dl"><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M2.7,6.5 H10.3 M6.5,2.7 V10.3" stroke="#3D4F6B" stroke-width="2.2"/></svg></span><span class="d">May 16, 2025</span><span>Himes and others back limits on Nvidia chip exports</span></div><div class="dl"><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M2.7,6.5 H10.3 M6.5,2.7 V10.3" stroke="#9A3E20" stroke-width="2.2"/></svg></span><span class="d">Dec. 19, 2025</span><span>Crawford: “We must starve China of the compute they need to compete …”</span></div><div class="dl"><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M2.7,6.5 H10.3 M6.5,2.7 V10.3" stroke="#3D4F6B" stroke-width="2.2"/></svg></span><span class="d">May 12, 2026</span><span>Himes on Anthropic: “We ought to be cultivating, not damaging, our relationship with the producer of this remarkable new technology”</span></div><div class="dl"><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M6.5,2.7 L10.3,9.7 L2.7,9.7 Z" fill="#9A3E20"/></svg></span><span class="d">July 9, 2026</span><span>Crawford introduces H.R. 9624 (intelligence)</span></div><div class="dl"><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M6.5,10.3 L6.5,2.7 L11.4,4.6 L6.5,6.5" fill="#141413" stroke="#141413" stroke-width="1"/></svg></span><span class="d">Nov. 3, 2026</span><span>Election Day</span></div><div class="dl"><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M2.7,6.5 H10.3 M6.5,2.7 V10.3" stroke="#9A3E20" stroke-width="2.2"/></svg></span><span class="d">Nov. 4, 2026</span><span>Three chairmen’s first joint letter (released Nov. 5)</span></div><div class="dl"><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><path d="M2.7,6.5 H10.3 M6.5,2.7 V10.3" stroke="#9A3E20" stroke-width="2.2"/></svg></span><span class="d">Nov. 12, 2026</span><span>Second: an interview on Dec. 1, or a subpoena</span></div><div class="dl"><span><svg width="13" height="13" viewBox="0 0 13 13" style="display:inline-block;vertical-align:-2px"><polygon points="6.5,1.9 7.6,5.0 10.8,5.1 8.3,7.1 9.2,10.2 6.5,8.4 3.8,10.2 4.7,7.1 2.2,5.1 5.4,5.0" fill="#4A4843"/></svg></span><span class="d">Nov. 22, 2026</span><span>Anthropic’s Sarah Heck urges three chip bills</span></div><div class="note">Of the shaded $60,500, $38,500 went to Crawford and $22,000 to Himes. Moolenaar and Krishnamoorthi had written to Huang on April 16, 2025. The chairmen’s first joint letter (dated Nov. 4) cites “Recent reports raise significant national security concerns regarding the PRC’s access to sensitive U.S. technology …” and asks about his “interactions with a publicly reported People’s Republic of China (PRC) intelligence asset,” a Megaspeed executive; the three chairmen signed it, Himes did not.</div></div><div class="foot"><b>A person’s gift is that person’s own money; employer and occupation as filed. A record shows dates, not a motive.</b><br>Sources: the committees’ own FEC reports (on file Nov. 26, 2026); Senate lobbying filings; committee releases. Independently audited; v6. Built Nov. 30, 2026.</div></body></html>

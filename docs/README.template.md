@@ -131,16 +131,23 @@ changed since it was read).
 
 ## The audits and the cross-check
 
-Each set was read element by element by an auditor that did not build it, working from the cards and the saved records, and each finding that was not a plain confirmation got one written disposition. On Nov. 30, 2026 the sets were also
-cross-checked against each other and against the published three-chairmen repository.
+Each set was read element by element by an auditor that did not build it, working from the cards and the saved records, and each
+finding that was not a plain confirmation got one written disposition. Then came rounds of two independent readers each: a numbers
+reader (every number and quotation against the primary records) and a story-and-fairness reader, each reading a copy of the cards
+into which faults had been planted on purpose, to show whether the reader catches them. On Nov. 30, 2026 the sets were also
+cross-checked against each other and against the published three-chairmen repository. The cards carry no version label; their
+footer points here.
+
+{{VERSION_TABLE}}
+
+{{READER_ROUNDS}}
 
 {{AUDITS}}
 
 {{XCHECK}}
 
-A reader round that was still running when this copy was made (the sets' `audit-r3/` folders, whose copies hold planted faults and
-which have no dispositions yet) is not included. Every error found and how it was fixed, version by version, and the counting rule
-for reattributions applied on Nov. 30, 2026, with the lines it touches across Congress: [`CHANGES.md`](CHANGES.md).
+Every finding that was not a plain confirmation and what was done about it, round by round, every version, and the counting rule for
+reattributions applied on Nov. 30, 2026, with the lines it touches across Congress: [`CHANGES.md`](CHANGES.md).
 
 ## Layout
 

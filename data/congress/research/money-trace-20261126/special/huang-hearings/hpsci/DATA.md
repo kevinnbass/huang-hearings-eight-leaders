@@ -26,3 +26,14 @@ Start here: `tables/pair_summary.tsv` (one row per member; read by the combined 
 | hearing_sources.tsv | the documents for the Dec. 1 interview | pages/ |
 | reconcile_chairmen_repo.tsv | a figure of the published chairmen report vs this set, with reason | /home/kevin/code/huang-three-chairmen-ties/research (read only) |
 | pair_summary.tsv | one row per member for the combined set | build_cards.py |
+
+v7 tables (audit-r3 fix round, 2026-11-30):
+
+| table | one row is | built from |
+|---|---|---|
+| lda_on_file.tsv | one company: filings in the saved LDA listing and the last posted (Anthropic: Oct. 21, 2026, 7b077098) | pages/lda-api-*.json |
+| chairmen_four_both_sides.tsv | one of the chairmen's four bills (Nov. 12): reports filed for Anthropic and for Nvidia naming it, first posted | pages/lda-api-*.json (latest version per report) |
+| himes_bills_vs_nvidia.tsv | one Himes bill: Nvidia filings naming it or a related bill (+ control row: Crawford's four) | himes_bills_vs_reports.tsv, pages/lda-api-nvidia-*.json |
+| anthropac_same_day.tsv | one AnthroPAC gift: members of Congress it gave to that day, receipt date | research/hard_money.csv (pack table, read only) |
+| terms.tsv | one plain-words definition or name on a card, with the page and phrase it rests on | pages/ |
+| other_money.tsv (changed) | lobbyist gift now dated by the receiving committee (FEC 1976862, Apr. 14); LD-203 date in ld203_date | pages/fec-1976862.fec |

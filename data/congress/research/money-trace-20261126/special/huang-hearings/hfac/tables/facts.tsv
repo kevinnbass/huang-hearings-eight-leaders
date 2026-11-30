@@ -145,3 +145,20 @@ hr6879_a_inhouse	0	companion rule, in-house
 hr6879_a_outside	0	companion rule, outside
 hr6879_a_componly	0	reports naming only the companion
 three_a_either	8	distinct reports naming any of the three or its companion
+win_house_n	21	window_house.tsv rows (House members with gifts dated in the 13 days)
+win_house_next_usd	29000.0	window_house.tsv second row
+win_house_next_name	Adam Smith	window_house.tsv second row
+pac_jun29_n	13	anthropac_jun29.tsv rows (the PAC's report, gifts dated June 29, 2026)
+pac_jun29_members	7	kind=member
+pac_jun29_other	6	kind=other committee
+nrcc_memo_usd	3000.0	nrcc_memo_mast.tsv (FEC file 2000696 memo line)
+nvidia_lines	0	nvidia_gifts_check.tsv
+six_committees_n	6	nvidia_gifts_check.tsv rows
+hr6875_n_either	6	nvidia_bill_reports.tsv either
+hr3447_n_either	11	nvidia_bill_reports.tsv either
+hr8170_n_either	0	nvidia_bill_reports.tsv either
+hr2683_n_either	5	nvidia_bill_reports.tsv either
+hr6879_n_either	0	nvidia_bill_reports.tsv either
+three_n_either	11	distinct Nvidia reports naming any of the first three or its companion
+nv_approved_named_n	3	approved bills Nvidia reports name
+both_approved_named_n	2	approved bills both companies' reports name

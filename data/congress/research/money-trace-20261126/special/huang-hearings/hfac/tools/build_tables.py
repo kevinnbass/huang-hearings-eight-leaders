@@ -320,3 +320,45 @@ seg = pt[pt.index('Over the next month'):]; seg = seg[:seg.index('“The loudest
 names = re.findall(r'Rep\. ([A-Z][\w.]*(?: [A-Z][\w.]*)*) ?, ([A-Z]{2}-\d\d)', seg)
 stated = re.search(r'records of (\d+) Republican members', seg).group(1)
 w('pfa_release_list.tsv', ['n', 'name', 'district', 'stated_n'], [[i + 1, n, d, stated] for i, (n, d) in enumerate(names)])
+
+# ------------------------------------------------------------------ v7 (reader round 3): the records behind this round's rewordings
+# (a) the House comparison for Mast's 13 days: every member in window_members.tsv with chamber H in rankings.tsv (counted basis, gifts_card)
+wh = [[a, b, c, d, rk[a]['chamber'] if a in rk else ''] for a, b, c, d in [(r['member'], r['name'], r['usd'], r['gifts']) for r in rd(T / 'window_members.tsv')]]
+w('window_house.tsv', ['member', 'name', 'usd', 'gifts', 'chamber'], [r for r in wh if r[4] == 'H'])
+# (b) AnthroPAC's own report for June 2026 (pages/anthropac-1999114.fec, Schedule B): every gift dated June 29, 2026; members' rows by the committees in anthropac_first_day.tsv
+first_rcp = {r['recipient_as_filed'].upper() for r in rd(T / 'anthropac_first_day.tsv')}
+jun = []
+for l in (PG / 'anthropac-1999114.fec').read_text(encoding='utf-8', errors='replace').split('\n'):   # split on newlines only: str.splitlines() also splits on \x1c, the FEC field separator
+    x = l.split('\x1c')
+    if not x[0].startswith('SB') or '20260629' not in x: continue
+    i = x.index('20260629'); e = next(j for j, v in enumerate(x) if v in ('PTY', 'PAC', 'CCM', 'COM', 'ORG', 'CAN')); nm = x[e + 1]
+    jun.append([x[2], nm, x[e], f'{float(x[i + 1]):.2f}', x[i + 3], next((v for v in x[i + 4:] if v.startswith('C00')), ''), 'member' if nm.upper() in first_rcp else 'other committee'])
+w('anthropac_jun29.tsv', ['tran', 'recipient_as_filed', 'entity', 'usd', 'description', 'recipient_committee_id', 'kind'], jun)
+# (c) the NRCC's own memo line naming the $3,000 share of the gift through Mast Victory Committee (FEC file 2000696, read in place; sha256 recorded)
+NR = M / 'filings' / 'C00075820' / '2000696.fec'; nm_ = []
+with open(NR, encoding='utf-8', errors='replace') as f:
+    for l in f:
+        if 'JFC ATTRIB: MAST VICTORY COMMITTEE' in l and 'ANTHROPIC' in l.upper():
+            x = [v.strip('"') for v in l.rstrip('\n').split('\x1c')]
+            d = next(v for v in x if re.fullmatch(r'20\d{6}', v)); i = x.index(d)
+            nm_.append([x[2], x[7] + ', ' + x[8], f'{d[:4]}-{d[4:6]}-{d[6:]}', f'{float(x[i + 1]):.2f}', 'JFC ATTRIB: MAST VICTORY COMMITTEE', x[-2] if x[-2] else '', str(NR), sha(NR)])
+w('nrcc_memo_mast.tsv', ['tran', 'person_as_filed', 'date', 'usd', 'memo', 'memo_field', 'file', 'sha256'], nm_)
+# (d) gifts listing Nvidia in the six committees' own filings on file (every Schedule A line; control: the Anthropic lines the same scan finds)
+SIX = [('mast', 'C00632257', 'Mast for Congress'), ('mast', 'C00583153', 'Valor PAC'), ('mast', 'C00583161', 'Mast Victory Committee'),
+       ('meeks', 'C00430991', 'Friends for Gregory Meeks'), ('meeks', 'C00377143', 'Build America PAC'), ('meeks', 'C00833319', 'Meeks Victory')]
+ng = []
+for m, cid, cname in SIX:
+    sa = an = nv = 0; files = sorted((M / 'filings' / cid).glob('*.fec'))
+    for fp in files:
+        for l in fp.read_text(encoding='utf-8', errors='replace').split('\n'):
+            if not l.startswith('SA'): continue
+            sa += 1; u = l.upper(); an += 'ANTHROPIC' in u; nv += 'NVIDIA' in u
+    ng.append([m, cid, cname, len(files), sa, an, nv])
+w('nvidia_gifts_check.tsv', ['member', 'committee_id', 'committee', 'files', 'schedule_a_lines', 'lines_naming_anthropic', 'lines_naming_nvidia'], ng)
+# (e) Nvidia's lobbying reports naming each bill or its Senate companion: the nvidia session's independent LD-2 read (read-only; sha256 in nvidia_session_input.tsv)
+nvr = rd(NV); nb = []
+for b in ('H.R. 6875', 'H.R. 3447', 'H.R. 8170', 'H.R. 2683', 'H.R. 6879'):
+    rs = [r for r in nvr if r['side'] == 'nvidia' and r['bill'] == b]; us = {r['uuid'] for r in rs}
+    ih = {r['uuid'] for r in rs if r['in_house'] == 'yes'}; co = {r['uuid'] for r in rs if r['how_named'].startswith('companion')} - {r['uuid'] for r in rs if r['how_named'] == 'own number'}
+    nb.append([b, len(us), len(ih), len(us - ih), len(co), ' '.join(sorted(us))])
+w('nvidia_bill_reports.tsv', ['bill', 'either', 'in_house', 'outside', 'companion_only', 'uuids'], nb)

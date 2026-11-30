@@ -41,7 +41,11 @@ names a log with each step's output. Needs Python 3.12+, Pillow and `pdftotext`;
   `~/code/huang-three-chairmen-ties`).
 - `data/MANIFEST.tsv`: one row per input: `sha256`, `bytes`, `mode` (how it was kept), `original_path`, `original_sha256`,
   `original_bytes`, `original_mtime_utc`, `read_utc`, `source` (official address, or what derived table it is), `what`.
-- `IMPORT_MANIFEST.tsv`: every imported set file with the set's version and sha256 (here and in the project).
+- `IMPORT_MANIFEST.tsv`: every imported set file with the set's version and sha256 (here and in the project) and the file's
+  time in the project (the README and CHANGES date each audit and reader round by it). The cards print no version: a set's version
+  is the one its `ROUNDS.md` names in its last round heading.
+- `scripts/reader_rounds.py`: one summary of every audit and reader round (date, readers, verdict counts, planted faults caught and
+  missed, wrong numbers not planted, dispositions) that both `build_readme.py` and `build_changes.py` print.
 - `cards/<set>/NN.png|html`: copies of the current cards.
 
 ## 3. Where each number comes from
@@ -85,14 +89,15 @@ extract written by the import (their headers say which); `data/congress/scripts/
 - FEC filings that the build reads only in part (mode `fec_lines` in `data/MANIFEST.tsv`: the NRSC's reports, AnthroPAC's and one more committee's): the lines read.
 - Two receipt tables of the China committee's leaders: the header and the lines naming Nvidia.
 - The owner's scratch paths are replaced by `<scratch>` in the posts collection and in the Intelligence set's member records.
-- A reader round still in progress (`audit-r3/` folders): left out until it has dispositions.
+- A reader round still in progress (none now; `scripts/import_from_project.py` IN_PROGRESS): left out until it has dispositions.
 - Paths of the owner's machine that no rebuild needs (a Downloads folder in a style comment, a rendering venv, other projects):
   rewritten to `<owner's machine>/<file name>` by the import, and by `build_all.py` in every rebuilt file (one rule,
   `scripts/repo_paths.py` `scrub_local()`); `docs/LOCAL_PATHS_REWRITTEN.tsv` lists each file and how many.
 - PNGs of superseded card versions; the sets' agent prompts; auditors' scratch folders; every file whose name says it holds planted
   faults, except the control files a set's checks read: the readers' fault-planted copies of the cards (`audit-v4/copy_n|copy_s`,
-  `audit-r2/copy_n|copy_s`, each with a `CONTROL_COPIES_README.txt`) and the tables of planted faults (`all/audit-v4/audit-v4-planted.tsv`,
-  `audit-r2-controls/r2-planted.tsv` with a `CONTROL_README.txt`), moved under audit folders, the checks' paths following.
+  `audit-r2/` and `audit-r3/copy_n|copy_s`, each with a `CONTROL_COPIES_README.txt`) and the tables of planted faults
+  (`all/audit-v4/audit-v4-planted.tsv`, `audit-r2-controls/r2-planted.tsv`, `audit-r3-controls/r3-planted.tsv`, each folder with a
+  `CONTROL_README.txt`), moved under audit folders, the checks' paths following.
 - News reports and organisations' pages (anything under copyright that is not an official record) are NOT kept whole. The list is
   `scripts/excerpt_pages.tsv`; for each, the set's `EXCERPTS.tsv` gives `url`, `read_utc`, `full_sha256`, `full_bytes`,
   `excerpt_sha256`, `excerpt_bytes`, `passages`. The file under the page's own name in `pages/` is a plain-text excerpt (it begins

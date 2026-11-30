@@ -41,6 +41,9 @@ card	part	printed	kind	ref	fmt
 1	body	38	fact	senate_zero	int
 1	body	D	literal	party	
 1	body	$0	fact	warren_counted_usd	usd
+1	body	8	literal	SEC form name 8-K	
+1	body	Nov. 11, 2026	cell	records.tsv :: rid=R7 :: date	dlong
+1	body	Nov. 22, 2026	cell	records.tsv :: rid=R8 :: date	dlong
 1	body	67	fact	gifts_n	int
 1	body	30	fact	people_n	int
 1	body	seven	fact	bills_n	word
@@ -48,7 +51,8 @@ card	part	printed	kind	ref	fmt
 1	body	four	fact	occ_only_lines	word
 1	body	1	literal	page number	
 1	body	16	literal	page count	
-2	head	67	fact	gifts_n	int
+2	head	$347,050	fact	all_usd	usd
+2	head	eight	fact	bunch_days	word
 2	head	20	fact	months_span	int
 2	body	2025	literal	axis year, first labelled tick	
 2	body	2026	literal	axis year	
@@ -89,6 +93,8 @@ card	part	printed	kind	ref	fmt
 2	body	Jan. 20, 2026	cell	reports.tsv :: first :: posted	dlong
 2	body	Oct. 20, 2026	cell	reports.tsv :: last :: posted	dlong
 2	body	$50	fact	conduit_usd	usd
+2	body	77%	fact	topday_share_crawford	pct0
+2	body	57%	fact	topday_share_scott	pct0
 2	body	2	literal	page number	
 2	body	16	literal	page count	
 3	head	four	fact	nov12_n	word
@@ -104,6 +110,7 @@ card	part	printed	kind	ref	fmt
 3	body	2	cell	bills.tsv :: family=MATCH Act :: in_house	int
 3	body	3	cell	bills.tsv :: family=MATCH Act :: outside	int
 3	body	0	cell	bills.tsv :: family=Remote Access Security Act :: anthropic_reports	int
+3	body	Oct. 21, 2026	fact	q3_last_posted	dlong
 3	body	Nov. 12, 2026	cell	quotes.tsv :: qid=B1 :: date	dlong
 3	body	Nov. 22, 2026	cell	quotes.tsv :: qid=B2 :: date	dlong
 3	body	3	literal	page number	
@@ -134,14 +141,14 @@ card	part	printed	kind	ref	fmt
 4	body	$56k	fact	khanna_counted_usd	klab
 4	body	$75k	fact	scott_counted_usd	klab
 4	body	$0	fact	warren_counted_usd	usd
+4	body	Oct. 21, 2026	fact	q3_last_posted	dlong
 4	body	two	cell	bills.tsv :: family=GAIN AI Act :: reports_without_number	word
 4	body	2025	literal	gain_nonum.tsv year	
 4	body	3505	literal	S.Amdt. 3505, gain_nonum.tsv words_as_filed	
 4	body	2025	literal	gain_nonum.tsv year	
 4	body	4	literal	page number	
 4	body	16	literal	page count	
-5	head	six	fact	acts_firm_n	word
-5	head	seventh	literal	ordinal of acts_firm_n + acts_context_n	
+5	head	seven	fact	acts_n	word
 5	head	three	fact	acts_warren	word
 5	body	23	fact	letter_others	int
 5	body	March 11, 2025	cell	contacts.tsv :: eid=E01 :: date	dlong
@@ -296,6 +303,11 @@ card	part	printed	kind	ref	fmt
 8	body	$300	literal	fold threshold	
 8	body	$250	literal	sum under $300	
 8	body	$300	literal	fold threshold	
+8	body	Sept. 8, 2025	fact	oe_date	dlong
+8	body	$3,500	fact	oe_a_usd	usd
+8	body	$2,500	fact	oe_b_usd	usd
+8	body	METR	fact	oe_employer	str
+8	body	tech researcher	fact	oe_occupation	str
 8	body	8	literal	page number	
 8	body	16	literal	page count	
 9	head	$110,000	fact	where_in_no_report	usd
@@ -323,8 +335,10 @@ card	part	printed	kind	ref	fmt
 9	body	9	literal	page number	
 9	body	16	literal	page count	
 10	head	three	fact	nrsc_nine_direct_n	word
+10	head	nine	fact	scott_people	word
 10	head	$118,600	fact	nrsc_nine_direct_usd	usd
-10	head	$15,000	fact	nrsc_pac_usd	usd
+10	head	nine	fact	scott_people	word
+10	head	$75,000	fact	scott_counted_usd	usd
 10	body	Feb. 5, 2026	cell	nrsc_direct.tsv :: tran_id=SA11A.29987864 :: date_used	dlong
 10	body	$44,300	cell	nrsc_direct.tsv :: tran_id=SA11A.29987864 :: usd	usd
 10	body	Feb. 17, 2026	cell	nrsc_direct.tsv :: tran_id=SA11A.30048581 :: date_used	dlong
@@ -333,37 +347,47 @@ card	part	printed	kind	ref	fmt
 10	body	$26,000	cell	nrsc_direct.tsv :: tran_id=SA11A.30054998 :: usd	usd
 10	body	April 28, 2026	cell	nrsc_direct.tsv :: tran_id=SA11A.30404565 :: date_used	dlong
 10	body	$15,000	cell	nrsc_direct.tsv :: tran_id=SA11A.30404565 :: usd	usd
-10	body	Aug. 26, 2026	cell	nrsc_direct.tsv :: tran_id=SA11C.30984703 :: nrsc_date	dlong
-10	body	Aug. 6, 2026	cell	nrsc_direct.tsv :: tran_id=SA11C.30984703 :: date_used	dlong
-10	body	$15,000	cell	nrsc_direct.tsv :: tran_id=SA11C.30984703 :: usd	usd
 10	body	Aug. 20, 2026	cell	nrsc_direct.tsv :: tran_id=SA11A.30962818 :: date_used	dlong
 10	body	$15,000	cell	nrsc_direct.tsv :: tran_id=SA11A.30962818 :: usd	usd
 10	body	$75,000	fact	scott_counted_usd	usd
 10	body	$292,486.63	fact	nrsc_memo_usd	usd2
 10	body	five	fact	nrsc_memo_people	word
-10	body	9	fact	nrsc_memo_parents	int
-10	body	17	fact	nrsc_memo_lines	int
+10	body	nine	fact	nrsc_memo_parents	word
+10	body	$15,000	fact	nrsc_pac_usd	usd
 10	body	10	literal	page number	
 10	body	16	literal	page count	
-11	head	three	fact	house_both_n	word
-11	body	R	literal	party	
-11	body	$57,000	fact	mast_counted_usd	usd
-11	body	D	literal	party	
-11	body	$53,000	fact	meeks_counted_usd	usd
-11	body	R	literal	party	
-11	body	$45,500	fact	crawford_counted_usd	usd
-11	body	D	literal	party	
-11	body	$29,000	fact	himes_counted_usd	usd
-11	body	R	literal	party	
-11	body	$31,750	fact	moolenaar_counted_usd	usd
-11	body	D	literal	party	
-11	body	$55,800	fact	khanna_counted_usd	usd
-11	body	R	literal	party	
-11	body	$75,000	fact	scott_counted_usd	usd
-11	body	D	literal	party	
-11	body	$0	fact	warren_counted_usd	usd
-11	body	$209,250	fact	chairs_usd	usd
-11	body	$137,800	fact	ranking_usd	usd
+11	head	$8,000	fact	pac_usd	usd
+11	body	June 29, 2026	cell	pac_gifts.tsv :: member=meeks :: sent	dlong
+11	body	6	cell	pac_gifts.tsv :: member=meeks :: pac_candidate_committees_same_day	int
+11	body	July 14, 2026	cell	pac_gifts.tsv :: member=meeks :: received	dlong
+11	body	$2,500	cell	pac_gifts.tsv :: member=meeks :: usd	usd
+11	body	July 7, 2026	cell	pac_gifts.tsv :: member=mast :: sent	dlong
+11	body	7	cell	pac_gifts.tsv :: member=mast :: pac_candidate_committees_same_day	int
+11	body	July 29, 2026	cell	pac_gifts.tsv :: member=mast :: received	dlong
+11	body	$2,500	cell	pac_gifts.tsv :: member=mast :: usd	usd
+11	body	July 7, 2026	cell	pac_gifts.tsv :: member=crawford :: sent	dlong
+11	body	7	cell	pac_gifts.tsv :: member=crawford :: pac_candidate_committees_same_day	int
+11	body	Aug. 5, 2026	cell	pac_gifts.tsv :: member=crawford :: received	dlong
+11	body	$1,000	cell	pac_gifts.tsv :: member=crawford :: usd	usd
+11	body	Sept. 25, 2026	cell	pac_gifts.tsv :: member=himes :: sent	dlong
+11	body	41	cell	pac_gifts.tsv :: member=himes :: pac_candidate_committees_same_day	int
+11	body	Sept. 30, 2026	cell	pac_gifts.tsv :: member=himes :: received	dlong
+11	body	$2,000	cell	pac_gifts.tsv :: member=himes :: usd	usd
+11	body	$0	literal	no PAC line to these four (pac_gifts.tsv; asserted in build_tables.py)	
+11	body	$8,000	fact	pac_usd	usd
+11	body	$15,000	cell	pac_party.tsv :: payee=NRSC :: usd	usd
+11	body	June 29	cell	pac_party.tsv :: payee=NRCC :: sent	dshort
+11	body	Aug. 6	cell	pac_party.tsv :: payee=NRSC :: sent	dshort
+11	body	Aug. 26	fact	nrsc_pac_received	dshort
+11	body	Aug. 6	cell	pac_party.tsv :: payee=DSCC :: sent	dshort
+11	body	Sept. 25	cell	pac_party.tsv :: payee=DCCC :: sent	dshort
+11	body	$347,050	fact	all_usd	usd
+11	body	seven	fact	pac_reports_n	word
+11	body	April 3, 2026	fact	pac_reports_from	dlong
+11	body	Oct. 14, 2026	fact	pac_reports_to	dlong
+11	body	four	fact	pac_lines	word
+11	body	2020-2026	fact	nvidia_pac_cycles	str
+11	body	May 15, 2026	fact	nvidia_pac_list_date	dlong
 11	body	11	literal	page number	
 11	body	16	literal	page count	
 12	head	433	fact	house_n	int
@@ -397,6 +421,9 @@ card	part	printed	kind	ref	fmt
 12	body	283	fact	house_zero	int
 12	body	100	fact	senate_n	int
 12	body	38	fact	senate_zero	int
+12	body	$209,250	fact	chairs_usd	usd
+12	body	$137,800	fact	ranking_usd	usd
+12	body	three	fact	house_both_n	word
 12	body	12	literal	page number	
 12	body	16	literal	page count	
 13	body	Nov. 17, 2026	cell	quotes.tsv :: qid=CH3 :: date	dlong
@@ -413,9 +440,6 @@ card	part	printed	kind	ref	fmt
 13	body	7	literal	posts_huang.tsv repost count	
 13	body	13	literal	page number	
 13	body	16	literal	page count	
-14	body	8	literal	SEC form name 8-K	
-14	body	Nov. 11, 2026	cell	records.tsv :: rid=R7 :: date	dlong
-14	body	Nov. 22, 2026	cell	records.tsv :: rid=R8 :: date	dlong
 14	body	Nov. 24, 2026	cell	quotes.tsv :: qid=RM1 :: date	dlong
 14	body	Nov. 10, 2026	cell	quotes.tsv :: qid=RM2 :: date	dlong
 14	body	Nov. 23, 2026	cell	quotes.tsv :: qid=RM3 :: date	dlong
@@ -430,9 +454,6 @@ card	part	printed	kind	ref	fmt
 14	body	1	literal	posts_huang.tsv repost count	
 14	body	14	literal	page number	
 14	body	16	literal	page count	
-15	body	8	literal	SEC form name 8-K	
-15	body	Nov. 11, 2026	cell	records.tsv :: rid=R7 :: date	dlong
-15	body	Nov. 22, 2026	cell	records.tsv :: rid=R8 :: date	dlong
 15	body	Nov. 12, 2026	cell	quotes.tsv :: qid=SB1 :: date	dlong
 15	body	Nov. 12, 2026	cell	quotes.tsv :: qid=SB2 :: date	dlong
 15	body	Nov. 19, 2026	cell	quotes.tsv :: qid=SB3 :: date	dlong
@@ -451,10 +472,13 @@ card	part	printed	kind	ref	fmt
 16	body	June 30, 2025	fact	reattr_period_to	dlong
 16	body	$7,000	fact	reattr_usd	usd
 16	body	May 14, 2025	fact	reattr_date	dlong
+16	body	four	fact	tb_lines	word
+16	body	$52.50	fact	tb_usd	usd2
+16	body	April 3, 2026	fact	pac_reports_from	dlong
+16	body	Oct. 14, 2026	fact	pac_reports_to	dlong
 16	body	April 16, 2025	cell	records.tsv :: rid=R3 :: date	dlong
 16	body	8	literal	SEC form name 8-K	
-16	body	2013792	literal	FEC filing id, banking set v4	
-16	body	2014360	literal	FEC filing id of the NRSC report holding SA11C.30984703	
+16	body	Oct. 21, 2026	fact	q3_last_posted	dlong
 16	body	two	cell	bills.tsv :: family=GAIN AI Act :: reports_without_number	word
 16	body	2025	literal	gain_nonum.tsv year	
 16	body	3505	literal	S.Amdt. 3505, gain_nonum.tsv words_as_filed	

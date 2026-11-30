@@ -15,7 +15,8 @@ CSS = (HERE / 'tools/card_style.css').read_text()
 ACC, ACCD, INK, MUT, MUT2, RULE, NAVY, GREY = '#C96442', '#9A3E20', '#141413', '#4A4843', '#77736A', '#E1DCD0', '#3D4F6B', '#9C978C'
 MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.']
 BUILT = 'Nov. 30, 2026'
-VER = 'Independently audited; v6'
+FOOT = 'Built Nov. 30, 2026. Records, checks and every correction: github.com/kevinnbass/huang-hearings-eight-leaders'   # v7 (rule 5): no version label, no audit claim on the cards
+EMPP = 'people who list Anthropic as their employer'   # v7 (rule 4): the shared phrase of the five sets
 N = 7
 PG = {'lead': 1, 'who': 2, 'same': 3, 'bills': 4, 'axis': 5, 'words': 6, 'src': 7}   # v6 (audit-r2 ruling): who gave moved up to card 2
 csv.field_size_limit(10 ** 9)
@@ -76,7 +77,7 @@ def esc(s):
 
 def page(i, kicker, head, body, foot=None):
     foot = foot or ('<b>A person’s gift is that person’s own money; employer and occupation as filed. A record shows dates, not a motive.</b><br>'
-                    f'Sources: the committees’ own FEC reports (on file Nov. 26, 2026); Senate lobbying filings; committee releases. {VER}. Built {BUILT}.')
+                    f'Sources: the committees’ own FEC reports (on file Nov. 26, 2026); Senate lobbying filings; committee releases. {FOOT}.')
     h = f'<div class="ph"><div class="k">{esc(kicker)}</div><h2>{esc(head)}</h2></div>' if head else ''
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{EXTRA}</style></head><body class="card">'
             f'<div class="mast"><span>House Intelligence · Anthropic &amp; Congress</span><span class="pg">{i} / {N}</span></div>'
@@ -144,6 +145,13 @@ PPL = {r['name']: r for r in rd('people_named.tsv')}
 assert all(r['found'] == 'yes' for r in PPL.values()), 'a title is not on its page'
 assert all(r['found_word_for_word'] == 'yes' for r in Q.values()), 'a quotation is not word for word in its source'
 NAME = {'crawford': 'Crawford', 'himes': 'Himes'}
+TERMS = rd('terms.tsv'); assert all(t['found'] == 'yes' for t in TERMS), 'a defined term is not on its page'
+APD = rd('anthropac_same_day.tsv')
+FOURT = rd('chairmen_four_both_sides.tsv')
+ONF = {r['side']: r for r in rd('lda_on_file.tsv')}
+HBN = rd('himes_bills_vs_nvidia.tsv')
+CRAW_ACTS = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'D3', 'D2', 'J1']   # v7 (audit-r3): every Crawford act in the quotations, the Nov. 13 letter with Himes included
+HIMES_ACTS = ['H1', 'H2', 'H3', 'H4', 'H5', 'J1']
 
 F = {}
 for k in ('crawford', 'himes'):
@@ -200,7 +208,7 @@ F['c_reports'] = len(uu)
 F['c_reports_inhouse'] = sum(1 for r in REPS if r['uuid'] in uu and r['in_house'] == '1')
 F['c_reports_outside'] = F['c_reports'] - F['c_reports_inhouse']
 F['h_bills_named'] = sum(1 for b in BL if b['member'] == 'himes')
-F['reports_through'] = max(r['posted'] for r in REPS)
+F['reports_through'] = ONF['anthropic']['last_posted_date']   # v7 (audit-r3 read_n): the last filing on file (Oct. 21), not the last report naming a bill
 F['census_n'] = len(CEN)
 F['census_ld2'] = sum(1 for r in CEN if r['form'] == 'LD-2'); F['census_ld1'] = sum(1 for r in CEN if r['form'] == 'LD-1'); F['census_amd'] = sum(1 for r in CEN if r['amends'] == 'yes')   # v5: filings = reports + registrations
 F['census_9624'] = sum(1 for r in CEN if r['names_hr9624'] == 'yes')
@@ -221,7 +229,7 @@ CARD_TEXT, MARKS = [], []
 
 def rank_short(k):
     t = F[f'{k}_rank_text']
-    return t.replace(' of all 433 House members', '')
+    return t.replace(' of all 433 House members', '').replace(' of the 433 serving House members', '')
 
 
 # ---------------- card 1: lead
@@ -242,24 +250,24 @@ def card1():
     body = (f'<div class="who"><div class="name">Rick Crawford &amp; Jim Himes</div>'
             f'<div class="role">Chair (R-Ark.) and ranking member (senior Democrat; D-Conn.), House Permanent Select Committee on Intelligence</div></div>'
             f'<div class="hero"><div class="n">{usd(F["pair_usd"])}</div>'
-            f'<div class="l">from {F["pair_people"]} <em>Anthropic employees</em> to the committee’s two leaders</div>'
-            f'<div class="s">Crawford {usd(F["crawford_usd"])} from {F["crawford_people"]} people, {rank_short("crawford")} of all {F["house_n"]} House members · '
+            f'<div class="l">from {F["pair_people"]} <em>{EMPP}</em> to the committee’s two leaders</div>'
+            f'<div class="s">Crawford {usd(F["crawford_usd"])} from {F["crawford_people"]} people, {rank_short("crawford")} of the {F["house_n"]} serving House members · '
             f'Himes {usd(F["himes_usd"])} from {F["himes_people"]} people, {rank_short("himes")}</div></div>'
-            f'<div class="box"><div class="sec">The committee’s {F["com_n"]} voting members, by gifts from Anthropic employees</div>'
+            f'<div class="box"><div class="sec">The committee’s {F["com_n"]} voting members, by gifts from {EMPP}</div>'
             f'{"".join(bars)}<div class="note" style="margin-top:5px">The chair got the most of any member; the ranking member, the {ordinal(F["himes_com_rank"])} most. '
-            f'The other {F["com_zero"]} got none. Not shown: the delegate ({esc(dele)}).</div></div>'
+            f'The other {F["com_zero"]} got none. Not shown: the delegate.</div></div>'
             '<ul class="pts">'
-            f'<li><b>Where it went.</b> Crawford: {usd(F["crawford_campaign"])} to his campaign; {usd(F["crawford_joint"])} to his joint fundraising committee, Crawford Victory Committee, '
+            f'<li><b>Where it went.</b> Crawford: {usd(F["crawford_campaign"])} to his campaign; {usd(F["crawford_joint"])} to his joint fundraising committee (it raises money for several committees and splits it), Crawford Victory Committee, '
             f'which has reported passing {"none of it" if F["jfc_passed_on"] == 0 else usd(F["jfc_passed_on"])} on to his committees (latest report, to Oct. 14, 2026). '
             f'Himes: {usd(F["himes_campaign"])} to his campaign; {usd(F["himes_leadership"])} to his leadership PAC, BEEPAC (a member’s committee for giving to other candidates).</li>'
             f'<li><b>Not in these totals.</b> Anthropic’s PAC gave Crawford {usd(oth("crawford", "AnthroPAC"))} and Himes {usd(oth("himes", "AnthroPAC"))}. '
-            f'A lobbyist named for Anthropic on Navigators Global’s filings gave Crawford’s leadership PAC {usd(float(lob()["usd"]))}.</li>'
-            f'<li><b>Dec. 1.</b> On Nov. 12 Crawford and two other chairmen, Brian Mast (Foreign Affairs) and John Moolenaar (Select Committee on the CCP), '
+            f'A lobbyist for Anthropic (Navigators Global) gave Crawford’s leadership PAC, Rural America Counts PAC, {usd(float(lob()["usd"]))}.</li>'
+            f'<li><b>Dec. 1.</b> On Nov. 12 three chairmen, Brian Mast (Foreign Affairs), Crawford and John Moolenaar (Select Committee on the Chinese Communist Party), '
             f'asked Huang to “appear for a closed-door, transcribed interview on December 1, 2026,” or face a subpoena; on Nov. 17 they said he would.</li></ul>')
     foot = ('<b>A person’s gift is that person’s own money. A record shows dates, not a motive.</b><br>'
-            f'Sources: the committees’ own FEC reports (on file Nov. 26, 2026); LD-203 filing; committee rosters (congress-legislators, saved Nov. 29, 2026); '
-            f'the chairmen’s letter of Nov. 12 and release of Nov. 17. {VER}. Built {BUILT}.')
-    head = f'{usd(F["pair_usd"])} from {F["pair_people"]} Anthropic employees to the committee’s two leaders'
+            f'Sources: the committees’ own FEC reports (on file Nov. 26, 2026); the lobbyist’s contribution report filed with Congress; committee rosters (saved Nov. 29, 2026); '
+            f'the chairmen’s letter of Nov. 12 and release of Nov. 17. {FOOT}.')
+    head = f'{usd(F["pair_usd"])} from {F["pair_people"]} {EMPP} to the committee’s two leaders'
     return page(PG['lead'], '', '', body, foot), head
 
 
@@ -275,33 +283,57 @@ def lob():
     return next(r for r in OTH if r['channel'].startswith('lobbyist'))
 
 
-# ---------------- card 2: the same three bills
+# ---------------- card 2 (printed as card 3): the same bills, both companies' lobbying reports (v7, audit-r3 ruling: no sequence; Nvidia's side stated)
+def qm(q):   # "2026 Q2–2026 Q3" -> "April–Sept. 2026"
+    a, b = q.split('–')
+    s0 = {'Q1': 'Jan.', 'Q2': 'April', 'Q3': 'July', 'Q4': 'Oct.'}[a[-2:]]; e = {'Q1': 'March', 'Q2': 'June', 'Q3': 'Sept.', 'Q4': 'Dec.'}[b[-2:]]
+    return f'{s0}–{e} {b[:4]}' if a[:4] == b[:4] else f'{s0} {a[:4]}–{e} {b[:4]}'
+
+
 def card2():
+    fb = {r['family']: r for r in FOURT}
+    ch = [r for r in FOURT if r['in_chairmen_nov12'] == 'yes']
+    assert len(ch) == 4
+    aN = [r for r in ch if int(r['anthropic_reports']) > 0]; nN = [r for r in ch if int(r['nvidia_reports']) > 0]
+    a_since = max(r['anthropic_first_posted'] for r in aN); n_since = max(r['nvidia_first_posted'] for r in nN)
+    w = {2: 'two', 3: 'three', 4: 'four'}
+    head = (f'Crawford with two other chairmen, and Anthropic’s Sarah Heck, urged Congress to pass the same chip-export bills; '
+            f'Anthropic’s lobbying reports had named {w[len(aN)]} of the {w[len(ch)]} since {md(a_since)}, Nvidia’s {w[len(nN)]} of them since {md(n_since)}')
+    def side(rs, k):
+        by = {}
+        for r in rs:
+            by.setdefault(r[k], []).append(r['family'])
+        parts = []
+        for d in sorted(by):
+            fs = by[d]
+            parts.append(f'{(", ".join(fs[:-1]) + " and " + fs[-1]) if len(fs) > 1 else fs[0]} (since {md(d)})')
+        return '; '.join(parts)
+    never_a = [r['family'] for r in ch if r not in aN]; never_n = [r['family'] for r in ch if r not in nN]
+    heck = [r['family'] for r in ch if r['in_heck_nov22'] == 'yes']
+    crc = [r['family'] for r in ch if r['crawford_cosponsor'] == 'yes']
+    named = (f'<div class="box"><div class="sec">Named in lobbying reports</div>'
+             f'<div class="det"><b>Filed for Anthropic:</b> {esc(side(aN, "anthropic_first_posted"))}; none names the {esc(", ".join(never_a))} ({next(r["bill"] for r in ch if r["family"] == never_a[0])}).</div>'
+             f'<div class="det"><b>Filed for Nvidia:</b> {esc(side(nN, "nvidia_first_posted"))}; none names the {esc(", ".join(never_n))}.</div>'
+             f'<div class="det">Crawford cosponsors the {w[len(crc)]} Heck named{", not the fourth" if len(crc) == 3 else ""}; Himes cosponsors none of the four. '
+             f'Card {PG["bills"]} counts the reports. A lobbying report names a bill, not a position.</div></div>')
+    assert set(heck) == set(crc)
     ACT = rd('hr9624_actions.tsv')
     A9 = {'intro': next(r['date'] for r in ACT if r['action'] == 'Introduced in House'),
           'vote': next(r['date'] for r in ACT if 'by Voice Vote' in r['action']),
           'rep': next(r['date'] for r in ACT if r['action'].startswith('Reported'))}
-    bl = {b['family']: b for b in BL if b['member'] == 'crawford'}
-    three = '; '.join(f'{b["bill"]}, {fam}, {"original cosponsor" if b["original_cosponsor"] == "True" else "cosponsor"} {md(b["role_date"])}'
-                      for fam in ['AI OVERWATCH Act', 'Chip Security Act', 'MATCH Act'] for b in [bl[fam]])   # v6: one bills table in the set (card 4); here the roles only
-    n_ch = sum(1 for b in ALL3 + ['Remote Access Security Act'] if b in Q['C2']['quote'])
-    head = (f'{"Ten" if F["days_c2_a1"] == 10 else F["days_c2_a1"]} days apart, Crawford and two other chairmen, then Anthropic, urged Congress to pass '
-            f'chip-export bills; Anthropic named {"three" if F["same_bills"] == 3 else F["same_bills"]} of the {"four" if n_ch == 4 else n_ch} bills the chairmen listed')   # v6 (audit-r2)
-    body = (f'<div class="q c"><span class="who">{md(Q["C2"]["date"])} · {esc(Q["C2"]["venue"])}</span>“{esc(Q["C2"]["quote"])}”</div>'
+    own = ('<div class="box"><div class="sec">The committee’s own bill</div>'   # v6: on card 3 for height (v7 kept here)
+           f'<div class="det">Crawford introduced H.R. 9624, the House intelligence authorization for 2027 ({md(A9["intro"], False)}; approved by the committee by voice vote {md(A9["vote"], False)}; reported {md(A9["rep"])}). '
+           f'Anthropic’s April–June 2026 report names the Senate’s (S. 4615) for “provisions related to Artificial Intelligence”; '
+           f'{"none" if F["census_9624"] == 0 else F["census_9624"]} of the {F["census_ld2"]} lobbying reports filed for Anthropic names H.R. 9624.</div></div>')
+    body = (f'<div class="q c"><span class="who">{md(Q["C2"]["date"])} · Chairmen Mast, Crawford and Moolenaar (Foreign Affairs release)</span>“{esc(Q["C2"]["quote"])}”</div>'
             f'<div class="q a"><span class="who">{md(Q["A1"]["date"])} · Sarah Heck of Anthropic, on X</span>“{esc(Q["A1"]["quote"])}”</div>'
-            f'<div class="box"><div class="det">Crawford cosponsors all {"three" if F["same_bills"] == 3 else F["same_bills"]}: {esc(three)}. '
-            f'Card {PG["bills"]} has the lobbying reports that name them. Himes cosponsors none of the three. '
-            f'The chairmen’s fourth, the Remote Access Security Act (H.R. 2683): Crawford is not a cosponsor, '
-            f'and {"none" if F["census_2683"] == 0 else F["census_2683"]} of the {F["census_n"]} filings for Anthropic on file name it.</div></div>'
+            f'<div class="note">The NDAA is the National Defense Authorization Act, the yearly defense bill.</div>'
+            f'{named}{own}'
             f'<div class="note">Anthropic and Nvidia are partners: on {md(Q["A2"]["date"])}, Anthropic announced “a deep technology partnership” with Nvidia, whose chief executive gives the Dec. 1 interview. '
-            f'On Heck: an April 2026 conference agenda in a House travel filing prints her as “{esc(Q["T1"]["quote"])}”; an Atlantic Council roster of Nov. 2025 prints “{esc(Q["T2"]["quote"])}”.</div>'
-            '<div class="box"><div class="sec">The committee’s own bill</div>'   # v6: moved from card 4 (height); the bill the chairman himself introduced
-            f'<div class="det">Crawford introduced H.R. 9624, the House intelligence authorization for 2027 ({md(A9["intro"], False)}; approved by the committee by voice vote {md(A9["vote"], False)}; reported {md(A9["rep"])}). '   # v5 (X09)
-            f'Anthropic’s April–June 2026 report names the Senate’s (S. 4615) for “provisions related to Artificial Intelligence”; '
-            f'{"none" if F["census_9624"] == 0 else F["census_9624"]} of the {F["census_n"]} filings for Anthropic on file names H.R. 9624.</div></div>'
-            '<div class="note"><b>A lobbying report names a bill, not a position.</b></div>')
+
+            f'On Heck: an April 2026 conference agenda in a House travel filing prints her as “{esc(Q["T1"]["quote"])}”; an Atlantic Council roster of Nov. 2025 prints “{esc(Q["T2"]["quote"])}”.</div>')
     foot = ('<b>A record shows dates, not a motive.</b><br>Sources: Foreign Affairs Committee release, Nov. 12, 2026; Sarah Heck on X, Nov. 22, 2026 (saved page; X embed for author and date); '
-            f'Senate lobbying filings (LD-2); bill status files (govinfo). {VER}. Built {BUILT}.')
+            f'Senate lobbying reports filed for Anthropic and Nvidia, on file through {md(F["reports_through"])}; bill status files (govinfo). {FOOT}.')
     return page(PG['same'], 'The same bills', head, body, foot), head
 
 
@@ -314,20 +346,19 @@ def card3():
         q0, q1 = q.split('–')[0], q.split('–')[-1]
         q = q0 if q0 == q1 else (f'{q0}–{q1[5:]}' if q0[:4] == q1[:4] else f'{q0}–{q1}')   # v4: "2026 Q2–Q3"
         rows += (f'<tr><td><span class="bn">{esc(b["bill"])}</span> {esc(b["family"])}'
-                 f'<span class="nm">{esc(b["plain"])}</span><span class="hw">{role} · {b["in_house"]} in-house, {b["outside"]} by firms · {q}</span></td>'
+                 f'<span class="nm">{esc(b["plain"])}</span><span class="hw">{role} · {b["in_house"]} by Anthropic, {b["outside"]} by its outside firms · covering {qm(b["quarters"])}</span></td>'
                  f'<td class="a">{b["anthropic_reports_either"]}</td><td class="nv">{b["nvidia_reports_either"]}</td></tr>')
-    rows += (f'<tr class="tot"><td>Reports naming any, each once ({F["c_reports_inhouse"]} in-house, {F["c_reports_outside"]} by firms); none names all four</td>'
+    rows += (f'<tr class="tot"><td>Reports naming any, each once ({F["c_reports_inhouse"]} by Anthropic, {F["c_reports_outside"]} by its outside firms); none names all four</td>'
              f'<td class="a">{F["c_reports"]}</td><td></td></tr>')
     UN = rd('bill_reports_no_number.tsv')
     ua = [r for r in UN if r['side'] == 'anthropic']; un_ = [r for r in UN if r['side'] == 'nvidia']
     nw = {1: 'one', 2: 'two', 3: 'three'}
     hw = {r['how_named'].split(' (')[0] for r in ua}
     nv34 = NVF['H.R. 3447']
-    unnum = (f'<div class="note">Counted: reports naming the bill or its Senate companion by number, through {md(F["reports_through"])}; “in-house” is Anthropic’s own. '
-             f'Nvidia: each report once, latest version (H.R. 3447: {nv34["filings_any_version"]} filings with amendments). '
-             f'Not counted: {nw.get(len(ua), len(ua))} more Anthropic reports name the GAIN AI Act without its number ({F["c_reports"] + len(ua)} Anthropic reports with them), '
-             f'{"one by name, one as Senate amendment 3505" if hw == {"name", "Senate amendment"} else "by name or as a Senate amendment"}; '
-             f'{nw.get(len(un_), len(un_))} more Nvidia reports name that amendment, which Anthropic’s report lists as the GAIN AI Act.</div>')   # v6 (audit-r2: footnote rewritten; amendments stated)
+    unnum = (f'<div class="note">Counted: reports naming the bill or its Senate companion by number, on file through {md(F["reports_through"])}. '
+             f'Nvidia: latest version of each report (H.R. 3447: {nv34["filings_any_version"]} filings with amendments). '
+             f'Not counted: {nw.get(len(ua), len(ua))} more Anthropic reports name the GAIN AI Act without its bill number ({F["c_reports"] + len(ua)} with them); '
+             f'{nw.get(len(un_), len(un_))} more Nvidia reports name Senate amendment 3505, which one Anthropic report calls the GAIN AI Act.</div>')   # v7 (audit-r3 read_s): one reading
     oc = [s for s in SUB if s['member'] == 'crawford' and s['named_own'] == 'no' and s['named_companion'] == 'no']
     oh = [s for s in SUB if s['member'] == 'himes' and s['named_own'] == 'no' and s['named_companion'] == 'no']
     def lst(xs):
@@ -339,164 +370,204 @@ def card3():
     on_list = sum(1 for b in BL if b['member'] == 'crawford' and b['family'] in Q['C2']['quote'])
     h_named = sum(1 for r in HBR if int(r['anthropic_filings_naming_own_number']) or int(r['anthropic_filings_naming_a_related_bill']) or r['title_matched_bills_named'])
     assert h_named == 0 and F['h_bills_named'] == 0
-    head = (f'Crawford cosponsors {nw2.get(F["c_bills"], F["c_bills"])} chip-export bills, {nw2.get(on_list, on_list)} on the chairmen’s list; Anthropic’s lobbying reports name '
-            f'each, {F["c_reports"]} reports in all; Himes sponsors or cosponsors no bill these reports name')   # v6 (audit-r2): the two "fours" told apart
+    n_nv = sum(1 for b in BL if b['member'] == 'crawford' and int(b['nvidia_reports_either']) > 0)
+    h_nv = sum(int(r['nvidia_filings_naming_it_or_a_related_bill']) for r in HBN if not r['bill'].startswith('CONTROL'))
+    assert h_nv == 0 and int(HBN[-1]['nvidia_filings_naming_it_or_a_related_bill']) > 0
+    head = (f'Anthropic’s lobbying reports name each of the {nw2.get(F["c_bills"], F["c_bills"])} chip-export bills Crawford cosponsors, {F["c_reports"]} reports in all; '
+            f'Nvidia’s name {nw2.get(n_nv, n_nv)}; neither company’s names any of Himes’s {len(HBR)} bills')   # v7 (audit-r3): one subject; Nvidia's side
     body = ('<div class="box"><table><thead><tr><th>Crawford’s chip-export bills</th><th>Anthropic reports</th><th>Nvidia reports</th></tr></thead>'
             f'<tbody>{rows}</tbody></table>{unnum}</div>'
             '<div class="box"><div class="sec">Their AI bills no report names (date of role)</div>'
             f'<div class="det"><b>Crawford:</b> {lst(oc)}.</div><div class="det"><b>Himes:</b> {lst(oh)}. None of his {len(HBR)} bills (through {md(max(r["date"] for r in HBR))}) is named '
-            f'in the {F["census_ld2"]} reports, by number, related bill or title.</div></div>')
+            f'in the {F["census_ld2"]} lobbying reports filed for Anthropic or in Nvidia’s (card {PG["src"]}).</div></div>')
     foot = ('<b>A lobbying report names a bill, not a position. A record shows dates, not a motive.</b><br>'
-            f'Sources: Senate lobbying filings (LD-2), on file through {md(F["reports_through"])}; bill status files and bill text (govinfo). {VER}. Built {BUILT}.')
+            f'Sources: Senate lobbying reports, on file through {md(F["reports_through"])}; bill status files and bill text (govinfo). {FOOT}.')
     return page(PG['bills'], 'The business before them', head, body, foot), head
 
 
-# ---------------- card 4: dot timeline, both members on one axis
+# ---------------- card 4: dot timeline, both members on one axis (v7, audit-r3: November drawn day by day in its own strip; labels off the gift lanes)
+FS = 9.8                                  # v7: svg text size for phone width (was 8.6)
+NOV0, NOV1 = '2026-11-01', '2026-12-02'   # the strip below the main axis
+
+
+def _stack(items, X, min_dx=9.0):
+    """items: (lane, date, ...) sorted by date; returns per-item vertical slot so marks closer than min_dx px in one lane do not overlap"""
+    slots, last = [], {}
+    for it in items:
+        ln, d = it[0], it[1]
+        prev = last.get(ln, [])
+        x = X(d)
+        used = {s for (px, s) in prev if abs(px - x) < min_dx}
+        s = next(k for k in range(8) if k not in used)
+        prev = [(px, s2) for (px, s2) in prev if abs(px - x) < min_dx] + [(x, s)]
+        last[ln] = prev
+        slots.append(s)
+    return slots
+
+
 def card4():
-    d0, d1 = date(2025, 5, 1), date(2026, 12, 15)
-    Wd, L, R = 404, 62, 12
+    d0, d1 = date(2025, 5, 1), date(2026, 11, 1)
+    Wd, L, R = 404, 66, 12
     pw = Wd - L - R
     X = lambda d: L + pw * ((D(d) if isinstance(d, str) else d) - d0).days / (d1 - d0).days
-    y_tot0, y_tot1 = 26, 96          # running totals band
-    lanes = {'cg': 122, 'hg': 170, 'ca': 214, 'ha': 240, 'an': 268, 'ev': 294}
-    svg = [f'<svg width="{Wd}" height="328" viewBox="0 0 {Wd} 328" font-family="Inter" font-size="8.6">']
-    # window shading
+    y_tot0, y_tot1 = 20, 70
+    lanes = {'cg': 94, 'hg': 130, 'ca': 162, 'ha': 188, 'an': 210}
+    H = 232
+    svg = [f'<svg width="{Wd}" height="{H}" viewBox="0 0 {Wd} {H}" font-family="Inter" font-size="{FS}">']
     xa, xb = X(F['win_first']), X(F['win_last'])
     svg.append(f'<rect x="{xa:.1f}" y="{y_tot0 - 12}" width="{xb - xa:.1f}" height="{lanes["hg"] + 22 - y_tot0 + 12}" fill="#F8ECE6" opacity="0.8"/>')
-    # months grid
     m = date(2025, 5, 1)
     while m <= d1:
         x = X(m)
         if m.month in (1, 4, 7, 10):
-            svg.append(f'<line x1="{x:.1f}" y1="{y_tot0 - 4}" x2="{x:.1f}" y2="304" stroke="#EEEBE2" stroke-width="0.8"/>')
-            lab = str(m.year) if m.month == 1 else MON[m.month - 1].rstrip('.')
-            svg.append(f'<text x="{x:.1f}" y="317" text-anchor="middle" fill="{MUT}" font-weight="{700 if m.month == 1 else 400}">{lab}</text>')
+            svg.append(f'<line x1="{x:.1f}" y1="{y_tot0 - 4}" x2="{x:.1f}" y2="{H - 20}" stroke="#EEEBE2" stroke-width="0.8"/>')
+            lab = str(m.year) if m.month == 1 else f'{MON[m.month - 1].rstrip(".")} {m.year}' if m == d0 or m.month == 7 else MON[m.month - 1].rstrip('.')
+            svg.append(f'<text x="{x:.1f}" y="{H - 7}" text-anchor="middle" fill="{MUT}" font-weight="{700 if m.month == 1 else 400}">{lab}</text>')
         m = date(m.year + (m.month == 12), m.month % 12 + 1, 1)
-    # v6 (audit-r2): the band label drawn after the grid, with a halo, so no grid line crosses it
-    svg.append(f'<text x="{xa - 4:.1f}" y="{y_tot1 + 13}" text-anchor="end" font-weight="700" fill="{ACCD}" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">{usd(F["win_usd"])} shaded</text>')
-    # running totals
+    svg.append(f'<text x="{xa - 4:.1f}" y="{y_tot1 + 14}" text-anchor="end" font-weight="700" fill="{ACCD}" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">{usd(F["win_usd"])} shaded</text>')
     top = max(F['crawford_usd'], F['himes_usd'])
     Y = lambda v: y_tot1 - (y_tot1 - y_tot0) * v / top
     svg.append(f'<line x1="{L}" y1="{y_tot1}" x2="{Wd - R}" y2="{y_tot1}" stroke="{RULE}"/>')
     for k, dash in (('crawford', ''), ('himes', ' stroke-dasharray="4 2.5"')):
         gs = sorted([g for g in G if g['member'] == k], key=lambda g: g['date'])
-        pts, run, x_prev = [f'{L},{Y(0):.1f}'], 0.0, L
+        pts, run = [f'{L},{Y(0):.1f}'], 0.0
         for g in gs:
             x = X(g['date'])
             pts.append(f'{x:.1f},{Y(run):.1f}')
             run += float(g['usd'])
             pts.append(f'{x:.1f},{Y(run):.1f}')
-        pts.append(f'{X(date(2026, 11, 29)):.1f},{Y(run):.1f}')
+        pts.append(f'{Wd - R:.1f},{Y(run):.1f}')
         col = ACC if k == 'crawford' else NAVY
         svg.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="1.8"{dash}/>')
-        yy = y_tot0 + (2 if k == 'crawford' else 15)
+        yy = y_tot0 + (2 if k == 'crawford' else 16)
         svg.append(f'<line x1="{L + 4}" y1="{yy - 3}" x2="{L + 20}" y2="{yy - 3}" stroke="{col}" stroke-width="1.8"{dash}/>')
         svg.append(f'<text x="{L + 24}" y="{yy}" font-weight="700" fill="{col}">{NAME[k]} {usd(run)}</text>')
-    svg.append(f'<text x="{L - 4}" y="{y_tot0 + 3}" text-anchor="end" fill="{MUT}">running</text><text x="{L - 4}" y="{y_tot0 + 13}" text-anchor="end" fill="{MUT}">totals</text>')
-    # lanes
-    lab = {'cg': 'Crawford', 'hg': 'Himes', 'ca': 'Crawford', 'ha': 'Himes', 'an': 'Anthropic', 'ev': 'Dates'}
-    sub = {'cg': 'gifts', 'hg': 'gifts', 'ca': 'acts', 'ha': 'acts', 'an': '', 'ev': ''}
-    for ln, y in lanes.items():
-        svg.append(f'<line x1="{L}" y1="{y}" x2="{Wd - R}" y2="{y}" stroke="#EEEBE2" stroke-width="0.8"/>')
-        svg.append(f'<text x="{L - 6}" y="{y + (0 if sub[ln] else 3)}" text-anchor="end" font-weight="700" fill="{INK}">{lab[ln]}</text>')
-        if sub[ln]:
-            svg.append(f'<text x="{L - 6}" y="{y + 9}" text-anchor="end" fill="{MUT}">{sub[ln]}</text>')
-    svg.append(f'<line x1="{L}" y1="{lanes["ca"] - 16}" x2="{Wd - R}" y2="{lanes["ca"] - 16}" stroke="{RULE}" stroke-width="1"/>')
-    # gift dots (radius by sqrt of dollars); stack same-day gifts
-    rmax = 11
+    svg.append(f'<text x="{L - 5}" y="{y_tot0 + 3}" text-anchor="end" fill="{MUT}">running</text><text x="{L - 5}" y="{y_tot0 + 14}" text-anchor="end" fill="{MUT}">totals</text>')
+    lab = {'cg': 'Crawford', 'hg': 'Himes', 'ca': 'Crawford', 'ha': 'Himes', 'an': 'Anthropic'}
+    sub = {'cg': 'gifts', 'hg': 'gifts', 'ca': 'acts', 'ha': 'acts', 'an': ''}
+    def lanes_draw(sv, ls, x0, x1, one=False):
+        for ln, y in ls.items():
+            sv.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="#EEEBE2" stroke-width="0.8"/>')
+            if sub.get(ln) and not one:
+                sv.append(f'<text x="{x0 - 6}" y="{y - 1}" text-anchor="end" font-weight="700" fill="{INK}">{lab[ln]}</text><text x="{x0 - 6}" y="{y + 10}" text-anchor="end" fill="{MUT}">{sub[ln]}</text>')
+            else:
+                t = {'ca': 'Crawford', 'ha': 'Himes', 'an': 'Anthropic', 'ev': 'Dates'}[ln]
+                sv.append(f'<text x="{x0 - 6}" y="{y + 3.5}" text-anchor="end" font-weight="700" fill="{INK}">{t}</text>')
+    lanes_draw(svg, lanes, L, Wd - R)
+    svg.append(f'<line x1="{L}" y1="{lanes["ca"] - 14}" x2="{Wd - R}" y2="{lanes["ca"] - 14}" stroke="{RULE}" stroke-width="1"/>')
     seen = {}
     for g in G:
         k = g['member']
         y0 = lanes['cg' if k == 'crawford' else 'hg']
-        n = seen.get((k, g['date'][:7]), 0)          # gifts in the same month are stacked so that each stays visible
+        n = seen.get((k, g['date'][:7]), 0)
         seen[(k, g['date'][:7])] = n + 1
-        r = max(2.6, rmax * math.sqrt(float(g['usd']) / 35000))
-        x = X(g['date'])                              # v3 layout fix: no sideways shift; same-month gifts stacked vertically
-        y0 = y0 + ([0, -8, 8, -16, 16, -24][n] if g['to'] != 'joint' else [0, -16, 16][n])
+        r = max(2.8, 11 * math.sqrt(float(g['usd']) / 35000))
+        x = X(g['date'])
+        y0 = y0 + ([0, -8, 8, -16, 16, -24][n] if g['to'] != 'joint' else [0, -15, 15][n])
         col = ACC if k == 'crawford' else NAVY
         kind = {'campaign': 'circle', 'joint': 'ring', 'leadership': 'bull'}[g['to']]
         svg.append(mark(kind, x, y0, r, col))
-        MARKS.append(['gift', k, g['date'], g['usd'], kind, f'gifts.tsv {g["fec_file"]} {g["fec_tran"]}', f'{(x - X(g["date"])) * (d1 - d0).days / pw:.2f}'])
+        MARKS.append(['gift', k, g['date'], g['usd'], kind, f'gifts.tsv {g["fec_file"]} {g["fec_tran"]}', f'{(x - X(g["date"])) * (d1 - d0).days / pw:.2f}', 'main', f'{x:.1f}', f'{y0:.1f}', f'{r:.1f}'])
     for o in OTH:
         k = o['member']
         y0 = lanes['cg' if k == 'crawford' else 'hg']
         kind = 'square' if o['channel'].startswith('AnthroPAC') else 'diamond'
-        svg.append(mark(kind, X(o['date']), y0, 3.4, INK))
-        MARKS.append(['other money', k, o['date'], o['usd'], kind, f'other_money.tsv {o["record"]}', '0.00'])
-    # landmarks
+        svg.append(mark(kind, X(o['date']), y0, 3.6, INK))
+        MARKS.append(['other money', k, o['date'], o['usd'], kind, f'other_money.tsv {o["record"]}', '0.00', 'main', f'{X(o["date"]):.1f}', f'{y0:.1f}', '3.6'])
+    # landmarks: every act in the record's quotes for each man; November in the strip below
     LM = []
     for b in BL:
         LM.append(('ca', b['role_date'], 'tri', ACCD, f'cosponsors {b["bill"]}', f'bills.tsv {b["bill"]}'))
-    LM += [('ca', '2026-07-09', 'tri', ACCD, 'introduces H.R. 9624', 'pages/bill-119hr9624-rh.html')]   # v6 (audit-r2): the Nov. 18 "reported" triangle dropped (neither cosponsored nor introduced)
-    for qid in ('C1', 'C2', 'C3', 'C4', 'C5'):
+    LM += [('ca', '2026-07-09', 'tri', ACCD, 'introduces H.R. 9624', 'pages/bill-119hr9624-rh.html')]
+    for qid in CRAW_ACTS:
         LM.append(('ca', Q[qid]['date'], 'plus', ACCD, Q[qid]['venue'], f'quotes.tsv {qid}'))
-    LM.append(('ca', Q['D3']['date'], 'plus', ACCD, 'the three chairmen’s first joint letter to Huang (dated Nov. 4, released Nov. 5)', 'quotes.tsv D3'))   # v5 (X02): at the letter’s date
-    for qid in ('H1', 'H2', 'H3', 'H4', 'H5', 'J1'):
+    for qid in HIMES_ACTS:
         LM.append(('ha', Q[qid]['date'], 'plus', NAVY, Q[qid]['venue'], f'quotes.tsv {qid}'))
     for r in REPS:
-        LM.append(('an', r['posted'], 'doc', MUT, f'lobbying report naming his bills ({r["registrant"].title()})', f'reports.tsv {r["uuid"]}'))
+        LM.append(('an', r['posted'], 'doc', MUT, f'lobbying report naming Crawford’s bills ({r["registrant"].title()})', f'reports.tsv {r["uuid"]}'))
     LM.append(('an', Q['A2']['date'], 'star', MUT, 'partnership with Nvidia announced', 'quotes.tsv A2'))
     LM.append(('an', Q['A1']['date'], 'star', MUT, 'Heck urges passage of the three bills', 'quotes.tsv A1'))
     LM.append(('ev', '2026-11-03', 'flag', INK, 'Election Day', 'general election, Nov. 3, 2026'))
     LM.append(('ev', '2026-12-01', 'down', INK, 'Huang’s transcribed interview', 'quotes.tsv D1'))
-    cnt = {}
-    NOV0, NOV1 = '2026-11-01', '2026-11-30'
-    for ln, d, kind, col, what, src in sorted(LM, key=lambda x: x[1]):
-        n = cnt.get((ln, d[:7] if NOV0 <= d <= NOV1 and ln in ('ca', 'ha') else d), 0)
-        cnt[(ln, d[:7] if NOV0 <= d <= NOV1 and ln in ('ca', 'ha') else d)] = n + 1
-        svg.append(mark(kind, X(d), lanes[ln] - 2 + [0, -6, 6, -12][n % 4] if not (NOV0 <= d <= NOV1 and ln in ('ca', 'ha')) else lanes[ln] - 2 + [0, -7, 7][n % 3], 4.0 if not (NOV0 <= d <= NOV1 and ln in ('ca', 'ha')) else 3.2, col))   # v6: November marks spread vertically
-        MARKS.append(['landmark', ln, d, '', kind, src, '0.00'])
-    for ln in ('ca', 'ha'):   # v6 (audit-r2): the November cluster labelled with its count and dates
-        ds = sorted(d for l2, d, *_ in LM if l2 == ln and NOV0 <= d <= NOV1)
-        if ds:
-            x0 = X(ds[0])
-            svg.append(f'<text x="{x0 - 7:.1f}" y="{lanes[ln] + (13 if ln == "ca" else 1):.1f}" text-anchor="end" font-weight="600" fill="{ACCD if ln == "ca" else NAVY}" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" '
-                       f'data-cluster="{ln} {len(ds)}">{len(ds)} in {md(ds[0], False)}–{D(ds[-1]).day}</text>')
-    # labels (four, with guides)
-    labels = [(Q['H2']['date'], lanes['ha'], 'May 12: Himes on Anthropic', 'left'), (Q['D3']['date'], lanes['ca'], f'First joint letter, {md(Q["D3"]["date"], False)} (released Nov. 5)', 'top'),
-              (Q['A1']['date'], lanes['an'], 'Heck, Nov. 22', 'below'), ('2026-12-01', lanes['ev'], 'Interview, Dec. 1', 'below')]
-    for d, y, t, pos in labels:
-        x = X(d)
-        if pos == 'top':
-            svg.append(f'<line x1="{x:.1f}" y1="{y - 6}" x2="{x:.1f}" y2="{y_tot0 - 2}" stroke="{INK}" stroke-width="0.6" stroke-dasharray="2 2"/>')
-            svg.append(f'<text x="{x + 3:.1f}" y="{y_tot0 - 4}" text-anchor="end" font-weight="600" fill="{INK}">{t}</text>')
-        elif pos == 'left':   # v2 (audit A22): the label ends at its own mark
-            svg.append(f'<text x="{x - 7:.1f}" y="{y + 3:.1f}" text-anchor="end" font-weight="600" fill="{INK}" data-mark-x="{x:.1f}">{t}</text>')
-        else:
-            anchor = 'end' if x > Wd - 90 else 'start'
-            svg.append(f'<text x="{x + (-4 if anchor == "end" else 4):.1f}" y="{y + 12}" text-anchor="{anchor}" font-weight="600" fill="{INK}">{t}</text>')
+    LM.sort(key=lambda x: x[1])
+    main = [l for l in LM if l[1] < NOV0]
+    strip = [l for l in LM if l[1] >= NOV0]
+    assert all(l[0] != 'ev' for l in main)
+    for (ln, d, kind, col, what, src), s in zip(main, _stack(main, X)):
+        yy = lanes[ln] - 1 + ([0, -8, -16, -24] if ln == 'an' else [0, -8, 8, -16])[s]
+        svg.append(mark(kind, X(d), yy, 4.0, col))
+        MARKS.append(['landmark', ln, d, '', kind, src, '0.00', 'main', f'{X(d):.1f}', f'{yy:.1f}', '4.0'])
+    # the November pointer at the right edge of the acts lanes
     svg.append('</svg>')
+    # ---- the November strip
+    W2, H2 = Wd, 98
+    x0, x1 = L, Wd - 16
+    XS = lambda d: x0 + (x1 - x0) * ((D(d) if isinstance(d, str) else d) - D(NOV0)).days / (D(NOV1) - D(NOV0)).days
+    l2 = {'ca': 20, 'ha': 38, 'an': 56, 'ev': 74}
+    sv = [f'<svg width="{W2}" height="{H2}" viewBox="0 0 {W2} {H2}" font-family="Inter" font-size="{FS}">']
+    for dd in (1, 5, 10, 15, 20, 25):
+        x = XS(f'2026-11-{dd:02d}')
+        sv.append(f'<line x1="{x:.1f}" y1="8" x2="{x:.1f}" y2="{H2 - 18}" stroke="#EEEBE2" stroke-width="0.8"/>')
+        sv.append(f'<text x="{x:.1f}" y="{H2 - 5}" text-anchor="middle" fill="{MUT}" font-weight="{700 if dd == 1 else 400}">{"Nov. 1" if dd == 1 else dd}</text>')
+    xd = XS('2026-12-01')
+    sv.append(f'<line x1="{xd:.1f}" y1="8" x2="{xd:.1f}" y2="{H2 - 18}" stroke="#EEEBE2" stroke-width="0.8"/><text x="{xd:.1f}" y="{H2 - 5}" text-anchor="end" fill="{MUT}" font-weight="700">Dec. 1</text>')
+    lanes_draw(sv, l2, x0, x1, one=True)
+    sl = _stack(strip, XS, 8.0)
+    for (ln, d, kind, col, what, src), s in zip(strip, sl):
+        yy = l2[ln] + [0, -8, 8, -16][s]
+        sv.append(mark(kind, XS(d), yy, 3.8, col))
+        MARKS.append(['landmark', ln, d, '', kind, src, '0.00', 'november', f'{XS(d):.1f}', f'{yy:.1f}', '3.8'])
+    # labels in the strip: each sits beside its own mark, on its own lane, never on a gift lane
+    xl = XS(Q['D3']['date'])
+    sv.append(f'<text x="{xl + 6:.1f}" y="{l2["ca"] - 8:.1f}" font-weight="600" fill="{INK}" data-mark-x="{xl:.1f}">First joint letter, Nov. 4</text>')
+    xh = XS(Q['A1']['date'])
+    sv.append(f'<text x="{xh - 7:.1f}" y="{l2["an"] + 3.5:.1f}" text-anchor="end" font-weight="600" fill="{INK}" data-mark-x="{xh:.1f}">Heck, Nov. 22</text>')
+    xe = XS('2026-11-03')
+    sv.append(f'<text x="{xe + 9:.1f}" y="{l2["ev"] + 3.5:.1f}" font-weight="600" fill="{INK}" data-mark-x="{xe:.1f}">Election Day</text>')
+    xi = XS('2026-12-01')
+    sv.append(f'<text x="{xi - 8:.1f}" y="{l2["ev"] + 3.5:.1f}" text-anchor="end" font-weight="600" fill="{INK}" data-mark-x="{xi:.1f}">Interview, Dec. 1</text>')
+    sv.append('</svg>')
     lg = ('<div class="lgd">'
-          f'<span>{icon("circle", ACC)} gift to his campaign</span><span>{icon("ring", ACC)} to his joint fundraising committee</span>'
-          f'<span>{icon("bull", NAVY)} to his leadership PAC</span><span>{icon("square", INK, 3.4)} Anthropic’s PAC (on the day it reported sending)</span><span>{icon("diamond", INK, 3.4)} lobbyist for Anthropic</span>'
-          f'<span>{icon("tri", ACCD)} bill cosponsored or introduced</span><span>{icon("plus", NAVY)} letter or statement</span>'
-          f'<span>{icon("doc", MUT)} Anthropic lobbying report naming his bills</span><span>{icon("star", MUT)} Anthropic statement</span>'
-          f'<span>{icon("flag", INK)} election</span><span>{icon("down", INK)} interview</span>'
+          f'<span>gift to his: {icon("circle", ACC)} campaign</span><span>{icon("ring", ACC)} joint fundraising committee</span><span>{icon("bull", NAVY)} leadership PAC</span>'
+          f'<span>{icon("square", INK, 3.4)} Anthropic’s PAC (day it reported sending)</span><span>{icon("diamond", INK, 3.4)} lobbyist for Anthropic</span>'
+          f'<span>{icon("tri", ACCD)} Crawford: chip-export bill cosponsored; H.R. 9624 introduced</span>'
+          f'<span>{icon("plus", NAVY)} letter, statement, interview (a selection)</span><span>{icon("flag", INK)} election</span><span>{icon("down", INK)} interview</span>'
+          f'<span>{icon("doc", MUT)} Anthropic report naming Crawford’s bills</span><span>{icon("star", MUT)} Anthropic statement</span>'
           '</div>')
-    # dated record (the landmarks that are not gifts), at most 14 rows
+    occ = 'at a Politico summit, on the administration’s conflict with Anthropic'   # terms.tsv (MeriTalk page)
+    assert all(t['found'] == 'yes' for t in TERMS if t['term'].startswith('Himes May 12'))
     rec = [('2025-05-16', 'plus', NAVY, 'Himes and others back limits on Nvidia chip exports'),
-           ('2025-12-19', 'plus', ACCD, f'Crawford: “{Q["C1"]["quote"].split(", and ")[0]} …”'),   # v6 (audit-r2): through "to compete", with the ellipsis
-           (Q['H2']['date'], 'plus', NAVY, f'Himes on Anthropic: “{Q["H2"]["quote"]}”'),   # v6: what is to be cultivated
-           ('2026-07-09', 'tri', ACCD, 'Crawford introduces H.R. 9624 (intelligence)'),
-           ('2026-11-03', 'flag', INK, 'Election Day'),
-           (Q['D3']['date'], 'plus', ACCD, 'Three chairmen’s first joint letter (released Nov. 5)'),   # v5 (X02)
-           (Q['D4']['date'], 'plus', ACCD, 'Second: an interview on Dec. 1, or a subpoena'),
-           (Q['A1']['date'], 'star', MUT, 'Anthropic’s Sarah Heck urges three chip bills'),
+           (Q['A2']['date'], 'star', MUT, 'Anthropic–Nvidia partnership announced'),
+           ('2025-12-19', 'plus', ACCD, f'Crawford: “{Q["C1"]["quote"].split(" they need")[0].replace("We must ", "")} …”'),   # v7: cut shorter (height), ellipsis kept
+           (Q['H2']['date'], 'plus', NAVY, f'Himes, {occ}: “{Q["H2"]["quote"]}” — what he said, not why anyone gave.'),
+           ('2026-07-09', 'tri', ACCD, 'Crawford introduces H.R. 9624 (card 3)'),
            ]
     dl = ''.join(f'<div class="dl"><span>{icon(k, c, 3.8)}</span><span class="d">{md(d)}</span><span>{esc(t)}</span></div>' for d, k, c, t in rec)
     MARKS.extend([['dated row', '', d, '', k, t, ''] for d, k, c, t in rec])
+    def days(qids):
+        return ', '.join(str(D(Q[q]['date']).day) for q in qids)
+    nk = (f'<div class="dl"><span>{icon("plus", ACCD, 3.8)}</span><span class="d">Nov. 2026</span><span>'
+          f'Crawford: {D(Q["D3"]["date"]).day}, {D(Q["D4"]["date"]).day} letters to Huang; {D(Q["J1"]["date"]).day} with Himes (card 6); '
+          f'{days(["C3", "C4", "C6"])} remarks; {D(Q["C5"]["date"]).day} Huang agrees; {D(Q["D2"]["date"]).day} statement. '
+          f'Himes: {days(["H3", "H4"])} interviews; {D(Q["H5"]["date"]).day} statement.</span></div>')
+    MARKS.append(['dated row', '', NOV0, '', 'plus', 'November key', ''])
     rest = [g for g in G if not (W0 <= g['date'] <= W1)]
     rm = sorted({g['date'][:7] for g in rest})
     rtxt = (f'{MON[int(rm[0][5:]) - 1]}–{MON[int(rm[-1][5:]) - 1]} {rm[-1][:4]}' if len(rm) > 1 and rm[0][:4] == rm[-1][:4] else f'{MON[int(rm[0][5:]) - 1]} {rm[0][:4]}')
-    head = (f'{pct0(F["win_share"])} of the {usd(F["pair_usd"])} arrived from {md(F["win_first"], False)} to {md(F["win_last"])}; '
-            f'the other {usd(F["pair_usd"] - F["win_usd"])} came in {rtxt}')   # v2 (audit A21): the gifts' timing only
-    body = (f'<div class="box chart"><div class="sec in">Employees’ gifts and the record around them</div>{"".join(svg)}{lg}</div>'
-            f'<div class="box"><div class="sec">The dated record</div>{dl}'
+    head = (f'{pct0(F["win_share"])} of the {usd(F["pair_usd"])} came {md(F["win_first"], False)}–{md(F["win_last"])}; '
+            f'{usd(F["pair_usd"] - F["win_usd"])} in {rtxt}')   # v2 (audit A21): the gifts' timing only; v7 (audit-r3): kept; no election framing
+    pac = ('Anthropic’s PAC is drawn on the days it reported sending: ' +
+           '; '.join(f'{md(a["pac_date"], False)}, {NAME[a["member"]]} and {int(a["members_given_that_day"]) - 1} other members (received {md(a["recipient_date"], False)})' for a in APD) + '.')
+    body = (f'<div class="box chart"><div class="sec in">Gifts from {EMPP}</div>{"".join(svg)}'
+            f'<div class="sec in" style="margin-top:4px">November 2026, day by day: acts and dates</div>{"".join(sv)}{lg}'
+            f'<div style="padding:0 13px"><div class="mini">The dated record</div>{dl}{nk}'
             f'<div class="note">Of the shaded {usd(F["win_usd"])}, {usd(sum(float(g["usd"]) for g in win if g["member"] == "crawford"))} went to Crawford and '
-            f'{usd(sum(float(g["usd"]) for g in win if g["member"] == "himes"))} to Himes. '
-            f'Moolenaar and Krishnamoorthi had written to Huang on {md(Q["D0"]["date"])}. '   # v6 (audit-r2): no pronoun can attach to it
-            f'The chairmen’s first joint letter (dated {md(Q["D3"]["date"], False)}) cites “{esc(Q["L2"]["quote"])} …” and asks about his “{esc(Q["L3"]["quote"])},” a Megaspeed executive; the three chairmen signed it, Himes did not.</div></div>')
-    return page(PG['axis'], 'The record on one axis', head, body), head
+            f'{usd(sum(float(g["usd"]) for g in win if g["member"] == "himes"))} to Himes. {pac} '
+            f'The chairmen’s first joint letter (dated {md(Q["D3"]["date"], False)}) cites “{esc(Q["L2"]["quote"])} …” and asks about his “{esc(Q["L3"]["quote"])},” '
+            f'a Megaspeed executive (a Singapore company, per The Hill); the three chairmen signed it, Himes did not.</div></div></div>')
+    foot = ('<b>A person’s gift is that person’s own money. A record shows dates, not a motive.</b><br>'
+            f'Sources: FEC reports (on file Nov. 26, 2026); Senate lobbying reports; committee releases; MeriTalk; posts on X. {FOOT}.')
+    return page(PG['axis'], 'The record on one axis', head, body, foot), head
 
 
 # ---------------- card 5: in their own words on Huang, Nvidia, Lutnick
@@ -504,17 +575,20 @@ def card5():
     def qrow(qid, cls, who, lead='', trail=''):
         q = Q[qid]
         return f'<div class="q {cls}"><span class="who">{md(q["date"])} · {esc(who)}</span>“{lead}{esc(q["quote"])}{trail}”<span class="w">{esc(q["venue"])}</span></div>'
-    body = (qrow('H3', 'a', 'Himes, on Huang') + qrow('J1', 'a', 'Both, to Lutnick') + qrow('C3', 'c', 'Crawford, on blaming Lutnick') +
-            qrow('H4', 'a', 'Himes, on Lutnick', '… ', ' …') + qrow('C4', 'c', 'Crawford, on Nvidia') +
+    body = (qrow('H3', 'a', 'Himes, on Huang') + qrow('C4', 'c', 'Crawford, on Nvidia') +   # v7 (audit-r3 ruling): Huang and Nvidia first, Lutnick second
+            f'<div class="mini">Then, on {PPL["Howard Lutnick"]["title_as_printed"]} Howard Lutnick</div>' +
+            qrow('J1', 'a', 'Both, to Lutnick') + qrow('C3', 'c', 'Crawford, on blaming Lutnick') + qrow('H4', 'a', 'Himes, on Lutnick', '… ', ' …') +
 
-            f'<div class="note">Quoted word for word from the saved page or post; the line under each says where. Of their posts collected {md(F["posts_first"], False)}–{md(F["posts_last"])}, '
+            f'<div class="note">Of their posts collected {md(F["posts_first"], False)}–{md(F["posts_last"])}, '
             f'{F["crawford_posts_hit"]} of Crawford’s {F["crawford_posts"]} name Huang, Nvidia, chips or Lutnick ({F["crawford_posts_hit_own"]} his own, the rest reposts); '
             f'{F["himes_posts_hit"]} of Himes’s {F["himes_posts"]} ({F["himes_posts_hit_own"]} his own). Before the inquiry both had backed limits on chip exports to China (card {PG["axis"]}).</div>')
-    lt = PPL['Howard Lutnick']['title_as_printed']
-    head = (f'Together they asked {lt} Howard Lutnick to appear; Crawford said it was “a little premature” to place blame, '
-            'Himes said the reporting made Lutnick look like “the barrier”')   # v6 (audit-r2): Lutnick introduced; Crawford's own words
+    h3, c4 = Q['H3']['quote'], Q['C4']['quote']
+    s1, s2 = 'wants to sell chips to China', 'possibly against the interests of the United States'
+    s3, s4 = 'potential security breach with Nvidia has been a glaring example', 'a careful look'
+    assert all(x in h3 for x in (s1, s2, 'advocated')) and all(x in c4 for x in (s3, s4, 'China’s access to American compute'))
+    head = (f'Himes said Huang “{s1} …” and has advocated for it “{s2}”; Crawford wrote that the “{s3}” of why China’s access to American compute needs “{s4}”')   # v7 (audit-r3 ruling)
     foot = ('<b>A record shows dates, not a motive.</b><br>Sources: NPR (KUNC transcript); CBS Face the Nation transcript; The Hill (via AOL); committee releases; posts on X. '
-            f'{VER}. Built {BUILT}.')
+            f'{FOOT}.')
     return page(PG['words'], 'In their own words', head, body, foot), head
 
 
@@ -551,7 +625,7 @@ def card6():
             f'{"none of it is yet reported as passed on" if F["jfc_passed_on"] == 0 else usd(F["jfc_passed_on"]) + " is reported as passed on"}')   # v6 (audit-r2): moved to card 2; no act beside the gift
     body = (f'<div class="box"><div class="sec">Every counted gift, by giver</div>{out}{extra}</div>'
             f'<div class="note">Names, employers and occupations as the committees filed them with the FEC; a filing’s spelling is kept (“ANTRHOPIC”). '
-            f'Crawford Victory Committee is his joint fundraising committee (it raises money for several committees and divides it among them); through its latest report (Oct. 1–14, 2026) it shows '
+            f'Crawford Victory Committee, his joint fundraising committee, shows in its latest report (Oct. 1–14, 2026) '
             f'{"no" if F["jfc_passed_on"] == 0 else usd(F["jfc_passed_on"])} transfer to his committees. Not in the totals: Anthropic’s PAC '
             f'({usd(oth("crawford", "AnthroPAC"))} to Crawford, {usd(oth("himes", "AnthroPAC"))} to Himes) and a lobbyist’s {usd(float(lob()["usd"]))} (card 1).</div>')
     return page(PG['who'], 'Who gave', head, body), head
@@ -560,25 +634,26 @@ def card6():
 # ---------------- card 7: sources and method
 def card7():
     src = [
-        ('Money', f'Gifts from people whose filing gives Anthropic as employer, in the reports of each member’s campaign, joint fundraising committee and leadership PAC '
-                  f'(FEC, on file Nov. 26, 2026); ranks are among all {F["house_n"]} House members on the same count. Refunds are left out; none here. '
+        ('Money', f'Gifts from {EMPP}: each gift’s own filing names Anthropic as employer, in the reports of each member’s campaign, joint fundraising committee and leadership PAC '
+                  f'(FEC, on file Nov. 26, 2026). All {F["pair_people"]} givers filed as employees: employer Anthropic (one filing spells it “ANTRHOPIC”) and an occupation there. '
+                  f'Ranks are among the {F["house_n"]} serving House members on the same count. Refunds are left out; none here. '
                   f'Anthropic’s PAC and lobbyists are shown apart, in no total. A joint fundraising committee divides what it receives among its participants; '
                   f'Crawford’s reported no transfer through Oct. 14, 2026 (the FEC’s list of its filings checked Nov. 29: no later report). '
                   f'A lobbyist’s gift is shown only if the firm’s lobbying report for Anthropic for the quarter of the gift names that lobbyist: '
                   f'{lb_shown["lobbyist"]}’s {usd(float(lb_shown["usd"]))} ({firm(lb_shown)}) is shown; {lb_not["lobbyist"]}’s {usd(float(lb_not["usd"]))} to Crawford’s campaign '
                   f'({firm(lb_not)}) is not, because the firm’s {qtr(lb_not)} report for Anthropic does not list that lobbyist. '
                   f'Himes for Congress’s July–Sept. 2025 report also carries two memo lines for Steven Bills, dated {md(D8(MEMO[1]["date"]))}, moving '
-                  f'{usd(float(MEMO[2]["usd"]))} of his {usd(float(MEMO[0]["usd"]))} gift from the 2026 convention to the 2026 general election '
-                  f'(minus and plus {usd(float(MEMO[2]["usd"]))}); they net to zero and change no total. A published report on the three chairmen '
-                  f'gives the same {usd(rcn("employees"))} in gifts to Crawford from Anthropic employees and, on wider bases, also lists '
+                  f'{usd(float(MEMO[2]["usd"]))} of his {usd(float(MEMO[0]["usd"]))} gift from one 2026 election, the party convention, to another, the general election '
+                  f'(minus and plus {usd(float(MEMO[2]["usd"]))}); they net to zero and change no total. The published report “{RPT_TITLE}” (github.com/kevinnbass/huang-three-chairmen-ties, draft of {RPT_DATE}) '
+                  f'gives the same {usd(rcn("employees"))} in gifts to Crawford from {EMPP} and, on wider bases, also lists '
                   f'that {usd(rcn("BALLARD"))} from a lobbyist at a firm registered for Anthropic (Ballard Partners), {usd(rcn("TIBER"))} from one at a firm registered for '
-                  f'Nvidia (Tiber Creek Group) and {usd(rcn("Responsible Innovation"))} from the PAC of Americans for Responsible Innovation, a group outside this set’s Anthropic scope.'),
+                  f'Nvidia (Tiber Creek Group) and {usd(rcn("Responsible Innovation"))} from the PAC of Americans for Responsible Innovation, a group that is not Anthropic, its employees or its lobbyists, so not counted here.'),
         ('The interview', 'Date and form as the committees state them: House Intelligence and Foreign Affairs releases of Nov. 17 (“transcribed interviews”; Huang Dec. 1, '
                           'Nvidia’s general counsel Dec. 2) and Nov. 23 (“as previously planned”). It is closed; no notice on the House calendar is cited.'),
-        ('Bills', f'Bill status files (govinfo) give roles and dates; the counts are of lobbying reports (LD-2) filed for Anthropic and Nvidia that name the bill or its Senate companion, '
+        ('Bills', f'Bill status files (govinfo) give roles and dates. Himes’s {len(HBR)} bills were searched for in the filings by number, related bill and title (Anthropic) and by number and related bill (Nvidia); the same search finds Crawford’s bills. The counts are of Senate lobbying reports filed for Anthropic and Nvidia that name the bill or its Senate companion, '
                   f'on file through {md(F["reports_through"])}; the {F["census_n"]} saved filings for Anthropic ({F["census_ld2"]} lobbying reports, { {1: "one", 2: "two", 3: "three"}.get(F["census_amd"], F["census_amd"]) } of them an amendment, and {F["census_ld1"]} registrations) were searched for H.R. 9624, S. 4615 and H.R. 2683 '
                   f'(control: {F["census_6875_control"]} name H.R. 6875). Nvidia’s reports are counted once each, in their latest version (an amended report replaces its original).'),
-        ('Words', 'Each quotation checked word for word against the saved page or the post as collected; a cut is marked “…”. Posts: the project’s collection of '
+        ('Words', 'Each quotation checked word for word against the saved page or the post as collected; a cut is marked “…”. Posts: a collection of '
                   f'members’ posts on X, {md(F["posts_first"], False)}–{md(F["posts_last"])}, each read in full.'),
         ('Committee', f'Members from the public congress-legislators committee file (the unitedstates project on GitHub), saved Nov. 29, 2026: {F["com_n"]} voting members and one delegate. '
                       'The ranking member is the senior member of the minority party; a leadership PAC is a committee a member runs to give to other candidates.'),
@@ -586,11 +661,14 @@ def card7():
                    'A record shows dates, not a motive.'),
     ]
     body = '<div class="box">' + ''.join(f'<div class="src"><b>{esc(a)}.</b> {esc(b)}</div>' for a, b in src) + '</div>'
-    foot = f'Sources: as listed above; every cited page is kept with the set, each with its sha256 checksum. {VER}. Built {BUILT}.'
+    foot = f'Sources: as listed above; every cited page is kept with the set, each with its sha256 checksum. {FOOT}.'
     return page(PG['src'], 'Sources and method', 'What was counted, and how', body, foot), 'What was counted, and how'
 
 
 RCN = rd('reconcile_chairmen_repo.tsv')
+RPT_TITLE = next(t['phrase'] for t in TERMS if t['term'] == 'chairmen report').split(':')[0]   # README title, as printed (main clause)
+RPT_DATE = 'Nov. 30, 2026' if next(t['phrase'] for t in TERMS if t['term'] == 'chairmen report date') == 'fourth version (Nov 30, 2026)' else None
+assert RPT_DATE
 lb_shown = next(r for r in LOBB if r['listed'] == 'yes'); lb_not = next(r for r in LOBB if r['listed'] == 'no')
 assert lb_shown['lobbyist'] != lb_not['lobbyist'] and abs(float(lb_shown['usd']) - float(lob()['usd'])) < 0.01
 
@@ -628,7 +706,7 @@ def main():
     with open(OUT / 'cards_text.tsv', 'w', newline='') as f:
         x = csv.writer(f, delimiter='\t', lineterminator='\n'); x.writerow(['card', 'headline', 'text']); x.writerows(text)
     with open(OUT / 'marks.tsv', 'w', newline='') as f:
-        x = csv.writer(f, delimiter='\t', lineterminator='\n'); x.writerow(['what', 'lane_or_member', 'date', 'usd', 'shape', 'source', 'x_shift_days']); x.writerows(MARKS)
+        x = csv.writer(f, delimiter='\t', lineterminator='\n'); x.writerow(['what', 'lane_or_member', 'date', 'usd', 'shape', 'source', 'x_shift_days', 'svg', 'x', 'y', 'r']); x.writerows([m + [''] * (11 - len(m)) for m in MARKS])
     with open(OUT / 'facts.tsv', 'w', newline='') as f:
         x = csv.writer(f, delimiter='\t', lineterminator='\n'); x.writerow(['fact', 'value'])
         x.writerows([[k, v if not isinstance(v, float) else f'{v:.6f}'] for k, v in F.items()])

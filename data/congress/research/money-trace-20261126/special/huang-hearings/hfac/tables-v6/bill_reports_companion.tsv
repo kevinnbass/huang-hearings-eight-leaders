@@ -1,0 +1,6 @@
+bill	companion	own	companion_only	either	either_in_house	either_outside	uuids_own	uuids_companion_only	basis
+H.R. 6875	S. 4456	8	0	8	3	5	90cc74f3-1bd5-40c1-bba0-8d6e00fbb200 342832c2-08e4-49cf-99d3-8c0a79549a6c 812e5787-90df-48ef-a801-500468d63047 eae91755-71b5-4876-89fa-b65a1e0fb75a 9389667a-a5ea-4572-bf77-a71207627990 d0b9f104-2212-4fcc-8304-5c978c366768 7c921e66-2c9a-4838-afc6-82fc4633c673 2cc797fa-e091-4272-96a3-bc0f11dc1c3e		companion_counts.tsv
+H.R. 3447	S. 1705	3	2	5	2	3	9389667a-a5ea-4572-bf77-a71207627990 7c921e66-2c9a-4838-afc6-82fc4633c673 2cc797fa-e091-4272-96a3-bc0f11dc1c3e	812e5787-90df-48ef-a801-500468d63047 d0b9f104-2212-4fcc-8304-5c978c366768	companion_counts.tsv
+H.R. 8170	S. 4281	5	0	5	2	3	812e5787-90df-48ef-a801-500468d63047 9389667a-a5ea-4572-bf77-a71207627990 d0b9f104-2212-4fcc-8304-5c978c366768 7c921e66-2c9a-4838-afc6-82fc4633c673 2cc797fa-e091-4272-96a3-bc0f11dc1c3e		companion_counts.tsv
+H.R. 2683	S. 3519	0	0	0	0	0			companion_counts.tsv
+H.R. 6879		0	0	0	0	0			no companion in companion_map.tsv; own number (bill_reports.tsv)

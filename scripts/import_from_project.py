@@ -56,15 +56,16 @@ def skip_set_file(rel):
     return False
 
 
-IN_PROGRESS = ('audit-r3',)
+IN_PROGRESS = ()                      # reader rounds still running (none now: audit-r3 closed with its dispositions)
 # a control file a check reads, moved under the audit folder it belongs to (its name says it holds planted faults); the check's path follows
 RELOCATE = {'audit-v4-planted.tsv': 'audit-v4/audit-v4-planted.tsv'}
 CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-planted.tsv'"),
-              ("HERE.parent / 'r2-planted.tsv'", "HERE.parent / 'audit-r2-controls' / 'r2-planted.tsv'")]
+              ("HERE.parent / 'r2-planted.tsv'", "HERE.parent / 'audit-r2-controls' / 'r2-planted.tsv'"),
+              ("HERE.parent / 'r3-planted.tsv'", "HERE.parent / 'audit-r3-controls' / 'r3-planted.tsv'")]
 # control tables at the top of the sets' folder that a check reads: imported into a labelled audit folder (the check's path follows)
-ROOT_CONTROLS = {'r2-planted.tsv': 'audit-r2-controls/r2-planted.tsv'}
-ROOT_CONTROL_LABEL = ('CONTROL TABLE, NOT CARD CONTENT. r2-planted.tsv lists the faults planted on purpose in the second-round readers\'\n'
-                      'copies of the cards (each set\'s audit-r2/copy_n and copy_s), so that a check can test that the readers caught them.\n')
+ROOT_CONTROLS = {'r2-planted.tsv': 'audit-r2-controls/r2-planted.tsv', 'r3-planted.tsv': 'audit-r3-controls/r3-planted.tsv'}
+ROOT_CONTROL_LABEL = ('CONTROL TABLE, NOT CARD CONTENT. The table in this folder lists the faults planted on purpose in a reader round\'s\n'
+                      'copies of the cards (each set\'s audit-rN/copy_n and copy_s), so that a check can test that the readers caught them.\n')
 CONTROL_LABEL = ('CONTROL COPIES, NOT THE CARDS. The pages in this folder are an independent reader\'s copy of this set\'s cards with\n'
                  'faults planted in them on purpose, to test that the reader catches them (the audit folder\'s dispositions.tsv says which\n'
                  'were caught). The cards are in the set\'s build/ folder and in cards/<set>/ at the repository root. The set\'s\n'
@@ -199,7 +200,7 @@ def import_sets(project, excerpts):
                     lab = rel.rsplit('/', 1)[0] + '/CONTROL_COPIES_README.txt'
                     changed += write_if_changed(dst / lab, CONTROL_LABEL.encode())
                     want.add(lab)
-                rows.append([s, set_version(src), f'data/congress/{HHREL}/{s}/{rel}', sha(b), len(b), sha(p.read_bytes()), p.stat().st_size])
+                rows.append([s, set_version(src), f'data/congress/{HHREL}/{s}/{rel}', sha(b), len(b), sha(p.read_bytes()), p.stat().st_size, utc(p)])
         for dp, dn, fn in os.walk(dst, topdown=False):      # files no longer in the set: removed one by one
             for f in fn:
                 rel = (Path(dp) / f).relative_to(dst).as_posix()
@@ -216,15 +217,33 @@ def import_sets(project, excerpts):
             dst = DATA / 'congress' / HHREL / rel
             changed += write_if_changed(dst, src.read_bytes())
             changed += write_if_changed(dst.parent / 'CONTROL_README.txt', ROOT_CONTROL_LABEL.encode())
-            rows.append(['(controls)', 'n/a', f'data/congress/{HHREL}/{rel}', sha(src.read_bytes()), src.stat().st_size, sha(src.read_bytes()), src.stat().st_size])
+            rows.append(['(controls)', 'n/a', f'data/congress/{HHREL}/{rel}', sha(src.read_bytes()), src.stat().st_size, sha(src.read_bytes()), src.stat().st_size, utc(src)])
     return rows, changed
 
 
+_VER = {}
+
+
+def utc(p):
+    import datetime as dt
+    return dt.datetime.fromtimestamp(p.stat().st_mtime, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
 def set_version(src):
-    vs = set()
-    for p in sorted((src / 'build').glob('*.html')):
-        vs |= set(re.findall(r'Independently audited; (v\d+(?:\.\d+)?)', p.read_text(encoding='utf-8', errors='replace')))
-    return ','.join(sorted(vs)) or 'n/a'
+    """The set's current version: the version its log of rounds (ROUNDS.md) names in its last round heading (the cards no longer print
+    one)."""
+    if src not in _VER:
+        v = 'n/a'
+        rp = src / 'ROUNDS.md'
+        if rp.exists():
+            heads = [l for l in rp.read_text(encoding='utf-8').splitlines() if l.startswith('## ')]
+            for h in reversed(heads):
+                m = re.findall(r'\bv(\d+(?:\.\d+)?)\b', h)
+                if m:
+                    v = 'v' + m[-1]
+                    break
+        _VER[src] = v
+    return _VER[src]
 
 
 # ------------------------------------------------------------------------------------------------ inputs
@@ -650,7 +669,7 @@ def main():
         oldi = {r['path']: r for r in csv.DictReader(open(ip, encoding='utf-8'), delimiter='\t')}
     buf = io.StringIO()
     w = csv.writer(buf, delimiter='\t', lineterminator='\n')
-    w.writerow(['set', 'version', 'path', 'sha256', 'bytes', 'project_sha256', 'project_bytes', 'imported_utc'])
+    w.writerow(['set', 'version', 'path', 'sha256', 'bytes', 'project_sha256', 'project_bytes', 'project_mtime_utc', 'imported_utc'])
     for r in sorted(rows, key=lambda r: r[2]):
         o = oldi.get(r[2])
         w.writerow(r + [o['imported_utc'] if o and o['sha256'] == r[3] else NOW])

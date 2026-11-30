@@ -626,6 +626,118 @@ fact('june11_led_by', 'Scott', 'pages/banking_ai_release_20260611.html: “Chair
 fact('nine_employer_forms', '; '.join(sorted({g['employer_as_filed'] for g in gifts})), 'tables/gifts.tsv employer_as_filed')
 fact('nine_occupations', '; '.join(sorted({g['occupation_as_filed'] for g in gifts})), 'tables/gifts.tsv occupation_as_filed')
 
+# ================= 12. v6 (audit r3, readers N and S, and the session's rulings): Nvidia's side of each Anthropic fact; the split of the other lines; AnthroPAC's day
+# (a) Nvidia's lobbying reports naming the same bills (Senate number or House version), same reporting periods as the Anthropic count (2025 Q4 to 2026 Q3),
+#     from the LDA API pages saved here (copied from the huang-three-chairmen-ties repository's raw files); one report per registrant and period, latest version
+NV_SEEN = {}
+for pth in ('lda-api-nvidia-2025.json', 'lda-api-nvidia-2026.json'):
+    d_ = json.loads((P / pth).read_text(encoding='utf-8'))
+    assert d_['count'] == len(d_['results']) and not d_['next'], pth   # the saved page is the whole list
+    for x in d_['results']:
+        assert 'NVIDIA' in x['client']['name'].upper()
+        NV_SEEN[x['filing_uuid']] = (x, pth)
+QN2 = {'first_quarter': 1, 'second_quarter': 2, 'third_quarter': 3, 'fourth_quarter': 4}
+nv_latest = {}
+for u, (x, pth) in NV_SEEN.items():
+    yq = (int(x['filing_year']), QN2.get(x['filing_period'], 0))
+    if not ((2025, 4) <= yq <= (2026, 3)):
+        continue
+    k_ = (x['registrant']['id'], yq)
+    if k_ not in nv_latest or x['dt_posted'] > nv_latest[k_][0]['dt_posted']:
+        nv_latest[k_] = (x, pth)
+def _nvtext(x):
+    return ' '.join((a.get('description') or '') for a in x['lobbying_activities'])
+def _rx(lab):
+    k_, n_ = lab.split(' ')
+    return re.compile((r'\bH\.?\s?R\.?\s?' if k_ == 'H.R.' else r'(?<![A-Za-z.])S\.?\s?') + n_ + r'\b')
+brow = rd(T / 'bills.tsv')
+nvb = []
+for b in brow:
+    pats = [_rx(b['bill'])] + ([_rx(b['house_version'])] if b['house_version'] else [])
+    us = sorted(x['filing_uuid'] for x, pth in nv_latest.values() if any(p.search(_nvtext(x)) for p in pats))
+    us_any = sorted(u for u, (x, pth) in NV_SEEN.items() if (2025, 4) <= (int(x['filing_year']), QN2.get(x['filing_period'], 0)) <= (2026, 3)
+                    and any(p.search(_nvtext(x)) for p in pats))
+    nvb.append({'bill': b['bill'], 'code': b['code'], 'house_version': b['house_version'], 'anthropic_reports_either': b['reports_either'],
+                'nvidia_reports_either': len(us), 'nvidia_filings_any_version': len(us_any), 'nvidia_uuids': ' '.join(u[:8] for u in us),
+                'by_title_blade_or_distillation': sum(1 for x, pth in nv_latest.values() if re.search(r'BLADE|distillation', _nvtext(x), re.I)) if b['code'] == 's5252' else '',
+                'window': '2025 Q4 to 2026 Q3, latest version per registrant and period', 'source': 'pages/lda-api-nvidia-2025.json; pages/lda-api-nvidia-2026.json'})
+wt('nvidia_reports_bills.tsv', nvb, list(nvb[0].keys()))
+# control: the same scan finds the Chip Security Act in Nvidia's reports (so a zero can be seen as a zero)
+nvd = {r['code']: r for r in nvb}
+assert nvd['s1705']['nvidia_reports_either'] > 0, 'control: Nvidia scan sees S. 1705 / H.R. 3447'
+named5 = [r for r in nvb if int(r['anthropic_reports_either']) > 0]
+fact('nv_reports_n', len(nv_latest), 'tables/nvidia_reports_bills.tsv (Nvidia reports in 2025 Q4 to 2026 Q3, latest versions)')
+fact('nv_bills_named_of5', sum(1 for r in named5 if r['nvidia_reports_either'] > 0), 'tables/nvidia_reports_bills.tsv: of the bills Anthropic reports name, those Nvidia reports also name')
+fact('nv_blade_reports', nvd['s5252']['nvidia_reports_either'], 'tables/nvidia_reports_bills.tsv S. 5252 (by number)')
+fact('nv_blade_by_title', nvd['s5252']['by_title_blade_or_distillation'], 'tables/nvidia_reports_bills.tsv S. 5252 (BLADE or distillation by words)')
+fact('nv_s1705_control', nvd['s1705']['nvidia_reports_either'], 'control: the scan sees Nvidia reports naming S. 1705 or H.R. 3447')
+fact('nv_last_posted', max(x['dt_posted'][:10] for x, pth in nv_latest.values()), 'pages/lda-api-nvidia-2026.json')
+# agreement with the project's companion counts (bills/companion_counts.tsv n_either is over all periods on file; ours is the four-quarter window)
+# (b) gifts from people who list Nvidia as their employer (whole word, employer field), in the same reports the Anthropic test reads
+NV_RX = re.compile(r'\bNVIDIA\b', re.I)
+nvg = []
+src_sets = [('scott', FIL / r['committee_id'] / f"{r['file']}.fec") for r in rd(T / 'scott_all_reports_check.tsv')]
+src_sets += [('warren', FIL / r['committee_id'] / f"{r['file']}.fec") for r in rd(T / 'warren_zero_check.tsv') if r['role'] == 'test']
+src_sets += [('nrsc', f) for f, rr, cf, ct in nr_files]
+ctl_anth = {'scott': 0, 'warren': 0, 'nrsc': 0}
+for who, f in src_sets:
+    for r in fec_records(f):
+        if not r[0].startswith('SA'):
+            continue
+        q = [x.strip('"') for x in r]
+        if len(q) < 25 or (who == 'nrsc' and q[19] < '20260101'):
+            continue
+        if ANTH_RX.search(q[23]):
+            ctl_anth[who] += 1
+        if NV_RX.search(q[23]) or NV_RX.search(q[24]):
+            nvg.append({'recipient': who, 'file': f.stem, 'committee_id': q[1], 'line': q[0], 'date': f'{q[19][:4]}-{q[19][4:6]}-{q[19][6:]}', 'usd': q[20],
+                        'surname': q[7].title(), 'first': q[8].title(), 'employer_as_filed': q[23], 'occupation_as_filed': q[24],
+                        'memo': 'yes' if (len(q) > 42 and q[42] == 'X') else 'no', 'tran_id': q[2]})
+wt('nvidia_employer_gifts.tsv', nvg, ['recipient', 'file', 'committee_id', 'line', 'date', 'usd', 'surname', 'first', 'employer_as_filed', 'occupation_as_filed', 'memo', 'tran_id'])
+assert ctl_anth['scott'] == 9 and ctl_anth['warren'] == 0, ctl_anth   # control: the same reading finds the nine's lines
+for who in ('scott', 'warren', 'nrsc'):
+    rows_ = [g for g in nvg if g['recipient'] == who and g['memo'] == 'no']
+    fact(f'nv_{who}_usd', f"{sum(Decimal(g['usd']) for g in rows_):.2f}", f'tables/nvidia_employer_gifts.tsv recipient {who}, not memo lines')
+    fact(f'nv_{who}_people', len({(g['surname'], g['first']) for g in rows_}), f'tables/nvidia_employer_gifts.tsv recipient {who}')
+    fact(f'nv_{who}_gifts', len(rows_), f'tables/nvidia_employer_gifts.tsv recipient {who}')
+fact('nv_pac_to_nrsc', sum(1 for f, rr, cf, ct in nr_files for r in rr if r[0] == 'SA11C' and NV_RX.search(r[6] if len(r) > 6 else '')), 'NRSC 2026 SA11C lines from a committee named Nvidia')
+# (c) the 14 other Anthropic-named NRSC lines (people not among the nine): memo lines and direct gifts, no addresses
+orows = []
+for f, rr, cf, ct in nr_files:
+    for r in rr:
+        if not r[0].startswith('SA'):
+            continue
+        q = [x.strip('"') for x in r]
+        if not any(ANTH_RX.search(x) for x in q):
+            continue
+        if q[0] == 'SA11C' and len(q) > 25 and q[25] == ANTHROPAC:
+            continue
+        sn, fn = q[7].upper(), q[8].upper()
+        parts = set(re.split(r'[- ]', sn)) | {sn}
+        if any(g['first'].upper() == fn and (g['surname'].upper() in parts or f"{g['middle']}-{g['surname']}".upper() == sn) for g in gifts):
+            continue
+        kind = 'memo line (gift passed on by another committee)' if (q[0] in ('SA12', 'SA17') and q[3]) else 'direct gift' + (' through WinRed' if any('WINRED' in x.upper() for x in q) else '')
+        orows.append({'name_as_filed': f'{q[7]}, {q[8]}', 'line': q[0], 'kind': kind, 'date': f'{q[19][:4]}-{q[19][4:6]}-{q[19][6:]}', 'usd': q[20], 'nrsc_file': f.stem, 'tran_id': q[2]})
+wt('nrsc_other_people_lines.tsv', orows, ['name_as_filed', 'line', 'kind', 'date', 'usd', 'nrsc_file', 'tran_id'])
+assert len(orows) == int(facts['nrsc_rest_lines'][0]), (len(orows), facts['nrsc_rest_lines'])
+fact('nrsc_rest_memo', sum(1 for o in orows if o['kind'].startswith('memo')), 'tables/nrsc_other_people_lines.tsv')
+fact('nrsc_rest_direct', sum(1 for o in orows if o['kind'].startswith('direct')), 'tables/nrsc_other_people_lines.tsv')
+# (d) AnthroPAC's own report: how many gifts it lists on the day it sent the NRSC's (ruling 2)
+apd = []
+for f in sorted((FIL / ANTHROPAC).glob('*.fec')):
+    for r in fec_records(f):
+        if r[0].startswith('SB') and len(r) > 20 and r[19] == ap[0]['date'].replace('-', ''):
+            apd.append({'file': f.stem, 'line': r[0], 'date': ap[0]['date'], 'recipient': r[6].strip('"'), 'usd': r[20], 'tran_id': r[2]})
+wt('anthropac_same_day.tsv', apd, ['file', 'line', 'date', 'recipient', 'usd', 'tran_id'])
+fact('anthropac_sameday_dscc_usd', sum(Decimal(a['usd']) for a in apd if a['recipient'] == 'DSCC'), 'tables/anthropac_same_day.tsv recipient DSCC')
+fact('anthropac_sameday_n', len(apd), f"tables/anthropac_same_day.tsv (AnthroPAC SB lines dated {ap[0]['date']})")
+# (e) the fund's Aug. 28 transfer: the NRSC's memo lines for it come to at least the transfer, per account (so the transfer is accounted for by other people's gifts)
+NFX = [x for x in nr_files if x[0].stem == '2014360'][0]
+par_ = [[x.strip('"') for x in r] for r in NFX[1] if r[0][:4] in ('SA12', 'SA17') and len(r) > 25 and r[25] == SCOTT_JFC and r[19] == '20260828']
+kid_ = [[x.strip('"') for x in r] for r in NFX[1] if r[0][:4] in ('SA12', 'SA17') and len(r) > 3 and r[3] in {p[2] for p in par_}]
+fact('fund_transfer_memo_cover', 'yes' if all(sum(Decimal(k[20]) for k in kid_ if k[3] == p[2]) >= Decimal(p[20]) for p in par_) else 'no',
+     'NRSC filing 2014360: per account, the memo lines under the fund transfer sum to at least the transfer')
+
 # ---------------------------------------------------------------- facts
 wt('facts.tsv', [{'key': k, 'value': v, 'source': s} for k, (v, s) in facts.items()], ['key', 'value', 'source'])
 print(f'tables written: {len(list(T.glob("*.tsv")))}; facts {len(facts)}')

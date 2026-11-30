@@ -1,0 +1,16 @@
+printed	what	source	value_read	result
+5 local TV spots	spots invoiced as aired	fcc-wflx-invoice-e9c4f531.txt fcc-wpbf-invoice-f5caebd0.txt fcc-wpec-invoice-26185e02.txt fcc-wtvx-invoice-af51b82c.txt	5	confirmed
+$5,725 as invoiced	gross of the invoices	fcc-wflx-invoice-e9c4f531.txt fcc-wpbf-invoice-f5caebd0.txt fcc-wpec-invoice-26185e02.txt fcc-wtvx-invoice-af51b82c.txt	5725.00	confirmed
+Aug. 19 to Sept. 2, 2026	TV airings fall inside the ad dates	invoices	08/23 08/29 08/29 08/30 08/30	confirmed
+Aug. 19	Google Date_Range_Start	repo-google-political-ads-pfa-20260916.csv	2026-08-19	confirmed
+Sept. 2, 2026	Google Date_Range_End	same	2026-09-02	confirmed
+$20,000 to $25,000	Google spend range, USD	same	20000-25000	confirmed
+38 zip codes, each wholly or partly in his district	zip codes targeted; in FL-21 (GEOID 1221) by the Census table	Google row; census-tab20_cd11920_zcta520_natl.txt	38 targeted, 38 touch FL-21	confirmed
+$40 million	Anthropic: total support	anthropic-publicfirst-20260721.html	bringing our total support to $40 million	confirmed
+July 17, 2026	Public First Action release naming Mast: the page datePublished and Mast in its list	pfa-consensus-20260717.html	2026-07-17T09:25:28-0400	confirmed
+March 11, 2025	Amodei roundtable	majorityleader-20250311-amodei.html	roundtable with Anthropic CEO	confirmed
+May 2, 2025	Fortune publication date	fortune-nvidia-hfac-20250502.txt	2025-05-02T11:26:54-00:00	confirmed
+May 4, 2026	gathering date as invited (Axios May 1)	axios-hfac-valley-20260501.web.txt	One informal gathering on May 4	confirmed
+June 25, 2026	Hudson event date	hudson-mast-20260625.html	June 25, 2026	confirmed
+Sept. 8, 2026	Axios ITI report date	axios-iti-20260908-yahoo.html	Sept. 8 / September 8, 2026	confirmed
+Sept. 18, 2026	Meeks letter date	hfacdem-ai-dialogue-letter-20260918.pdf	September 18, 2026	confirmed

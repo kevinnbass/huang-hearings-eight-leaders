@@ -138,3 +138,31 @@
   rankings.tsv printed_rank_text for Khanna still reads "#17" (his own card's printed rank; not printed here, C23 compares like with like).
 - Next round must check first: re-run build_tables.py so pair_compare reads china v6 and hfac v6 (expect same); a fresh read of the v6 wording; Khanna's
   post-general report (public Dec. 3-4) for the Jandali line.
+
+## Round 8 (v7), 2026-11-30T19:43Z: reader round 3 (audit-r3) and the session's rulings a-j
+- Aim: dispose of both r3 reads (read_n 8 non-confirmed, read_s 20) and apply rulings a-j. v6 kept: build-v6/, tools-v6/, tables-v6/ (SOURCES-pages-v6.tsv),
+  story-v6.tsv, cards_dropped-v6.tsv. Inputs unchanged since v6 except the three-chairs repository README (still "fourth version").
+- Planted controls (r3-planted.tsv, set all): all four caught (n104 36.8%, n170 238, s2 motive footer, s3 "the hearing"); none in the build (C51, control = the copies).
+- Records read first: AnthroPAC 1999114/2007147/2013792/2031402 (SB23 lines) and the receiving reports 2046473 (Meeks, received July 14), 2004593 (Mast, July 29),
+  2025883 (Crawford, Aug. 5), 2023953 (Himes, Sept. 30); all 19 committees of the eight scanned: these four PAC lines and no other; no committee naming Nvidia;
+  FEC committee lists 2020-2026 (lake, list of May 15, 2026): no Nvidia PAC, control AnthroPAC found (tables/nvidia_pac_search.tsv). Banking release of June 11
+  ("Chairman Tim Scott (R-S.C.) led a hearing"); Khanna letter of Aug. 10 ("hacked unsuspecting companies"); C181 LDA listing (Navigators 7b077098 posted Oct. 21,
+  names none of the bills); 1919777 (Tao Lin, METR, $3,500 + $2,500, Sept. 8, 2025).
+- Changed: build_tables.py 88e5e82f (rank_text from rank_counted, ranks recomputed and asserted; pac_gifts, pac_party, other_employer_lines, lda_q3_2026 tables;
+  bunching facts true on three readings of the reattributed gift; page() 'P:' prefix for research/primary); build_cards.py cb3cd0ed (staleness guard; new footer;
+  card 1 Nvidia 8-K box (once); card 2 headline, PAC line, open diamond, lane-rule fix, glosses; card 3/4 Oct. 21 and triangles; card 5 headline/E06/E08; card 8 Tao Lin;
+  card 9 plain legend and note, distinct fills; card 10 one point; new card 11 Anthropic's PAC; v6 card 11 folded into card 12 (cards_dropped.tsv); card 12 ranks;
+  card 16 plain, basis difference, PAC, Tao Lin/Thomas Brown; no "the project's" anywhere); spec_events.tsv E06, E08; checks.py c0a21131 (C14, C18, C23, C25, C27,
+  C29, C31, C32, C35-C37, C39 revised; new C41-C44, C46, C48-C53); story.tsv (16 rows); DESIGN.md (new). cards_text 2b21dd87.
+- Checks: "checks: 67, FAIL 0" three runs 2026-11-30T19:42Z (build/checks/v7run1-3), every control caught.
+- Heights: 3201 3282 2856 2931 3288 2676 3153 2583 2373 2112 2658 2610 2955 2751 2664 3300 (1290 wide); all 16 looked at whole.
+- Dispositions: audit-r3/dispositions.tsv, 28 rows (8 n + 20 s), one per non-confirmed finding.
+- Failed on the way (defect): PAC line fields read one column off (kind/payee) -> no match, fixed; Nvidia check first matched people who list Nvidia as employer
+  (restricted to committees); the other-employer scan found four $52.50 lines to Warren under the name Thomas Brown (not employed; a name only, stated on card 16);
+  heights over 3300 on cards 1, 2, 5, 11, 16 after the longer footer (card 11 table compacted, card 1 points to a note, card 2 key row and note trimmed, lanes from 22 px).
+- Refused: reader s6's "gifts in bursts ... on one axis with their bills" (sets gifts beside bills; no burst rule in this set) -> computed bunching headline.
+- pair_compare re-run against china v6, hfac v6, hpsci v6, banking v5 as they stood at 19:40Z: totals, people, gifts, ranks same; 4 where-rows differ on basis only
+  (stated on card 16). Siblings are being rebuilt (china v7, hfac v7, hpsci v7, banking v6): RE-RUN build_tables.py (pair_compare) after they land; C36/C39 no longer read
+  sibling builds.
+- Next round must check first: pair_compare after the sibling v7/v6 builds; a fresh read of cards 2, 5, 9, 10, 11, 12, 16; the session's call on Nvidia-employer gifts
+  (a first scan finds lines to Khanna and Warren; rule 1 asks a headline stating Anthropic's side to state Nvidia's or say it was not searched); Khanna's post-general report.

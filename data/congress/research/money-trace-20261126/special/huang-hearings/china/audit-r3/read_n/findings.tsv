@@ -1,0 +1,144 @@
+key	card	element	card_value	source_value	source	verdict	note
+pair	1	headline total	$87,550	55,750 itemised by the two committees + $50 ActBlue = $87,550 (31,750 + 55,800)	research/money-trace-20261126/filings/C00503185/*.fec; research/money-trace-20261126/filings/C00561530/*.fec; fec-efile-bulk 1909062 SA11AI_718970028	confirmed	
+moolenaar	1	total	$31,750	4000+3000+7000+7000+7000+3500+250 = 31,750	research/money-trace-20261126/filings/C00561530/1920520.fec:158; 1993939.fec:41,70,75,83; 2039153.fec:7,18	confirmed	
+moolenaar	1	people	6	Ziegler, Lin, Bricken, Lofgren, Burns, Huang (by name as filed)	research/money-trace-20261126/filings/C00561530/*.fec	confirmed	
+moolenaar	1	gifts	7	7 receipt lines (redesignation memo lines 156-157, 71-72, 76-77, 84-85 net to zero, not separate gifts)	research/money-trace-20261126/filings/C00561530/*.fec	confirmed	
+moolenaar	1	date range	Sept. 29, 2025–Oct. 14, 2026	20250929 .. 20261014	research/money-trace-20261126/filings/C00561530/1920520.fec:158; 2039153.fec:18	confirmed	
+moolenaar	1	rank	#51 of all 433 House members	rank 51 on counted basis (1 + members above $31,750); 433 serving House members	research/money-trace-20261126/rankings.tsv (recomputed)	confirmed	
+khanna	1	total	$55,800	250+7000+2500+25000+21000 itemised (55,750) + $50 ActBlue = 55,800	research/money-trace-20261126/filings/C00503185/1886959:425; 1901934:586,587,607; 1920491 (8 lines); 2025567 (6 lines); ActBlue 1909062	confirmed	
+khanna	1	people	13	Kernion, Jensen K., Gardner-Price, Bleich, Bills, Lofgren, Lin, Thomas, Jandali, Saunders, Ziegler, Leike, Hubinger = 13	research/money-trace-20261126/filings/C00503185/*.fec	confirmed	
+khanna	1	gifts	18 gifts	"19 gifts: 18 itemised lines on Ro for Congress reports + 1 ActBlue-only $50 (June 13, 2025) that the card counts in the $55,800 and in the 26 ""together"""	research/money-trace-20261126/filings/C00503185/*.fec; ActBlue 1909062 SA11AI_718970028; tables/pair_summary.tsv gifts=19	wrong	"18 + 7 = 25, but the same card says ""26 gifts"" together; the $50 gift is counted in the dollars and the 13 people. Fix: ""19 gifts""."
+khanna	1	date range	March 5, 2025–Sept. 25, 2026	20250305 .. 20250925(2026)	research/money-trace-20261126/filings/C00503185/1886959:425; 2025567:3702	confirmed	
+khanna	1	rank	#11 of all 433 House members	rank 11 on counted basis	rankings.tsv (recomputed from counted column)	confirmed	rankings.tsv column printed_rank still says 17 for Khanna (stale); not on the card
+pair	1	together	16 people in 26 gifts	13+6-3 shared = 16 people; 19+7 = 26 gifts	research/money-trace-20261126/filings/C00503185/; research/money-trace-20261126/filings/C00561530/	confirmed	
+pair	1	PAC and lobbyists	Nothing counted from Anthropic PAC or registered lobbyists	AnthroPAC C00946111 F3X reports (Apr-Oct 14, 2026): no line to C00503185/C00561530/C00938795 (control: 111 SB23 lines read); no Anthropic-lobbyist gift	fec-efile-bulk 1976505,1983765,1999114,2007147,2013792,2031402,2031405; ld203_items_three.jsonl	confirmed	
+pair	1	Dec. 1 quote	“a closed-door, transcribed interview on December 1, 2026.”	word for word	pages/chairmen-letter-20261112.ocr.txt l.33-34	confirmed	
+pair	1	Dec. 1 committees	China, Foreign Affairs and Intelligence committees	three committees; transcribed interviews Dec. 1	pages/intel-20261117-press.txt l.29-31; chinaselect-20261123-statement.txt l.46	confirmed	
+pair	1	June 25, 2025 testimony; both questioned	Both men questioned him	Moolenaar (chair) and Khanna both question Clark	pages/hearing-20250625-transcript.txt	confirmed	
+pair	1	three of four chip bills	3 of 4	H.R. 6875, 3447, 8170 named; 2683 not (nor S. 3519)	raw LD-2 JSON (huang-three-chairmen-ties/data/*/raw/lda)	confirmed	
+khanna	1	title	D-Calif. Ranking member	Ranking member since Jan. 7, 2026	pages/khanna-ranking-member-20260107.txt	confirmed	
+moolenaar	1	title	R-Mich. Chair	Chairman of the select committee	pages/hearing-20250625-transcript.txt; chinaselect-20261112-moolenaar-statement.txt	confirmed	
+khanna	2	burst	$25,000 Sept. 15–16, 2025, 8 gifts	Bills 2x3500, Lofgren 2x3500 (9/15), Lin 3500+500, Thomas 2x3500 (9/16) = 25,000 in 8	research/money-trace-20261126/filings/C00503185/1920491.fec	confirmed	
+moolenaar	2	burst	$21,000 May 16–20, 2026, 3 gifts	Lin 7000 (5/16), Bricken 7000 (5/19), Lofgren 7000 (5/20)	research/money-trace-20261126/filings/C00561530/1993939.fec:70,75,83	confirmed	
+khanna	2	burst	$14,000 Sept. 20–25, 2026, 4 gifts	Saunders, Ziegler (9/20), Leike (9/23), Hubinger (9/25) 4x3500	research/money-trace-20261126/filings/C00503185/2025567.fec:7383,9210,4759,3702	confirmed	
+pair	2	burst list complete ($10,000+ within a week)	3 bursts	script over 26 gifts: no other 7-day window reaches $10,000	gifts recomputed	confirmed	
+pair	2	headline	two largest bursts $25,000 / $21,000	largest 25,000 (Khanna), next 21,000 (Moolenaar)	recomputed	confirmed	
+pair	2	figure totals	$31,750 / $55,800	gift circles sum to 31,750 (7) and 55,800 (19); each circle within 0.2 day of its date	copy_n/china-2.html svg data-usd/data-date, x scale from axis ticks	confirmed	
+pair	2	figure landmarks	L01-L10, bills, reports, post groups	all marks within 7 days of their dates (path anchors 2-6 days left of centre = shape half-width)	copy_n/china-2.html svg	confirmed	
+khanna	2	MATCH Act cosponsor date	Oct. 1, 2026; 5 Anthropic reports	sponsorshipDate 2026-10-01; reports 812e5787, 9389667a, 7c921e66, 2cc797fa, d0b9f104	pages/BILLSTATUS-119hr8170.xml; raw LD-2 JSON	confirmed	
+pair	2	reports legend	10 reports	10 distinct Anthropic LD-2s naming H.R. 6875/3447/8170/5885/9340 or a Senate twin	raw LD-2 JSON	confirmed	
+pair	2	posts legend	Khanna 4 own, 1 repost; Moolenaar 7 reposts	same	research/posts-study-20261126/posts_all.tsv	confirmed	
+khanna	2	reattributed open marks	$7,000	"two 3,500 memo lines, memo text ""* Reattributed from 3/14/2025 from spouse"""	research/money-trace-20261126/filings/C00503185/1901934.fec:586-587	confirmed	
+moolenaar	2	PFA ad landmark	Aug. 5, 2026	First shown Aug 5, 2026 (MI-2 targeting; names Moolenaar on screen)	pages/repo-ad-moolenaar-mi2.txt; repo-google-political-ads-pfa-20260916.csv	confirmed	
+pair	3	quote	“Congress must immediately pass the AI OVERWATCH Act, Chip Security Act, MATCH Act, and Remote Access Security Act in the NDAA.”	word for word; said by Chairmen Mast, Moolenaar and Crawford, release Nov. 12, 2026	pages/chinaselect-20261112-second-request.txt	confirmed	
+moolenaar	3	H.R. 6875 role/date	original cosponsor, Dec. 18, 2025	isOriginalCosponsor/sponsorshipDate match	pages/BILLSTATUS-119hr6875.xml	confirmed	
+pair	3	H.R. 6875 Anthropic reports	8 (3 in-house, 5 firms; April 19–Oct. 20, 2026; twin-only 0)	same, recounted from raw LD-2 descriptions	huang-three-chairmen-ties/data/*/raw/lda/*.json	confirmed	
+pair	3	H.R. 6875 Nvidia reports	6	6 (amendments 3A/4A replace their originals)	huang-three-chairmen-ties/data/*/raw/lda/*nvidia*.json	confirmed	
+pair	3	H.R. 6875 official title	as printed	word for word	pages/BILLSTATUS-119hr6875.xml	confirmed	
+moolenaar	3	H.R. 3447 role/date	original cosponsor, May 15, 2025	isOriginalCosponsor/sponsorshipDate match	pages/BILLSTATUS-119hr3447.xml	confirmed	
+pair	3	H.R. 3447 Anthropic reports	5 (0 in-house, 3 firms; July 20–Oct. 20, 2026; twin-only 2 (S. 1705: 812e5787, d0b9f104))	same, recounted from raw LD-2 descriptions	huang-three-chairmen-ties/data/*/raw/lda/*.json	confirmed	
+pair	3	H.R. 3447 Nvidia reports	11	11 (amendments 3A/4A replace their originals)	huang-three-chairmen-ties/data/*/raw/lda/*nvidia*.json	confirmed	
+pair	3	H.R. 3447 official title	as printed	word for word	pages/BILLSTATUS-119hr3447.xml	confirmed	
+moolenaar	3	H.R. 8170 role/date	original cosponsor, April 2, 2026	isOriginalCosponsor/sponsorshipDate match	pages/BILLSTATUS-119hr8170.xml	confirmed	
+pair	3	H.R. 8170 Anthropic reports	5 (2 in-house, 3 firms; July 20–Oct. 20, 2026; twin-only 0)	same, recounted from raw LD-2 descriptions	huang-three-chairmen-ties/data/*/raw/lda/*.json	confirmed	
+pair	3	H.R. 8170 Nvidia reports	0	0 (amendments 3A/4A replace their originals)	huang-three-chairmen-ties/data/*/raw/lda/*nvidia*.json	confirmed	
+pair	3	H.R. 8170 official title	as printed	word for word	pages/BILLSTATUS-119hr8170.xml	confirmed	
+moolenaar	3	H.R. 2683 role/date	original cosponsor, April 7, 2025	isOriginalCosponsor/sponsorshipDate match	pages/BILLSTATUS-119hr2683.xml	confirmed	
+pair	3	H.R. 2683 Anthropic reports	0 (- in-house, - firms; -; twin-only 0)	same, recounted from raw LD-2 descriptions	huang-three-chairmen-ties/data/*/raw/lda/*.json	confirmed	
+pair	3	H.R. 2683 Nvidia reports	5	5 (amendments 3A/4A replace their originals)	huang-three-chairmen-ties/data/*/raw/lda/*nvidia*.json	confirmed	
+pair	3	H.R. 2683 official title	as printed	word for word	pages/BILLSTATUS-119hr2683.xml	confirmed	
+pair	3	Senate twins	S. 4456, S. 1705, S. 4281, S. 3519	status-file relatedBills (S. 1705) or same full short title	research/money-trace-20261126/bills/BILLSTATUS-119s*.xml	confirmed	
+moolenaar	4	H.R. 5885	sponsor, Oct. 31, 2025; Anthropic 2 (1 in-house Jan. 20, 2026 + S. 3150 Fierce); Nvidia 1	f1f12efe (H.R. 5885), b0e6f976 (S. 3150 only); Nvidia 4da03236 Tiber Creek	pages/BILLSTATUS-119hr5885.xml; raw LD-2 JSON	confirmed	
+moolenaar	4	GAIN title-only reports	Anthropic Q3 2025 (S.Amdt. 3505 to S. 2296); Aquia Q4 2025 (by name); Nvidia Q3/Q4 2025 (S.Amdt. 3505, no name)	ba2fc44f, 7d16065c, adf866b5 (3A), e76ce48d (4A) as described	raw LD-2 JSON; pages/lda-*.txt	confirmed	
+moolenaar	4	H.R. 9340	cosponsor Sept. 2, 2026; Anthropic 1 in-house Oct. 20, 2026; Nvidia 0	"d0b9f104 names H.R.9340 (and S.5028); Fierce Q1 2026 names only a ""Ratepayer Protection Pledge"""	pages/BILLSTATUS-119hr9340.xml; raw LD-2 JSON	confirmed	
+moolenaar	4	headline	“the GAIN AI Act, a chip bill Moolenaar sponsors, and one more he cosponsors”	the second bill is the Ratepayer Protection Act (utility cost recovery for large-load customers), not a chip bill	pages/BILLSTATUS-119hr9340.xml	wording	"Read as ""one more [chip bill]"" the headline is false. Fix: ""...the GAIN AI Act, a chip bill Moolenaar sponsors, and a data-center power bill he cosponsors""."
+moolenaar	4	other AI/chip bills	11 (4 sponsor, 7 cosponsor) as listed	roles and dates confirmed (lake.congress_bill_cosponsors / congress_bills to June 2026; status XMLs for H.R. 9546, 11048, 3562)	lake; bills/status/*.xml; lanes/*/pages/BILLSTATUS-*.xml	confirmed	
+khanna	4	other AI/chip bills	12 (3 sponsor, 9 cosponsor) as listed	roles and dates confirmed (lake to June 2026; status XMLs for H.R. 4640, 9323, 9985, H.Res. 1471, 10044, 10538)	lake; lanes/*/pages/BILLSTATUS-*.xml	confirmed	
+pair	4	no Anthropic report names the other bills	none	0 of 70 Anthropic-client LD-2s name any of the 21 numbers or their short titles (control: OVERWATCH found in 8)	raw LD-2 JSON	confirmed	
+khanna	4	Khanna only MATCH	one bill he backs	only H.R. 8170	raw LD-2 JSON; status XMLs	confirmed	
+pair	5	quote “Can you speak to this need to both cont	“Can you speak to this need to both control the exports of chips but at the same time, promote U.S. infrastructure throughout the world?” (Moolenaar)	word for word, speaker as printed	pages/hearing-20250625-transcript.txt transcript p.30 l.606-609	confirmed	
+pair	5	quote “I think there are two essential goals h	“I think there are two essential goals here. One is deny the direct flow of compute into the PRC.” (Clark)	word for word, speaker as printed	pages/hearing-20250625-transcript.txt l.611-613	confirmed	
+pair	5	quote “Mr. Clark, I appreciate Anthropic's tho	“Mr. Clark, I appreciate Anthropic's thoughtful approach to AI safety and jobs.” (Khanna)	word for word, speaker as printed	pages/hearing-20250625-transcript.txt l.1669-1671	confirmed	
+khanna	5	quote + framing	He then asked whether, “for certain high-risk AI applications, there should be some minimum threshold of mandatory third-party verification”.	"source continues mid-sentence: ""...third-party verification, even if that third party verification is just verifying the company's own standards..."""	pages/hearing-20250625-transcript.txt l.1673-1676	wording	"Words match, but the quotation is cut mid-sentence at its end without an ellipsis. Fix: end with ""verification …”"" (or add the ellipsis inside the closing mark)."
+pair	5	quote Clark answer	“…my sense is it is too early, and we first need to design those tests”	"source continues ""...design those tests and really agree on those before..."""	pages/hearing-20250625-transcript.txt l.1685-1687	wording	"Opening cut has an ellipsis; the closing cut (mid-sentence) has none. Fix: ""...design those tests …”."
+khanna	5	label	Khanna asks “Mr. Clark, I appreciate …”	the quoted words are a statement, not a question; the question follows	pages/hearing-20250625-transcript.txt	wording	"Minor: label ""Khanna says"" for the first sentence, or merge with the question."
+pair	5	facts	title; June 25, 2025; Clark co-founder and head of policy; two other witnesses; Moolenaar chaired; Khanna member; ranking member Jan. 7, 2026; Alderson, HZS176000	all as printed (witnesses Mahnken, Beall, Clark)	pages/hearing-20250625-transcript.txt; khanna-ranking-member-20260107.txt	confirmed	
+khanna	6	post Nov. 24, 2026	Jensen Huang has become a symbol of elite impunity.	"word for word (source ""&amp;"" = &), own post @RoKhanna"	research/posts-study-20261126/posts_all.tsv	confirmed	
+khanna	6	post Nov. 23, 2026	The rich & powerful, like Jensen, do not get to evade export controls or accountability just because it props up the stock price.	"word for word (source ""&amp;"" = &), own post @RoKhanna"	research/posts-study-20261126/posts_all.tsv	confirmed	
+khanna	6	post Nov. 19, 2026	NVIDIA is selling chips to Megaspeed, and China is stealing 10% of them to gain an advantage in AI.	"word for word (source ""&amp;"" = &), own post @RoKhanna"	research/posts-study-20261126/posts_all.tsv	confirmed	
+moolenaar	6	Nov. 10 quote	“We have basically a Cold War race with technology. We cannot allow the premier company at the forefront of this to, in some way, be irresponsible.”	word for word in @ChinaSelect post 2120230007381610775, reposted by Moolenaar	posts_all.tsv	confirmed	
+moolenaar	6	Nov. 12 statement	“It is in our national interest ... most advanced chips.”	word for word; statement dated Nov. 12, 2026	pages/chinaselect-20261112-moolenaar-statement.txt	confirmed	
+moolenaar	6	Nov. 17 repost	“See you December 1, @JensenHuang.”	word for word	posts_all.tsv (ChinaSelect 2122714105727643985)	confirmed	
+khanna	6	Stanford April 9, 2026	event title as quoted	word for word; Thursday, Apr 09, 2026	pages/stanford-20260409-event.txt	confirmed	
+pair	6	counts	Khanna 4 own; Moolenaar 0 own, 15 reposts of committee, 7 naming Huang/Nvidia; 204 and 17 posts Oct. 27–Nov. 26	same (Khanna 182 @RoKhanna + 22 @RepRoKhanna; all 15 Moolenaar reposts are @ChinaSelect)	posts_all.tsv	confirmed	
+pair	6	headline	Huang “has become a symbol of elite impunity” (Khanna); Nvidia cannot “be irresponsible” (Moolenaar)	quotes as above; the second is Moolenaar's words as quoted by @ChinaSelect	posts_all.tsv	confirmed	
+khanna	7	letter signers	Khanna and 23 other members	24 signatures on pages 4-6	pages/khanna-letter-amodei-20260810.txt (6-page PDF)	confirmed	
+khanna	7	letter quote	Anthropic models hacked unsuspecting companies without Anthropic’s knowledge	word for word (footnote mark 1 dropped)	pages/khanna-letter-amodei-20260810.txt	confirmed	
+khanna	7	letter quote	you have yet to release the relevant logs.	word for word (footnote mark 1 dropped)	pages/khanna-letter-amodei-20260810.txt	confirmed	
+khanna	7	letter quote	We ask that you publicly release the logs regarding the incident.	word for word (footnote mark 1 dropped)	pages/khanna-letter-amodei-20260810.txt	confirmed	
+khanna	7	date	Aug. 10, 2026	August 10, 2026	pages/khanna-letter-amodei-20260810.txt	confirmed	
+khanna	7	Sept. 17 quotes	“a first-of-its-kind virtual hearing ...”; “After multiple requests ... once we are in the majority.”	word for word; said by Ranking Member Ro Khanna; dated September 17, 2026	pages/khanna-select-dems-20260917.txt l.24-28	confirmed	
+pair	8	Peter Lofgren dollars	Moolenaar $7,000; Khanna $7,000	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Peter Lofgren occupation	as printed	Member of Technical Staff (Moolenaar) / Software Engineer (Khanna)	filings	confirmed	
+pair	8	Peter Lofgren rank	#1	#1	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Tao Lin dollars	Moolenaar $7,000; Khanna $4,000	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Tao Lin occupation	as printed	Member of/Of Technical Staff	filings	confirmed	
+pair	8	Tao Lin rank	#7	#7	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Daniel Ziegler dollars	Moolenaar $7,000; Khanna $3,500	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Daniel Ziegler occupation	as printed	Machine Learning Researcher	filings	confirmed	
+pair	8	Daniel Ziegler rank	#3	#3	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Steven Bills dollars	Moolenaar –; Khanna $7,000	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Steven Bills occupation	as printed	AI Researcher	filings	confirmed	
+pair	8	Steven Bills rank	#2	#2	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Trenton Bricken dollars	Moolenaar $7,000; Khanna –	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Trenton Bricken occupation	as printed	Researcher	filings	confirmed	
+pair	8	Trenton Bricken rank	#24	#24	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Abdul Rahman Jandali dollars	Moolenaar –; Khanna $7,000	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Abdul Rahman Jandali occupation	as printed	GTM	filings	confirmed	
+pair	8	Abdul Rahman Jandali rank	#45	#55 ($7,000 total to serving members, 1 member; tied with Kate Jensen and Collin Burns at $7,000, both printed #55)	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share); tables/givers.tsv donor_rank_members_only=55	wrong	"Fix: ""#55""."
+pair	8	Kate Jensen dollars	Moolenaar –; Khanna $7,000	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Kate Jensen occupation	as printed	Head Of Sales	filings	confirmed	
+pair	8	Kate Jensen rank	#55	#55	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Drake Thomas dollars	Moolenaar –; Khanna $7,000	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Drake Thomas occupation	as printed	Member Of Technical Staff	filings	confirmed	
+pair	8	Drake Thomas rank	#27	#27	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Collin Burns dollars	Moolenaar $3,500; Khanna –	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Collin Burns occupation	as printed	Member of Technical Staff	filings	confirmed	
+pair	8	Collin Burns rank	#55	#55	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Evan Hubinger dollars	Moolenaar –; Khanna $3,500	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Evan Hubinger occupation	as printed	Research Scientist	filings	confirmed	
+pair	8	Evan Hubinger rank	#14	#14	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Jan Leike dollars	Moolenaar –; Khanna $3,500	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Jan Leike occupation	as printed	Technical Staff	filings	confirmed	
+pair	8	Jan Leike rank	#19	#19	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	William Saunders dollars	Moolenaar –; Khanna $3,500	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	William Saunders occupation	as printed	AI Researcher	filings	confirmed	
+pair	8	William Saunders rank	#15	#15	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	Jeff Bleich dollars	Moolenaar –; Khanna $2,500	same	research/money-trace-20261126/filings/*.fec	confirmed	
+pair	8	Jeff Bleich occupation	as printed	Advisor	filings	confirmed	
+pair	8	Jeff Bleich rank	#69	#69	givers recomputed from filings; ranks recomputed from research/money-trace-20261126/donor_gifts.tsv (serving members, usd column, ties share)	confirmed	
+pair	8	three more people	<$300 each, $550; $250 / $300	Huang S. $250 (Moolenaar); Kernion $250 + Gardner-Price $50 (Khanna)	filings; ActBlue 1909062	confirmed	
+pair	8	totals	16 people $31,750 $55,800	same	recomputed	confirmed	
+pair	8	top three gave these two	$31,500	14,000 + 7,000 + 10,500 = 31,500	recomputed	confirmed	
+pair	8	three gave to both	Lofgren, Lin, Ziegler	same	recomputed	confirmed	
+pair	8	headline	The three largest givers to Congress among people who list Anthropic ... all gave to these two	true on the set's counted basis (#1 Lofgren, #2 Bills, #3 Ziegler); on dollars reported by candidates' own committees (own_reported_usd) the order is Bills, Lofgren, Todor Markov (#3, gave neither), Ziegler #4	donor_gifts.tsv	wording	"Holds only on the counted basis that includes joint-committee shares. Fix (optional): keep, the rank note defines the basis; or say ""by the dollars counted here""."
+khanna	8	Kate Jensen reattribution	$7,000, two lines May 14, 2025, spouse gift of March 14, 2025, never counted; quote “Reattributed from 3/14/2025 from spouse”	lines 586-587 (memo X, P2026 + G2026, 3,500 each, employer Anthropic) tied to tran 13148551 (Christian Jensen -7,000, employer Dragoneer); original Christian Jensen lines of 3/14/2025 employer Dragoneer, not counted; counted once (khanna|2, khanna|3) and nowhere else; no other reattribution line naming Anthropic in either committee's reports	research/money-trace-20261126/filings/C00503185/1901934.fec:584-587; 1886959.fec:200,443,559	confirmed	"104.8(d)(3) rule applied once and only where the filing shows it; quote omits the leading ""* "" only"
+khanna	8	Nvidia employees	$18,069 itemised, 9 people	43 lines, $18,069, 9 people (employer containing NVIDIA)	research/money-trace-20261126/filings/C00503185/*.fec	confirmed	
+moolenaar	8	Nvidia employees	$0	0 lines	research/money-trace-20261126/filings/C00561530/*.fec	confirmed	
+moolenaar	8	Nvidia lobbyists	$2,625 in three gifts; $2,875 with $250 Tiber Creek	Pfrang (BGR) 875 on 2025-09-30, 2025-12-31, 2026-03-31, named on BGR Nvidia filings those quarters; Smedile (Tiber Creek) 250 on 2026-04-29, not named on Tiber Creek Nvidia filings (Molino, Richardson); Pfrang 2025-03-31 and 06-30 before BGR filed for Nvidia	huang-three-chairmen-ties/data/money/raw/lda/ld203_items_three.jsonl; raw/lda/filings/nvidia-*.json	confirmed	
+khanna	9	ActBlue $50	June 13, 2025, not itemised by his committee, counted from ActBlue	"ActBlue F3X 1909062 line SA11AI_718970028 GARDNER-PRICE, DELIA, ANTHROPIC, 50.00, 20250613, ""Earmarked for RO FOR CONGRESS (C00503185)""; no Gardner-Price line on any Ro for Congress report"	fec-efile-bulk 20250731.zip/1909062.fec; research/money-trace-20261126/filings/C00503185/*.fec	confirmed	"gifts.tsv pointer ""indiv26.zip sub_id 4082820251267533623"" is not found in indiv26.zip (the sub_id is in conduit/conduit_lines_api.tsv only); the e-filing line above is the primary"
+khanna	9	Jandali flagged line	"one of two $3,500 of Aug. 19, 2026 marked ""Refund or reattribution will be made within 60 days""; counted; next report due Dec. 3"	line 3881 memo text as quoted; no refund or reattribution of Jandali on the 12G report (2036910) or any other report on file	research/money-trace-20261126/filings/C00503185/2025567.fec:3880-3881; 2036910.fec	confirmed	
+moolenaar	9	Moolenaar Victory Fund	five reports on file, no Anthropic line	5 filings on file: 2 Forms 1 (statement of organization) + 3 Forms 3X (Q1, Q2, Q3 2026); 0 lines naming Anthropic	fec-efile-bulk index 1945893, 1945987, 1962167, 1995116, 2024366	wording	"Two of the five are statements of organization, not reports of receipts. Fix: ""its three reports of receipts on file (and two statements of organization)"" or ""its five filings on file""."
+khanna	9	no joint committee	none in the record	no committee with designation J tied to Khanna in FEC committee master 2026	research/primary/bulk-20261126/cm26.zip	confirmed	
+pair	9	coverage	latest covering through Oct. 14, 2026	both 12G reports cover Oct. 1–14, 2026; F6 48-hour notices to Nov. 2 name no Anthropic employer	fec-efile-bulk index; 2036910, 2039153; F6 files	confirmed	
+pair	9	Anthropic PAC	nothing found for either	no AnthroPAC (C00946111) disbursement to either committee; no SA11C line from it	AnthroPAC F3X Apr-Oct 14, 2026	confirmed	
+moolenaar	9	lobbyists read not counted	3 items 2023–24 (one $500 June 28, 2024, ARI-named lobbyist)	2024-06-28 $500 Keiser confirmed in LD-203 and on Navigators ARI filing (06873329); 2023 items (Keiser $750 6/22/2023, Cox $500 6/30/2023) only in the pack table lob_not_counted.tsv	ld203_items_three.jsonl; tables/lobbyist_other_clients.tsv; research/money-trace-20261126/lobbyists/lob_not_counted.tsv	cannot check	2023 LD-203 items not saved as primary pages here; checked against the pack table only
+pair	9	4 name-only lines	4 lines	Peters (Michigan Hospital Assn.) 3/24/2025 $1,000 and 1/29/2026 $500; J. Williams (Retired) 6/18/2025 $1,000 to Moolenaar; J. Williams (US Army) 10/13/2026 $15 to Khanna	research/money-trace-20261126/filings/C00561530/*.fec; research/money-trace-20261126/filings/C00503185/*.fec	confirmed	
+moolenaar	9	three-chairmen study	rebuilt Nov. 29, 2026; $31,750 from 6 people	nv13_numbers CN11 31750, CN12 6; commit 56d2478 dated 2026-11-29	pages/repo-nv13_numbers.csv; huang-three-chairmen-ties git	confirmed	
+pair	9	PFA quote	“cannot be used to influence the election of any candidate”	word for word, Anthropic post Jul 21, 2026	pages/anthropic-20260721-pfa.txt	confirmed	
+pair	9	Dec. 1 sources	Intel release Nov. 17 (“transcribed interviews”); letters of Nov. 4 and Nov. 12	word for word; letter dated November 4, 2026	pages/intel-20261117-press.txt; chairmen-letter-20261104.txt; chairmen-letter-20261112.ocr.txt	confirmed	
+pair	9	meetings table	runs to April 27, 2026; no meeting for Dec. 1	max date_ 2026-04-27T21:15Z; 0 rows after Nov. 1, 2026; control June 25, 2025 hearing found	lake.congress_committee_meetings	confirmed	
+pair	9	rank basis	among all 433 House members, same basis	433 serving House members in rankings.tsv	rankings.tsv	confirmed	
+moolenaar	scan	redesignation memo lines naming Anthropic (not counted)	not shown	8 memo lines: Ziegler -500/+500 (1920520:156-157), Lin, Bricken, Lofgren -3,500/+3,500 each (1993939:71-72,76-77,84-85): primary-to-general redesignations of counted gifts, net 0	research/money-trace-20261126/filings/C00561530/1920520.fec; 1993939.fec	confirmed	correctly not counted; no disclosure needed (no money added)
+pair	scan	other lines naming Anthropic	none	all 9 + 9 reports, 26 F6 notices, 5 MVF filings, FEC indiv26 bulk and conduit tables (ActBlue/WinRed earmarks to C00503185/C00561530): every Anthropic line is a counted gift or a redesignation memo; no refund lines	fec-efile-bulk; primary/bulk-20261126/indiv26.zip; conduit/conduit_lines*.tsv	confirmed	
+pair	rules	Dec. 1 never called a hearing; no street address; PAC/individual dating	-	no breach found on any card	copy_n/*.html	confirmed	

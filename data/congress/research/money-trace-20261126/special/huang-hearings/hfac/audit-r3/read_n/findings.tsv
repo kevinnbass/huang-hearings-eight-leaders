@@ -1,0 +1,153 @@
+key	card	element	card_value	source_value	source	verdict	note
+hfac	1	headline total	$110,000	57,000+53,000=110,000 (21 lines)	filings C00632257/1932456,2043226; C00583161/1989553; C00430991/1939817; C00833319/2025484	confirmed	
+hfac	1	headline: interview type/date	closed-door, transcribed interview on Dec. 1	"""appear for a closed-door, transcribed interview on December 1, 2026"""	pages/hfac-letter-huang-20261112.pdf (image read by me)	confirmed	
+hfac	1	"headline: ""received"""	received $110,000	$107,000 ended with their own committees; $3,000 of Gupta gift passed by Mast Victory Committee to NRCC	C00075820/2000696.fec SA12.29609109	wording	"His joint committee received it, so the headline holds on one reading; on another, Mast ""received"" $54,000, not $57,000. Card 1 body discloses the $3,000. Low severity."
+hfac	1	Mast total	$57,000	57,000 (10 lines, redesignations net 0)	C00632257 Mast for Congress 1932456 l.692-694, 2043226 l.177-892,2119-2120; C00583161 Mast Victory Committee 1989553 l.34,43	confirmed	
+hfac	1	Mast people	7	7 (Lofgren, Ziegler, Bricken, Jones, Gupta, Denison, Johnston)	same	confirmed	
+hfac	1	Mast gifts/date span	10 gifts, Oct. 6, 2025 to May 11, 2026	10; 2025-10-06 to 2026-05-11	same	confirmed	
+hfac	1	Mast rank	#10 of all 433 House members	rank_counted 10; 433 House members (434 rows less candidate wiener)	M/rankings.tsv	confirmed	
+hfac	1	Mast where: campaign	$49,000	5000+7000x5 (Ziegler,Bricken,Jones,Denison,Johnston)+7000 Gupta share+2000 Lofgren share=49,000	C00632257/2043226 SA12 memo lines SA.682510.14/15, SA.682509.15	confirmed	
+hfac	1	Mast where: leadership PAC	$5,000	5,000 (Valor PAC memo SA.682510.3.0045)	C00583153/1989313.fec l.24	confirmed	
+hfac	1	Mast where: NRCC	not reported by his committees; attributed to the NRCC $3,000	"NRCC itself reports $3,000 of Gupta gift: memo SA12.29609109, 2026-05-04, ""JFC ATTRIB: MAST VICTORY COMMITTEE"", ANTHROPIC in occupation field"	C00075820/2000696.fec (NRCC M7, filed 2026-07-20)	wording	"Amount right. ""Attributed"" reads as the project's inference, but the NRCC's own report names the gift. Say ""reported by the NRCC (memo line naming the gift)""."
+hfac	1	Mast AnthroPAC	$2,500, reported sent July 7, 2026	SB23 22785513 Mast For Congress 2026-07-07 2500	C00946111/2007147.fec	confirmed	
+hfac	1	Meeks total	$53,000	8x3500+8500+8500+8000=53,000	C00430991/1939817 l.14-66; C00833319/2025484 l.68,72,84	confirmed	
+hfac	1	Meeks people	7	7 (Bills, Ziegler, Markov, Lin, Lucy, Nordby, Lee)	same	confirmed	
+hfac	1	Meeks gifts/date span	11 gifts, Oct. 10, 2025 to June 29, 2026	11; 2025-10-10 to 2026-06-29	same	confirmed	
+hfac	1	Meeks rank	#11 of all 433 House members	rank_counted 13 (#13); printed_rank 12; rank_own_doc 11. On the counted basis Mast uses (#10), 12 House members have more than $53,000 (incl. khanna 55,800, mcclellan 54,500)	"M/rankings.tsv (Nov 30 12:49); S/tables/ranks.tsv rank_text_counted ""#13 of all 433 House members"""	wrong	"Fix: ""#13 of all 433 House members"". The card prints the own_doc rank for Meeks but the counted rank for Mast."
+hfac	1	Meeks where: campaign	$38,500	28,000 direct + 3x3,500 JFC shares = 38,500	C00430991/2046473 l.507,509,518	confirmed	
+hfac	1	Meeks where: leadership PAC	$14,500	4500+5000+5000=14,500 (Build America PAC)	C00377143/2013052 l.11,13,15	confirmed	
+hfac	1	Meeks AnthroPAC	$2,500, reported sent June 29, 2026	SB23 22735696 Friends For Gregory Meeks 2026-06-29 2500	C00946111/1999114.fec	confirmed	
+hfac	1	Nov. 12 letter: who	Mast and the chairmen of the China committee and Intelligence	signed Mast, Moolenaar, Crawford	hfac-letter-huang-20261112.pdf image	confirmed	
+hfac	1	quote	"""appear for a closed-door, transcribed interview on December 1, 2026,"""	"""...appear for a closed-door, transcribed interview on December 1, 2026."""	pdf image	confirmed	The comma inside the quote follows typesetting style; the source has a period.
+hfac	1	quote + date	"confirm by Nov. 13 ""or a subpoena will be issued."""	"""by 8 p.m. EST on November 13, 2026, or a subpoena will be issued."""	pdf image	confirmed	
+hfac	1	Nvidia 8-K resignation	accepted resignation as president, chief executive and director Nov. 11, 2026	"""On November 11, 2026, the Board ... accepted the resignation of Jen-Hsun Huang, as NVIDIA's President, Chief Executive Officer and member of the Board"""	pages/nvda-20261111-8k.htm	confirmed	
+hfac	1	Nvidia 8-K reinstatement	reinstated Nov. 22	"""On November 22, 2026, the Board ... reinstated Jen-Hsun Huang"""	pages/nvda-20261122-8k.htm	confirmed	
+hfac	1	Nov. 23 confirmation	three chairmen said Huang had confirmed	"""Jensen Huang and Tim Teter have confirmed ..."" Nov 23 2026, Chairmen Mast, Moolenaar, Crawford"	pages/hfac-huang-reinstatement-20261123.html	confirmed	
+hfac	1	letterhead	names Meeks as ranking member	"""GREGORY W. MEEKS, NEW YORK RANKING MEMBER"""	pdf image	confirmed	
+hfac	1	quote Meeks office	"""the House Foreign Affairs Committee's Ranking Member and Chairman"""	word for word	pages/hfacdem-meeks-public-hearing-20261124.html	confirmed	
+hfac	1	13 people / 21 gifts / Ziegler both	13; 21; Ziegler gave to both	union of 7+7 less Ziegler=13; 10+11=21; Ziegler to both	filings above	confirmed	
+hfac	1	bills line	three bills their committee approved; Mast's AI OVERWATCH Act, which Meeks cosponsors	H.R. 6875 sponsor Mast; Meeks cosponsor 2026-01-21; 6875/3447/8170 ordered reported	BILLSTATUS-119hr6875/3447/8170.xml; LD-2 filings	confirmed	
+hfac	1	titles	Chair / Ranking Member, House Foreign Affairs	HSFA: Mast rank 1 Chair; Meeks minority rank 1 Ranking Member	pages/cl-committee-membership-current.html	confirmed	
+hfac	1	footer	Independently audited; v6	this audit is in progress		cannot check	The claim depends on audits outside this read.
+hfac	2	headline $52,000 of $57,000 Apr 29-May 11	$52,000; April 29 to May 11, 2026	9 lines 2026-04-29..05-11 = 52,000; 57,000-5,000(Oct 6 2025)	filings above	confirmed	
+hfac	2	headline invitation	invitation, reported by Axios May 1, set May 4 gathering with tech firms	"Axios May 1, 2026: ""One informal gathering on May 4 ... according to the invite from the committee to tech industry members"""	pages/axios-hfac-valley-20260501.web.txt L14,L48	confirmed	
+hfac	2	band label	$52,000 in 13 days	Apr 29..May 11 inclusive = 13 days	computed	confirmed	
+hfac	2	figure dots Mast	10 dots sum	15000+7000x3+5000+3500x4+2000=57,000; x positions decode to 2025-10-06, 04-29, 05-01, 05-04, 05-11 (scale from month gridlines)	svg data-usd, cx	confirmed	Each dot within 1 day of its gift date.
+hfac	2	figure dots Meeks	11 dots sum	8500+8500+8000+3500x8=53,000; dates decode 2025-10-10/13/25/28, 2026-06-29	svg	confirmed	
+hfac	2	figure PAC squares	Mast July 7; Meeks June 29	x decodes 2026-07-07 and 2026-06-29	svg; C00946111 SB23 lines	confirmed	
+hfac	2	figure landmark positions 1-14	dates of key	decoded x: 2025-03-11, 07-28, 12-18, 2026-01-21, 05-04, 07-17, 09-08, 09-18, 11-03, 11-04, 11-12, 11-24, 12-01; report marks 04-19/20, 07-19/20, 10-18/20	svg	confirmed	
+hfac	2	key 1	March 11, 2025 Mast hosts Dario Amodei, closed-door	"""On Tuesday, March 11, the Chairman Mast hosted a full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei"""	pages/majorityleader-20250311-amodei.html	confirmed	
+hfac	2	key 2	July 28, 2025 Meeks letter	Meeks and Krishnamoorthi release, Jul 28, 2025	pages/hfacdem-meeks-h20-20250728.html	confirmed	
+hfac	2	key 3	Dec. 18, 2025 H.R. 6875 / H.R. 6879 filed	introducedDate 2025-12-18 both	BILLSTATUS xml	confirmed	
+hfac	2	key 4	Jan. 21, 2026 H.R. 6875 approved; Meeks cosponsors	ordered reported 42-2 2026-01-21; Meeks sponsorshipDate 2026-01-21	BILLSTATUS-119hr6875.xml	confirmed	
+hfac	2	key 5	April 19-Oct. 20, 2026 reports name H.R. 6875	8 reports posted 2026-04-19..2026-10-20	huang-three-chairmen-ties data/lobbying/raw/lda/anthropic-2026*.json	confirmed	
+hfac	2	key 6	May 4, 2026 gathering as invited	Axios L48	axios page	confirmed	
+hfac	2	key 7	July 17, 2026 PFA ad plan names Mast	"PFA release ""Jul 17"": ads on 12 Republicans; list includes Rep. Brian Mast, FL-21"	pages/pfa-consensus-20260717.html	confirmed	
+hfac	2	key 8	Sept. 8, 2026 Axios: backs the bills, quits ITI	Axios Sept 8, 2026 (Yahoo)	pages/axios-iti-20260908-yahoo.html	confirmed	
+hfac	2	key 9	Sept. 18, 2026 Meeks letter cites Anthropic's researchers	"letter dated September 18, 2026, Meeks first signer, ""researchers from Anthropic and Open AI"""	pages/hfacdem-ai-dialogue-letter-20260918.pdf	confirmed	
+hfac	2	key 10	Nov. 3, 2026 election day	2026 general election Nov 3 (report codes G2026 20261103)	FEC filings 12G headers	confirmed	
+hfac	2	key 11	Nov. 4 letter, released Nov. 5, briefing Nov. 18	letter dated Nov 4; release Nov 5; brief Nov 18, 2026	pages/hfac-letter-huang-20261104.txt; hfac-huang-request-20261105.html	confirmed	
+hfac	2	key 12	Nov. 12 second letter: Dec. 1 interview or subpoena	pdf image	pages/hfac-letter-huang-20261112.pdf	confirmed	
+hfac	2	key 13	Nov. 24 Meeks calls for a public hearing	"release ""Nov 24, 2026"""	pages/hfacdem-meeks-public-hearing-20261124.html	confirmed	
+hfac	2	key 14	Dec. 1 closed-door transcribed interview	pdf image; Nov 23 statement	pages	confirmed	
+hfac	2	note: 33 members in window	33	33 members with gifts dated 2026-04-29..05-11 (both chambers)	members.sqlite gifts_card	confirmed	Count from the project's record. I checked only Smith's lines against his filings.
+hfac	2	note: Mast most; next Adam Smith $29,000	Mast $52,000 most; Smith $29,000	Smith: 11 earmarked lines 04-30..05-07 = 29,000; next Capito 28,000	C00304709/2001287.fec; gifts_card	confirmed	
+hfac	2	note: dating rule	individuals received; PAC sent	applied as stated on every mark	filings	confirmed	
+hfac	3	headline Meeks Oct 2025 wave	$28,000 in October 2025	8x3,500, 2025-10-10..10-28	C00430991/1939817.fec	confirmed	
+hfac	3	headline June 29 wave	$25,000 on June 29, 2026	8,500+8,500+8,000 received by Meeks Victory 2026-06-29	C00833319/2025484.fec l.68,72,84	confirmed	
+hfac	3	headline PAC same day	the day Anthropic's PAC gave him $2,500	AnthroPAC SB23 to Friends For Gregory Meeks dated 2026-06-29 (its own report)	C00946111/1999114.fec	confirmed	Both dates follow the set's rules: individuals by the receiving JFC's date, the PAC by the date it reported sending. Meeks's campaign and LPAC dated their shares July 1, and his campaign logged the PAC check July 14.
+hfac	3	Mast row Oct. 6, 2025 Peter Lofgren	Oct. 6, 2025 Peter Lofgren $5,000	1932456 l.692 SA11A.660831 20251006 5000	filings/C00632257/1932456	confirmed	
+hfac	3	Mast row April 29, 2026 Daniel Ziegler	April 29, 2026 Daniel Ziegler $3,500	2043226 l.2119 20260429 3500	filings/C00632257/2043226	confirmed	
+hfac	3	Mast row April 29, 2026 Daniel Ziegler	April 29, 2026 Daniel Ziegler $3,500	2043226 l.2120 20260429 3500	filings/C00632257/2043226	confirmed	
+hfac	3	Mast row May 1, 2026 Trenton Bricken	May 1, 2026 Trenton Bricken $7,000	2043226 l.177 20260501 7000	filings/C00632257/2043226	confirmed	
+hfac	3	Mast row May 1, 2026 Andrew Jones	May 1, 2026 Andrew Jones $7,000	2043226 l.890 20260501 7000	filings/C00632257/2043226	confirmed	
+hfac	3	Mast row May 4, 2026 Rishi Gupta joint	May 4, 2026 Rishi Gupta joint $15,000	C00583161 1989553 l.34 20260504 15000	filings/C00583161 1989553	confirmed	
+hfac	3	Mast row May 4, 2026 Carson Denison	May 4, 2026 Carson Denison $7,000	2043226 l.406 20260504 7000	filings/C00632257/2043226	confirmed	
+hfac	3	Mast row May 4, 2026 Peter Lofgren joint	May 4, 2026 Peter Lofgren joint $2,000	C00583161 1989553 l.43 20260504 2000	filings/C00583161 1989553	confirmed	
+hfac	3	Mast row May 11, 2026 Scott Johnston	May 11, 2026 Scott Johnston $3,500	2043226 l.885 20260511 3500	filings/C00632257/2043226	confirmed	
+hfac	3	Mast row May 11, 2026 Scott Johnston	May 11, 2026 Scott Johnston $3,500	2043226 l.886 20260511 3500	filings/C00632257/2043226	confirmed	
+hfac	3	Meeks row Oct. 10, 2025 Steven Bills	Oct. 10, 2025 Steven Bills $3,500	1939817 l.14 20251010 3500	filings/C00430991/1939817.fec	confirmed	
+hfac	3	Meeks row Oct. 10, 2025 Steven Bills	Oct. 10, 2025 Steven Bills $3,500	1939817 l.16 20251010 3500	filings/C00430991/1939817.fec	confirmed	
+hfac	3	Meeks row Oct. 13, 2025 Daniel Ziegler	Oct. 13, 2025 Daniel Ziegler $3,500	1939817 l.64 20251013 3500	filings/C00430991/1939817.fec	confirmed	
+hfac	3	Meeks row Oct. 13, 2025 Daniel Ziegler	Oct. 13, 2025 Daniel Ziegler $3,500	1939817 l.66 20251013 3500	filings/C00430991/1939817.fec	confirmed	
+hfac	3	Meeks row Oct. 25, 2025 Todor Markov	Oct. 25, 2025 Todor Markov $3,500	1939817 l.30 20251025 3500	filings/C00430991/1939817.fec	confirmed	
+hfac	3	Meeks row Oct. 25, 2025 Todor Markov	Oct. 25, 2025 Todor Markov $3,500	1939817 l.32 20251025 3500	filings/C00430991/1939817.fec	confirmed	
+hfac	3	Meeks row Oct. 28, 2025 Tao Lin	Oct. 28, 2025 Tao Lin $3,500	1939817 l.22 20251028 3500	filings/C00430991/1939817.fec	confirmed	
+hfac	3	Meeks row Oct. 28, 2025 Tao Lin	Oct. 28, 2025 Tao Lin $3,500	1939817 l.24 20251028 3500	filings/C00430991/1939817.fec	confirmed	
+hfac	3	Meeks row June 29, 2026 Michael Lucy joint	June 29, 2026 Michael Lucy joint $8,500	2025484 l.72 20260629 $8,500	filings/C00833319/2025484.fec	confirmed	
+hfac	3	Meeks row June 29, 2026 Ross Nordby joint	June 29, 2026 Ross Nordby joint $8,500	2025484 l.84 20260629 $8,500	filings/C00833319/2025484.fec	confirmed	
+hfac	3	Meeks row June 29, 2026 Raphael Lee joint	June 29, 2026 Raphael Lee joint $8,000	2025484 l.68 20260629 $8,000	filings/C00833319/2025484.fec	confirmed	
+hfac	3	Meeks PAC row	June 29, 2026 $2,500; campaign received July 14, 2026	sent 20260629 (1999114); SA11C 10483638 received 20260714	C00946111/1999114.fec; C00430991/2046473.fec l.389	confirmed	
+hfac	3	Mast count/total	10 gifts $57,000; Meeks 11 gifts $53,000	10/57,000; 11/53,000	filings	confirmed	
+hfac	3	JFC names	Mast Victory Committee; Meeks Victory	C00583161 MAST VICTORY COMMITTEE; C00833319 Meeks Victory	F3X headers	confirmed	
+hfac	3	note NRCC $3,000	$3,000 is not reported by his committees and is attributed to the NRCC	NRCC memo line names the gift (SA12.29609109)	C00075820/2000696.fec	wording	Same as the card 1 finding.
+hfac	3	note Mast run	9 gifts from 7 people, $52,000, April 29 to May 11, 2026	9 / 7 / 52,000	filings	confirmed	
+hfac	3	note Mast PAC	Anthropic's PAC reported sending Mast $2,500 on July 7, 2026	SB23 22785513 2026-07-07	C00946111/2007147.fec	confirmed	
+hfac	3	note first PAC date	June 29, 2026 is the first date Anthropic's PAC reported sending any gift	first SB23 lines 2026-06-29; before that only a PayPal fee (2026-05-29)	C00946111/1983765.fec, 1999114.fec	confirmed	
+hfac	3	"note ""it reported seven that day"""	it reported seven that day, to Barrett, Huizenga, Meeks, Moore, Murray, Obernolte, Yakym	AnthroPAC reported 13 contributions dated 2026-06-29: those 7 members' committees (Expect More Leadership PAC for Moore) plus NRCC $15,000, GOP Winning Women 2026 $5,000, Elect Democratic Women $5,000, Congressional Black Caucus PAC $5,000, CHC Bold PAC $5,000, Aspire PAC $5,000	C00946111/1999114.fec SB23 22735639-22735696	wrong	"The 7 names are right, but ""it reported seven that day"" is false as written: it reported 13. Fix: ""it reported gifts to seven members that day (and six to party and caucus committees): ..."""
+hfac	4	headline	three bills their committee approved, led by Mast's own, which Meeks cosponsors	6875, 3447, 8170 ordered reported; Mast sponsor 6875; Meeks cosponsor	BILLSTATUS xml; LD-2	confirmed	
+hfac	4	H.R. 6875 row	AI OVERWATCH Act; license for exports of certain advanced chips; approved 42-2 Jan. 21, 2026	"Display title AI OVERWATCH Act; official title ""require a license for the export ... of certain integrated circuits""; 2026-01-21 Yeas and Nays 42-2"	BILLSTATUS-119hr6875.xml	confirmed	
+hfac	4	H.R. 6875 reports	8 (3 own, 5 firms)	8: Anthropic 90cc74f3, 812e5787, d0b9f104; Aquia 342832c2, eae91755, 7c921e66; Fierce 9389667a, 2cc797fa	LD-2 JSON (anthropic-2026*.json)	confirmed	
+hfac	4	H.R. 6875 pills	Mast: sponsor; Meeks: cosponsor	sponsor Mast; Meeks cosponsor 2026-01-21 (not original)	BILLSTATUS-119hr6875.xml	confirmed	
+hfac	4	H.R. 3447 row	Chip Security Act; standards for chip security mechanisms; approved 42-0 March 26, 2026	official title, 2026-03-26 42-0	BILLSTATUS-119hr3447.xml	confirmed	
+hfac	4	H.R. 3447 reports	5 (2 own, 3 firms); 2 name only S. 1705	5: own-number 9389667a, 7c921e66, 2cc797fa; S.1705 only 812e5787, d0b9f104 (both Anthropic in-house)	LD-2 JSON	confirmed	
+hfac	4	H.R. 8170 row	MATCH Act; export limits on chipmaking equipment; approved 36-8 April 22, 2026	official title; 2026-04-22 36-8	BILLSTATUS-119hr8170.xml	confirmed	
+hfac	4	H.R. 8170 reports	5 (2 own, 3 firms)	812e5787, d0b9f104, 9389667a, 7c921e66, 2cc797fa	LD-2 JSON	confirmed	
+hfac	4	H.R. 2683 row	Remote Access Security Act; approved 51-0 April 9, 2025; 0 reports	2025-04-09 ordered reported (amended) 51-0; 0 Anthropic reports name 2683 or S.3519	BILLSTATUS-119hr2683.xml; LD-2 JSON	confirmed	
+hfac	4	H.R. 6879 row	RESTRICT Act; Meeks sponsor; introduced Dec. 18, 2025; 0	"sponsor Meeks; introduced 2025-12-18; official title ""prohibit sales of the most advanced artificial intelligence chips to countries of concern""; 0 reports"	BILLSTATUS-119hr6879.xml; LD-2 JSON	confirmed	
+hfac	4	total row	8 reports naming at least one	union = 8	LD-2 JSON	confirmed	
+hfac	4	quote Axios	"""Anthropic supports all three bills and is ending its membership in ITI over the group's efforts to block them from passing."""	word for word; the three are AI OVERWATCH Act, Chip Security Act, MATCH Act	pages/axios-iti-20260908-yahoo.html	confirmed	
+hfac	4	companions	S. 4456, S. 1705, S. 4281, S. 3519; H.R. 6879 none on file	companion_map.tsv rows; LD-2 9389667a names both 6875 and S.4456; hr6879 BILLSTATUS has no relatedBills	M/bills/companion_map.tsv; BILLSTATUS xml	confirmed	I did not search beyond the files on hand for an H.R. 6879 companion.
+hfac	4	through Q3 2026	filings through the third quarter of 2026	latest Anthropic-client reports are Q3 2026 (posted Oct 15-21)	LD-2 JSON	confirmed	
+hfac	5	headline	"Dec. 1 interview behind closed doors; Meeks ""should not replace a public hearing"""	pdf image; Meeks release	pages	confirmed	
+hfac	5	Mast quote Nov 23 statement	"""Jensen Huang and Tim Teter have confirmed ... as previously planned"""	word for word; Nov 23, 2026; Chairmen Mast, Moolenaar, Crawford	pages/hfac-huang-reinstatement-20261123.html	confirmed	
+hfac	5	Mast post Nov 23	"""As Chairman of the @HouseForeignGOP, export controls on our most advanced AI chips has been a top priority."""	word for word; 2026-11-23T14:23:39Z; status 2124871506182197620	research/posts-study-20261126/posts_all.tsv	confirmed	
+hfac	5	Mast TV Nov 9	"""If China gets American chips, then America loses"""	"word for word; Fox News live page entry, Nov 9; said on ""The Story"""	pages/fox-mast-20261109.html	confirmed	
+hfac	5	Mast Jan 14 hearing	"""Nvidia has made such good chips ... AI arms race."""	"word for word; release dated January 14, 2026, ""Opening Remarks at Hearing"""	pages/hfac-mast-opening-20260114.html	confirmed	
+hfac	5	Meeks Nov 24	"""A transcribed interview is critical ... Chairman Mast should convene one."""	word for word; Nov 24, 2026	pages/hfacdem-meeks-public-hearing-20261124.html	confirmed	
+hfac	5	Meeks Jan 21 Roll Call	"""While I wish the bill before us today directly prohibited the sale of H200s, ... going forward"""	"word for word (source ends ""forward,""); ""Meeks said"""	pages/rollcall-overwatch-20260121.html	confirmed	
+hfac	5	Meeks July 28, 2025 letter	"""Using these tools as leverage ... undermines their core purpose""; with Krishnamoorthi"	"word for word; ""the lawmakers wrote""; Jul 28, 2025"	pages/hfacdem-meeks-h20-20250728.html	confirmed	
+hfac	5	note 8-K	resignation as chief executive Nov. 11; reinstated Nov. 22; both statements followed	Nov 23 and Nov 24 are after Nov 22	8-Ks	confirmed	
+hfac	5	note posts counts	Oct. 27 to Nov. 26; Mast 2 (Nov 23, Nov 21); Meeks 3 reposts of committee accounts	span 2026-10-27..11-26 both; Mast: 2124193520919478574 (11-21), 2124871506182197620 (11-23); Meeks: HouseForeign 11-09, HouseJudiciary 11-18, HouseForeign 11-24 (all is_repost=yes)	posts_all.tsv (my own text match huang|nvidia|chip; Jensen Beach posts excluded)	confirmed	
+hfac	5	note July 2025 letter before any gift	before anyone who lists Anthropic as employer gave to either man	first gift 2025-10-06; lake 2020-2024 individual tables: 0 Anthropic lines to the six committees (control: 2026 table returns the 2025 lines)	filings; lake.fec_individual_contributions_20xx	confirmed	
+hfac	5	note roundtables	Feb. 12 and March 11, 2025	"Feb 12 ""DeepSeek, Export Controls, and the AI Arms Race: Part1""; March 11 Amodei roundtable"	pages/majorityleader-20250212-roundtable.html; majorityleader-20250311-amodei.html	confirmed	
+hfac	6	headline	CEO met Mast's committee behind closed doors March 11, 2025	"""full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei"""	majorityleader-20250311-amodei.html	confirmed	
+hfac	6	March 11 quote	"""hosted a full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei"""	"word for word; ""to discuss DeepSeek, export controls and the AI arms race"""	same	confirmed	
+hfac	6	Oct 6 first gift	$5,000 to Mast, first to either man	2025-10-06 5,000 Lofgren	C00632257/1932456.fec l.692	confirmed	
+hfac	6	May 4 trip	companies list; gathering May 4; Mast and Meeks will go	Axios L45, L48, L49	axios page	confirmed	
+hfac	6	June 25 Hudson	"quotes ""Anthropic identified holes ... so we won that."" / ""We didn't win."""	word for word; June 25, 2026 event transcript	pages/hudson-mast-20260625.html	confirmed	The card's description of Mast voicing a view and rejecting it is a fair reading of the passage.
+hfac	6	July 17 PFA 12 / lists 11	12 Republicans; lists 11, Mast among them	"""records of 12 Republican members""; 11 names listed incl. Rep. Brian Mast, FL-21"	pages/pfa-consensus-20260717.html	confirmed	
+hfac	6	Anthropic $20M Feb 12 and July 21	$20 million Feb. 12, 2026; $20 million more July 21	"page ""Published Jul 21, 2026"" ""another $20 million""; related ""Feb 12, 2026 Anthropic is donating $20 million"""	pages/anthropic-publicfirst-20260721.html	confirmed	
+hfac	6	Google ad zips	38 zip codes, each wholly or partly in his district (27 wholly)	38 distinct zips; all touch CD 1221; 27 with no land in another CD (my computation)	repo-google-political-ads-pfa-20260916.csv ad CR08230337604738875393; census-tab20_cd11920_zcta520_natl.txt	confirmed	
+hfac	6	Google ad dates/spend	Aug. 19 to Sept. 2, 2026: $20,000 to $25,000	2026-08-19..2026-09-02; Spend_Range 20000-25000	same	confirmed	
+hfac	6	TV orders	6 spots ordered ($7,325 gross)	1+1+1+2+1=6; 1600+1575+900+3000+250=7,325	pages/fcc-*-order-*.txt	confirmed	
+hfac	6	TV aired	invoices show 5 aired ($5,275), Aug. 23-30	1575+900+3000+250=5,275; aired 08/23, 08/29 x2, 08/30 x2	pages/fcc-*-invoice-*.txt	confirmed	
+hfac	6	Anthropic quote	"""cannot be used to influence the election of any candidate for federal, state, or local office."""	word for word	pages/anthropic-publicfirst-20260721.html	confirmed	
+hfac	6	Sept 8	Axios: backs 6875, 3447, 8170, quits a trade group that sought to block them	Axios text	axios-iti page	confirmed	
+hfac	6	Sept 18 quote	"""...researchers from Anthropic and Open AI — America's top two AI labs — warned the world ..."""	word for word, ellipses at both cuts; Meeks first signer	pages/hfacdem-ai-dialogue-letter-20260918.pdf	confirmed	
+hfac	7	headline	8 of the 13 givers also gave to leaders of the other committees	8: Ziegler, Lofgren, Lin, Bills, Lucy, Bricken, Johnston, Markov	raw filings of C00462374, C00927939, C00434191, C00494112, C00561530, C00938795, C00503185, C00540302, C00776526, C00500843 (scanned by name)	confirmed	
+hfac	7	row Daniel Ziegler	MACHINE LEARNING RESEARCHER; to Mast $7,000; to Meeks $7,000; also Crawford, Moolenaar, Khanna, Tim Scott	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Peter Lofgren	SOFTWARE ENGINEER; to Mast $7,000; to Meeks —; also Crawford, Moolenaar, Khanna, Tim Scott	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Tao Lin	Technical Staff; to Mast —; to Meeks $7,000; also Moolenaar, Khanna, Tim Scott	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	Lin gave Crawford $6,000 (2025-09-08) with employer METR. Under the set's rule it is not counted, so leaving Crawford off is consistent.
+hfac	7	row Steven Bills	AI Researcher; to Mast —; to Meeks $7,000; also Himes, Khanna	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Michael Lucy	Member of Technical Staff; to Mast —; to Meeks $8,500; also Himes	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Trenton Bricken	RESEARCHER; to Mast $7,000; to Meeks —; also Moolenaar	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Scott Johnston	MEMBER OF TECHNICAL STAFF; to Mast $7,000; to Meeks —; also Tim Scott	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Todor Markov	Technical Staff; to Mast —; to Meeks $7,000; also Tim Scott	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Rishi Gupta	SOFTWARE ENGINEER; to Mast $15,000; to Meeks —; also —	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Ross Nordby	Technical Staff Member; to Mast —; to Meeks $8,500; also —	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Raphael Lee	Member of Technical Staff; to Mast —; to Meeks $8,000; also —	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Carson Denison	MEMBER OF TECHNICAL STAFF; to Mast $7,000; to Meeks —; also —	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	row Andrew Jones	MEMBER OF TECHNICAL STAFF; to Mast $7,000; to Meeks —; also —	title as filed; amounts match Mast/Meeks filings; other-leader lines found by my scan match	filings	confirmed	
+hfac	7	note four lines swapped	four of Mast's lines ($14,000; Ziegler, Johnston) Anthropic in occupation field	2043226 l.885,886,2119,2120: employer field = title, occupation = ANTHROPIC	C00632257/2043226.fec	confirmed	
+hfac	7	note leaders	Crawford and Himes (Intelligence), Moolenaar and Khanna (China committee), Tim Scott and Warren (Senate Banking)	HLIG Crawford Chairman, Himes RM; HSZS Moolenaar Chairman, Khanna RM; SSBK Tim Scott Chairman, Warren RM	pages/cl-committee-membership-current.html	confirmed	
+hfac	7	note Banking Dec 3	notice sets a hearing with Huang for Dec. 3	"""Thursday, December 3, 2026 ... OPEN SESSION ... Mr. Jensen Huang"""	pages/banking-huang-hearing-notice.html	confirmed	
+hfac	7	note Ziegler 6 of eight	6	Mast, Meeks, Crawford, Moolenaar, Khanna, Tim Scott = 6	filings	confirmed	
+hfac	8	Money para: NRCC	$3,000 reported by none of his committees; the project attributes it to the NRCC ... (no line names the gift)	"The NRCC's M7 report (file 2000696, filed 2026-07-20) carries memo line SA12.29609109: GUPTA, RISHI, 2026-05-04, $3,000, ""JFC ATTRIB: MAST VICTORY COMMITTEE"" (ANTHROPIC in occupation field)"	filings/C00075820/2000696.fec	wrong	"Fix: ""$3,000 is reported by none of his committees; the NRCC's own report lists it as its share of the gift (memo line, file 2000696)"". Drop ""(no line names the gift)"" and ""the project attributes""."
+hfac	8	Money para: other	counting basis, memo lines, PAC apart, dating rule, swapped lines	as found	filings	confirmed	
+hfac	8	Interview para	Nov 4 letter released Nov 5, briefing Nov 18; Nov 12 letter; Nov 23 statement; Nov 24 release; 8-Ks Nov 11 / Nov 22; scan checked against image; Banking Dec 3	all as found; I read the Nov 12 image myself	pages	confirmed	
+hfac	8	Bills para	BILLSTATUS for five bills; companion counting; second reading finds same	my reading of LD-2 JSON finds the same 8/5/5/0/0 reports	LD-2 JSON; BILLSTATUS	confirmed	
+hfac	8	Givers para / Not shown	other six leaders; no other detail	consistent with card 7; no street address printed on any card	cards	confirmed	
+hfac	0	all cards: Dec. 1 never called a hearing	closed-door, transcribed interview	no card calls Dec. 1 a hearing; Dec. 3 Banking is an open hearing	cards; banking notice	confirmed	
+hfac	0	all cards: no street address	none	none printed	cards	confirmed	
+hfac	0	uncounted Anthropic lines scan	—	Every line naming Anthropic in Mast for Congress, Mast Victory, Valor PAC, Friends for Gregory Meeks, Meeks Victory and Build America PAC (all 2025-26 reports, amendments preferred) is counted or is a memo or receipt of a counted gift, or an AnthroPAC receipt that is disclosed. No refunds. 32 48-hour notices have 0 Anthropic lines. Outside his committees, one line names the gift: NRCC memo SA12.29609109 (see card 8)	filings/; fec-efile-bulk F6 notices	confirmed	The NRCC line is reported above as a card 8 finding.

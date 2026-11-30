@@ -5,11 +5,11 @@ x	y	r	kind	ref	lane	lane_top	lane_bottom
 283.90	109.00	5.50	gift	moolenaar|4	moolenaar	70	166
 284.32	131.00	5.50	gift	moolenaar|5	moolenaar	70	166
 343.43	98.00	3.89	gift	moolenaar|6	moolenaar	70	166
-346.83	87.00	1.80	gift	moolenaar|7	moolenaar	70	166
-96.79	208.00	1.80	gift	khanna|1	khanna	166	286
+346.83	87.00	2.60	gift	moolenaar|7	moolenaar	70	166
+96.79	208.00	2.60	gift	khanna|1	khanna	166	286
 126.56	208.00	3.89	gift	khanna|2	khanna	166	286
 126.56	197.00	3.89	gift	khanna|3	khanna	166	286
-139.31	208.00	1.80	gift	khanna|4	khanna	166	286
+139.31	208.00	2.60	gift	khanna|4	khanna	166	286
 146.54	208.00	3.29	gift	khanna|5	khanna	166	286
 179.29	208.00	3.89	gift	khanna|6	khanna	166	286
 179.29	197.00	3.89	gift	khanna|7	khanna	166	286
@@ -18,7 +18,7 @@ x	y	r	kind	ref	lane	lane_top	lane_bottom
 179.71	230.00	3.89	gift	khanna|10	khanna	166	286
 179.71	175.00	3.89	gift	khanna|11	khanna	166	286
 179.71	241.00	3.89	gift	khanna|12	khanna	166	286
-179.71	252.00	1.80	gift	khanna|13	khanna	166	286
+179.71	252.00	2.60	gift	khanna|13	khanna	166	286
 323.02	208.00	3.89	gift	khanna|14	khanna	166	286
 323.02	197.00	3.89	gift	khanna|15	khanna	166	286
 336.63	208.00	3.89	gift	khanna|16	khanna	166	286

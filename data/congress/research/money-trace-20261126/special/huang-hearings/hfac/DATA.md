@@ -33,3 +33,9 @@ Superseded (A089): reconcile_repo.tsv and pages/repo-employee_gifts.csv record t
 | pfa_ad_zips_cd.tsv (v6) | one zip code of the Google entry: the 119th-Congress districts it touches, FL-21 land share, in / wholly in FL-21 | pages/census-tab20_cd11920_zcta520_natl.txt |
 | pfa_release_list.tsv (v6) | one name listed in Public First Action's July 17 release, with the count the release states (12; it lists 11) | pages/txt/pfa-consensus-20260717.html.txt |
 | audit-r200/findings.tsv, dispositions.tsv (v6) | card 6 ads row re-read element by element; one disposition per changed element | |
+| window_house.tsv (v7) | House members (chamber H in M/rankings.tsv) with gifts dated April 29 to May 11, 2026, counted basis; card 2's comparison | window_members.tsv; M/rankings.tsv |
+| anthropac_jun29.tsv (v7) | every gift AnthroPAC's own June 2026 report dates June 29, 2026 (13): recipient as filed, entity, amount, member or other committee | pages/anthropac-1999114.fec |
+| nrcc_memo_mast.tsv (v7) | the NRCC's memo line naming the $3,000 share of Rishi Gupta's gift through Mast Victory Committee, with the file's sha256 | M/filings/C00075820/2000696.fec |
+| nvidia_gifts_check.tsv (v7) | Schedule A lines naming Nvidia (and, as control, Anthropic) in the six committees' filings on file | M/filings/<committee>/*.fec |
+| nvidia_bill_reports.tsv (v7) | Nvidia's lobbying reports naming each bill or its Senate companion (in-house, outside, companion only) | the nvidia session's reports_naming_bills.tsv (sha256 in nvidia_session_input.tsv) |
+| audit-r3/dispositions.tsv, card6_reverify.tsv (v7) | one disposition per non-confirmed r3 finding and planted control; every card 6 number re-read from its primary file | |

@@ -97,7 +97,7 @@ def main():
     vals['N_BILLS'] = F['bills_n']; vals['N_REPORTS'] = F['reports_n']
     vals['FILED'] = one(r'FEC filings on file ([A-Z][a-z]+\.? \d+, \d{4})', allt, 'filing date')
     vals['LOBBY_THROUGH'] = one(r'through the (\w+ quarter of \d{4})', allt, 'lobbying quarter')
-    vals['POSTS_WINDOW'] = one(r'posts on X in the project’s collection \(([^)]*)\)', allt, 'posts window')
+    vals['POSTS_WINDOW'] = one(r'members’ posts on X \(([^)]*)\)', allt, 'posts window')
     due = sorted({m.strip() for s in SETS for m in re.findall(r'(?:^|[.;] )([^.;]*post-general reports?[^.;]*?due (?:Dec|Jan|Feb)\. \d+(?:, \d{4})?)', card_text(s))})
     vals['STILL_TO_COME'] = '\n'.join(f'  - "{d}" ({", ".join(NAMES[s] for s in SETS if d in card_text(s))} set)' for d in due) or '  - none stated'
     vals['PYVER'] = 'Python ' + sys.version.split()[0]
@@ -152,18 +152,42 @@ def main():
                        'looks for; *sqlite subset* = six tables of a 1.1 GB database; *scrub scratch* = the file with the owner’s scratch paths replaced.\n\n'
                        + '\n'.join(sl))
     # audits
-    al = ['| Set | Audit | Findings | Confirmed | Wording | Wrong | Other | Dispositions |', '|---|---|---|---|---|---|---|---|']
+    al = ['Audits by one auditor, the check of the reattribution rule, and the cross-check\'s dispositions:', '',
+          '| Set | Folder | Findings | Confirmed | Wording | Wrong | Other | Dispositions |', '|---|---|---|---|---|---|---|---|']
     for s in SETS:
         for d in sorted(p for p in (HH / s).glob('audit*') if p.is_dir()):
+            if any(x.is_dir() and (x / 'findings.tsv').exists() for x in d.iterdir()):
+                continue                      # a reader round: in the table above
             f = d / 'findings.tsv'
             disp = len(rd(d / 'dispositions.tsv')) if (d / 'dispositions.tsv').exists() else 0
             if not f.exists():
-                al.append(f'| {NAMES[s]} | {d.name} | – | – | – | – | – | {disp} |')
+                al.append(f'| {NAMES[s]} | `{d.name}` | – | – | – | – | – | {disp} |')
                 continue
             c = collections.Counter((r.get('verdict') or '').split(' ')[0].lower() for r in rd(f))
             n = sum(c.values())
-            al.append(f'| {NAMES[s]} | {d.name} | {n} | {c["confirmed"]} | {c["wording"]} | {c["wrong"]} | {n - c["confirmed"] - c["wording"] - c["wrong"]} | {disp} |')
+            al.append(f'| {NAMES[s]} | `{d.name}` | {n} | {c["confirmed"]} | {c["wording"]} | {c["wrong"]} | {n - c["confirmed"] - c["wording"] - c["wrong"]} | {disp} |')
     vals['AUDITS'] = '\n'.join(al)
+    sys.path.insert(0, str(REPO / 'scripts'))
+    import reader_rounds as RR
+    vt = ['| Set | Version in this copy | Versions before it | Audits by one auditor | Reader rounds |', '|---|---|---|---|---|']
+    rl = ['Reader rounds (two independent readers each; dates are when the readers finished, in UTC):', '',
+          '| Set | Round | Date | Numbers reader: findings by verdict | Story reader: findings by verdict | Planted faults caught | Wrong numbers found (not planted) | Dispositions |',
+          '|---|---|---|---|---|---|---|---|']
+    for s in ['all', 'hfac', 'hpsci', 'china', 'banking']:
+        rs = RR.rounds(s)
+        v = ver.get(s, '?')
+        n = int(v[1:].split('.')[0]) if v.startswith('v') else 0
+        vt.append(f'| {NAMES[s]} | {v} | ' + (', '.join(f'v{i}' for i in range(1, n)) or '–') + ' | '
+                  + str(sum(1 for r in rs if r['kind'] == 'audit')) + ' | ' + str(sum(1 for r in rs if r['kind'] == 'reader round')) + ' |')
+        for r in rs:
+            if r['kind'] != 'reader round':
+                continue
+            vc = {name.split(' ')[1]: ', '.join(f'{c} {k}' for k, c in v_) for name, _, v_ in r['readers']}
+            miss = '' if not r['missed'] else f' (missed {r["missed"]}; the card was then re-verified number by number)' if r['reverify'] else f' (missed {r["missed"]})'
+            rl.append(f'| {NAMES[s]} | `{r["round"]}` | {r["date"]} | {vc.get("N", "–")} | {vc.get("S", "–")} | {r["caught"]} of {r["planted"]}{miss} | '
+                      f'{r["real_wrong_n"] if r["real_wrong_n"] is not None else "–"} | {r["dispositions"]} |')
+    vals['VERSION_TABLE'] = '\n'.join(vt)
+    vals['READER_ROUNDS'] = '\n'.join(rl)
     xc = rd(HH / 'xcheck-20261130' / 'xcheck.tsv')
     vc = collections.Counter()
     for r in xc:

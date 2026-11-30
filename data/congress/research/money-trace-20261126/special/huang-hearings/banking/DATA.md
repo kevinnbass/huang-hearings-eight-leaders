@@ -42,3 +42,12 @@ Cards now carry a stable key (build/cards_text.tsv column `key`); the NRSC card 
 - tables/nrsc_nine_via_other_jfc.tsv: the nine's gifts that reached the NRSC as memo lines (SA12/SA17, "JFC ATTRIB") under transfers from other joint committees, 2026 reports; name as filed, the one of the nine matched, date, usd, memo text, parent transaction and committee, NRSC file and transaction id. 17 rows, 5 people, $292,486.63; no parent from C00776526.
 - tables/nrsc_direct.tsv gains how_filed (directly / through WinRed, from the earmark field).
 - facts: nrsc_via_jfc_lines, nrsc_via_jfc_people, nrsc_via_jfc_usd, nrsc_via_jfc_names, nrsc_via_jfc_committees, nrsc_rest_lines.
+
+## v6 tables (2026-11-30, audit r3 and the session's rulings)
+| table | rows | what |
+|---|---|---|
+| `nvidia_reports_bills.tsv` | 7 | For each Banking bill on the cards: Anthropic's report count (companion rule) beside Nvidia's, from pages/lda-api-nvidia-2025/2026.json (copied from the huang-three-chairmen-ties repository's raw LDA files; whole lists), 2025 Q4 to 2026 Q3, one report per registrant and period (latest version); S. 5252 also searched by "BLADE" and "distillation" (0). Control: S. 1705 / H.R. 3447 seen in 8. |
+| `nvidia_employer_gifts.tsv` | 13 | Lines whose employer or occupation field names Nvidia (whole word) in Scott's 22 reports (0), Warren's 22 ($54, 2 people, 9 gifts) and the NRSC's 2026 reports ($226.82, 1 person, 4 gifts); no address. Control: the same reading finds the nine's 9 lines in Scott's reports. |
+| `nrsc_other_people_lines.tsv` | 14 | The other Anthropic-named NRSC lines (people not among the nine): 12 memo lines and 2 direct gifts (one through WinRed); name as filed, line, date, dollars; no address. |
+| `anthropac_same_day.tsv` | 17 | AnthroPAC's own report (filing 2013792): every gift dated Aug. 6, 2026, the day it sent the NRSC's $15,000 (ruling 2); includes $15,000 to the DSCC. |
+facts gain nv_* (Nvidia side), nrsc_rest_memo, nrsc_rest_direct, anthropac_sameday_n, anthropac_sameday_dscc_usd, fund_transfer_memo_cover. pages/SOURCES.tsv re-hashed by tools/refresh_sources.py (rankings.tsv, donor_other_federal.tsv) and gains the two Nvidia LDA pages (120 rows). v5 kept in build-v5/, tools-v5/, tables-v5/, story-v5.tsv.

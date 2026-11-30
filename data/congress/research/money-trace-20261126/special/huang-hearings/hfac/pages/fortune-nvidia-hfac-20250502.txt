@@ -1,0 +1,15 @@
+EXCERPT, not the whole page. Address: https://fortune.com/article/nvidia-anthropic-ai-chips-china-smuggle-telling-tall-tales/ (Fortune, published 2025-05-02; saved text by the nvidia session; v7, read only). Read: 2026-11-13T23:33:48Z. Whole saved page: sha256 fb6af43a41997da56b476363df910ad5cb56137423061cbaa29d53508893631e, 5060 bytes. Below: each passage a card quotes or relies on, with about one sentence of context on each side.
+
+smuggle-telling-tall-tales/ FETCHED: 2026-11-13T23:33:47Z STATUS: 200 TITLE: Nvidia slams Anthropic for telling 'tall tales' after the AI lab claimed China is smuggling chips in 'prosthetic baby bumps' | Fortune PUBLISHED: 2025-05-02T11:26:54-00:00 MODIFIED: 2025-05-02T18:16:10-00:00 AUTHOR: Beatrice Nolan DESCRIPTION: Nvidia has publicly rebuked Anthropic after the AI lab called for tighter U.S. export controls on advanced AI chips to China. Nvidia has blasted leading AI lab Anthropic over its stance on U.S. export controls on advanced AI chips to China. Anthropic has argued that strong export controls on AI chips are crucial to maintaining the U.S.
+
+[…]
+
+Nvidia has publicly rebuked Anthropic after the AI lab called for tighter U.S. export controls on advanced AI chips to China. In a statement shared with news outlets, Nvidia accused Anthropic of telling “tall tales” in a Wednesday blog post that claimed some Chinese smuggler had come up with creative methods to circumvent export controls,” including hiding chips in “prosthetic baby bumps” and packing them “alongside live lobsters.”
+
+[…]
+
+“Maintaining America’s AI dominance is contingent on America’s continued compute advantage. The Diffusion Framework gives America the opportunity to solidify and grow its global lead in the development and deployment of powerful AI, by preventing China from accessing powerful AI infrastructure and enabling the United States to set the standards for the future of AI technology,” Anthropic wrote in the post. In response, Nvidia accused the company of trying to “manipulate regulators to capture victory in AI,” le
+
+[…]
+
+President Donald Trump i s said to be considering revisions to these measures. Nvidia CEO, Jensen Huang, addressed the upcoming rules in a recent meeting with the House Foreign Affairs Committee. Huang discussed the strategic importance of AI as national infrastructure, the need for investing in U.S.

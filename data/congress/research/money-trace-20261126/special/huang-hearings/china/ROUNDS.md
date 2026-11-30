@@ -96,3 +96,28 @@
 - Not re-run: tools/nvidia_compare.py (Nvidia side untouched by R200; IMPLEMENTATION.md notes the shared chairmen loader break), member_db.py, round_close.py.
 - Next round checks first: Khanna's post-general report (due Dec. 3, 2026) for the flagged Jandali line; M/rankings.tsv printed_rank once the member cards are
   rebuilt; the next read of cards 1, 2, 4, 8, 9.
+
+## Round 7 (v7, audit-r3 readers N and S, the session's rulings) — 2026-11-30T19:36Z
+- Set out: disposition every non-confirmed finding of audit-r3/read_n (9) and read_s (29) plus the 3 planted controls; apply the session's rulings (rule 1 Nvidia side on
+  card 1 and the four-bills headline; Moolenaar quoted as spoken; no bill-action row in the timeline list; Public First Action explained; givers card to 2nd; rule 5 footer;
+  plain words); keep v6; deliver <owner's machine>/huang-hearing-china-cards-v7
+- Kept v6: build-v6/, tools-v6/, tables-v6/, story-v6.tsv, cards_dropped-v6.tsv, pages/SOURCES-pages-v6.tsv (copies; nothing removed). tables/ unchanged.
+- Planted controls (../r3-planted.tsv): all 3 caught by their readers (N: #45, 18 gifts; S: "hearing"); the build carries #55, 19 gifts and the quoted interview (C41).
+- Confirmed in the record before changing: Moolenaar's sentence names no Nvidia (posts.tsv, ChinaSelect 2120230007381610775); Nvidia's reports name 3 of the 4 Nov. 12 bills,
+  a different three (companion_counts n_either); H.R. 9340's CRS summary "(e.g., data centers)"; MVF filings F1N, F1A, F3XN x3; PFA ad CR04292619503667249153 MI-2,
+  Aug. 5-25, 2026, on-screen and voice-over praise ("won't let that happen"), WXMI form names him; Anthropic's $40 million (July 21 page); the 2023 Keiser $750 and Cox
+  $500 items on their own LD-203s (fetched from lda.gov, saved pages/xc7-ld203-*.json with sha256); transcript continues past both cut quotations.
+- Changed: new tools/story_v7.py (reorder 1,8,2,3,4,5,6,7,9; headlines computed), tools/v7_pages.py (5 pages + SOURCES rows; stale-sha scan: none);
+  build_cards.py (POS order map, cr(); nv_too(); pfa_line(); mvf_filings(); dagger_line(); GAIN short note; footer rule 5; one kicker; lane labels; min dot 2.6; post bands
+  0.75; .gt rank column 46px, padding 2px; .q spacing 6/7px; card texts per audit-r3/dispositions.tsv); checks.py (NEW2OLD read-back so earlier checks keep their numbering;
+  C16, C17, C18, C20, C26, C27, C32, C33, C36, C39 updated; C5 adds "60"; new C41-C54).
+  Hashes: build_cards.py 02fd5f57035e; checks.py f2b8cba34294; story_v7.py 2e57fac176e1; v7_pages.py 18bb1ab545cd; build/cards_text.tsv 6cb8ab1287cf; story.tsv cf7dabed00d1.
+- Failed and cause (defect): cards 2, 3, 7 first ran 3480, 3375, 3513 px (new notes, longer headline, longer footer) -> footer sources shortened, rows tightened, card 7 body
+  points to the headline's sentence instead of repeating it -> 3261, 3288, 3225. First Q13 split ate a space ("withtechnology"; fixed). C41 first matched "hearings" in the
+  repository address (context match now). C51 first used a local name of another function (fixed).
+- Refused: "and so do Nvidia's" (implies the same three bills); reader S9's two-quote headline (two points); "We found no public reply" (no search on record; card says
+  not searched); reader S18's chair order (rule 6 order used). Not changed: card 1 "#51/#11 of all 433" (column renamed instead); Nov. 2026 committee marks not spread.
+- Control: checks.py --build build-v6 -> FAIL 16 (C3, C32, C33, C36, C42-C53). Final: checks 55, FAIL 0, three runs (build/checks/v7_run1..3.txt).
+- Heights: 2529, 3261, 3288, 2949, 2835, 2259, 3225, 1614, 3054 (all 1290 wide). Looked at every PNG whole.
+- Next round checks first: a fresh read of cards 2 (givers, moved), 3 (PFA note, list without bill rows), 4-5 headlines (Nvidia clauses), 7 (headline as spoken);
+  Khanna's post-general report (due Dec. 3) for the flagged line; whether the sibling sets use the same footer and employer phrase.

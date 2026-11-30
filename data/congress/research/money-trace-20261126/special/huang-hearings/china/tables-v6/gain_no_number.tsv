@@ -1,0 +1,5 @@
+side	uuid	registrant	client	year	quarter	period	how_named	passage	source
+anthropic	7d16065c-e4c6-465e-8b1b-1dc1e0bd3105	AQUIA GROUP, LLC	Anthropic, PBC	2025	Q4	Oct.–Dec. 2025	by name	GAIN AI Act	pages/lda-7d16065c-aquia-2025q4.html
+anthropic	ba2fc44f-6b7a-42c0-abc8-a833ef824d69	Anthropic	Anthropic	2025	Q3	July–Sept. 2025	Senate amendment 3505 to S. 2296	S.Amdt. 3505 to S.2296 - Guaranteeing Access and Innovation for National Artificial Intelligence (GAIN AI) Act	pages/lda-ba2fc44f-anthropic-2025q3.html
+nvidia	adf866b5-9207-4479-a012-8697cf851bd5	NVIDIA CORPORATION	NVIDIA CORPORATION	2025	Q3	July–Sept. 2025	Senate amendment 3505, without the act’s name	GAIN AI Act [amendment number (Senate amendment 3505, without the name)]; Chip Security Act [bill number]	/home/kevin/nvidia/research/lobbying_filings.csv (no page saved here)
+nvidia	e76ce48d-8b5c-46c3-b47e-6c146ad0909e	NVIDIA CORPORATION	NVIDIA CORPORATION	2025	Q4	Oct.–Dec. 2025	Senate amendment 3505, without the act’s name	GAIN AI Act [amendment number (Senate amendment 3505, without the name)]; Chip Security Act [bill number]	/home/kevin/nvidia/research/lobbying_filings.csv (no page saved here)

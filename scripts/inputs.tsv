@@ -1,4 +1,5 @@
 input	mode	dest	source	what
+C:research/hard_money.csv	whole		derived: a file of the project (see what the set tools read it for)	hard_money.csv
 C:research/money-trace-20261126/bills/BILLSTATUS-119hr2683.xml	whole		https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2683.xml	bill status record, HR 2683 (119th Congress)
 C:research/money-trace-20261126/bills/BILLSTATUS-119hr3447.xml	whole		https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml	bill status record, HR 3447 (119th Congress)
 C:research/money-trace-20261126/bills/BILLSTATUS-119hr5885.xml	whole		https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5885.xml	bill status record, HR 5885 (119th Congress)
@@ -47,6 +48,19 @@ C:research/money-trace-20261126/filings/C00027466/2008793.fec	fec_lines		https:/
 C:research/money-trace-20261126/filings/C00027466/2014360.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/2014360.fec	FEC electronic filing 2014360 of committee C00027466
 C:research/money-trace-20261126/filings/C00027466/2032982.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/2032982.fec	FEC electronic filing 2032982 of committee C00027466
 C:research/money-trace-20261126/filings/C00027466/2038496.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/2038496.fec	FEC electronic filing 2038496 of committee C00027466
+C:research/money-trace-20261126/filings/C00075820/2000696.fec	whole		https://docquery.fec.gov/dcdev/posted/2000696.fec	FEC electronic filing 2000696 of committee C00075820
+C:research/money-trace-20261126/filings/C00377143/1908753.fec	whole		https://docquery.fec.gov/dcdev/posted/1908753.fec	FEC electronic filing 1908753 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/1938902.fec	whole		https://docquery.fec.gov/dcdev/posted/1938902.fec	FEC electronic filing 1938902 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/1948671.fec	whole		https://docquery.fec.gov/dcdev/posted/1948671.fec	FEC electronic filing 1948671 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/1954827.fec	whole		https://docquery.fec.gov/dcdev/posted/1954827.fec	FEC electronic filing 1954827 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/1969214.fec	whole		https://docquery.fec.gov/dcdev/posted/1969214.fec	FEC electronic filing 1969214 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/1977075.fec	whole		https://docquery.fec.gov/dcdev/posted/1977075.fec	FEC electronic filing 1977075 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/1984729.fec	whole		https://docquery.fec.gov/dcdev/posted/1984729.fec	FEC electronic filing 1984729 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/1999864.fec	whole		https://docquery.fec.gov/dcdev/posted/1999864.fec	FEC electronic filing 1999864 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/2008094.fec	whole		https://docquery.fec.gov/dcdev/posted/2008094.fec	FEC electronic filing 2008094 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/2013052.fec	whole		https://docquery.fec.gov/dcdev/posted/2013052.fec	FEC electronic filing 2013052 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/2032579.fec	whole		https://docquery.fec.gov/dcdev/posted/2032579.fec	FEC electronic filing 2032579 of committee C00377143
+C:research/money-trace-20261126/filings/C00377143/2038515.fec	whole		https://docquery.fec.gov/dcdev/posted/2038515.fec	FEC electronic filing 2038515 of committee C00377143
 C:research/money-trace-20261126/filings/C00430991/1887352.fec	whole		https://docquery.fec.gov/dcdev/posted/1887352.fec	FEC electronic filing 1887352 of committee C00430991
 C:research/money-trace-20261126/filings/C00430991/1903123.fec	whole		https://docquery.fec.gov/dcdev/posted/1903123.fec	FEC electronic filing 1903123 of committee C00430991
 C:research/money-trace-20261126/filings/C00430991/1920281.fec	whole		https://docquery.fec.gov/dcdev/posted/1920281.fec	FEC electronic filing 1920281 of committee C00430991
@@ -123,6 +137,40 @@ C:research/money-trace-20261126/filings/C00561530/1993939.fec	whole		https://doc
 C:research/money-trace-20261126/filings/C00561530/2001354.fec	whole		https://docquery.fec.gov/dcdev/posted/2001354.fec	FEC electronic filing 2001354 of committee C00561530
 C:research/money-trace-20261126/filings/C00561530/2024088.fec	whole		https://docquery.fec.gov/dcdev/posted/2024088.fec	FEC electronic filing 2024088 of committee C00561530
 C:research/money-trace-20261126/filings/C00561530/2039153.fec	whole		https://docquery.fec.gov/dcdev/posted/2039153.fec	FEC electronic filing 2039153 of committee C00561530
+C:research/money-trace-20261126/filings/C00570770/1877578.fec	whole		https://docquery.fec.gov/dcdev/posted/1877578.fec	FEC electronic filing 1877578 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1881547.fec	whole		https://docquery.fec.gov/dcdev/posted/1881547.fec	FEC electronic filing 1881547 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1889578.fec	whole		https://docquery.fec.gov/dcdev/posted/1889578.fec	FEC electronic filing 1889578 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1893110.fec	whole		https://docquery.fec.gov/dcdev/posted/1893110.fec	FEC electronic filing 1893110 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1896460.fec	whole		https://docquery.fec.gov/dcdev/posted/1896460.fec	FEC electronic filing 1896460 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1905045.fec	whole		https://docquery.fec.gov/dcdev/posted/1905045.fec	FEC electronic filing 1905045 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1912110.fec	whole		https://docquery.fec.gov/dcdev/posted/1912110.fec	FEC electronic filing 1912110 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1916208.fec	whole		https://docquery.fec.gov/dcdev/posted/1916208.fec	FEC electronic filing 1916208 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1922480.fec	whole		https://docquery.fec.gov/dcdev/posted/1922480.fec	FEC electronic filing 1922480 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1925883.fec	whole		https://docquery.fec.gov/dcdev/posted/1925883.fec	FEC electronic filing 1925883 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1929652.fec	whole		https://docquery.fec.gov/dcdev/posted/1929652.fec	FEC electronic filing 1929652 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1941726.fec	whole		https://docquery.fec.gov/dcdev/posted/1941726.fec	FEC electronic filing 1941726 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1948586.fec	whole		https://docquery.fec.gov/dcdev/posted/1948586.fec	FEC electronic filing 1948586 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1954785.fec	whole		https://docquery.fec.gov/dcdev/posted/1954785.fec	FEC electronic filing 1954785 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1969156.fec	whole		https://docquery.fec.gov/dcdev/posted/1969156.fec	FEC electronic filing 1969156 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1976862.fec	whole		https://docquery.fec.gov/dcdev/posted/1976862.fec	FEC electronic filing 1976862 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1985786.fec	whole		https://docquery.fec.gov/dcdev/posted/1985786.fec	FEC electronic filing 1985786 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/1999565.fec	whole		https://docquery.fec.gov/dcdev/posted/1999565.fec	FEC electronic filing 1999565 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/2007929.fec	whole		https://docquery.fec.gov/dcdev/posted/2007929.fec	FEC electronic filing 2007929 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/2014184.fec	whole		https://docquery.fec.gov/dcdev/posted/2014184.fec	FEC electronic filing 2014184 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/2031713.fec	whole		https://docquery.fec.gov/dcdev/posted/2031713.fec	FEC electronic filing 2031713 of committee C00570770
+C:research/money-trace-20261126/filings/C00570770/2035980.fec	whole		https://docquery.fec.gov/dcdev/posted/2035980.fec	FEC electronic filing 2035980 of committee C00570770
+C:research/money-trace-20261126/filings/C00583153/1899811.fec	whole		https://docquery.fec.gov/dcdev/posted/1899811.fec	FEC electronic filing 1899811 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/1932453.fec	whole		https://docquery.fec.gov/dcdev/posted/1932453.fec	FEC electronic filing 1932453 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/1946145.fec	whole		https://docquery.fec.gov/dcdev/posted/1946145.fec	FEC electronic filing 1946145 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/1951936.fec	whole		https://docquery.fec.gov/dcdev/posted/1951936.fec	FEC electronic filing 1951936 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/1959169.fec	whole		https://docquery.fec.gov/dcdev/posted/1959169.fec	FEC electronic filing 1959169 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/1973585.fec	whole		https://docquery.fec.gov/dcdev/posted/1973585.fec	FEC electronic filing 1973585 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/1981561.fec	whole		https://docquery.fec.gov/dcdev/posted/1981561.fec	FEC electronic filing 1981561 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/1989313.fec	whole		https://docquery.fec.gov/dcdev/posted/1989313.fec	FEC electronic filing 1989313 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/2004866.fec	whole		https://docquery.fec.gov/dcdev/posted/2004866.fec	FEC electronic filing 2004866 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/2011499.fec	whole		https://docquery.fec.gov/dcdev/posted/2011499.fec	FEC electronic filing 2011499 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/2028544.fec	whole		https://docquery.fec.gov/dcdev/posted/2028544.fec	FEC electronic filing 2028544 of committee C00583153
+C:research/money-trace-20261126/filings/C00583153/2037256.fec	whole		https://docquery.fec.gov/dcdev/posted/2037256.fec	FEC electronic filing 2037256 of committee C00583153
 C:research/money-trace-20261126/filings/C00583161/1884075.fec	whole		https://docquery.fec.gov/dcdev/posted/1884075.fec	FEC electronic filing 1884075 of committee C00583161
 C:research/money-trace-20261126/filings/C00583161/1899807.fec	whole		https://docquery.fec.gov/dcdev/posted/1899807.fec	FEC electronic filing 1899807 of committee C00583161
 C:research/money-trace-20261126/filings/C00583161/1920225.fec	whole		https://docquery.fec.gov/dcdev/posted/1920225.fec	FEC electronic filing 1920225 of committee C00583161
@@ -131,6 +179,12 @@ C:research/money-trace-20261126/filings/C00583161/1959160.fec	whole		https://doc
 C:research/money-trace-20261126/filings/C00583161/1989553.fec	whole		https://docquery.fec.gov/dcdev/posted/1989553.fec	FEC electronic filing 1989553 of committee C00583161
 C:research/money-trace-20261126/filings/C00583161/2025516.fec	whole		https://docquery.fec.gov/dcdev/posted/2025516.fec	FEC electronic filing 2025516 of committee C00583161
 C:research/money-trace-20261126/filings/C00583161/2037242.fec	whole		https://docquery.fec.gov/dcdev/posted/2037242.fec	FEC electronic filing 2037242 of committee C00583161
+C:research/money-trace-20261126/filings/C00583526/1907598.fec	whole		https://docquery.fec.gov/dcdev/posted/1907598.fec	FEC electronic filing 1907598 of committee C00583526
+C:research/money-trace-20261126/filings/C00583526/1937847.fec	whole		https://docquery.fec.gov/dcdev/posted/1937847.fec	FEC electronic filing 1937847 of committee C00583526
+C:research/money-trace-20261126/filings/C00583526/1962216.fec	whole		https://docquery.fec.gov/dcdev/posted/1962216.fec	FEC electronic filing 1962216 of committee C00583526
+C:research/money-trace-20261126/filings/C00583526/1993563.fec	whole		https://docquery.fec.gov/dcdev/posted/1993563.fec	FEC electronic filing 1993563 of committee C00583526
+C:research/money-trace-20261126/filings/C00583526/2024236.fec	whole		https://docquery.fec.gov/dcdev/posted/2024236.fec	FEC electronic filing 2024236 of committee C00583526
+C:research/money-trace-20261126/filings/C00583526/2039087.fec	whole		https://docquery.fec.gov/dcdev/posted/2039087.fec	FEC electronic filing 2039087 of committee C00583526
 C:research/money-trace-20261126/filings/C00632257/1884073.fec	whole		https://docquery.fec.gov/dcdev/posted/1884073.fec	FEC electronic filing 1884073 of committee C00632257
 C:research/money-trace-20261126/filings/C00632257/1900920.fec	whole		https://docquery.fec.gov/dcdev/posted/1900920.fec	FEC electronic filing 1900920 of committee C00632257
 C:research/money-trace-20261126/filings/C00632257/1920222.fec	whole		https://docquery.fec.gov/dcdev/posted/1920222.fec	FEC electronic filing 1920222 of committee C00632257
@@ -175,6 +229,9 @@ C:research/money-trace-20261126/filings/C00927939/1966848.fec	whole		https://doc
 C:research/money-trace-20261126/filings/C00927939/1996405.fec	whole		https://docquery.fec.gov/dcdev/posted/1996405.fec	FEC electronic filing 1996405 of committee C00927939
 C:research/money-trace-20261126/filings/C00927939/2027293.fec	whole		https://docquery.fec.gov/dcdev/posted/2027293.fec	FEC electronic filing 2027293 of committee C00927939
 C:research/money-trace-20261126/filings/C00927939/2038375.fec	whole		https://docquery.fec.gov/dcdev/posted/2038375.fec	FEC electronic filing 2038375 of committee C00927939
+C:research/money-trace-20261126/filings/C00938795/1962167.fec	whole		https://docquery.fec.gov/dcdev/posted/1962167.fec	FEC electronic filing 1962167 of committee C00938795
+C:research/money-trace-20261126/filings/C00938795/1995116.fec	whole		https://docquery.fec.gov/dcdev/posted/1995116.fec	FEC electronic filing 1995116 of committee C00938795
+C:research/money-trace-20261126/filings/C00938795/2024366.fec	whole		https://docquery.fec.gov/dcdev/posted/2024366.fec	FEC electronic filing 2024366 of committee C00938795
 C:research/money-trace-20261126/filings/C00946111/1976505.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/1976505.fec	FEC electronic filing 1976505 of committee C00946111
 C:research/money-trace-20261126/filings/C00946111/1983765.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/1983765.fec	FEC electronic filing 1983765 of committee C00946111
 C:research/money-trace-20261126/filings/C00946111/1999114.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/1999114.fec	FEC electronic filing 1999114 of committee C00946111
@@ -425,6 +482,9 @@ C:research/money-trace-20261126/special/reattribution-20261130/CHECKS.txt	whole	
 C:research/money-trace-20261126/special/reattribution-20261130/by_member.tsv	whole		derived: the project’s measure of the rule across every serving member	who the rule moves, and how
 C:research/posts-study-20261126/posts_all.tsv	scrub_scratch		derived: posts on X by members of Congress, compiled by the project through X’s API	posts of every serving member, Oct. 27 to Nov. 26, 2026
 C:research/primary/C05-anthropic-employees-direct-giving/sched_a_2026_employer_ANTHROPIC_p002.json	whole		derived: a file of the project (see what the set tools read it for)	sched_a_2026_employer_ANTHROPIC_p002.json
+C:research/primary/C181-lda-q3/B_ANTHROPIC-458c30bd__p01.json	whole		derived: a file of the project (see what the set tools read it for)	B_ANTHROPIC-458c30bd__p01.json
+C:research/primary/C181-lda-q3/B_ANTHROPIC-PBC-751ebb87__p01.json	whole		derived: a file of the project (see what the set tools read it for)	B_ANTHROPIC-PBC-751ebb87__p01.json
+C:research/primary/C181-lda-q3/B_AQUIA-GROUP-ON-BEHALF-OF-ANTHROPIC-PBC-70a491d9__p01.json	whole		derived: a file of the project (see what the set tools read it for)	B_AQUIA-GROUP-ON-BEHALF-OF-ANTHROPIC-PBC-70a491d9__p01.json
 C:scripts/dot_timeline.py	whole		code: the project’s shared marker shapes (china/tools/build_cards.py imports shape() and icon())	script
 CH:README.md	version_read_by:all		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/README.md	file of the published three-chairmen repository
 CH:data/ads_key/raw/sec/nvda-20261111-8k.htm	whole		https://github.com/kevinnbass/huang-three-chairmen-ties/blob/main/data/ads_key/raw/sec/nvda-20261111-8k.htm	file of the published three-chairmen repository

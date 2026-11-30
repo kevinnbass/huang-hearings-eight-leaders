@@ -24,11 +24,11 @@ L = [
      'BILLSTATUS-119hr6875.xml', votes['hr6875']['action_text']),
     (5, rep[0]['posted'], rep[-1]['posted'], 'anthropic', 'lobbying', 'Anthropic’s lobbying reports name H.R. 6875',
      '', ''),
-    (6, '2026-05-04', '', 'committee', 'contact', 'Committee’s Silicon Valley gathering, as invited',
+    (6, '2026-05-04', '', 'committee', 'contact', 'Committee’s Silicon Valley gathering, as invited (who attended is not shown)',
      'axios-hfac-valley-20260501.web.txt', 'One informal gathering on May 4 will "bring together leaders from across the technology sector'),
-    (7, '2026-07-17', '', 'anthropic', 'ads', 'Public First Action ad plan names Mast',
+    (7, '2026-07-17', '', 'anthropic', 'ads', 'Public First Action, Anthropic-funded: ads name Mast',
      'pfa-consensus-20260717.html', 'Rep. Brian Mast , FL-21'),
-    (8, '2026-09-08', '', 'anthropic', 'company', 'Axios: Anthropic backs the bills, quits ITI',
+    (8, '2026-09-08', '', 'anthropic', 'company', 'Anthropic backs the bills, quits trade group ITI',
      'axios-iti-20260908-yahoo.html', "Anthropic supports all three bills and is ending its membership in ITI over the group's efforts to block them from passing."),
     (9, '2026-09-18', '', 'meeks', 'contact', 'Meeks letter cites Anthropic’s researchers',
      'hfacdem-ai-dialogue-letter-20260918.pdf', 'researchers from Anthropic and Open AI — America’s top two AI labs — warned the world'),
@@ -72,6 +72,12 @@ Q = [
     ('mast', '2026-06-25', 'event', 'Hudson Institute transcript', 'hudson-mast-20260625.html', 'We didn’t win.'),
     ('anthropic', '2026-07-21', 'statement', 'Anthropic’s page on its second gift', 'anthropic-publicfirst-20260721.html',
      'cannot be used to influence the election of any candidate for federal, state, or local office'),
+    # v7 (reader round 3): what Mythos was, in Mast's words on the same page; Nvidia's closed-door meeting with the committee (rule 1: the same kind of fact for Nvidia)
+    ('mast', '2026-06-25', 'event', 'Hudson Institute transcript', 'hudson-mast-20260625.html', 'a Mythos model that can go out there and circumvent security'),
+    ('nvidia', '2025-05-02', 'news', 'Fortune, May 2, 2025', 'fortune-nvidia-hfac-20250502.txt',
+     'Nvidia CEO, Jensen Huang, addressed the upcoming rules in a recent meeting with the House Foreign Affairs Committee.'),
+    ('nvidia', '2025-05-02', 'news', 'Reuters, as republished by Dunya News (undated copy)', 'reuters-dunya-nvidia-hfac.txt',
+     'The issues were raised during a closed-door meeting between Nvidia executives and the U.S. House of Representatives Foreign Affairs Committee on Thursday.'),
 ]
 with open(T / 'quotes.tsv', 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['member', 'date', 'kind', 'where', 'page', 'text'])

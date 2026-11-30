@@ -6,17 +6,21 @@ hfac	pages/abab-hfac-valley-20260502.html	an excerpt of a news or organisation p
 hfac	pages/anthropic-publicfirst-20260721.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hfac	pages/axios-hfac-valley-20260501.web.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hfac	pages/axios-iti-20260908-yahoo.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
+hfac	pages/fortune-nvidia-hfac-20250502.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hfac	pages/fox-mast-20261109.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hfac	pages/hudson-mast-20260625.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hfac	pages/pfa-consensus-20260717.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
+hfac	pages/reuters-dunya-nvidia-hfac.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hfac	pages/rollcall-overwatch-20260121.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hfac	pages/txt/abab-hfac-valley-20260502.html.txt	text copy of an excerpted page
 hfac	pages/txt/anthropic-publicfirst-20260721.html.txt	text copy of an excerpted page
 hfac	pages/txt/axios-hfac-valley-20260501.web.txt.txt	text copy of an excerpted page
 hfac	pages/txt/axios-iti-20260908-yahoo.html.txt	text copy of an excerpted page
+hfac	pages/txt/fortune-nvidia-hfac-20250502.txt.txt	text copy of an excerpted page
 hfac	pages/txt/fox-mast-20261109.html.txt	text copy of an excerpted page
 hfac	pages/txt/hudson-mast-20260625.html.txt	text copy of an excerpted page
 hfac	pages/txt/pfa-consensus-20260717.html.txt	text copy of an excerpted page
+hfac	pages/txt/reuters-dunya-nvidia-hfac.txt.txt	text copy of an excerpted page
 hfac	pages/txt/rollcall-overwatch-20260121.html.txt	text copy of an excerpted page
 hpsci	tables/quotes.tsv	records the sha256 of the excerpts, not of the whole pages
 hpsci	build/checks/checks.tsv	the project’s check log is older than its current build; this is the log of the run on these files
@@ -30,6 +34,7 @@ hpsci	pages/fox-20261122-live.html	an excerpt of a news or organisation page (EX
 hpsci	pages/heck-20261122-embed.json	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hpsci	pages/heck-20261122-post.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hpsci	pages/meritalk-20260512-himes.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
+hpsci	pages/meritalk-20260512-himes.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
 hpsci	pages/npr-kunc-20261110-himes.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 china	build/checks/checks_result.tsv	the project’s check log is older than its current build; this is the log of the run on these files
 china	pages/SOURCES.tsv	records the sha256 of the excerpts, not of the whole pages
@@ -46,6 +51,14 @@ banking	pages/anthropic_scott_letter_20260610.pdf	an excerpt of a news or organi
 banking	pages/axios-amodei-banking-rendered.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
 banking	pages/axios-amodei-meeting-rendered.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
 banking	pages/punchbowl_chips_wars_search_extract.txt	an excerpt of a news or organisation page (EXCERPTS.tsv)
+all	build/checks/checks_result.tsv	the project’s check log is older than its current build; this is the log of the run on these files
+all	pages/M--1976505.fec	an excerpt of a news or organisation page (EXCERPTS.tsv)
+all	pages/M--1983765.fec	an excerpt of a news or organisation page (EXCERPTS.tsv)
+all	pages/M--1999114.fec	an excerpt of a news or organisation page (EXCERPTS.tsv)
+all	pages/M--2007147.fec	an excerpt of a news or organisation page (EXCERPTS.tsv)
+all	pages/M--2013792.fec	an excerpt of a news or organisation page (EXCERPTS.tsv)
+all	pages/M--2031402.fec	an excerpt of a news or organisation page (EXCERPTS.tsv)
+all	pages/M--2031405.fec	an excerpt of a news or organisation page (EXCERPTS.tsv)
 all	pages/SOURCES.tsv	records the sha256 of the excerpts, not of the whole pages
 all	pages/banking--ai_hearing_transcript.html	an excerpt of a news or organisation page (EXCERPTS.tsv)
 all	pages/banking--anthropic_scott_letter_20260610.pdf	an excerpt of a news or organisation page (EXCERPTS.tsv)

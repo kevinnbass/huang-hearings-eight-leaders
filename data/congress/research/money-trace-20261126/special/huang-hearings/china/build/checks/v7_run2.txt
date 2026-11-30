@@ -1,0 +1,56 @@
+C1 PASS card count within 10 and every card built | 9 cards
+C2 PASS every PNG 1290 px wide and at most 3300 px tall | {1: (1290, 2529), 2: (1290, 3261), 3: (1290, 3288), 4: (1290, 2949), 5: (1290, 2835), 6: (1290, 2259), 7: (1290, 3225), 8: (1290, 1614), 9: (1290, 3054)}
+C3 PASS headlines equal story.tsv | []
+C4a PASS every quotation in quotes.tsv is word for word in its saved source | []
+C4b PASS every quoted span on a card is part of a checked quotation | 28 spans
+C5 PASS every number and count printed is recomputed from the inputs | 127 numbers
+C6 PASS four bills named in the Nov. 12 release; every bill number printed is in the bill tables | []
+C7 PASS each member’s role and date on each bill equal the Congress.gov status file | []
+C8 PASS timeline: gift dots sum to each total, one per gift; one report mark per report; landmark dates and their phrases in the sources | dots 26, sums {'moolenaar': 31750.0, 'khanna': 55800.0}, reports 10/10, landmark phrases missing []
+C9 PASS fairness line on every card | 
+C10 PASS identity by shape: every marker kind drawn has its shape in the legend | used ['circle_o', 'doc', 'gift', 'pent', 'plus', 'span', 'tri_down', 'tri_up'], legend ['circle_o', 'doc', 'gift', 'pent', 'plus', 'span', 'tri_down', 'tri_up']
+C11 PASS no street address, e-mail or phone number on any card | []
+C12 PASS pair_summary.tsv: two rows, dollars and gifts equal the counted lines | [('moolenaar', '31750.00', '7'), ('khanna', '55800.00', '19')]
+C13 PASS givers table: one row per giver of $300 or more, the rest in one folded row; together every giver | 13 named rows + 3 folded = 16 givers
+C15 PASS closed-door appears only inside a quotation of the chairmen’s letters (CH-A1-26, -67) | 3 uses
+C16 PASS card 2: no before/after-the-hearing framing; the reattribution stated (CH-A1-17; v6: counted under R200, card 2 points to card 8) | Their two largest bursts of gifts from people who list Anthropic as their employer: $25,000 to Khanna on Sept. 15–16, 2025, and $21,000 to Moolenaar on May 16–20, 2026
+C17 PASS card 6: own words for both men in the headline; the repost labelled as a repost (CH-A1-52) | Khanna: Huang “has become a symbol of elite impunity”; Moolenaar: “We cannot allow the premier company at the forefront of this to, in some way, be irresponsible”
+C18 PASS card 7: the compel line carries “once we are in the majority”; 23 co-signers named; no gifts-after-letter line (CH-A1-55, -56) | 
+C19 PASS card 8: gifts under $300 folded (no Sihao Huang line); Lofgren’s two filed occupations (CH-A1-60, -61, -62) | 
+C20 PASS lobbyists: a member not searched is printed as not searched; the Anthropic rows read are on file and none is counted (CH-A1-12, -64) | 7 rows read
+C21 PASS card 4 headline: “a chip bill”, not “the chip bill” (CH-A1-38) | Anthropic’s lobbying reports also name the GAIN AI Act, a chip bill Moolenaar sponsors, and a data-center power bill he cosponsors; Nvidia’s name the GAIN AI Act too
+C22 PASS timeline: no two marks overlap; one mark per Anthropic report; every mark (gifts, actions, reports, post bands) wholly inside its own lane (CH-A1-28..30, V2-12, V2-13) | 55 marks, 10 reports, overlaps [], outside lane [], lanes [('anthropic', '286', '324'), ('committee', '36', '70'), ('khanna', '166', '286'), ('moolenaar', '70', '166')]
+C24 PASS v3 wording: card 1 “Nothing counted”; card 6 own-words box holds no repost and the repost count is 15 with 7 naming Huang/Nvidia; legend gives Khanna 4 own, 1 repost; card 7 “first-of-its-kind virtual hearing”; footer “Independently audited; v3.” (V2-14, -22, -27, -28, -31) | He reposted the committee 15 times; 7 of those name Huang or Nvidia
+C26 PASS card 2 memo line names whose report (V3-09); the “audited; v3” footer stands only with every non-confirmed audit-v3 finding dispositioned (V3-10) | undispositioned []
+C25 PASS card 2 dated list: gift rows grouped apart from act rows, so no gift row sits beside an act row (session ruling on V2-07) | ['gifts', 'acts']
+C23 PASS no headline sets a gift date beside an act as an interval (“N days after/before”, “after his last gift”); card 2 rows neither (coordinator, v2.1) | [] []
+C27 PASS card 9: Moolenaar’s joint fundraising committee named (FEC designation J), its reports hold no Anthropic employee; Khanna none (X04) | designation J, 5 reports, anthropic lines 0
+C28 PASS card 2: report marks on the companion basis of cards 3–4 (own number or Senate twin, each report once); legend gives the count (X06) | 10 marks, want 10; v3 drew 9
+C29 PASS card 8: Nvidia lobbyist figure states its basis ($2,625 named on the firms’ Nvidia filings) and the wider $2,875 with the Tiber Creek lobbyist (X05) | Tiber Creek lobbyist JOHN SMEDILE; names on its Nvidia filings ['SEAN RICHARDSON', 'TIMOTHY MOLINO']
+C30 PASS card 9: the $500 item of June 28, 2024 labelled as from a lobbyist then named for ARI, not Anthropic or Nvidia (X12) | Keiser on the 2024 Q2 ARI filing: True
+C31 PASS card 5: Jack Clark “a co-founder of Anthropic and then its head of policy”, as the transcript titles him (X19) | 
+C32 PASS v7 (rule 5): footer “Built <date>. Records, checks and every correction: github.com/kevinnbass/huang-hearings-eight-leaders” on every card; no version label, no “Independently audited” | 
+C33 PASS R200: Khanna’s figures equal M/rankings.tsv (counted, people, gifts, rank_counted) on card 1; the two reattributed lines of filing 1901934 drawn once each as their own marker with a legend entry and summed once; card 8 explains them; no “Not counted: $7,000” left | rankings khanna 55800.00 / 13 people / 19 gifts / #11; reattributed gifts ['khanna|2', 'khanna|3']
+C34 PASS card 9: gifts dated as the receiving committee reported them, with the one exception ($50, June 13, 2025, from ActBlue’s report 1909062; on no Ro for Congress report) stated (v5 reader b) | ActBlue line 1; Khanna files naming the giver 0; control scan sees Jensen True
+C35 PASS no card calls the givers “Anthropic employees” (one files as Advisor, one as Real Estate): wording “people who list Anthropic as their employer” in the headlines of cards 1, 2, 8 | occupations as filed: ['AI Researcher', 'Advisor', 'GTM', 'Head Of Sales', 'Machine Learning Researcher', 'Member Of Technical Staff', 'Member of Technical Staff', 'REAL ESTATE', 'Research Scientist',
+C36 PASS one name for the committee (“House Select Committee on the CCP (the China committee)” once on card 1, then “China committee”); “ranking member” and “joint fundraising committee” explained at first use | jfc at 12897, ranking member at 402
+C37 PASS no internal labels on the cards (file names, rule ids, table names, “by the project’s ruling”); no Dec. 1 label ties the ranking member to the interview; the Dec. 1 mark sits on the committee lane | Dec. 1 mark lanes {'committee'}; v4 label hit by the project’s ruling
+C38 PASS “FEC reports on file” is each committee’s latest report’s coverage-through date as the report states it (card 9 and every footer), not a file time | coverage {'C00561530': 'Oct. 14, 2026', 'C00503185': 'Oct. 14, 2026'}; newest file time Nov. 26, 2026
+C39 PASS GAIN AI Act: one basis for both columns; Anthropic’s July–Sept. 2025 report (S.Amdt. 3505 to S. 2296) and Aquia Group’s Oct.–Dec. 2025 report (by name) listed apart, periods read from the saved LD-2 quarter boxes | quarter boxes {'ba2fc44f': ['Q3'], '7d16065c': ['Q4']}
+C40 PASS Khanna’s counted Aug. 19, 2026 line flagged “Refund or reattribution will be made within 60 days” stays counted and is noted on card 9 with the next report’s due date | 1 flagged Anthropic line(s); due 2026-12-03
+C41 PASS audit-r3 planted controls: each plant is in its reader copy and not in the build, whose original words stand (#55, 19 gifts, “closed-door, transcribed interview”) | 3 plants; bad []
+C42 PASS rule 1: card 1 and the four-bills headline give Nvidia’s count beside Anthropic’s (from companion_counts n_either / a_either), with “not the same” where the sets differ | Anthropic ['hr3447', 'hr6875', 'hr8170']; Nvidia ['hr2683', 'hr3447', 'hr6875']
+C43 PASS card 7 (old 6) headline quotes Moolenaar as spoken (“We cannot allow the premier company …”), no “Nvidia cannot”; his sentence names no Nvidia | We cannot allow the premier company at the forefront of this to, in some way, be irresponsible
+C44 PASS rule 1 (ruling on reader S3): no bill-action row in the timeline card’s dated list, for either member; no act row under the gift rows | [('Dec. 1, 2026', 'Huang before the three committees; on Nov. 12 the chairmen asked for “a closed-door, transcribed interview on December 1, 2026”')]
+C45 PASS Public First Action explained on the timeline card: Anthropic’s $40 million, its no-election words, the ad’s dates and district (Google’s report) and that it praises him (on-screen words, voice-over, WXMI form) | ad Aug. 5–25, 2026, MI-2 (2022 redistric
+C46 PASS givers card second (story first); headline “one or both” true (each top-three giver gave to at least one, not all to both, from donor_gifts); “Giver’s rank” column; the dagger on the flagged line | {'LOFGREN,PETER': ['khanna', 'moolenaar'], 'BILLS,STEVEN': ['khanna'], 'ZIEGLER,DANIEL': ['khanna', 'moolenaar']}
+C47 PASS second bills card: “a data-center power bill” (H.R. 9340’s CRS summary names data centers); Nvidia’s GAIN AI side in the headline; short GAIN note; box heading agrees with its first line | Nvidia GAIN reports 1; same quarters True
+C48 PASS sources card: “five filings (three reports of receipts and two statements of organization)” from the form lines; the 2023 lobbyist items equal the saved LD-203 reports; no internal labels | forms ['F1', 'F1', 'F3', 'F3', 'F3']; 2023 items [('2023-06-22', '750.00', 'ANDY KEISER'), ('2023-06-30', '500.00', 'CHRISTOPHER C COX')]; saved [('2023-06-22', '750.00', 'ANDY KEISER'), ('2023-06-30'
+C49 PASS hearing card: closing ellipses on the two quotations the transcript continues past; Khanna’s question leads his block; headline names Clark and parses; no transcript id | 
+C50 PASS Khanna-pressed card: one-point headline (no quotations, no second clause); “Whether Anthropic replied was not searched”; card 1 “is due before” | Khanna has pressed Anthropic too, for its incident logs and for its testimony
+C51 PASS words card, Khanna box: own posts, posts shown and the repost counted from posts_all.tsv; the April 9 item labelled an event, not a post | own 4, shown 3, reposts 1
+C52 PASS timeline figure at phone width: every gift dot radius at least 2.6 (css px); post bands at opacity 0.7 or more; each lane’s action row labelled | min gift r 2.6
+C53 PASS plain words: CCP spelled out; PRC and NDAA defined; chairs in the order Mast, Crawford, Moolenaar; one kicker on all cards; no “Named Nov. 12” badges | {'CHINA COMMITTEE · ANTHROPIC &amp; CONGRESS'}
+C54 PASS audit-r3: every non-confirmed finding of reader N and reader S has exactly one disposition row with verdict, action and check | 9 N + 29 S findings; 42 rows
+C14 PASS checks write only to their output folder | /mnt/data/projects/anthropic/congress/research/money-trace-20261126/special/huang-hearings/china/build/checks/v7_run2
+checks: 55, FAIL 0

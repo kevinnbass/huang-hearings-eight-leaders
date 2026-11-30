@@ -4,9 +4,9 @@ n	date	date_to	lane	kind	label	page	passage
 3	2025-12-18		both	bill	Mast files H.R. 6875; Meeks files H.R. 6879	BILLSTATUS-119hr6879.xml	<introducedDate>2025-12-18</introducedDate>
 4	2026-01-21		both	bill	H.R. 6875 approved; Meeks cosponsors	BILLSTATUS-119hr6875.xml	Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 2.
 5	2026-04-19	2026-10-20	anthropic	lobbying	Anthropic’s lobbying reports name H.R. 6875		
-6	2026-05-04		committee	contact	Committee’s Silicon Valley gathering, as invited	axios-hfac-valley-20260501.web.txt	"One informal gathering on May 4 will ""bring together leaders from across the technology sector"
-7	2026-07-17		anthropic	ads	Public First Action ad plan names Mast	pfa-consensus-20260717.html	Rep. Brian Mast , FL-21
-8	2026-09-08		anthropic	company	Axios: Anthropic backs the bills, quits ITI	axios-iti-20260908-yahoo.html	Anthropic supports all three bills and is ending its membership in ITI over the group's efforts to block them from passing.
+6	2026-05-04		committee	contact	Committee’s Silicon Valley gathering, as invited (who attended is not shown)	axios-hfac-valley-20260501.web.txt	"One informal gathering on May 4 will ""bring together leaders from across the technology sector"
+7	2026-07-17		anthropic	ads	Public First Action, Anthropic-funded: ads name Mast	pfa-consensus-20260717.html	Rep. Brian Mast , FL-21
+8	2026-09-08		anthropic	company	Anthropic backs the bills, quits trade group ITI	axios-iti-20260908-yahoo.html	Anthropic supports all three bills and is ending its membership in ITI over the group's efforts to block them from passing.
 9	2026-09-18		meeks	contact	Meeks letter cites Anthropic’s researchers	hfacdem-ai-dialogue-letter-20260918.pdf	researchers from Anthropic and Open AI — America’s top two AI labs — warned the world
 10	2026-11-03		both	election	Election day		
 11	2026-11-04		mast	contact	Joint letter (released Nov. 5): briefing Nov. 18	hfac-letter-huang-20261104.txt	We formally request that you appear in room 2172 of the Rayburn House Office Building on November 18, 2026, to brief our committees.

@@ -122,6 +122,25 @@ def compute():
         if b in ('H.R. 6875', 'H.R. 3447', 'H.R. 8170'): u |= set(r['uuids_own'].split()) | set(r['uuids_companion_only'].split())
     put('three_a_either', len(u), 'distinct reports naming any of the three or its companion')
     put('approved_named_n', sum(1 for b in ('H.R. 6875', 'H.R. 3447', 'H.R. 8170', 'H.R. 2683') if int(bc[b]['either']) > 0), 'approved bills named, companion rule')
+    # v7 (reader round 3): the House comparison for Mast's 13 days; AnthroPAC's June 29 report; the NRCC's memo line; Nvidia lines and reports
+    wh = rd('window_house.tsv'); assert wh[0]['member'] == 'mast' and all(float(r['usd']) < float(wh[0]['usd']) for r in wh[1:])
+    put('win_house_n', len(wh), 'window_house.tsv rows (House members with gifts dated in the 13 days)')
+    put('win_house_next_usd', float(wh[1]['usd']), 'window_house.tsv second row'); put('win_house_next_name', wh[1]['name'], 'window_house.tsv second row')
+    jn = rd('anthropac_jun29.tsv'); mem = [r for r in jn if r['kind'] == 'member']; oth = [r for r in jn if r['kind'] != 'member']
+    assert len(mem) == F['pac_first_n']
+    put('pac_jun29_n', len(jn), 'anthropac_jun29.tsv rows (the PAC\'s report, gifts dated June 29, 2026)'); put('pac_jun29_members', len(mem), 'kind=member')
+    put('pac_jun29_other', len(oth), 'kind=other committee')
+    nr = rd('nrcc_memo_mast.tsv'); assert len(nr) == 1 and abs(float(nr[0]['usd']) - F['mast_to_party']) < .01
+    put('nrcc_memo_usd', float(nr[0]['usd']), 'nrcc_memo_mast.tsv (FEC file 2000696 memo line)')
+    ng = rd('nvidia_gifts_check.tsv'); assert sum(int(r['lines_naming_anthropic']) for r in ng) > 0      # the scan can see a hit
+    put('nvidia_lines', sum(int(r['lines_naming_nvidia']) for r in ng), 'nvidia_gifts_check.tsv'); put('six_committees_n', len(ng), 'nvidia_gifts_check.tsv rows')
+    nb = {r['bill']: r for r in rd('nvidia_bill_reports.tsv')}
+    for b, r in nb.items():
+        c = b.replace('H.R. ', 'hr'); put(f'{c}_n_either', int(r['either']), 'nvidia_bill_reports.tsv either')
+    appr = ('H.R. 6875', 'H.R. 3447', 'H.R. 8170', 'H.R. 2683')
+    put('three_n_either', len(set().union(*(set(nb[b]['uuids'].split()) for b in appr[:3]))), 'distinct Nvidia reports naming any of the first three or its companion')
+    put('nv_approved_named_n', sum(1 for b in appr if int(nb[b]['either']) > 0), 'approved bills Nvidia reports name')
+    put('both_approved_named_n', sum(1 for b in appr if int(nb[b]['either']) > 0 and F[b.replace('H.R. ', 'hr') + '_a_either'] > 0), 'approved bills both companies\' reports name')
     return F, H
 
 if __name__ == '__main__':

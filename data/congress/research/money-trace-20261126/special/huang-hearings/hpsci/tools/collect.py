@@ -64,6 +64,12 @@ ROWS.append(('BILLSTATUS-119hr3514.xml', M/'lanes/mt6-omar/pages/BILLSTATUS-119h
              'H.R. 3514 bill status: short title (Himes cosponsor)'))
 ZIPROWS.append(('fec-1920779.fec', M/'fec-efile-bulk/20251015.zip', '1920779.fec', 'https://docquery.fec.gov/dcdev/posted/1920779.fec',
                 'Himes for Congress, July-Sept. 2025 report: the Steven Bills lines (a $7,000 gift and its redesignation memo lines)'))
+# v7 (audit-r3): the receiving committee's report of Andy Keiser's gift (Rural America Counts PAC, FEC 1976862, Apr. 1-30, 2026; line SA11A.16427 dated Apr. 14),
+# and the published chairmen report's README (its title and date, named on card 7)
+ROWS.append(('fec-1976862.fec', B/'money/raw/fec/efile/C00570770/1976862.fec', 'https://docquery.fec.gov/dcdev/posted/1976862.fec',
+             'Rural America Counts PAC (Crawford’s leadership PAC), April 2026 monthly report: Andrew Keiser, Navigators Global, $3,500 received Apr. 14, 2026'))
+ROWS.append(('chairmen-repo-README.md', Path((_RCH + '/README.md')), 'https://github.com/kevinnbass/huang-three-chairmen-ties',
+             'the published report on the three chairmen (title, status line and date as its README prints them)'))
 out = []
 for pid, src, url, use in ROWS:
     dst = P / pid

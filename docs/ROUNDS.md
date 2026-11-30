@@ -72,3 +72,20 @@ One entry per round: what it set out to do, what changed, what failed and why, w
   Meeks #12 where rank_counted is 11 and 13); the combined set copies it into `tables/members.tsv` rank_text. The cards print the
   rank column and are right; the README now uses the rank column too.
 - Result: `--check` green; card pages and card text equal the project's (after the path rewrite).
+
+## Round 4 (2026-11-30): v7 sets (Banking v6), reader round 3 closed
+
+- Set out to: re-import all five sets after the round-3 fixes; bring in audit-r3 (findings, reports, dispositions, the Foreign
+  Affairs card-6 re-verification); per set, versions and every reader round (date, readers, verdicts, planted faults caught and
+  missed) in the README and CHANGES; new status line; card grids from the current cards.
+- Changed: import (audit-r3 in; `r3-planted.tsv` under `audit-r3-controls/` with a label, the checks' path following; a set's
+  version from its ROUNDS.md, since the cards no longer print one; IMPORT_MANIFEST gains each file's time in the project);
+  `scripts/reader_rounds.py` (one summary for README and CHANGES); README version and reader-round tables; posts-window pattern.
+- Tracer: 60 new inputs (FEC filings of five more committees, `research/hard_money.csv` 42 MB and NRCC filing 2000696 30.6 MB,
+  both whole because the tools record their sha256; three lobbying-report JSON pages).
+- Found and fixed (defect): three news texts were vendored whole (Fortune and Reuters/Dunya in Foreign Affairs, the MeriTalk text
+  beside its excerpted page in Intelligence); now excerpts, and the earlier commits rewritten so no commit holds them whole.
+- Counting planted faults from the readers' findings by text failed (a plant reported twice, a plant reworded by the reader); the
+  dispositions are the record: caught = planted minus the rows marked "not caught".
+- Next round must check first: the status line says "two or three" reader rounds; Foreign Affairs and China have one each.
+- Result: `--check` green; card pages and card text equal the project's.
