@@ -4,6 +4,13 @@ You can check every number on every card here without network access, a database
 the evidence table to walk any number back to its record, then (with network access) re-fetch the records from their official
 sites and compare them with the copies here.
 
+**Before relying on any figure, read [`docs/KNOWN_ISSUES.tsv`](docs/KNOWN_ISSUES.tsv)** (set, version, card, issue, status, found_by):
+faults that a reader round still running has found in the versions in this copy. Read it before relying on a lobbyist figure in
+particular: several rows touch them (Meeks's Nvidia-side $973.31, the coverage window, the eight's Nvidia-side total). The README
+renders it as "Known faults in these versions" under the status paragraph, and the lobbyist table points to the rows that touch it
+(`scripts/build_readme.py`; `build_all.py --check` fails while the README and the file differ). The file is kept by hand by whoever
+runs the reader rounds; when it is absent or empty the README section is left out.
+
 ## 1. The commands
 
 ```

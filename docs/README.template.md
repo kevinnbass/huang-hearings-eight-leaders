@@ -5,7 +5,7 @@
 **Status: {{STATUS}} Versions in this copy: {{VERSIONS}}. Every table and card page here is rebuilt from the records in
 [`data/`](data/) by one command, and checked: see [Rebuild everything](#rebuild-everything). A gift is the person's own money.
 A record shows dates, not a motive. A lobbying report names a bill, not a position.
-
+{{KNOWN_FAULTS}}
 ## The combined set: {{N_ALL}} cards on all eight leaders
 
 Jensen Huang, the head of Nvidia, faces four congressional committees: three House committees on Dec. 1, 2026 (a closed-door,
@@ -59,7 +59,7 @@ Gifts from lobbyists and PACs of firms registered to lobby for each company (fro
 
 A lobbyist's gift is the lobbyist's own money; most of these lobbyists were not named on the firm's filings for that company; a firm
 lobbies for many clients; these sums are never added to the employer-listed totals above; and the lobbyists' reports for July to
-December 2026 are due Jan. 30, 2027.
+December 2026 are due Jan. 30, 2027.{{LOB_FAULTS}}
 
 - Anthropic's lobbying reports, through the {{LOBBY_THROUGH}}, name {{N_BILLS}} bills that one or more of the eight sponsor or
   cosponsor, in {{N_REPORTS}} reports.

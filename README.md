@@ -6,6 +6,21 @@
 [`data/`](data/) by one command, and checked: see [Rebuild everything](#rebuild-everything). A gift is the person's own money.
 A record shows dates, not a motive. A lobbying report names a bill, not a position.
 
+## Known faults in these versions
+
+Faults that a reader round still running has found so far in the versions in this copy (8; from [`docs/KNOWN_ISSUES.tsv`](docs/KNOWN_ISSUES.tsv)). Each will be fixed in the set's next version; until then, read the card with it.
+
+| Set | Version | Card | Fault | Status | Found by |
+|---|---|---|---|---|---|
+| House Foreign Affairs | v9 | 5 | Meeks's Nvidia-side lobbyist figure ($14,623.31) includes $973.31 that is on BGR Government Affairs' own contribution report and is not a PAC gift on any report of his; his campaign reports paying BGR PAC $973.00 for catering and venue rental on June 30, 2026. Without it the figure is $13,650. | being corrected in the measurement for all eight leaders | round 5 number reader |
+| House Foreign Affairs | v9 | 5 | The headline "over $14,000 each" does not hold on every basis the card prints (Mast $13,625 by the lobbyists' own reports; $12,625 without one gift in doubt). | to be reworded | round 5 number and story readers |
+| House Foreign Affairs | v9 | 5 | The paragraph on the gift in doubt (Mast) omits that his campaign lists $1,000 from another person at the same filed address on the date of the lobbyist's report. | to be restated as the filings state it | round 5 number reader |
+| House Foreign Affairs | v9 | 1 | The headline says the two leaders are "questioning" Huang on Dec. 1; the saved record shows the committee's interview, not that Meeks will question him. | to be reworded | round 5 story reader |
+| Senate Banking | v8 | 9 | "Warren: nothing from either" rests on her joint fundraising committee's reports only through Dec. 31, 2025, while Scott's committees were read through Sept. 30, 2026. | her committees are being read through the same date | round 5 story reader |
+| Senate Banking | v8 | 9 | The headline says lobbyists gave Scott's committees $28,000; $2,500 of it is from a firm's PAC. | to be reworded | round 5 story reader |
+| All eight | v9 | 13 | The eight leaders' Nvidia-side lobbyist total ($64,123.31) includes the $973.31 above and will fall once the measurement is corrected. | being corrected | follows from the hfac finding |
+| All five sets | current | lobbyist cards | The lobbyist measurement's coverage end date differs by committee, and 48-hour notices were not read; one later gift (a firm PAC to Meeks, Oct. 26, 2026) is outside the window. | one window for all committees is being applied | round 5 readers |
+
 ## The combined set: 17 cards on all eight leaders
 
 Jensen Huang, the head of Nvidia, faces four congressional committees: three House committees on Dec. 1, 2026 (a closed-door,
@@ -100,6 +115,8 @@ Gifts from lobbyists and PACs of firms registered to lobby for each company (fro
 A lobbyist's gift is the lobbyist's own money; most of these lobbyists were not named on the firm's filings for that company; a firm
 lobbies for many clients; these sums are never added to the employer-listed totals above; and the lobbyists' reports for July to
 December 2026 are due Jan. 30, 2027.
+
+**Known faults touching these figures:** 7 of the 8 rows in [Known faults in these versions](#known-faults-in-these-versions) (rows 1, 2, 3, 5, 6, 7, 8 of that table).
 
 - Anthropic's lobbying reports, through the third quarter of 2026, name 7 bills that one or more of the eight sponsor or
   cosponsor, in 10 reports.

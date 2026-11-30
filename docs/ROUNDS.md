@@ -134,3 +134,15 @@ One entry per round: what it set out to do, what changed, what failed and why, w
   plants (Banking's dispositions mark the same plant caught twice: 19 rows). The combined set's `pair_compare_v9.tsv` notes that the
   China and Intelligence pair tables do not yet carry the lobbyist columns.
 - Result: `--check` green with the three source folders hidden; card pages and card text equal the project's.
+
+## Round 7 (2026-11-30): known faults in these versions
+
+- Set out to: render `docs/KNOWN_ISSUES.tsv` (written by the coordinator: faults reader round 5 has found so far in the versions in
+  this copy) in the README under the status paragraph, point to the rows touching lobbyist figures under the lobbyist table, and
+  have the check fail while the README and the file differ.
+- Changed: `scripts/build_readme.py` (section and pointer, both left out when the file is absent or empty; the file read with quoting
+  off, since a cell begins with a quotation mark); template; AGENTS.md (read the file before relying on a lobbyist figure).
+- Control: a row appended to the file makes `build_readme.py --check` exit 1; restored, exit 0.
+- Failed on the way (defect): the first rendering dropped the quotation marks of one cell (csv quoting); the pointer first matched
+  only rows that say "lobbyist", missing Banking card 9 (a lobbyist card): it now also takes rows whose card headline is about lobbyists.
+- Next round must check first: the lobbyist measurement's v2 (summary by script, corrected tables) and the sets citing it.

@@ -161,6 +161,34 @@ def main():
         lt.append(f"| {r['name']} | {cell(x['anthropic_total_usd'], x['anthropic_total_gifts'])} | {cell(x['nvidia_total_usd'], x['nvidia_total_gifts'])} |")
     lt.append(f'| **The eight** | **{cents(round(tot_a, 2))}** | **{cents(round(tot_n, 2))}** |')
     vals['LOBBYISTS'] = '\n'.join(lt)
+    # known faults in these versions (docs/KNOWN_ISSUES.tsv, kept by hand): a section under the status paragraph, and a pointer under
+    # the lobbyist table to the rows that touch lobbyist figures; both omitted when the file is absent or empty
+    kp = REPO / 'docs' / 'KNOWN_ISSUES.tsv'
+    ki = list(csv.DictReader(open(kp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)) if kp.exists() else []
+    setname = lambda x: NAMES.get(x, {'all sets': 'All five sets'}.get(x, x))
+
+    def touches_lobbyists(r):
+        if re.search(r'lobbyist', r['issue'] + ' ' + r['card'], re.I):
+            return True
+        if r['set'] in SETS and r['card'].isdigit():
+            hl = {int(x['card']): x for x in rd(HH / r['set'] / 'build' / 'cards_text.tsv')}.get(int(r['card']))
+            return bool(hl and re.search(r'lobbyist', hl.get('headline', '') or hl.get('text', '')[:300], re.I))
+        return False
+    if ki:
+        kt = ['', '## Known faults in these versions', '',
+              f'Faults that a reader round still running has found so far in the versions in this copy ({len(ki)}; from '
+              '[`docs/KNOWN_ISSUES.tsv`](docs/KNOWN_ISSUES.tsv)). Each will be fixed in the set\'s next version; until then, read the card with it.', '',
+              '| Set | Version | Card | Fault | Status | Found by |', '|---|---|---|---|---|---|']
+        for i, r in enumerate(ki, 1):
+            cell = lambda v: (v or '').replace('|', '\\|').replace('\n', ' ').strip()
+            kt.append(f"| {cell(setname(r['set']))} | {cell(r['version'])} | {cell(r['card'])} | {cell(r['issue'])} | {cell(r['status'])} | {cell(r['found_by'])} |")
+        vals['KNOWN_FAULTS'] = '\n'.join(kt) + '\n'
+        lob = [i for i, r in enumerate(ki, 1) if touches_lobbyists(r)]
+        vals['LOB_FAULTS'] = (f'\n\n**Known faults touching these figures:** {len(lob)} of the {len(ki)} rows in '
+                              '[Known faults in these versions](#known-faults-in-these-versions) (rows ' + ', '.join(map(str, lob)) + ' of that table).') if lob else ''
+    else:
+        vals['KNOWN_FAULTS'] = ''
+        vals['LOB_FAULTS'] = ''
     common = None
     for s_ in SETS:
         ss = {m.strip() for m in re.findall(r'[^.]*\$200[^.]*\.', card_text(s_))}
