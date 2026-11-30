@@ -128,6 +128,7 @@ def control_checks_rule():
 
 def run_set(s, sd, data_root, smap, log, check_mode, render):
     ok, res = True, ''
+    t_start = time.time() - 1
     env = {'PATH': str(REPO / 'scripts' / 'shims') + os.pathsep + os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': os.environ.get('HOME', '/'), 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'TZ': TZ, 'PYTHONHASHSEED': '0'}
     for argv in steps()[s]:
         if 'checks.py' in argv[0]:
@@ -151,10 +152,12 @@ def run_set(s, sd, data_root, smap, log, check_mode, render):
         elif p.returncode != 0:
             print(f'  {s}: {" ".join(argv)} FAILED (exit {p.returncode}): {(p.stderr.strip().splitlines() or [""])[-1][:300]}')
             return False, f'{argv[0]} failed'
-        for sub in COMPARED:
-            for f in (sd / sub).rglob('*') if (sd / sub).exists() else []:
-                if f.is_file() and '__pycache__' not in f.parts:
-                    normalise(f, data_root, smap)
+    # Outputs are put in the project's terms (paths, sha256 of partly kept inputs) once the set's last step has run, so that no tool
+    # reads a path into the project (which a copy of this repository does not have); only files written by this run are touched.
+    for sub in COMPARED:
+        for f in (sd / sub).rglob('*') if (sd / sub).exists() else []:
+            if f.is_file() and '__pycache__' not in f.parts and f.stat().st_mtime >= t_start and f.suffix != '.png':
+                normalise(f, data_root, smap)
     return ok, res
 
 

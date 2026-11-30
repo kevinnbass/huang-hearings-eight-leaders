@@ -1,0 +1,15 @@
+ANTHROPIC'S MONEY TO TIM SCOTT (U.S. Senate, SC (seat not up in 2026; class 3)), from the committees' own filings (built 2026-11-28)
+
+   campaign committee           C00540302 TIM SCOTT FOR AMERICA                           7 reports 2025-01-01..2026-09-30, receipts $6,683,594.81
+   joint fundraising committee  C00776526 TIM SCOTT VICTORY FUND                          5 reports 2025-01-01..2026-09-30, receipts $1,142,594.67
+   leadership PAC               C00827519 TOMORROW IS MEANINGFUL PAC - FEDERAL            5 reports 2025-01-01..2026-09-30, receipts $894,720.55
+   leadership PAC               C00495887 TOMORROW IS MEANINGFUL PAC                      5 reports 2025-01-01..2026-09-30, receipts $1,816,619.06
+   joint fundraising committees shared with other candidates (transfers to this campaign; their donors' gifts are not this member's): NRSC VICTORY (C00837518) $190,695; ONE TEAM SENATE MAJORITY (C00897918) $86,885
+   AnthroPAC's own filings, payments to this member's committees: none on file
+
+   joint fundraising committee  employer Anthropic   $   75,000.00    9 lines from 9 people
+
+   campaign committee, employees' own gifts: $0.00; AnthroPAC to any of the member's committees: $0.00
+   the pack's count (gifts Jan. 1, 2025 to Sept. 30, 2026, member's committees): employees $75,000.00; AnthroPAC $0.00
+   refunded and left out: 0 lines, $0.00
+   surname Amodei lines (read each): none

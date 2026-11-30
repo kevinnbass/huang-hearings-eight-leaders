@@ -600,7 +600,8 @@ def regenerate_and_compare(project):
                     why = ('not in the project' if not q.exists() else
                            'text copy of an excerpted page' if rel.startswith('pages/txt/') else
                            'an excerpt of a news or organisation page (EXCERPTS.tsv)' if rel.startswith('pages/') and rel != 'pages/SOURCES.tsv' else
-                           'records the sha256 of the excerpts, not of the whole pages' if rel in ('pages/SOURCES.tsv', 'tables/quotes.tsv') else
+                           'records the sha256 of the excerpts, not of the whole pages; files named by an absolute path on the owner\u2019s machine name the repository\u2019s copy (its sha256 where only the lines read are kept)' if rel == 'pages/SOURCES.tsv' else
+                           'records the sha256 of the excerpts, not of the whole pages' if rel == 'tables/quotes.tsv' else
                            'the owner\u2019s scratch paths replaced by <scratch>' if rel.startswith('tables/member_') else
                            'the project\u2019s check log is older than its current build; this is the log of the run on these files' if rel.startswith('build/checks/') else
                            'differs (see the file)')
@@ -630,6 +631,50 @@ def write_manifest(man):
     write_if_changed(mp, buf.getvalue().encode())
 
 
+def localize_sources(rows):
+    """A set's pages/SOURCES.tsv that names a file by its absolute path on the owner's machine (the Banking set's FEC filings): the
+    path becomes the repository's copy, relative to the set's folder, and sha256 and bytes become that copy's where the repository
+    keeps only the lines the tools read (the original's sha256 and bytes stay in data/MANIFEST.tsv). Recorded in docs/DIFFERS."""
+    n = 0
+    for s in SETS:
+        p = DATA / 'congress' / HHREL / s / 'pages' / 'SOURCES.tsv'
+        if not p.exists():
+            continue
+        t = p.read_text(encoding='utf-8')
+        lines = t.split('\n')
+        head = lines[0].split('\t')
+        if 'file' not in head:
+            continue
+        fi, si = head.index('file'), head.index('sha256') if 'sha256' in head else None
+        bi = head.index('bytes') if 'bytes' in head else None
+        out = [lines[0]]
+        for ln in lines[1:]:
+            c = ln.split('\t')
+            if len(c) > fi:
+                for k, (root, dst) in ROOTS.items():
+                    if c[fi].startswith(root + '/'):
+                        q = dst / c[fi][len(root) + 1:]
+                        if q.exists():
+                            c[fi] = os.path.relpath(q, p.parent.parent)
+                            b = q.read_bytes()
+                            if si is not None and len(c) > si:
+                                c[si] = sha(b)
+                            if bi is not None and len(c) > bi:
+                                c[bi] = str(len(b))
+                            n += 1
+                        break
+            out.append('\t'.join(c))
+        nt = '\n'.join(out)
+        if nt != t:
+            b = nt.encode('utf-8')
+            p.write_bytes(b)
+            for r in rows:
+                if r[2] == p.relative_to(REPO).as_posix():
+                    r[3], r[4] = sha(b), len(b)
+    if n:
+        print(f'import: {n} SOURCES.tsv rows that named a file on the owner\'s machine now name the repository\'s copy')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--project', default=ROOTS['C'][0])
@@ -652,6 +697,7 @@ def main():
                 break
             vendor_inputs()
     man = vendor_inputs()
+    localize_sources(rows)
     for g in gen:
         b = (REPO / g).read_bytes()
         man.append({'path': g, 'sha256': sha(b), 'bytes': len(b), 'mode': 'generated', 'how': 'written by scripts/import_from_project.py (see its header)',

@@ -512,3 +512,5 @@ NV:research/lobbying_bill_reports.csv	whole		derived: a table of the owner’s N
 NV:research/lobbying_filings.csv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	lobbying_filings.csv
 NV:research/lobbyist_gifts_map.csv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	lobbyist_gifts_map.csv
 NV:research/nv13_v4_20261130/lobbying/rows/reports_naming_bills.tsv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	reports_naming_bills.tsv
+C:research/money-trace-20261126/dossier-scott/MONEY.txt	whole		derived: the project’s money summary for Scott	named in the Banking set's SOURCES.tsv
+C:research/money-trace-20261126/dossier-warren/MONEY.txt	whole		derived: the project’s money summary for Warren	named in the Banking set's SOURCES.tsv

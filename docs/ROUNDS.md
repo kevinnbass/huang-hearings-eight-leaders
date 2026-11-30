@@ -83,9 +83,16 @@ One entry per round: what it set out to do, what changed, what failed and why, w
   `scripts/reader_rounds.py` (one summary for README and CHANGES); README version and reader-round tables; posts-window pattern.
 - Tracer: 60 new inputs (FEC filings of five more committees, `research/hard_money.csv` 42 MB and NRCC filing 2000696 30.6 MB,
   both whole because the tools record their sha256; three lobbying-report JSON pages).
-- Found and fixed (defect): three news texts were vendored whole (Fortune and Reuters/Dunya in Foreign Affairs, the MeriTalk text
-  beside its excerpted page in Intelligence); now excerpts, and the earlier commits rewritten so no commit holds them whole.
+- Found and fixed before the commit (defect): three news texts new in v7 came in whole (Fortune and Reuters/Dunya in Foreign
+  Affairs, the MeriTalk text beside its excerpted page in Intelligence); now excerpts. No commit held them whole (checked with a
+  sentence of each whole text against every commit: 0 hits).
 - Counting planted faults from the readers' findings by text failed (a plant reported twice, a plant reworded by the reader); the
   dispositions are the record: caught = planted minus the rows marked "not caught".
+- The first clean clone of this round failed (main-versus-clone: in place, the project was visible): the Banking set's
+  SOURCES.tsv named 83 files by absolute project paths (new R3N-04 check re-hashes them), and the Foreign Affairs check C13 read a
+  path that build_all had already turned back into a project path between steps. Fixed: the import points those rows at the
+  repository's copies (sha256 of the kept lines where only lines are kept; two dossier MONEY.txt files vendored); build_all puts
+  outputs in the project's terms once, after a set's last step, and only files written in that run. From now on the check is
+  also run in a sandbox with the three source folders hidden before the commit.
 - Next round must check first: the status line says "two or three" reader rounds; Foreign Affairs and China have one each.
 - Result: `--check` green; card pages and card text equal the project's.

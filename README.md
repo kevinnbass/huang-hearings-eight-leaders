@@ -149,7 +149,7 @@ Modes: *whole* = the file as saved; *fec lines* = only the lines the build reads
 
 | Kind | Files | Kept | Size here |
 |---|---|---|---|
-| Tables of the project (built from the records above) | 40 | 3 grep, 1 sqlite subset, 36 whole | 83.0 MB |
+| Tables of the project (built from the records above) | 42 | 3 grep, 1 sqlite subset, 38 whole | 83.0 MB |
 | Bill status records (govinfo.gov) | 152 | 152 whole | 49.3 MB |
 | FEC filings (docquery.fec.gov) | 219 | 29 fec lines, 190 whole | 111.0 MB |
 | Senate lobbying reports and contribution reports (lda.senate.gov) | 84 | 84 whole | 5.8 MB |
