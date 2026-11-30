@@ -1,7 +1,7 @@
 Clean-clone check of this repository (written by the round that made it; see docs/ROUNDS.md)
 
-When: transcript run at 2026-11-30 13:21:47 local, US Central (written 2026-11-30T19:21:57Z)
-Commit checked: 0adf6540bf44e19b3294b8fd2d5ac9b3f5dca656
+When: transcript run at 2026-11-30 14:02:59 local, US Central (written 2026-11-30T20:03:10Z)
+Commit checked: 9b523246fd87d30df5606648c6eb29d7d20287fc
 Clone: git clone <this repository> <scratch>/repo   (a new folder on the owner's machine, outside the repository)
 
 Command, run in a sandbox (bubblewrap) with the whole file system read-only except the scratch folder, no network, and the
@@ -21,53 +21,57 @@ Transcript (scratch paths shortened to <scratch>):
 == network:
 OSError: [Errno 101] Network is unreachable
 == git:
-0adf654 Combined, China, Foreign Affairs and Intelligence v6, Banking v5: the reattribution rule applied; local paths rewritten
-f76ee71 Clean-clone check of the fresh history: rebuilt in a sandbox with the project hidden and no network, green
-9ec40c0 Five card sets on the eight committee leaders Huang faces, reproducible from data/ (combined v5, China v5, Foreign Affairs v5, Intelligence v5, Banking v4)
+9b52324 Rebuild without the project: Banking sources point at the repository's copies; outputs normalised once per set
+6d16300 All five sets at their round-3 versions (combined, China, Foreign Affairs, Intelligence v7; Banking v6); reader round 3 included
+e0d47ad Clean-clone check of the v6 import: rebuilt in a sandbox with the project hidden and no network, green
 == python3 scripts/build_all.py --check --work <scratch>/work
 build_all: check; sets hfac, hpsci, china, banking, all; python 3.14.4
-  verify_data: 455 files, FAIL 0
+  verify_data: 517 files, FAIL 0
   control: the checks rule judges 5 planted results as written (e.g. "FAIL 1" with exit 0 fails)
-  hfac: checks: 33, FAIL 0  (exit 0)
+  hfac: checks: 43, FAIL 0  (exit 0)
   hfac: same as committed
-  hfac: control, a quotation altered on an excerpt: caught: pages/anthropic-publicfirst-20260721.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": checks: 33, FAIL 1
-  hpsci: checks: 57, FAIL 0  (exit 0)
+  hfac: control, a quotation altered on an excerpt: caught: pages/anthropic-publicfirst-20260721.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": 
+  hpsci: checks: 75, FAIL 0  (exit 0)
   hpsci: same as committed
-  hpsci: control, a quotation altered on an excerpt: caught: pages/anthropic-20251118-nvidia-partnership.html (and 0 other copies), quotation "a deep technology partnership...": checks: 57, FAIL 2
-  china: checks: 41, FAIL 0  (exit 0)
+  hpsci: control, a quotation altered on an excerpt: caught: pages/anthropic-20251118-nvidia-partnership.html (and 0 other copies), quotation "a deep technology partnership...": checks: 75, FAIL 2
+  china: checks: 55, FAIL 0  (exit 0)
   china: same as committed
-  china: control, a quotation altered on an excerpt: caught: pages/anthropic-20260721-pfa.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": checks: 41, FAIL 1
-  banking: checks: 117, FAIL 0  (exit 0)
+  china: control, a quotation altered on an excerpt: caught: pages/anthropic-20260721-pfa.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": checks: 55, FAIL 1
+  banking: checks: 146, FAIL 0  (exit 0)
   banking: same as committed
-  banking: control, a quotation altered on an excerpt: caught: pages/anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 117, FAIL 1
-  all: checks: 56, FAIL 0  (exit 0)
+  banking: control, a quotation altered on an excerpt: caught: pages/anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 146, FAIL 2
+  all: checks: 67, FAIL 0  (exit 0)
   all: same as committed
-  all: control, a quotation altered on an excerpt: caught: pages/banking--anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 56, FAIL 2
+  all: control, a quotation altered on an excerpt: caught: pages/banking--anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 67, FAIL 2
   build_changes: CHANGES.md is current
   make_evidence: docs/EVIDENCE.tsv is current
   build_readme: README.md is current
-build_all: OK; 0 files differ; 29s; log <scratch>/work/build_all.log
+build_all: OK; 0 files differ; 35s; log <scratch>/work/build_all.log
 exit=0
 
 Every file the process tree opened successfully, outside the clone, grouped (from <scratch>/open.log, strace):
-  29486 successful opens; 24507 inside the clone and its scratch work folder; the rest:
-    2588  /usr/lib/python3.14
-    1103  /usr/lib/x86_64-linux-gnu
-     560  /usr/lib/python3
-     176  /etc/ld.so.cache
-      96  /usr/local/lib
-      91  /usr/lib/locale
+  30117 successful opens; 25337 inside the clone and its scratch work folder; the rest:
+    2467  /usr/lib/python3.14
+    1067  /usr/lib/x86_64-linux-gnu
+     514  /usr/lib/python3
+     168  /etc/ld.so.cache
+      92  /usr/local/lib
+      87  /usr/lib/locale
       63  /usr/share/poppler
-      61  /proc/self/maps
-      52  /usr/share/zoneinfo
-      48  /usr/bin/python3
-      48  /proc/sys/vm
+      59  /proc/self/maps
+      50  /usr/share/zoneinfo
+      46  /usr/bin/python3
+      46  /proc/sys/vm
       28  ~/.local/lib/python3.14
+      22  /etc/apt/apt.conf.d
       16  /usr/lib/ssl
       13  /proc/filesystems
       13  /usr/share/coreutils
        9  /usr/bin/pdftotext
        9  /etc/gnutls/config
        5  /etc/localtime
+       4  /usr/share/dpkg
+       1  /etc/default/apport
+       1  /etc/os-release
   (the interpreter and its standard library, shared libraries, poppler for pdftotext, locale and time-zone data;
    ~/.local/lib/python3.14 is the user site folder the outer python3 lists at start; the set tools run with -s and do not)
