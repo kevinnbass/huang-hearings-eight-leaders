@@ -1,7 +1,7 @@
 Clean-clone check of this repository (written by the round that made it; see docs/ROUNDS.md)
 
-When: transcript run at 2026-11-30 15:44:24 local, US Central (written 2026-11-30T21:44:35Z)
-Commit checked: 95f2564a874419c94f3fae99244bf010d70053f7
+When: transcript run at 2026-11-30 15:48:11 local, US Central (written 2026-11-30T21:48:21Z)
+Commit checked: 6e9548bc3bed022a06405c21371d325724b75f9d
 Clone: git clone <this repository> <scratch>/repo   (a new folder on the owner's machine, outside the repository)
 
 Command, run in a sandbox (bubblewrap) with the whole file system read-only except the scratch folder, no network, and the
@@ -21,9 +21,9 @@ Transcript (scratch paths shortened to <scratch>):
 == network:
 OSError: [Errno 101] Network is unreachable
 == git:
+6e9548b README: known faults in these versions, from docs/KNOWN_ISSUES.tsv, with a pointer under the lobbyist table
+e7b6b47 Clean-clone check of the v9 import: rebuilt in a sandbox with the project hidden and no network, green
 95f2564 All five sets after reader round 4, with lobbyists at both companies' firms (combined, China, Foreign Affairs, Intelligence v9; Banking v8)
-09a74d5 Clean-clone check of the v8 import: rebuilt in a sandbox with the project hidden and no network, green
-80a7458 All five sets with Nvidia's side (combined, China, Foreign Affairs, Intelligence v8; Banking v7)
 == python3 scripts/build_all.py --check --work <scratch>/work
 build_all: check; sets hfac, hpsci, china, banking, all; python 3.14.4
   verify_data: 527 files, FAIL 0
@@ -46,11 +46,11 @@ build_all: check; sets hfac, hpsci, china, banking, all; python 3.14.4
   build_changes: CHANGES.md is current
   make_evidence: docs/EVIDENCE.tsv is current
   build_readme: README.md is current
-build_all: OK; 0 files differ; 56s; log <scratch>/work/build_all.log
+build_all: OK; 0 files differ; 64s; log <scratch>/work/build_all.log
 exit=0
 
 Every file the process tree opened successfully, outside the clone, grouped (from <scratch>/open.log, strace):
-  42616 successful opens; 37198 inside the clone and its scratch work folder; the rest:
+  42598 successful opens; 37180 inside the clone and its scratch work folder; the rest:
     2661  /usr/lib/python3.14
     1367  /usr/lib/x86_64-linux-gnu
      534  /usr/lib/python3
