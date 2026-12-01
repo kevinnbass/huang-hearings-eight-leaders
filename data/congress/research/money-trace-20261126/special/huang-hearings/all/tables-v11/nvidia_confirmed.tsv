@@ -1,0 +1,5 @@
+member	giver	date	usd	filing	tran	line_type	page	sha256	confirmed
+khanna	Jahshan, Jibran	2026-05-18	3500.00	2016366	14396913	SA11AI	M--2016366.fec	25d3d6922b75944206177288ba1dfc5307bdedc57d729330ebc99352e3411222	name, date, amount and employer NVIDIA on the line
+khanna	Albanese, Lane	2026-10-19	3500.00	2034953	15055923	F65	efile--2034953.fec	cb75c58eb9154be37ca35c719100af7099c961e7174cdbc05f5f13fcd8e97ac1	name, date, amount and employer NVIDIA on the line
+khanna	Qadri, Syed Salman	2025-12-15	2500.00	1940216	13887959	SA11AI	M--1940216.fec	e97aaf8e11e354df43fc70b07b24cdc089bbc225d66850ed467e16734972a055	name, date, amount and employer NVIDIA on the line
+khanna	Byrne, William	2026-05-01	2500.00	1978561	14355380	SA11AI	M--1978561.fec	79f4e7489c6dbe280370f33afac8144d4f243786951e4801cd67b84d1fcf8a28	name, date, amount and employer NVIDIA on the line

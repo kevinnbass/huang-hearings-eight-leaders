@@ -278,3 +278,24 @@
   basis rows; Nvidia 27 same; lobbyist fields 96 same, 8 not carried (banking from-2024).
 - Next round must check first: a fresh read of cards 4 (chip list grouped by leader), 12 (Khanna
   differing-filings sentence, Warren first-filed clause, refund) and 13 (headline + bold line); Khanna's post-general report (Dec. 3-4).
+
+## Round 13 (v12), 2026-12-01T01:31Z: reader round 7 (audit-r7), lobbyists v3, every committee 2020-2024, one shared joint committee
+- Aim: brief r7_fix.txt + coordinator points 1-9. v11 kept: build-v11/, tools-v11/, tables-v11/ (SOURCES-pages-v11.tsv), story-v11.tsv, cards_dropped-v11.tsv.
+- Planted controls (r7-planted.tsv): all four caught (n $28,402, $116,800; s "in return", "was timed for"); none in the build (C105). audit-r7/dispositions.tsv 13 rows (C106).
+- Records read first: Mast 1920222 line 1377 (CARLYODER, SAMANTHA, $250, Sept. 29, 2025); L v3 in_doubt.tsv (4 lines inside a registration, $4,255);
+  committees-v3 added_lines.tsv (Warren for President, 190 lines, $23,784, 37 people) and one line in the lake (sub_id 4091120191672511424, Bergstrom, NVIDIA INC.);
+  One Team Senate Majority: Q3 report 2024256 (26 lines, $487,392.55, 18 people, July 13-Aug. 6, 2026), Form 1 amendment 2010870 (64 participants incl. Tim
+  Scott for America and Tomorrow Is Meaningful PAC), every report version on file of Scott's campaign and leadership PAC (56 share lines, itemised by giver: none of
+  the 18). Seven of the 18 are among Scott's nine (not printed). The Banking set's tables/shared_jfc_context.tsv exists (same 26 lines, same 7) but carries no card
+  wording: the card sentence is this set's own.
+- Changed: build_tables.py c5bff7ac (L v3 pins and citations; lobbyists_in_doubt.tsv; committees-v3 block; shared_jfc_context.tsv; all_summary early figure over every
+  committee); build_cards.py 8d5044d0 (cards 4, 10, 11, 12, 13 via facts, 17; moved blocks below); checks.py 48915a6b (C20, C32-, C36, C49, C55, C63, C65, C70-C72, C77,
+  C82, C91, C94, C95, C104 adapted; new C105-C115). story.tsv rows 4, 13. tables/pair_compare_v9.tsv moved to tables/versions/ (no longer read; C62 reads v10).
+- Height rule (new): blocks moved whole, none trimmed: card 12's counting-rules paragraph -> card 17 (Nvidia's side), pointer left on card 12; card 17's
+  "Where it ended up" -> card 9 ("The basis."); card 17's "The appearances" -> card 16 (first tried on card 14: 3,342 px).
+- Checks: "checks: 126, FAIL 0" three runs 01:30:53Z-01:31:44Z (build/checks/v12run1-3.txt), every control caught.
+- Heights: 3300 3282 3219 3162 3267 2964 3291 2661 2673 2487 3279 3189 3222 2949 2787 3051 3105 (1290 wide); changed cards 1, 4, 9, 10, 11, 12, 13, 16, 17 looked at whole.
+- Pair compare re-run 01:35Z after banking v11 wrote its round (its pair_summary 01:32:51Z): china v12, hfac v12, hpsci v12, banking v11: 32 same + 4 basis; Nvidia 27
+  same; lobbyist 96 same, 8 not carried. No fact and no card changed (cards_text dccca427; PNGs byte-identical to the delivered ones); checks re-run 126, FAIL 0 x3 01:35:50Z-01:36:41Z.
+- Next round must check first: a fresh read of card 10's One Team paragraph, card 12's earlier-years sentence,
+  card 17's in-doubt sentence and the three moved blocks in their new places.

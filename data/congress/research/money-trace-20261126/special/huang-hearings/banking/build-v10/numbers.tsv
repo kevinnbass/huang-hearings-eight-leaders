@@ -1,0 +1,152 @@
+card	printed	value	source
+1	$75,000	75000.00	facts scott_usd
+1	9	9	facts scott_givers
+1	9	9	facts scott_gifts
+1	22	22	facts scott_reports
+1	4	4	facts scott_committees
+1	19	19	facts scott_rank
+1	100	100	facts senate_n
+1	$0	0.00	facts warren_usd
+1	22	22	facts warren_filings
+1	3	3	facts warren_committees
+1	38	38	facts senate_without
+1	$75,000	75000.00	facts scott_usd
+1	5	5	bills.tsv reports_either>0
+1	3	3	facts nv_bills_named_of5
+1	4	4	facts bills_named_warren
+1	1	1	facts bills_named_scott
+1	$82.95	82.95	facts nv7_scott_usd
+1	$1,959.50	1959.50	facts nv7_warren_usd
+1	59	59	facts nv7_warren_gifts
+1	$1,304	1304.00	facts nv7_warren_own_usd
+1	$655.50	655.50	facts nv7_warren_conduit_usd
+1	$1,250	1250.00	facts nv7_warren_firstfiled_usd
+1	$8,028	8028.00	facts nv7_warren_early_usd
+1	$675	675.00	facts nv7_warren_early_refund_usd
+1	$50	50.00	facts nv7_scott_early_usd
+1	$28,000	28000.00	facts lb_scott_nvidia_usd
+1	$1,500	1500.00	facts lb_scott_anthropic_usd
+1	$5,000	5000.00	facts lb_scott_nvidia_ld203_usd
+1	$500	500.00	facts lb_scott_anthropic_ld203_usd
+2		9	dots drawn = gifts.tsv rows
+2	7	7	facts gifts_jul_n
+2	9	9	gifts rows
+2	$59,500	59500.00	gifts July sum
+2	$3,500	3500.00	gift 2026-08-04
+2	$12,000	12000.00	gift 2026-08-10
+2	36	36	facts nv_reports_n
+2	one	1	facts bills_named_scott (headline, word)
+3	9	9	facts scott_givers
+3	$75,000	75000.00	fund anthropic_usd
+3	$75,000	75000.00	fund anthropic_usd
+3	$335,494.52	335494.52	fund itemised_individual_usd
+3	53	53	fund lines
+3	22.4%	0.223551	fund anthropic_share
+3	38	38	facts fund_other_givers
+3	$141,440	141440.00	fund_transfers nrsc
+3	2	2	transfer lines
+3	9	9	facts nrsc_attrib_people
+3	13	13	facts nrsc_attrib_lines
+3	$0	0.00	fund transfers_to_his_campaign_usd
+3	$236,724.57	236724.57	fund cash_close
+3	$0	0.00	ww own
+3	$0	0.00	ww party
+3	$0	0.00	ww other
+3	$75,000	75000.00	ww in_no_report_yet
+3	22.4%	0.223551	fund anthropic_share (subhead)
+4	$8,500	8500.00	gift SA11AI.177405051
+4	$8,500	8500.00	gift SA11AI.177405049
+4	$8,500	8500.00	gift SA11AI.177405047
+4	$8,500	8500.00	gift SA11AI.177405050
+4	$8,500	8500.00	gift SA11AI.177405048
+4	$8,500	8500.00	gift SA11AI.177405046
+4	$8,500	8500.00	gift SA11AI.177607265
+4	$3,500	3500.00	gift SA11AI.179507372
+4	$12,000	12000.00	gift SA11AI.179507373
+4	9	9	gifts rows
+4	$75,000	75000.00	gifts sum
+4	7	7	winred count
+4	2	2	direct count
+4	$82.95	82.95	facts nv7_scott_usd
+4	$3,500	3500.00	facts scott_smallest (headline)
+4	$12,000	12000.00	facts scott_largest (headline)
+4	five	5	facts scott_jul13_n (headline, word)
+5	$44,300	44300.00	nrsc_direct SA11A.29987864
+5	$18,300	18300.00	nrsc_direct SA11A.30048581
+5	$26,000	26000.00	nrsc_direct SA11A.30054998
+5	$15,000	15000.00	nrsc_direct SA11A.30404565
+5	16	16	facts anthropac_sameday_other_n
+5	$15,000	15000.00	facts anthropac_sameday_dscc_usd
+5	$15,000	15000.00	nrsc_direct SA11C.30984703
+5	$15,000	15000.00	nrsc_direct SA11A.30962818
+5	3	3	facts nrsc_direct_nine_people
+5	$118,600	118600.00	facts nrsc_direct_nine_usd
+5	$15,000	15000.00	facts nrsc_anthropac_usd
+5	$292,486.63	292486.63	facts nrsc_via_jfc_usd
+5	9	9	facts nrsc_via_jfc_committees
+5	17	17	facts nrsc_via_jfc_lines
+5	14	14	facts nrsc_rest_lines
+5	12	12	facts nrsc_rest_memo
+5	2	2	facts nrsc_rest_direct
+5	$226.82	226.82	facts nv_nrsc_usd
+5	$118,600	118600.00	facts nrsc_direct_nine_usd (headline)
+5	three	3	facts nrsc_direct_nine_people (headline, word)
+6	8	8	bills either s4456
+6	3	3	bills in_house_either s4456
+6	5	5	bills outside_either s4456
+6	6	6	nvidia_reports_bills s4456
+6	5	5	bills either s1705
+6	2	2	bills in_house_either s1705
+6	3	3	bills outside_either s1705
+6	11	11	nvidia_reports_bills s1705
+6	5	5	bills either s4281
+6	2	2	bills in_house_either s4281
+6	3	3	bills outside_either s4281
+6	2	2	bills either s3150
+6	1	1	bills in_house_either s3150
+6	1	1	bills outside_either s3150
+6	1	1	nvidia_reports_bills s3150
+6	1	1	bills either s5252
+6	1	1	bills in_house_either s5252
+6	0	0	bills outside_either s5252
+6	5	5	chip_bills_banking nvidia s3519
+6	2	2	bills either s3150
+6	1	1	facts s3150_no_number_n
+6	10	10	facts reports_either_distinct
+6	36	36	facts nv_reports_n
+6	3	3	facts bills_named_house_moved
+6	three	3	facts nv_bills_named_of5 (headline, word)
+6	5	5	bills named (headline)
+6	4	4	facts bills_named_warren (headline)
+6	1	1	facts bills_named_scott (headline)
+7	2	2	facts posts_scott_own_huang_or_nvidia
+7	79	79	facts posts_scott_own_posts
+7	5	5	facts posts_warren_own_huang_or_nvidia
+7	178	178	facts posts_warren_own_posts
+8	$1,959.50	1959.50	facts nv7_warren_usd
+9	$1,000	1000.00	lobbyist_gifts MARY BETH SAVARY TAY
+9	$2,500	2500.00	lobbyist_gifts JUSTIN RZEPKA
+9	$500	500.00	lobbyist_gifts MATT GRINNEY
+9	$1,000	1000.00	lobbyist_gifts JENNIFER OLSON
+9	$500	500.00	lobbyist_gifts PHILMORE B ANDERSON
+9	$5,000	5000.00	lobbyist_gifts NORMAN BROWNSTEIN
+9	$12,000	12000.00	lobbyist_gifts MELISSA KUIPERS BLAK
+9	$3,500	3500.00	lobbyist_gifts MATT HOFFMANN
+9	$2,500	2500.00	lobbyist_gifts BHFS-E, PC PAC (BROW
+9	$1,000	1000.00	"lobbyist_gifts MARY R ""RANDI"" REID"
+9	$5,000	5000.00	facts lb_scott_nvidia_ld203_usd
+9	$500	500.00	facts lb_scott_anthropic_ld203_usd
+9	$4,000	4000.00	facts lb_scott_nvidia_from2024_ld203_usd
+9	$500	500.00	facts lb_scott_anthropic_from2024_ld203_usd
+9	$28,000	28000.00	facts lb_scott_nvidia_usd
+9	8	8	facts lb_scott_nvidia_gifts
+9	$2,500	2500.00	facts lb_scott_nvidia_named_usd
+9	$23,000	23000.00	facts lb_scott_nvidia_other_usd
+9	$2,500	2500.00	facts lb_scott_nvidia_firmpac_usd
+9	$23,000	23000.00	facts lb_scott_nvidia_cmte_only_usd
+9	$20,500	20500.00	facts lb_scott_nvidia_cmte_only_lobbyist_usd
+9	$2,500	2500.00	facts lb_scott_nvidia_cmte_only_firmpac_usd
+9	$1,500	1500.00	facts lb_scott_anthropic_usd
+9	$28,000	28000.00	facts lb_scott_nvidia_usd (headline)
+9	$1,500	1500.00	facts lb_scott_anthropic_usd (headline)
+10	$192.01	192.01	facts nrsc_pay_anthropic_usd

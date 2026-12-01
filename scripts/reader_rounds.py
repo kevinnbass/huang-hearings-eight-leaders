@@ -15,7 +15,8 @@ READER = {'read_n': 'reader N (numbers and quotations)', 'read_s': 'reader S (st
 # the table of planted faults for each reader round (the readers' copies of the cards carry them)
 PLANTED = {'audit-r2': HH / 'audit-r2-controls/r2-planted.tsv', 'audit-r3': HH / 'audit-r3-controls/r3-planted.tsv',
            'audit-r4': HH / 'audit-r4-controls/r4-planted.tsv', 'audit-r5': HH / 'audit-r5-controls/r5-planted.tsv',
-           'audit-r6': HH / 'audit-r6-controls/r6-planted.tsv'}
+           'audit-r6': HH / 'audit-r6-controls/r6-planted.tsv', 'audit-r7': HH / 'audit-r7-controls/r7-planted.tsv',
+           'audit-r8': HH / 'audit-r8-controls/r8-planted.tsv'}
 VORDER = ['confirmed', 'wrong', 'not supported', 'wording', 'cannot check']
 
 

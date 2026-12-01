@@ -62,7 +62,7 @@ table.gv th{font-size:8px}
 table.bl td{font-size:11px;padding:5px 0 5px 6px}
 table.bl td .bn{font-size:11.8px;white-space:nowrap}
 table.bl td .nm{font-size:10.2px}
-.src{font-size:10.2px;line-height:1.42;color:#4A4843;padding:5px 0;border-top:1px solid #EEEBE2}
+.src{font-size:10.2px;line-height:1.42;color:#4A4843;padding:3px 0;border-top:1px solid #EEEBE2}
 .src b{color:#141413}
 .g3{display:grid;grid-template-columns:96px 1fr auto;gap:0 6px;font-size:11px;line-height:1.3;padding:1px 0;border-top:1px solid #EEEBE2;align-items:baseline}
 .g3 .dt{font-weight:700;color:#4A4843;font-size:10.4px}
@@ -417,7 +417,7 @@ def card3():
     # one full-width row (height): the text says the reports are none for both companies
     rows += (f'<tr data-added="b1"><td colspan="3"><span class="nm">Also approved {fv("approved_added_date", "dlong")}, named in no report of either company: {lst}</span></td></tr>')
     rows += (f'<tr class="tot"><td>First three, each report counted once</td><td class="a" data-side="anthropic">{fv("three_a_either", "int")}</td><td class="a" data-side="nvidia">{fv("three_n_either", "int")}</td></tr>')
-    table = (f'<div class="box"><div class="sec">Chip bills before the committee</div>'
+    table = (f'<div class="box"><div class="sec">Chip bills the committee approved, and Meeks’s own</div>'
              f'<table class="bl"><tr><th>Bill</th><th style="width:62px">Anthropic reports</th><th style="width:52px">Nvidia reports</th></tr>{rows}</table></div>')
     ax = ('<div class="box"><div class="sec">What Anthropic said it supported</div>'
           '<div class="q" style="border-left-color:#9A3E20">“Anthropic supports all three bills and is ending its membership in ITI over the group\'s efforts to block them from passing.”'
@@ -461,10 +461,10 @@ def card5():
          'the invitation sets a gathering for May 4; a staffer says Mast and Meeks will go. Who attended is not shown.', ''),
         (_reg(dlong(Q[8]['date']), 'date', 'quotes.tsv :: row 8 :: date', 'dlong'), 'EVENT', f'At the Hudson Institute, Mast called the AI race endless, citing Mythos, an Anthropic AI model that finds security flaws in software. '
          f'He put one view of it this way: “…{esc(Q[8]["text"].replace(", and they alerted the United States of America ahead of time,", " …"))}” His answer: “{esc(Q[10]["text"])}”', ''),
-        (d('7'), 'ADS', f'Public First Action, a group to which Anthropic announced {lit("$20 million", "page:anthropic-publicfirst-20260721.html")} in February and {lit("$20 million", "page:anthropic-publicfirst-20260721.html")} more on July 21, named Mast in its July 17 ad plan. Its ads ran in his area '
+        (d('7'), 'ADS', f'Public First Action, a group to which Anthropic announced {lit("$20 million", "page:anthropic-publicfirst-20260721.html")} in February and {lit("$20 million", "page:anthropic-publicfirst-20260721.html")} more on July 21, named Mast among {fv("pfa_stated_n", "int")} Republican members whose “strong records” its July 17 release said its ads would highlight. Its ads ran in his area '
          f'{fv("ad_start", "dshort")} to {fv("ad_end", "dlong")}: a Google video aimed at {fv("ad_zips", "int")} zip codes, each wholly or partly in his district ({fv("ad_min", "usd")} to {fv("ad_max", "usd")}), '
          f'and {fv("tv_aired_n", "int")} local TV spots ({fv("tv_aired_usd", "usd")} as invoiced). Anthropic says its gifts “{esc(Q[11]["text"])}.”', 'anth'),
-        (d('8'), 'PRESS', f'Axios: Anthropic backs H.R. 6875, H.R. 3447 and H.R. 8170 and quits a trade group that sought to block them (card {lit(str(CARD_BILLS), "card number")}).', 'anth'),
+        # v12 (height rule): the Sept. 8 Axios row moved to card 6, which carries the same report and its quotation ("What Anthropic said it supported")
         (d('9'), 'LETTER', 'Meeks and colleagues urge U.S.–China AI talks: “…researchers from Anthropic and Open AI — America’s top two AI labs — warned the world …”', ''),
     ]
     feed = '<ul class="feed">' + ''.join(f'<li class="{c}"><span class="d">{a}</span><span class="x"><span class="tg">{t}</span>{b}</span></li>' for a, t, b, c in items) + '</ul>'
@@ -519,7 +519,9 @@ def card7():
           f'Google’s political ads report: the group’s video, {fv("ad_start", "dshort")} to {fv("ad_end", "dlong")}, {fv("ad_min", "usd")} to {fv("ad_max", "usd")} spent, aimed at {fv("ad_zips", "int")} zip codes; by the Census Bureau’s district-by-zip table all are wholly or partly in his district ({fv("ad_zips_whole", "int")} wholly). '
           f'The stations’ public files at the FCC (West Palm Beach market): {fv("tv_ordered_n", "int")} TV spots ordered ({fv("tv_ordered_usd", "usd")} gross); invoices show {fv("tv_aired_n", "int")} aired ({fv("tv_aired_usd", "usd")}), {fv("tv_first_air", "dshort")}–{_reg(str(date.fromisoformat(F["tv_last_air"]).day), "literal", "day of fact tv_last_air", "")}; one station’s invoice is not on file.'),
          ('Lobbyists', f'Their own gift reports to Congress (lda.gov, Jan. 2023 to June 2026), the firms’ registrations and quarterly reports naming lobbyists per client, '
-          f'and the committees’ FEC reports; all {fv("lob_confirm_n", "int")} counted gifts re-read.'),
+          f'and the committees’ FEC reports; all {fv("lob_confirm_n", "int")} counted gifts re-read. '
+          # v12 (L v3 in_doubt.tsv): the lines in doubt, by amount and side, no names
+          f'{fv("doubt_n", "word").capitalize()} lines to Mast carry a name matching a lobbyist at a firm registered for Nvidia ({fv("doubt_nvidia_usd", "usd")}) or for Anthropic ({fv("doubt_anthropic_usd", "usd")}) but no employer; neither is counted.'),
          ('Not shown', 'Why anyone gave or acted; what was said at the roundtable, the trip or the interview; who attended on May 4. Givers appear only as their filings show them.')]
     body = '<div class="box">' + ''.join(f'<div class="src"><b>{esc(a)}.</b> {b}</div>' for a, b in s) + '</div>'
     return page(CARD_SOURCES, 'Sources', head, body), head

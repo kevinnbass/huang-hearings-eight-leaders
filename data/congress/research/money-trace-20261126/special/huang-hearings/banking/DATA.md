@@ -72,3 +72,8 @@ facts gain nv_* (Nvidia side), nrsc_rest_memo, nrsc_rest_direct, anthropac_samed
 - tables/nvidia_side_gifts.tsv gains Warren's two first-filed lines (note column: first-filed rule R11); tables/nvidia_side_2020_2024.tsv gains five misspelt 2020-21 lines and one refund row (negative amount, kind "counted (refund of the gift of ...)"). Source: nvidia-side-20261130/spelling-v2.
 - facts: nv7_<who>_early_refund_usd/_n, nv7_<who>_firstfiled_n/_usd, lb_<who>_<side>_cmte_only_n/_lobbyist_usd/_lobbyist_n/_firmpac_usd, cb_*. nvown_* (latest versions, word NVIDIA only) is not the counted figure.
 - pair_summary.tsv gains nvidia_employer_own_reports_usd, _conduit_only_usd, _2020_2024_usd, _2020_2024_refunds_netted_usd, _first_filed_lines, _basis, lobbyists_<side>_firms_cmte_only_lobbyist_usd / _cmte_only_firmpac_usd.
+
+## v11 (2026-12-01): lobbyists v3, committees v3, the shared joint committee
+- tables/shared_jfc_context.tsv: One Team Senate Majority (C00897918) lines naming Anthropic (26; from its own report 2024256): date, amount, name/employer/occupation as filed, earmark memo, whether among the nine (and their Victory Fund dates), share on Scott's reports (none through Sept. 30, 2026), counted (no, R38). No street addresses. Written by tools/shared_jfc.py.
+- tables/shared_jfc_participants.tsv (64, from its Form 1A of Sept. 4, 2026), shared_jfc_transfers.tsv (every transfer out, 2025-26), shared_jfc_scott_shares.tsv (its transfers and share memos on Scott's reports).
+- facts: nv11_* (Warren 2020-24 over every committee: $31,812 = $8,028 Senate + $23,784 Warren for President), lb3_in_doubt_*, sj_*. pair_summary gains nvidia_employer_2020_2024_all_committees_usd, _basis, shared_jfc_context.

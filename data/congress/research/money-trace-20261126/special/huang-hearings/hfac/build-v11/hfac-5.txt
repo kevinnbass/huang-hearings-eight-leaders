@@ -1,0 +1,51 @@
+Anthropic & Congress · the public record
+5 / 9
+Lobbyists for both companies
+Lobbyists at firms registered to lobby for Nvidia, and the firms’ PACs, gave Mast and Meeks over $14,000 each; at Anthropic’s firms, nothing to Mast and $1,500 to Meeks
+Rep. Brian Mast
+Nvidia’s firms
+$15,125
+Anthropic’s firms
+$0
+Rep. Gregory Meeks
+Nvidia’s firms
+$14,623.31
+Anthropic’s firms
+$1,500
+ lobbyist named for that company
+ another lobbyist at the firm
+ the firm’s PAC
+ date in doubt (below)
+Mast
+Brownstein Hyatt Farber Schreck
+ · for Nvidia
+14 lobbyists (3 named for Nvidia, $1,500) and the firm’s PAC ($4,500); Sept. 2025–Sept. 2026
+$11,125
+BGR Government Affairs
+ · for Nvidia
+1 lobbyist, not named for Nvidia; March 2026
+$3,000
+The Vogel Group
+ · for Nvidia
+1 lobbyist, not named for Nvidia; date in doubt
+$1,000
+Firms registered for Anthropic
+ · no lobbyist or firm PAC gave
+$0
+Meeks
+BGR Government Affairs
+ · for Nvidia
+13 lobbyists (none named for Nvidia) and the firm’s PAC ($973.31); Dec. 2025–June 2026
+$14,623.31
+Thorn Run Partners
+ · for Anthropic
+2 lobbyists (none named for Anthropic); Sept. 2026
+$1,500
+One rule for both companies.
+ Counted: a gift to the member’s own committees from a lobbyist at a firm registered to lobby for that company on the gift’s date, or from that firm’s PAC. “Named”: the firm’s filings for that company list the lobbyist in that quarter; 3 of the 31 lobbyists here were. Firms lobby for many clients.
+Read from the lobbyists’ own reports of their gifts (Jan. 2023 to June 2026) and, where those list no such gift, from the committees’ reports on file (the latest through Oct. 14, 2026). By the lobbyists’ own reports alone: Mast $13,625, Meeks $14,123.31 on Nvidia’s side; none on Anthropic’s. Their reports for July–Dec. 2026 are not due until Jan. 30, 2027.
+Date in doubt.
+ Matthew Keelen of The Vogel Group reports $1,000 to Mast on Dec. 31, 2025; Mast’s campaign lists $1,000 from him on Aug. 4, 2025, the day before the firm’s registration for Nvidia took effect, and none from him on the later date. Without it: Mast $14,125, or $12,625 by the lobbyists’ own reports.
+A lobbyist’s gift is the lobbyist’s own money; the reports do not show whether a client asked for it. These sums are not added to the gifts from people who list either company as their employer (card 1); neither company’s own PAC (card 4) is counted here.
+A person’s gift is that person’s own money; employer or occupation as filed. A record shows dates, not a motive. A gift is not a vote. A lobbying report names a bill, not a position.
+Built Nov. 30, 2026. Records, checks and every correction: github.com/kevinnbass/huang-hearings-eight-leaders

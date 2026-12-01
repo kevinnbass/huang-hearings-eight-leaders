@@ -1,0 +1,70 @@
+COMMITTEES (round 3): every committee of the eight leaders, 2020-2026, both companies, both periods (measured 2026-11-30)
+
+Committee list. Sources (lake): fec_candidate_committee_linkages_2020/2022/2024/2026, fec_committee_master_2020-2026 (candidate id, names),
+fec_committee_transfers_2020/2022/2024 (joint committees transferring to the members' committees); 2025-26 joint committees from the project's
+race list. 59 committees, 37 not in the measurement's 22 (committees.tsv). Added, by member:
+  mast: own: none | shared joint (7): PROTECT THE HOUSE, TAKE BACK THE HOUSE 2020, ALL-AMERICAN VICTORY COMMITTEE, PATRIOT DAY II 2020, HOT ROD HAPPY HOUR, TEAM VALOR, HISPANIC LEADERSHIP TRUST PARTNERSHIP
+  meeks: own: MEEKS FOR CONGRESS (C00329375); MEEKS VICTORY FUND (C00706341) | shared joint (2): WORKING TOGETHER JOINT COMMITTEE, COMMUNITIES UNITED FUND
+  crawford: own: none | shared joint (4): FRESHMAN AGRICULTURAL REPUBLICAN MEMBERS TRUST AKA FARM TRUST, SAM GRAVES LEADERSHIP FUND, RECONNECTING URBAN AND RURAL AMERICAN LIFE, TRANSPORTATION TRUST FUND
+  himes: own: none
+  moolenaar: own: MOOLENAAR VICTORY FUND (C00637900) | shared joint (3): BERGMAN MOOLENAAR LEADERSHIP COMMITTEE, WESTERN MICHIGAN VICTORY FUND, HARSHBARGER MOOLENAAR VICTORY FUND
+  khanna: own: none
+  scott: own: TIM SCOTT'S AMERICAN OPPORTUNITY (C00720524) | shared joint (11): FRIENDS OF MITT JOINT FUNDRAISING COMMITTEE, CORNYN VICTORY COMMITTEE, 2021 SENATORS CLASSIC COMMITTEE, TAKE BACK THE SENATE, TEAM MCCONNELL, LANKFORD-SCOTT VICTORY FUND, 2022 SENATORS CLASSIC COMMITTEE, GREAT OPPORTUNITY PARTY, NOVEMBER VICTORY FUND, NRSC VICTORY, ONE TEAM SENATE MAJORITY
+  warren: own: ELIZABETH WARREN ACTION FUND (C00631861); WARREN FOR PRESIDENT, INC. (C00693234) | shared joint (3): WOMEN ON THE ROAD 2018, MASSACHUSETTS SENATE VICTORY 2024, MASSACHUSETTS VICTORY 2024
+Rule: a committee of the member's own (authorized, or a joint committee for that member alone) counts every gift; a joint committee shared
+with other candidates counts only the share the member's own committee reports (R38, as fec_member_money / extra_lines apply it).
+
+The instance: K3 the reader's instance: Warren for President's own lines dated 2020, Nvidia: $5,377, 46 gifts, 24 people, Jan. 3 - March 23, 2020
+  Whole 2020 cycle at Warren for President: $23,784.00 in 190 counted lines, 2019-03-31 to 2020-03-23 (committee lines plus 27 ActBlue-only earmarks; no refund;
+  MCINTYRE, BRUCE $324.00 redesignated 2020-04-13; MCINTYRE, BRUCE $354.00 redesignated 2020-04-13 to her Senate committee (memo lines): counted once, at the presidential committee).
+
+Figures (net of refunds; corrected spelling list):
+                       2025-26                          2020-24 cycles
+                       current list  with added  ppl    current list  added        with added   people
+  nvid mast                $0.00        $0.00    0          $0.00       $0.00        $0.00     0
+  nvid meeks               $0.00        $0.00    0          $0.00       $0.00        $0.00     0
+  nvid crawford            $0.00        $0.00    0          $0.00       $0.00        $0.00     0
+  nvid himes               $0.00        $0.00    0          $0.00       $0.00        $0.00     0
+  nvid moolenaar           $0.00        $0.00    0          $0.00       $0.00        $0.00     0
+  nvid khanna         $22,760.00   $22,760.00   22      $8,250.00       $0.00    $8,250.00     8
+  nvid scott              $82.95       $82.95    2         $50.00       $0.00       $50.00     1
+  nvid warren          $1,959.50    $1,959.50    6      $8,028.00  $23,784.00   $31,812.00    40
+  nvid the eight      $24,802.45   $24,802.45   30     $16,328.00  $23,784.00   $40,112.00    49
+  anth mast           $57,000.00   $57,000.00    7          $0.00       $0.00        $0.00     0
+  anth meeks          $53,000.00   $53,000.00    7          $0.00       $0.00        $0.00     0
+  anth crawford       $45,500.00   $45,500.00    3          $0.00       $0.00        $0.00     0
+  anth himes          $29,000.00   $29,000.00    3          $0.00       $0.00        $0.00     0
+  anth moolenaar      $31,750.00   $31,750.00    6          $0.00       $0.00        $0.00     0
+  anth khanna         $55,800.00   $55,800.00   13          $0.00       $0.00        $0.00     0
+  anth scott          $75,000.00   $75,000.00    9          $0.00       $0.00        $0.00     0
+  anth warren              $0.00        $0.00    0          $0.00       $0.00        $0.00     0
+  anth the eight     $347,050.00  $347,050.00   30          $0.00       $0.00        $0.00     0
+2025-26: no figure moves for either company (Anthropic $347,050 from 30 people; Nvidia $24,802.45 from 30): Warren for President's eight
+2025-26 reports itemise no gift from an individual, no other added committee of the member's own filed in 2025-26, and no share from a shared
+joint committee on the members' reports names either company. 2020-24: only Warren moves; Anthropic stays at nothing for all eight.
+
+Context, not counted: One Team Senate Majority (C00897918), a joint committee shared by Scott with others, reports 26 gifts, $487,392.55, from 18 people who list Anthropic (2026-07-13 to 2026-08-06); Scott's reports through
+Sept. 30, 2026 show 38 share lines from it (latest versions), none for these givers (R38: no share, no count). Later reports may show shares (shared_context.tsv).
+
+Cards (cards_affected.tsv; recommended wording):
+  all card 12: 'people who list Nvidia gave Khanna $8,250, Warren $8,028 (net of a $675 refund) and Scott $50; people who list Anthropic gave the eight nothing'
+     (a) 'people who list Nvidia gave Khanna’s campaign $8,250, Warren’s Senate campaign $8,028 (net of a $675 refund) and Scott’s campaign $50; people who list Anthropic gave the eight’s committees nothing'
+     (b) 'people who list Nvidia gave Khanna $8,250, Warren $31,812 ($8,028 to her Senate campaign, net of a $675 refund, and $23,784 to her 2020 presidential campaign, Warren for President, Inc., March 2019 to March 2020) and Scott $50; people who list Anthropic gave the eight nothing, counted over every committee of theirs in those cycles'
+     recommended (b): the words 'gave Warren' cover all her committees; (b) counts them all and names each, so the card says exactly what was counted
+  banking card 1: 'In 2020 through 2024, people who list Nvidia gave Warren $8,028 (net of one $675 refund) and Scott $50; people who list Anthropic gave neither anything'
+     (a) 'In the 2020–2024 election cycles, people who list Nvidia gave Warren’s Senate campaign $8,028 (net of one $675 refund) and Scott’s campaign $50; people who list Anthropic gave neither anything'
+     (b) 'In the 2020–2024 election cycles, people who list Nvidia gave Warren $31,812: $8,028 to her Senate campaign (net of one $675 refund) and $23,784 to her 2020 presidential campaign (March 2019 to March 2020); Scott $50; people who list Anthropic gave neither anything, on any of their committees'
+     recommended (b): as above; 'In 2020 through 2024' also excludes the 2019 presidential gifts ($17,847), so the period is named as the election cycles
+  all card 1: 'Warren none'
+     keep: since 2025, Anthropic: Warren for President has filed no gift from an individual in 2025-26 (its eight reports itemise none); holds
+  all card 12: 'people who list Anthropic gave the eight nothing'
+     keep: holds over every added committee (0 lines in 2020-24, lake; covered by the rewording above)
+  china card 3: 'Earlier, kept apart: $8,250 to Khanna from 7 people who list Nvidia, 2019–24; none to Moolenaar or from people who list Anthropic'
+     keep: holds: Khanna has no other committee in the linkage files; Moolenaar's added committees (Moolenaar Victory Fund 2020; three shared) carry no Nvidia or Anthropic line. (The measurement counts 8 people by name key; the card's 7 is the set's own count.)
+  banking card 1: 'none in the 22 reports her 3 committees filed for Jan. 1, 2025 through Oct. 14, 2026'
+     keep: holds: scope stated; Warren for President's 2025-26 reports itemise no individual gift
+
+Limits: 2020-24 rests on the FEC bulk files in the lake (loaded 2026-04-10; latest version of each report; first-filed versions before 2025 not
+read; small conduit gifts the bulk omits are not seen); shared joint committees' shares cannot be read in the bulk (no share memo lines), and
+none of their 2020-24 lines names either company; committees found by linkage, sponsor id, names and transfers (a committee of a member's
+that none of these shows would be missed). checks: 0 FAIL

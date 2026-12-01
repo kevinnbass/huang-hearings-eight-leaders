@@ -408,8 +408,8 @@ def chip_unnamed():
 SHORT = {'mast': 'Mast', 'meeks': 'Meeks', 'crawford': 'Craw-ford', 'himes': 'Himes', 'moolenaar': 'Moo-lenaar', 'khanna': 'Khan-na', 'scott': 'Scott', 'warren': 'War-ren'}
 def card4():
     start(4)
-    head = (f'Anthropic’s lobbying reports name {fv("bills_n", "word")} bills these leaders sponsor or cosponsor, Nvidia’s {fv("nv_of_seven_n", "word")} of them. Moolenaar and Warren are on {fv("bills_max", "word")} each; '
-            f'Warren received nothing from {EMP}')
+    # v12 (r7 s4): the headline makes its bills point only; both members' money is in the table's money rows, Warren's $0 also on card 1's headline
+    head = (f'Anthropic’s lobbying reports name {fv("bills_n", "word")} bills these leaders sponsor or cosponsor, Nvidia’s {fv("nv_of_seven_n", "word")} of them; Moolenaar and Warren are on {fv("bills_max", "word")} each')
     assert sorted(k for k in KEYS if F['bills_' + k] == F['bills_max']) == ['moolenaar', 'warren'] and F['warren_counted_usd'] == 0
     part('body')
     ths = ''.join(f'<th class="mk">{SHORT[k].replace("-", "-<br>")}</th>' for k in KEYS)
@@ -435,7 +435,9 @@ def card4():
     nmoney = ''.join(f'<td class="mk" style="font-size:7px;font-weight:600;color:#4A4843">{nvk(k)}</td>' for k in KEYS)
     rows += f'<tr><td style="font-size:8.8px;color:#77736A">From people listing Nvidia</td><td></td><td></td>{nmoney}</tr>'
     gain = [b for b in rd('bills.tsv') if b['family'] == 'GAIN AI Act'][0]
-    table = (f'<div class="box"><table class="t fx"><tr><th>Bill</th><th style="text-align:right;width:38px">Anthro-<br>pic</th><th style="text-align:right;width:32px">Nvidia</th>{ths}</tr>{rows}</table>'
+    # v12 (r7 s5): the report-count columns say they are counts of reports
+    table = (f'<div class="box"><table class="t fx"><tr><th rowspan="2">Bill</th><th colspan="2" style="text-align:center;width:70px;border-bottom:none;padding-bottom:0">Reports:</th>'
+             + ths.replace('<th class="mk">', '<th class="mk" rowspan="2">') + f'</tr><tr><th style="text-align:right">Anthro-<br>pic</th><th style="text-align:right">Nvidia</th></tr>{rows}</table>'
              f'<div class="rgk" style="margin:6px 0 0"><span>{icon("tri", NAVY, 4)} sponsor</span><span>{icon("tri", NAVY, 4, hollow=True)} cosponsor</span>'
              f'<span>$k: thousands, rounded; under {lit("$1,000", "label rule threshold")}, dollars</span></div>'
              f'<p class="note">Anthropic, Nvidia: reports for each company, by itself or a firm it hired, naming the bill or its other-chamber version, through Sept. 2026 (Anthropic’s last filed {fv("q3_last_posted", "dlong")}); each counted once. '
@@ -596,8 +598,21 @@ def card9():
             f'{cell("hfac_where_ended.tsv", {"member": "meeks", "recipient_kind": "his campaign"}, "usd", "usd")}, his leadership PAC (Build America PAC) '
             f'{cell("hfac_where_ended.tsv", {"member": "meeks", "recipient_kind": "his leadership PAC"}, "usd", "usd")}. The same totals, split more finely.</p>')
     assert F['nv_campaign_only'] == 1
-    return pagehtml(9, 'Where it ended up', head, f'<div class="box">{rows}<div style="margin-top:8px">{leg}</div>{note}</div>'), head
+    # v12 (height rule): the sources card's "Where it ended up" block moved here whole, its own card
+    basis = ('<p class="note"><b>The basis.</b> Each gift followed to the committees that received it, by their reports. On this basis what a joint fundraising committee passed on to the member’s own committees is left as one piece; '
+             'the paragraph above splits Mast’s and Meeks’s share by their joint fundraising committees’ reports. The totals agree; only the split differs.</p>')
+    return pagehtml(9, 'Where it ended up', head, f'<div class="box">{rows}<div style="margin-top:8px">{leg}</div>{note}{basis}</div>'), head
 
+def _doubt_ok():
+    assert [(F[f'lob_doubt_{i}_member'], F[f'lob_doubt_{i}_side']) for i in range(4)] == [('mast', 'nvidia'), ('khanna', 'nvidia'), ('khanna', 'nvidia'), ('mast', 'anthropic')]
+    return ''
+def shared_jfc():
+    """v12 (section C): a joint committee Scott shares with other senators; context with its rule, not money to Scott (tables/shared_jfc_context.tsv)."""
+    assert F['ot_scott_share_18'] == 0 and F['ot_participants'] == 64
+    return (f'<p class="note"><b>Not counted, and not money to Scott:</b> One Team Senate Majority (C{lit("00897918", "FEC committee id of One Team Senate Majority")}), a joint fundraising committee whose '
+            f'{fv("ot_participants", "int")} participants include Scott’s campaign and his leadership PAC, reports {fv("ot_usd", "usd2")} in {fv("ot_lines", "int")} gifts from {fv("ot_people", "int")} people who list Anthropic, '
+            f'{fv("ot_first", "dshort")} to {fv("ot_last", "dlong")}. A joint fundraising committee shared with other candidates counts for a member only by the share the member’s own committees report; '
+            f'Scott’s reports through {fv("ot_scott_reports_to", "dlong")} show no share from these givers.</p>')
 # NRSC -------------------------------------------------------------- Scott's givers and the party committee he chairs (Banking set v4)
 def card_nrsc():
     start(0)
@@ -619,7 +634,8 @@ def card_nrsc():
              f'<p class="note">The NRSC also reports {fv("nrsc_memo_usd", "usd2")} from {fv("nrsc_memo_people", "word")} of the nine that reached it through {fv("nrsc_memo_parents", "word")} other joint fundraising committees, none of them Scott’s. '
              f'WinRed is a Republican fundraising platform that passes gifts on.</p>'
              f'<p class="note">From the NRSC’s ten reports for 2026, Jan. 1 to Oct. 14. A person’s gift to a party committee is not a gift to Scott. Anthropic’s PAC also gave the NRSC {fv("nrsc_pac_usd", "usd")} (card 11). '
-             f'Nvidia’s side: in the same reports, {fv("nrsc_nv_people", "word")} person who lists Nvidia as employer gave the NRSC {fv("nrsc_nv_usd", "usd2")}, not one of the {fv("nv_scott_people", "word")} who list Nvidia and gave to Scott (card 12).</p></div>')
+             f'Nvidia’s side: in the same reports, {fv("nrsc_nv_people", "word")} person who lists Nvidia as employer gave the NRSC {fv("nrsc_nv_usd", "usd2")}, not one of the {fv("nv_scott_people", "word")} who list Nvidia and gave to Scott (card 12).</p>'
+             f'{shared_jfc()}</div>')
     assert F['nrsc_nv_people'] == 1 and F['nrsc_nv_scott_overlap'] == 0
     return pagehtml(0, 'The same givers, another committee', head, table), head
 
@@ -661,7 +677,7 @@ def card_pac():
     nvp = (f'<div class="box">'
            f'<p class="note" style="margin-top:0"><b>Nvidia’s own PAC</b> (NVIDIA Corporation Employees Federal PAC) filed its statement of organization on {fv("nvpac_registered", "dlong")}. '
            f'Its one report on file runs from {fv("nvpac_from", "dshort")}, the day of its first transaction (a bank fee), to {fv("nvpac_to", "dlong")}, and shows no gift to any candidate or committee; no later report is on file. '
-           f'<b>The nearest like-for-like: PACs of trade groups whose members include Nvidia</b>, the Semiconductor Industry Association (SIA) and the Information Technology Industry Council (ITI). Each gives its own money.</p>'
+           f'<b>For comparison: PACs of trade groups whose members include Nvidia</b>, the Semiconductor Industry Association (SIA) and the Information Technology Industry Council (ITI). Each gives its own money.</p>'
            f'<table class="t fx tight" style="margin-top:4px"><tr><th>PAC</th><th style="width:70px">To</th><th style="width:110px">Sent</th><th style="text-align:right;width:46px">Dollars</th></tr>')
     for r in sorted(rd('trade_pac_gifts.tsv'), key=lambda r: r['date']):
         w = {'filing': r['filing'], 'tran': r['tran']}
@@ -734,6 +750,12 @@ def card11():
     return pagehtml(11, 'Against all of Congress', head, body), head
 
 # 12 ----------------------------------------------------------------- v8: Nvidia's side, counted the same way (replaces v7 card 12, folded: cards_dropped.tsv)
+def nv_method():
+    """v12: card 12's counting-rules paragraph, moved whole to card 17 (Nvidia's side)."""
+    return (f'The same rules as for Anthropic: the member’s campaign, leadership PAC and joint fundraising committee, net of refunds; gifts sent through ActBlue or WinRed '
+            f'and lines on {lit("48", "48-hour notice")}-hour notices (filed within two days for a gift of '
+            f'{lit("$1,000", "48-hour notice threshold, 11 CFR 104.5(f)")} or more received in the {lit("20", "48-hour notice window, 11 CFR 104.5(f)")} days before an election) that no report covers yet. '
+            f'{under200()}')
 def card_nv():
     start(0)
     assert F['nv_khanna_share'] > .9 and F['nv_with_money_n'] == 3   # v11: 91.8% after Warren's first-filed lines (N v2); no card calls it 'nearly all'
@@ -756,21 +778,21 @@ def card_nv():
     pts = (f'<div class="pp" style="margin-top:8px">'
            f'<p><b>Khanna:</b> {fv("nv_khanna_usd", "usd")} from {fv("nv_khanna_people", "int")} people in {fv("nv_khanna_gifts", "int")} gifts: {fv("nv_khanna_rep_usd", "usd")} on his campaign’s own reports '
            f'({fv("nv_khanna_rep_people", "word")} people), {fv("nv_khanna_cond_usd", "usd")} seen only in ActBlue’s earmarks ({fv("nv_khanna_cond_new_people", "int")} more people), and '
-           f'{fv("nv_khanna_note_usd", "usd")}, one gift of {fv("nv_notice_date", "dlong")}, on a {lit("48", "48-hour notice")}-hour notice (filed {fv("nv_notice_filed", "dshort")}) that no report covers yet. '
+           f'{fv("nv_khanna_note_usd", "usd")} from {fv("nv_khanna_note_new_people", "word")} more person, one gift of {fv("nv_notice_date", "dlong")}, on a {lit("48", "48-hour notice")}-hour notice (filed {fv("nv_notice_filed", "dshort")}) that no report covers yet. '
            f'{fv("es_nvidia_gifts", "Word")} gifts’ filings differ, both in the {fv("nv_khanna_usd", "usd")}: {fv("es_nv_a_usd", "usd")} of {fv("es_nv_a_date", "dlong")} and {fv("es_nv_b_usd", "usd")} of {fv("es_nv_b_date", "dlong")}; '
            f'his campaign files Nvidia for both; ActBlue, “not employed” for the first, {esc(F["es_nv_b_other"])} for the second; both count, as for Anthropic (card 6). '
            f'All {fv("nv_khanna_ca_n", "int")} filed California addresses. His district, California’s {lit("17th", "roster_serving.csv CA-17")}, takes in part of Santa Clara County; Nvidia’s headquarters are in Santa Clara.</p>'
            f'<p><b>Scott</b> {nvusd("scott")} from {fv("nv_scott_people", "word")} people, in {fv("nv_scott_gifts", "word")} gifts via WinRed; <b>Warren</b> {nvusd("warren")} from '
            f'{fv("nv_warren_people", "word")} people in {fv("nv_warren_gifts", "int")} gifts ({fv("nv_warren_rep_usd", "usd")} on her campaign’s reports, {fv("nv_warren_cond_usd", "usd2")} in ActBlue’s earmarks); '
-           f'{fv("nv_firstfiled_lines", "word")} {lit("2026", "year of the two first-filed lines, new_lines.tsv")} lines count by her original report, which filed Nvidia (amendments misspell it). '
+           f'{fv("nv_firstfiled_lines", "word")} {lit("2026", "year of the two first-filed lines, new_lines.tsv")} lines count by her campaign’s first report, which filed Nvidia (its later amended reports misspell it). '
            f'The five others: none.</p>'
            f'<p><b>Earlier years, kept apart</b> (FEC bulk files, {fv("nv_early_from", "str")}–{fv("nv_early_to", "str")} election cycles): people who list Nvidia gave Khanna {fv("nv_khanna_early_usd", "usd")}, '
-           f'Warren {fv("nv_warren_early_usd", "usd")} (net of a {fv("nv_warren_early_refund_usd", "usd")} refund) and Scott {fv("nv_scott_early_usd", "usd")}; people who list Anthropic gave the eight nothing. '
+           f'Warren {fv("nv_warren_early_all_usd", "usd")} ({fv("nv_warren_early_senate_usd", "usd")} to her Senate campaign, net of a {fv("nv_warren_early_refund_usd", "usd")} refund, {fv("nv_warren_early_misspelt_usd", "usd")} of it on lines filed as “NUIDIA CORP”, '
+           f'and {fv("nv_warren_pres_usd", "usd")} to her 2020 presidential campaign, Warren for President, Inc., March {lit("2019", "nv_warren_pres_first year")} to March {lit("2020", "nv_warren_pres_last year")}) and Scott {fv("nv_scott_early_usd", "usd")}; '
+           f'people who list Anthropic gave the eight nothing, counted over every committee of theirs in those cycles. '
            f'In Khanna’s {fv("nv_khanna_early_usd", "usd")}, one {fv("es_nvidia_early_usd", "usd")} gift of {fv("es_nv_early_date", "dlong")} counts the same way: ActBlue files “UCI &amp; NVIDIA”, his campaign UC Irvine.</p></div>')
-    note = (f'<p class="note">The same rules as for Anthropic: the member’s campaign, leadership PAC and joint fundraising committee, net of refunds; gifts sent through ActBlue or WinRed '
-            f'and lines on {lit("48", "48-hour notice")}-hour notices (filed within two days for a gift of '
-            f'{lit("$1,000", "48-hour notice threshold, 11 CFR 104.5(f)")} or more received in the {lit("20", "48-hour notice window, 11 CFR 104.5(f)")} days before an election) that no report covers yet. '
-            f'{under200()} A record shows a home address, not a motive. Nvidia’s PAC and the trade groups’ PACs: card 11.</p>')
+    # v12 (height rule): the counting-rules paragraph moved whole to card 17 (sources, Nvidia's side), where it belongs; a pointer stays
+    note = (f'<p class="note">The counting rules, the same for both companies, are on card 17. A record shows a home address, not a motive. Nvidia’s PAC and the trade groups’ PACs: card 11.</p>')
     assert F['khanna_cd_counties'] == 'Alameda County; Santa Clara County' and F['nv_hq_city'] == 'Santa Clara' and F['nv_scott_rep_usd'] == 0
     return pagehtml(0, 'Nvidia’s side, counted the same way', head, f'<div class="box"><div class="sec">Dollars to each leader since 2025</div>{rows}{leg}</div>{pts}{note}'), head
 
@@ -872,7 +894,13 @@ def card14():
     body = (f'<div class="box"><div class="qh" style="margin-top:0">Scott <span>Banking, chair</span></div>{qblock("SB1", "Scott")}{qblock("SB2", "Scott, same post")}{qblock("SB3", "Scott")}'
             f'<div class="qh">Warren <span>Banking, ranking member</span></div>{qblock("SB4", "Warren", "d")}{qblock("SB5", "Warren", "d")}'
             f'<p class="note">Posts naming Huang, Jensen or Nvidia (Oct. 27 to Nov. 26, 2026): {pcount("scott")}; {pcount("warren")}. Warren cosponsors the Senate versions of three of the '
-            f'chip bills the House chairs named (card 3). The hearing is “Protecting America’s AI Advantage: Oversight of U.S. Export Controls”, per the committee’s notice. Huang’s return: card 1.</p></div>')
+            f'chip bills the House chairs named (card 3). The hearing is “Protecting America’s AI Advantage: Oversight of U.S. Export Controls”, per the committee’s notice. Huang’s return: card 1.</p>'
+            # v12 (height rule): the sources card's "The appearances" block moved here whole (the last card on the appearances; it covers both)
+            '<p class="note"><b>The appearances.</b> Dec. 1: the three chairs’ first joint letter, dated Nov. 4 and released Nov. 5, asked Huang for a closed-door briefing on Nov. 18; their second, of Nov. 12, '
+            'asks for a “closed-door, transcribed interview” on Dec. 1, or a subpoena. Moolenaar had written to Huang before, on '
+            + cell("records.tsv", {"rid": "R3"}, "date", "dlong") + ', with the China committee’s then ranking member. The Intelligence Committee’s releases of Nov. 17 '
+            'and Nov. 23. It is an interview, not a hearing. Dec. 3: the Senate Banking Committee’s hearing notice, open session, Huang the only witness listed. '
+            f'Nvidia’s reports to the Securities and Exchange Commission (Form {lit("8", "SEC form name 8-K")}-K) for his resignation and reinstatement (card 1).</p></div>')
     return pagehtml(14, 'Dec. 3 · in the Banking leaders’ words', head, body), head
 
 # 13 ------------------------------------------------------------------ sources
@@ -886,21 +914,15 @@ def card15():
           f'A reattributed gift counts for the person the committee’s report names (card 7): on Khanna’s report for {fv("reattr_period_from", "dlong")} to {fv("reattr_period_to", "dlong")}, '
           f'{fv("reattr_usd", "usd")} of a spouse’s earlier gift, reattributed on {fv("reattr_date", "dlong")} to a person filed with employer Anthropic, is counted for her (cards 2 and 7). Memo entries (notes to other lines) other than the reattribution above are not counted. '
           f'Not counted either: Tao Lin’s two lines filed with another employer (card 8), and {fv("tb_lines", "word")} gifts to Warren of {fv("tb_usd", "usd2")} in all under the name Thomas Brown, filed as not employed. '
-          f'Gifts from neither company’s PAC nor its firms’ lobbyists (card 13) are added to the totals. A separate study of the three chairs gives the same totals and numbers of people for them.'),
-         ('Where it ended up (card 9)', 'Each gift followed to the committees that received it, by their reports. On this basis what a joint fundraising committee passed on to the member’s own committees is left as one piece; '
-          'card 9’s last paragraph splits Mast’s and Meeks’s share by their joint fundraising committees’ reports. The totals agree; only the split differs.'),
+          f'Neither company’s PAC gifts (card 11) nor gifts from its firms’ lobbyists (card 13) are added to the totals. A separate study of the three chairs gives the same totals and numbers of people for them.'),
          ('Nvidia’s side (card 12, and beside the Anthropic figures)', f'The same count with the word Nvidia in the employer or occupation field, {fv("nv_first_date", "dlong")} to {fv("nv_last_date", "dlong")}; '
           f'with the word Anthropic it gives every Anthropic figure here. The {fv("nv_confirmed_n", "word")} largest lines read on the filings. Nvidia’s PAC: its own filings and the FEC’s committee file. '
-          f'Trade groups: their PACs’ reports; member lists saved {fv("tg_saved", "dlong")}. Nvidia’s lobbying reports: the Senate’s lists, saved Nov. 30, 2026, same rule. Khanna’s district: the Census Bureau’s district-to-county file.'),
+          f'Trade groups: their PACs’ reports; member lists saved {fv("tg_saved", "dlong")}. Nvidia’s lobbying reports: the Senate’s lists, saved Nov. 30, 2026, same rule. Khanna’s district: the Census Bureau’s district-to-county file. ' + nv_method()),   # v12: card 12's counting rules moved here
          ('Lobbyists (card 13)', f'Each company’s firms and named lobbyists from the Senate’s lobbying lists (saved Nov. 30, 2026); the lobbyists’ own gift reports; the committees’ reports and {lit("48", "48-hour notice")}-hour notices. '
-          'Largest lines read on the filings.'),
+          f'Largest lines read on the filings. {fv("lob_doubt_n", "Word")} lines that match a lobbyist’s name at a registered firm but give no employer or another are not counted: '
+          f'{_doubt_ok()}{fv("lob_doubt_0_usd", "usd")} to Mast and {fv("lob_doubt_1_usd", "usd")} and {fv("lob_doubt_2_usd", "usd")} to Khanna (Nvidia’s firms), {fv("lob_doubt_3_usd", "usd")} to Mast (Anthropic’s).'),
          ('Anthropic’s PAC (card 11)', f'The PAC’s own reports ({fv("pac_reports_from", "dshort")} to {fv("pac_reports_to", "dlong")}) and the receiving committees’; dated as the PAC’s report gives it, the receipt date beside it. '
           f'The NRSC’s reports for 2026 (card 10); the Senate Republican leadership release of Nov. 13, 2024 for Scott’s chair.'),
-         ('The appearances', 'Dec. 1: the three chairs’ first joint letter, dated Nov. 4 and released Nov. 5, asked Huang for a closed-door briefing on Nov. 18; their second, of Nov. 12, '
-          'asks for a “closed-door, transcribed interview” on Dec. 1, or a subpoena. Moolenaar had written to Huang before, on '
-          + cell("records.tsv", {"rid": "R3"}, "date", "dlong") + ', with the China committee’s then ranking member. The Intelligence Committee’s releases of Nov. 17 '
-          'and Nov. 23. It is an interview, not a hearing. Dec. 3: the Senate Banking Committee’s hearing notice, open session, Huang the only witness listed. '
-          f'Nvidia’s reports to the Securities and Exchange Commission (Form {lit("8", "SEC form name 8-K")}-K) for his resignation and reinstatement (card 1).'),
          ('Bills', 'Bill records from govinfo.gov for sponsors and cosponsors. Lobbying reports filed for Anthropic, by itself or firms it hired, through the third quarter of 2026 '
           f'(the last filed {fv("q3_last_posted", "dlong")}): a report counts when it names the bill or its version in the other chamber. ' + gain_apart()),
          ('Words and contacts', 'Quotations and card 5’s contacts from saved pages (committee releases, letters, transcripts and a witness listing and statement, the Majority Leader’s weekly recap, NPR, Fox News, MeriTalk, Axios, Stanford’s event page, the Stanford Daily) and '

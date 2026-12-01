@@ -83,6 +83,15 @@ def surname_basis(lt, pt):
     if len(a) >= 5 and len(b) >= 5 and a != b and (a.startswith(b) or b.startswith(a)) and min(len(a), len(b)) >= 5: return 'surname truncated'
     if len(pt) > 1 and (a == compact(pt[-1:]) or a == compact(pt[:1])) and len(a) >= 3: return 'one part of a double surname'
     return ''
+def strict_first(line_name, p):
+    """the reverse check: '' when the line's first name agrees in full (same, short form, prefix, middle name or nickname), else why not"""
+    lt, gt = split_line(line_name)
+    if not gt: return 'no first name on the line'
+    f0 = compact(gt[:1]); pf = compact(p['first'][:1])
+    if len(f0) == 1: return f'first initial only ({f0}; roster {pf or "-"})'
+    b = first_basis(gt, p)
+    if b and b not in ('first initial', 'middle initial'): return ''
+    return f'first name differs (line {f0}; roster {pf or "-"}{" " + " ".join(p["middle"]) if p["middle"] else ""})'
 def first_basis(gt, p):
     if not gt: return ''
     f0 = compact(gt[:1]); pf = compact(p['first'][:1]); pm = [compact([t]) for t in p['middle']]; pn = p['nick']
@@ -98,8 +107,41 @@ def first_basis(gt, p):
     return ''
 def wide(line_name, p):
     lt, gt = split_line(line_name)
+    lc = compact(lt)
+    if not lc or not (any(compact([t])[:3] in lc for t in p['last'] if t) or (lc[:3] in p['lastc'])): return ''   # quick reject (no surname part can agree)
     s = surname_basis(lt, p['last'])
     if not s: return ''
     f = first_basis(gt, p)
     if not f: return ''
     return s + '; ' + f
+# ---------------------------------------------------------------- speed: an index so that wide() is tried only where a surname part can agree
+import functools
+split_line = functools.lru_cache(maxsize=None)(split_line)
+class Index:
+    """items: [(key, person)]. find(line_name) -> [(key, person, basis)] for which wide() holds. A person is tried when a 3-letter
+    start of one of its surname parts occurs anywhere in the line's surname letters, or the line surname's 3-letter start occurs in
+    the person's surname letters (truncations, joined or reordered double surnames): a superset of what wide() can accept."""
+    def __init__(self, items):
+        self.by = {}
+        self.items = items
+        for k, p in items:
+            for t in set([compact([t]) for t in p['last']] + [p['lastc']]):
+                if len(t) >= 3: self.by.setdefault(t[:3], []).append((k, p))
+                elif t: self.by.setdefault(t, []).append((k, p))
+    @functools.lru_cache(maxsize=None)
+    def _cands(self, lc):
+        seen, out = set(), []
+        grams = {lc[i:i + 3] for i in range(max(1, len(lc) - 2))} | {lc[:2], lc}
+        for gm in grams:
+            for k, p in self.by.get(gm, []):
+                if id(p) not in seen: seen.add(id(p)); out.append((k, p))
+        return tuple(out)
+    def find(self, line_name):
+        lt, gt = split_line(line_name)
+        lc = compact(lt)
+        if not lc: return []
+        out = []
+        for k, p in self._cands(lc):
+            b = wide(line_name, p)
+            if b: out.append((k, p, b))
+        return out

@@ -1,94 +1,78 @@
-LOBBYISTS' GIFTS TO THE EIGHT HUANG-HEARING LEADERS, ANTHROPIC AND NVIDIA COUNTED THE SAME WAY (v2, written by tools/summary2.py on 2026-11-30; every figure summed from tables/)
+LOBBYISTS' GIFTS TO THE EIGHT HUANG-HEARING LEADERS, v3 (name-matching correction), written by tools/summary3.py on 2026-11-30; every figure summed from tables/
 
-Rule. A gift counts on a company's side when the giver is a lobbyist at, or the registered PAC of, a firm with a lobbying registration in force for
-that company on the gift's date, the gift is money (not an in-kind event cost, not an item the firm itself reports) to one of the member's own
-committees (campaign, joint fundraising, leadership PAC), and the committee has not refunded or reimbursed it nor the PAC voided it. Date (ruling
-R199): an individual's gift by the receiving committee's line under the giver's own name; a PAC's gift by the PAC's own report; without either,
-the LD-203 date. That date decides the registration test and the named quarter. Split: named = a lobbyist the firm's LD-1/LD-2 for that client names
-for the quarter of the gift; other = another lobbyist at the firm; firm PAC = the outside firm's registered PAC. The company's own PAC is shown apart.
-Window: every report and 48-hour notice on file at the FEC on the run date, from Jan. 1, 2023 (coverage.tsv); LD-203s filed to the mid-year 2026 reports.
+What changed in v3. v2 matched a committee line to a lobbyist only when every space-separated part of the roster surname appeared among the
+line's surname parts, and the first letters agreed (tools/recipient2.py; the same test in gifts2.fec_match and combine2.same_person). A surname
+filed without its hyphen or space ('CARLYODER' for Carl-Yoder), split by a space, truncated, or a first name filed as a short form with another
+initial ('BILL' for William) could not match, so such a line was never read as a lobbyist's. v3 (tools/namematch3.py) compares surnames with
+punctuation, spaces, accents and suffixes removed, double surnames in either order or in part, truncations of 5+ letters, and first names by
+initial, short form, prefix, middle name or nickname; and it reads ActBlue's and WinRed's earmarked lines (2025-26 e-filings; 2023-24 lake bulk).
+A name match is only a candidate: it is counted only with a positive tie on the line (tools/decide3.py): employer or occupation naming the firm, or a
+lobbying occupation with a blank or requested employer, a first name agreeing in full and an LD-203 under the firm that year. Otherwise: in doubt (not
+counted), or rejected where the line itself says otherwise (another employer, retired, another occupation, a first name that differs).
 
-Two readings are given for each member: (a) items on the lobbyists' or firms' own LD-203s; (b) those plus gifts only the committees' reports show.
-And two start dates: from 2023 (this measurement) and from 2024 (the three-chairmen repository).
+TOTALS BY MEMBER, v3 (v2 in brackets where different). (b) = with the committees' reports; (a) = the lobbyists' own LD-203s only.
+  NVIDIA'S FIRMS
+    Mast       (b) from 2023 $14,375 [$14,125]; (a) from 2023 $12,625; (b) from 2024 $14,375 [$14,125]; (a) from 2024 $12,625; named $1,500; other $8,375 [$8,125]; firm PAC $4,500; gifts 19 [18]
+    Meeks      (b) from 2023 $14,650; (a) from 2023 $13,150; (b) from 2024 $14,650; (a) from 2024 $13,150; named $0; other $13,650; firm PAC $1,000; gifts 18
+    Crawford   (b) from 2023 $1,500; (a) from 2023 $1,500; (b) from 2024 $1,000; (a) from 2024 $1,000; named $0; other $1,500; firm PAC $0; gifts 2
+    Himes      (b) from 2023 $2,000; (a) from 2023 $2,000; (b) from 2024 $2,000; (a) from 2024 $2,000; named $0; other $1,000; firm PAC $1,000; gifts 2
+    Moolenaar  (b) from 2023 $2,875; (a) from 2023 $2,875; (b) from 2024 $2,875; (a) from 2024 $2,875; named $2,625; other $250; firm PAC $0; gifts 4
+    Khanna     (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    Scott      (b) from 2023 $28,000; (a) from 2023 $5,000; (b) from 2024 $27,000; (a) from 2024 $4,000; named $2,500; other $23,000; firm PAC $2,500; gifts 8
+    Warren     (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    The eight  (b) from 2023 $63,400 [$63,150]; (a) from 2023 $37,150; (b) from 2024 $61,900 [$61,650]; (a) from 2024 $35,650; named $6,625; other $47,775 [$47,525]; firm PAC $9,000; gifts 53 [52]
+  ANTHROPIC'S FIRMS
+    Mast       (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    Meeks      (b) from 2023 $1,500; (a) from 2023 $0; (b) from 2024 $1,500; (a) from 2024 $0; named $0; other $1,500; firm PAC $0; gifts 2
+    Crawford   (b) from 2023 $6,000; (a) from 2023 $6,000; (b) from 2024 $6,000; (a) from 2024 $6,000; named $3,500; other $2,500; firm PAC $0; gifts 2
+    Himes      (b) from 2023 $500; (a) from 2023 $500; (b) from 2024 $500; (a) from 2024 $500; named $0; other $500; firm PAC $0; gifts 1
+    Moolenaar  (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    Khanna     (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    Scott      (b) from 2023 $1,500; (a) from 2023 $500; (b) from 2024 $1,500; (a) from 2024 $500; named $0; other $1,500; firm PAC $0; gifts 2
+    Warren     (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    The eight  (b) from 2023 $9,500; (a) from 2023 $7,000; (b) from 2024 $9,500; (a) from 2024 $7,000; named $3,500; other $6,000; firm PAC $0; gifts 7
 
-ANTHROPIC'S FIRMS
-                 named     other  firm PAC  total (b) gifts | LD-203 (a) | (b) from 2024 (a) from 2024 | apart: in-kind/reimbursed, voided, company PAC
-  Mast              $0        $0        $0         $0     0 |         $0 |            $0            $0 | $0, $0, $2,500
-  Meeks             $0    $1,500        $0     $1,500     2 |         $0 |        $1,500            $0 | $0, $0, $2,500
-  Crawford      $3,500    $2,500        $0     $6,000     2 |     $6,000 |        $6,000        $6,000 | $0, $0, $1,000
-  Himes             $0      $500        $0       $500     1 |       $500 |          $500          $500 | $0, $0, $2,000
-  Moolenaar         $0        $0        $0         $0     0 |         $0 |            $0            $0 | $0, $0, $0
-  Khanna            $0        $0        $0         $0     0 |         $0 |            $0            $0 | $0, $0, $0
-  Scott             $0    $1,500        $0     $1,500     2 |       $500 |        $1,500          $500 | $0, $0, $0
-  Warren            $0        $0        $0         $0     0 |         $0 |            $0            $0 | $0, $0, $0
-  The eight     $3,500    $6,000        $0     $9,500     7 |     $7,000 |        $9,500        $7,000 | $0, $0, $8,000
+CHANGED GIFTS (CHANGES_v3.tsv)
+  mast | SAMANTHACARLYODER | 250.00 | file 1920222 line 1377 | nvidia: row: (none) -> nvidia lobbyist contribution; $250.00; counted yes; other (new in v3: committee line, name: surname without punctuation or spaces; first name as filed; tie: employer or occupation); file 1920222 line 1377 (SA11AI; $250.00) C00632257 CARLYODER, SAMANTHA
 
-NVIDIA'S FIRMS
-                 named     other  firm PAC  total (b) gifts | LD-203 (a) | (b) from 2024 (a) from 2024 | apart: in-kind/reimbursed, voided, company PAC
-  Mast          $1,500    $8,125    $4,500    $14,125    18 |    $12,625 |       $14,125       $12,625 | $0, $0, $0
-  Meeks             $0   $13,650    $1,000    $14,650    18 |    $13,150 |       $14,650       $13,150 | $973.31, $0, $0
-  Crawford          $0    $1,500        $0     $1,500     2 |     $1,500 |        $1,000        $1,000 | $0, $0, $0
-  Himes             $0    $1,000    $1,000     $2,000     2 |     $2,000 |        $2,000        $2,000 | $0, $1,000, $0
-  Moolenaar     $2,625      $250        $0     $2,875     4 |     $2,875 |        $2,875        $2,875 | $0, $0, $0
-  Khanna            $0        $0        $0         $0     0 |         $0 |            $0            $0 | $0, $0, $0
-  Scott         $2,500   $23,000    $2,500    $28,000     8 |     $5,000 |       $27,000        $4,000 | $0, $0, $0
-  Warren            $0        $0        $0         $0     0 |         $0 |            $0            $0 | $0, $0, $0
-  The eight     $6,625   $47,525    $9,000    $63,150    52 |    $37,150 |       $61,650       $35,650 | $973.31, $1,000, $0
+CANDIDATES READ (tables/candidates_v3.tsv: one per committee or conduit line and roster lobbyist whose names match, 2023 to the latest report on file)
+  anthropic: counted 3; in doubt 1; in doubt, outside registration 5; matched to an LD-203 item 15; rejected 4211; same gift as a committee line (context) 1111; tied, outside registration 5; ALL candidates read 5351
+  nvidia: counted 7; in doubt 3; in doubt, outside registration 19; matched to an LD-203 item 76; rejected 7872; same gift as a committee line (context) 2188; tied, outside registration 18; ALL candidates read 10183
+  "counted" lines are those with a tie inside the registration; counted gifts are in gifts.tsv. Context lines are conduit lines of a gift the committee also lists.
 
-Shown apart, not added (gifts.tsv, counted = no, with the record):
-  - Mast, -: MATTHEW B. KEELEN (THE VOGEL GROUP), $1,000.00 dated 2025-08-04 [receiving committee's date (individual)]: not counted: dated before the firm's registration by the committee's date (Mast for Congress lists Matthew Keelen's $1,000 on 2025-08-04, file 1920222 line 1209; The Vogel Group's Nvidia registration took effect 2025-08-05); the lobbyist's own report dates $1,000 Dec. 31, 2025 (every item on his LD-203s is dated on a quarter's last day); the committee lists $1,000 on that date from Jennifer Keelen, employer as filed Keelen Comm, at the same filed address (file 1932456 line 1738)
-  - Mast, anthropic: ANTHROPIC PBC POLITICAL ACTION COMMITTEE (ANTHROPAC) (ANTHROPIC), $2,500.00 dated 2026-07-07 [PAC's own report date (R199)]: company PAC: shown apart, never added
-  - Meeks, nvidia: BGR GOVERNMENT AFFAIRS (organization report) (BGR GOVERNMENT AFFAIRS), $973.31 dated 2026-04-17 [PAC's own report date (R199)]: paid back (reimbursed): the committee paid BGR PAC $973.00 on 2026-06-30 for "Catering & Venue Rental" (file 1994519 line 172)
-  - Meeks, anthropic: ANTHROPIC (organization report) (ANTHROPIC), $2,500.00 dated 2026-06-29 [PAC's own report date (R199)]: company PAC: shown apart, never added
-  - Crawford, anthropic: ANTHROPIC PBC POLITICAL ACTION COMMITTEE (ANTHROPAC) (ANTHROPIC), $1,000.00 dated 2026-07-07 [PAC's own report date (R199)]: company PAC: shown apart, never added
-  - Himes, nvidia: BHFS-E PC PAC (Brownstein Hyatt Farber Schreck PAC) (BROWNSTEIN HYATT FARBER SCHRECK, LLP), $1,000.00 dated 2025-09-02 [PAC's own report date (R199)]: paid back (uncashed): the PAC's own report voids it: Uncashed 9/2/25 Contribution ($-1,000.00, 2026-04-20, file 1976408 line 189)
-  - Himes, anthropic: ANTHROPIC PBC POLITICAL ACTION COMMITTEE (ANTHROPIC), $2,000.00 dated 2026-09-25 [PAC's own report date (R199)]: company PAC: shown apart, never added
+IN DOUBT, NOT COUNTED, inside a registration on the line's date (tables/in_doubt.tsv): 4 lines, $4,255
+  khanna nvidia: Jones, Rachel 2025-03-12 $3,500 (report; file 1886959 line 1682); roster: RACHEL JONES HENSLER (THE NICKLES GROUP, LLC); one part of a double surname; first name as filed; employer Information Requested, occupation Information Requested, Jacksonville FL
+  khanna nvidia: URBAN, DAVID 2025-12-21 $5 (conduit-efile; conduit C00401224 file 1953256 tran SA11AI_763454368); roster: DAVID URBAN (BGR GOVERNMENT AFFAIRS); as v2 (surname parts and first initial); employer SELF EMPLOYED, occupation SELF EMPLOYED, SEATTLE WA
+  mast nvidia: BECCHI, ROSEMARY 2025-11-21 $500 (report; file 1932456 line 64); roster: ROSEMARY BECCHI (BROWNSTEIN HYATT FARBER SCHREC); as v2 (surname parts and first initial); employer INFORMATION REQUESTED PER BEST EFFORTS, occupation INFORMATION REQUESTED PER BEST EFFORTS, MILLBURN NJ
+  mast anthropic: FARR, CAROL M. 2026-06-03 $250 (report; file 2043226 line 514); roster: CAROLINE FARR (CONTINENTAL STRATEGY, LLC); as v2 (surname parts and first initial); employer INFORMATION REQUESTED PER BEST EFFORTS, occupation INFORMATION REQUESTED PER BEST EFFORTS, WAUCHULA FL
+  (and 24 lines in doubt on dates outside the firm's registration: not countable on either reading)
 
-GENERAL COUNTS (items 1-3 and 6 of the correction brief; each with its control in tools/checks2.py)
-  1. Items by a firm, a firm's PAC or a company PAC: 17 rows; classes: company PAC contribution 4; firm PAC contribution 10; item on the firm's own LD-203 (the firm as giver, not its PAC) 1; item on the firm's own LD-203 (the firm as giver, not its PAC); on the PAC's own report as in-kind contributions (event costs) 2.
-     Of them on the PAC's own report: 17; in-kind (event costs): 2; reimbursed: 1; voided as uncashed: 1.
-     LD-203 items with no committee line: 8 (Mast EDWARD RANDALL ROYCE $5,000.00: not counted; Mast ADAM STEINMETZ $125.00: counted; Meeks BGR GOVERNMENT AFFAIRS (organization report) $973.31: not counted; Himes BROWNSTEIN HYATT FARBER SCHRECK, LLP (organization report) $1,000.00: not counted; Moolenaar TRIPP MCKEMEY $500.00: not counted; Moolenaar BGR GOVERNMENT AFFAIRS (organization report) $3,971.85: not counted; Scott NORMAN BROWNSTEIN $5,000.00: not counted; Scott NORMAN BROWNSTEIN $900.00: not counted).
-     Individual lobbyists' gifts searched for refunds in the committees' payments: 106 rows (2025-26 e-filed Schedule B lines of all 22 committees; 2023-24 counted gifts by FEC API queries); refunds found: 0.
-     Non-FECA LD-203 items (honorary, meeting, inaugural): 10 on the roster firms' reports, 0 to any of the eight.
-     Payments by the eight's committees to roster firms or their PACs (payments_to_givers.tsv): Meeks 2026-06-30 BGR PAC $973.00 "Catering & Venue Rental"; Mast 2026-01-15 BROWNSTEIN HYATT FARBER SCHRECK $450.00 "EVENT FACILITY FEE".
-  2. LD-203 items with no committee line under the lobbyist's own name on the LD-203 date, checked for a same-date same-amount line under another name at the same filed address or surname: 25 items; found 2 (aliases.tsv, context only): Mast: MATTHEW B. KEELEN 2025-12-31 -> C00632257 KEELEN, JENNIFER (same surname and same filed address); Moolenaar: TRIPP MCKEMEY 2024-04-10 -> C00561530 MCKEMEY, GEORGE (same surname).
-     Items placed by the only own-name line in the LD-203's half-year (none within 75 days): 2.
-  3. Coverage: 22 committees, every report and notice on file (coverage.tsv). Notices read: 207 of 207; files missing: 0.
-     Mast      C00632257 MAST FOR CONGRESS                  campaign                 last report to 2026-10-14; notices to 2026-10-29; coverage end 2026-10-29
-     Mast      C00583161 MAST VICTORY COMMITTEE             joint fundraising        last report to 2026-10-14; notices to -; coverage end 2026-10-14
-     Mast      C00583153 VALOR PAC                          leadership PAC           last report to 2026-10-14; notices to -; coverage end 2026-10-14
-     Meeks     C00430991 FRIENDS FOR GREGORY MEEKS          campaign                 last report to 2026-10-14; notices to 2026-10-30; coverage end 2026-10-30
-     Meeks     C00833319 MEEKS VICTORY                      joint fundraising        last report to 2026-09-30; notices to -; coverage end 2026-09-30
-     Meeks     C00377143 BUILD AMERICA PAC                  leadership PAC           last report to 2026-10-14; notices to -; coverage end 2026-10-14
-     Crawford  C00462374 CRAWFORD FOR CONGRESS              campaign                 last report to 2026-10-14; notices to 2026-10-29; coverage end 2026-10-29
-     Crawford  C00927939 CRAWFORD VICTORY COMMITTEE         joint fundraising        last report to 2026-10-14; notices to -; coverage end 2026-10-14
-     Crawford  C00570770 RURAL AMERICA COUNTS PAC (RAC PAC) leadership PAC           last report to 2026-10-14; notices to -; coverage end 2026-10-14
-     Himes     C00434191 HIMES FOR CONGRESS                 campaign                 last report to 2026-10-14; notices to 2026-10-30; coverage end 2026-10-30
-     Himes     C00494112 BEEPAC (BUILDING ECONOMIC EMPOWERM leadership PAC           last report to 2026-10-14; notices to -; coverage end 2026-10-14
-     Moolenaar C00561530 MOOLENAAR FOR CONGRESS             campaign                 last report to 2026-10-14; notices to 2026-10-31; coverage end 2026-10-31
-     Moolenaar C00938795 MOOLENAAR VICTORY FUND             joint fundraising        last report to 2026-09-30; notices to -; coverage end 2026-09-30
-     Moolenaar C00583526 TOGETHER UNITED FOR LIBERTY, INTEG leadership PAC           last report to 2026-10-14; notices to -; coverage end 2026-10-14
-     Khanna    C00503185 RO FOR CONGRESS INC                campaign                 last report to 2026-10-14; notices to 2026-10-27; coverage end 2026-10-27
-     Scott     C00540302 TIM SCOTT FOR AMERICA              campaign                 last report to 2026-09-30; notices to 2022-11-02; coverage end 2026-09-30
-     Scott     C00776526 TIM SCOTT VICTORY FUND             joint fundraising        last report to 2026-09-30; notices to -; coverage end 2026-09-30
-     Scott     C00827519 TOMORROW IS MEANINGFUL PAC - FEDER leadership PAC (federal) last report to 2026-09-30; notices to -; coverage end 2026-09-30
-     Scott     C00495887 TOMORROW IS MEANINGFUL PAC         leadership PAC           last report to 2026-09-30; notices to -; coverage end 2026-09-30
-     Warren    C00500843 WARREN FOR SENATE, INC.            campaign                 last report to 2026-09-30; notices to 2024-10-30; coverage end 2026-09-30
-     Warren    C00916700 FIGHT AND WIN FUND                 joint fundraising        last report to 2026-09-30; notices to -; coverage end 2026-09-30
-     Warren    C00912543 FIGHT PAC                          leadership PAC           last report to 2026-10-14; notices to -; coverage end 2026-10-14
-     Entered with the wider coverage: Meeks nvidia BHFS-E PC PAC (Brownstein Hyatt Farber Schreck PAC) $1,000.00 (file 2042448 line 7, 48-hour notice, committee date 2026-10-26; PAC's own report 2026-09-24).
-  6. PAC rows dated by the PAC's own report: 17; dates changed from v1: 10; rows where the available dates fall on different sides of a registration start or end: 1 (date_straddles.tsv: Mast MATTHEW B. KEELEN: rule decides outside: not counted).
+REVERSE CHECK: counted gifts whose committee line agrees with the lobbyist's name only by initial or with another first name: 0
 
-CHANGES FROM v1 (CHANGES_v2.tsv): READ_SUMMARY.txt printed total: 1; by_member.tsv nvidia_firmpac_usd: 1; by_member.tsv nvidia_other_gifts: 1; by_member.tsv nvidia_other_usd: 1; by_member.tsv nvidia_total_gifts: 1; by_member.tsv nvidia_total_usd: 2; coverage.tsv coverage end: 22; gifts.tsv class: 1; gifts.tsv client_side: 1; gifts.tsv committee_date: 2; gifts.tsv counted: 2; gifts.tsv gift date: 11; gifts.tsv item_class (new column): 8; gifts.tsv row: 5.
+SENTENCES TRUE UNDER EVERY BASIS, v3 ((a) or (b); from 2023 or from 2024)
+ - hfac: Mast: from lobbyists and PACs of firms registered for Nvidia $12,625 to $14,375 ($1,500 from lobbyists named for Nvidia); for Anthropic nothing; Meeks: from lobbyists and PACs of firms registered for Nvidia $13,150 to $14,650 (nothing from lobbyists named for Nvidia); for Anthropic $0 to $1,500
+ - hpsci: Crawford: from lobbyists and PACs of firms registered for Nvidia $1,000 to $1,500 (nothing from lobbyists named for Nvidia); for Anthropic $6,000; Himes: from lobbyists and PACs of firms registered for Nvidia $2,000 (nothing from lobbyists named for Nvidia); for Anthropic $500
+ - china: Moolenaar: from lobbyists and PACs of firms registered for Nvidia $2,875 ($2,625 from lobbyists named for Nvidia); for Anthropic nothing; Khanna: from lobbyists and PACs of firms registered for Nvidia nothing (nothing from lobbyists named for Nvidia); for Anthropic nothing
+ - banking: Scott: from lobbyists and PACs of firms registered for Nvidia $4,000 to $28,000 ($2,500 from lobbyists named for Nvidia); for Anthropic $500 to $1,500; Warren: from lobbyists and PACs of firms registered for Nvidia nothing (nothing from lobbyists named for Nvidia); for Anthropic nothing
+ - all: Nvidia's firms $35,650 to $63,400 ($6,625 named); Anthropic's firms $7,000 to $9,500 ($3,500 named).
 
-SENTENCES TRUE UNDER EVERY BASIS ((a) or (b); from 2023 or from 2024). "A lobbyist's gift is the lobbyist's own; the reports do not show whether a client asked for it" once per set.
- - hfac: "Mast: from lobbyists and PACs of firms registered for Nvidia $12,625 to $14,125 ($1,500 from lobbyists named for Nvidia); for Anthropic nothing (nothing named); Meeks: from lobbyists and PACs of firms registered for Nvidia $13,150 to $14,650 (nothing from lobbyists named for Nvidia); for Anthropic $0 to $1,500 (nothing named)."
- - hpsci: "Crawford: from lobbyists and PACs of firms registered for Nvidia $1,000 to $1,500 (nothing from lobbyists named for Nvidia); for Anthropic $6,000 ($3,500 named); Himes: from lobbyists and PACs of firms registered for Nvidia $2,000 (nothing from lobbyists named for Nvidia); for Anthropic $500 (nothing named)."
- - china: "Moolenaar: from lobbyists and PACs of firms registered for Nvidia $2,875 ($2,625 from lobbyists named for Nvidia); for Anthropic nothing (nothing named); Khanna: from lobbyists and PACs of firms registered for Nvidia nothing (nothing from lobbyists named for Nvidia); for Anthropic nothing (nothing named)."
- - banking: "Scott: from lobbyists and PACs of firms registered for Nvidia $4,000 to $28,000 ($2,500 from lobbyists named for Nvidia); for Anthropic $500 to $1,500 (nothing named); Warren: from lobbyists and PACs of firms registered for Nvidia nothing (nothing from lobbyists named for Nvidia); for Anthropic nothing (nothing named)."
- - all: "Counted the same way for both companies, lobbyists and PACs of firms registered to lobby for Nvidia gave the eight $35,650 to $63,150 ($6,625 from lobbyists the firms named for Nvidia); at firms registered for Anthropic, $7,000 to $9,500 ($3,500 named). Khanna and Warren: none from either."
-   Date line for every set: gifts dated Jan. 2023 to the last report or notice on file (from 2026-09-30 to 2026-10-31 by committee; coverage.tsv), LD-203s to June 30, 2026.
+CARDS AFFECTED (cards_affected.tsv)
+  hfac card 5 body: $14,125 -> $14,375 (Mast, nvidia firms, total, with committee reports (b), from 2023)
+  all card 13 body: $14,125 -> $14,375 (Mast, nvidia firms, total, with committee reports (b), from 2023)
+  hfac card 5 body: $11,125 -> $11,375 (Mast, BROWNSTEIN HYATT FARBER SCHRECK, LLP, dollars)
+  hfac card 5 body: 14 lobbyists -> 15 lobbyists (Mast, BROWNSTEIN HYATT FARBER SCHRECK, LLP, lobbyists)
+  hfac card 9 body: 38 counted gifts -> 39 counted gifts (set hfac: both companies, counted gifts)
+  hfac card 5 body: 30 lobbyists -> 31 lobbyists (set hfac: both companies, lobbyists counted)
+  hfac card 5 body: of the 30 lobbyists -> of the 31 lobbyists (set hfac: both companies, lobbyists counted)
+  china card 10 body: $63,150 -> $63,400 (set all: nvidia, total (b))
+  all card 1 body: $63,150 -> $63,400 (set all: nvidia, total (b))
+  all card 13 headline: $63,150 -> $63,400 (set all: nvidia, total (b))
+  all card 13 body: $63,150 -> $63,400 (set all: nvidia, total (b))
+  all card 13 body: $47,525 -> $47,775 (set all: nvidia, other lobbyists)
+  hfac card 5 headline check: Nvidia side: Mast and Meeks "over $12,500 each"; Anthropic side: "nothing to Mast", "$1,500 to Meeks" by his committee's report: HOLDS on every basis: v3 Mast Nvidia $12,625 to $14,375, Meeks $13,150 to $14,650 across (a)/(b) and from 2023/2024
+  all card 13 headline check: Since 2023 ... gave six of the eight $63,150; at Anthropic's firms, four received $9,500: CHANGES: v3: Nvidia's firms $63,400 (b) from 2023 (was $63,150); six of the eight still; Anthropic $9,500 to four, unchanged; (a) $37,150 unchanged
+  banking card 9 headline check: Scott $28,000 (Nvidia), $1,500 (Anthropic); Warren nothing: HOLDS on every basis: v3 unchanged
+  china card 1 headline check: no lobbyist figure in the headline; the body's Moolenaar $2,875 and Khanna $0: HOLDS on every basis: v3 unchanged
+  hpsci card 1-2 headline check: no lobbyist figure in a headline; body figures Crawford $6,000/$1,500, Himes $500/$2,000: HOLDS on every basis: v3 unchanged
 
-Not yet public: LD-203s for July-Dec. 2026 (due Jan. 30, 2027); Q4 2026 LD-2s (due Jan. 20, 2027); the House committees' post-general reports (due Dec. 3, 2026);
-the Senators' committees' year-end reports (due Jan. 31, 2027). Gifts under $200 a committee need not itemise (only an LD-203 shows them).
-CHECKS: work/checks2_run{1,2,3}.out (tools/checks2.py).
+CONTROLS (work/controls3.tsv, tools/controls3.py): 29 run, 0 failed.

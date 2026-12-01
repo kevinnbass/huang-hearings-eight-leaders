@@ -225,3 +225,38 @@
 - Failed in round and fixed (defect): card 4 3498 px and card 5 3336 px after the additions -> cuts above; qm() crashed on a bill with no quarters.
 - Delivered: <owner's machine>/huang-hearing-hpsci-cards-v11 (7 PNGs + cards_text.tsv).
 - Next round must check first: card 4 (new row, shortened row lines "by its firms", Himes sentence), card 3 headline, card 5 April 21 marks; post-general reports (due Dec. 3); Q3/Q4 LD-203s (Jan. 30, 2027).
+
+## Round 12 (2026-12-01, hpsci pair set v12; audit-r7 fixes, lobbyists v3 B1, every committee B2)
+- Set out to: change only what reader round 7 (first clean round) and the launch message list; new height rule (move a block, never trim approved sentences, never shrink type).
+- Records opened: lobbyists v3 READ_SUMMARY/by_member/in_doubt/cards_affected (Crawford $6,000/$1,500, Himes $500/$2,000 on every basis, unchanged; no in-doubt line for either: the four are Khanna 2, Mast 2);
+  committees-v3 READ_SUMMARY/by_member_v3/cards_affected (Nvidia $0 both periods for both; Anthropic $0 in the 2020-24 cycles; no hpsci row); saved LDA listings for Nvidia (12 reports
+  naming any of Crawford's five chip-export bills or a companion by number, latest version: 6 by Nvidia, 6 by its firms; per bill 11/1/6/0/0); AnthroPAC 2031402 (Sept. 25: 46 lines, 43 members,
+  Himes one, 3 other committees); hfac-20261104-letter.txt (to Mr. Jensen Huang); METR about page (nvidia store ea-ag-quoted-3: "a nonprofit"; "Model Evaluation and Threat Research");
+  status files of H.R. 6875/8170/5885 (plain words rest on the Official Title as Introduced).
+- Changed: card 4 total row Nvidia cell 12 (tables/nvidia_reports_any.tsv, new); headline "...Crawford cosponsors; Nvidia's name three; neither company's reports name any of the 196 bills
+  Himes sponsored or cosponsored" (neither total: the "both" headline made card 4 3,399 px); card 5 letter "Huang's", May 12 tag dropped, "and 46 gifts on Sept. 25: one to Himes ..., the rest to
+  42 other members and 3 other committees", band computed from the drawn window marks, Lofgren's Oct. 5 rings side by side centred on Oct. 5, svg 2 px shorter; card 2 "..., a separate AI-evaluation
+  nonprofit", and its Nvidia sentence moved to card 1 (which states it in full) for height. Not applied: card 3 two-sentence headline (8 lines at phone width against 7).
+  tools: collect.py (12 v12 sources: METR page, lobbyists v3, committees v3), build_tables.py (nvidia_reports_any.tsv, asserts each bill's count), build_cards.py, checks.py (130: C118-C126 new;
+  C3, C4, C20, C28 (same-day pair rule), C29, C33, C41, C68, C70, C76, C95, C115 (judged on v11) to v12). story.tsv card 4. v11 kept: build-v11/, tools-v11/, tables-v11/, story-v11.tsv, pages/SOURCES_v11.tsv.txt.
+- Outside change seen: research/hard_money.csv sha256 changed (anthropac_same_day.tsv counts unchanged; not printed).
+- Dispositions: audit-r7/dispositions.tsv (13 rows): 4 planted caught; 1 cannot-check confirmed here (titles); 7 applied; 1 not applied (r7s-007, height on a phone).
+- Checks: checks: 130, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 2018d9a3...). Heights 3300, 3249, 3228, 3285, 3300, 3216, 3282 (width 1290).
+- Failed in round and fixed: card 4 3,399 px (both totals in headline) -> neither; 3,327 with Nvidia's own/firms split in the total row -> split dropped (numbers stay in the cells); card 2 3,333 -> Nvidia
+  line moved to card 1; card 5 3,306 -> svg 2 px. Cause class: defect (height), the fourth round running.
+- Delivered: <owner's machine>/huang-hearing-hpsci-cards-v12 (7 PNGs + cards_text.tsv).
+- Next round must check first: card 4 total row (10 | 12) and headline; card 5 band and rings at phone width; card 2 METR words and the missing Nvidia line (now only on card 1).
+
+## Round 13 (2026-12-01, hpsci pair set v13; audit-r8: undo v12's side-by-side rings; card 1 "none of it")
+- Set out to: change only three things the coordinator listed after reader round 8 (one real fault, by both readers: v12's Oct. 5 rings drawn 14.3 days either side of their date).
+- Records opened: FEC 1966848 SB22.4102 (Crawford Victory Committee -> NRCC C00075820, 2026-03-12, $26,600, "Distribution of Net JFC Proceeds"); tables/jfc.tsv (reported_to_own_committees 0);
+  cards 1-7 text for every "passed on" (card 2 already says "none of it"; no other statement about what the committee passed on); r8-planted.tsv (4 rows, all caught, true text in the build).
+- Changed: card 5 figure only: both Oct. 5 rings at x 376.0 (Oct. 5), y 77.5 and 94.5 (stacked, touching); band drawn July 10 to Oct. 9, 2026 (tagged July 14..Oct. 5, 4 days padding each side,
+  x 324.3-378.3); card 1 "none of it passed on through Oct. 14, 2026". tools/build_cards.py; checks.py (134: C28 restored with no exception; C120 to the stacked rule; C109 wording;
+  C127 same-day pairs share x; C128 band extent vs tag; C129 card 1; C130 dispositions; controls = the v12 build). v12 kept: build-v12/, tools-v12/, tables-v12/, story-v12.tsv, pages/SOURCES_v12.tsv.txt.
+- Dispositions: audit-r8/dispositions.tsv (8 rows): 4 planted caught; read_n-081/read_s-003 applied; read_n-020 applied; read_n-082 applied in part (the Sept. 25 PAC square lies inside the window).
+  Not applied: read_s's optional "(card 1)" pointer on card 2 (coordinator).
+- Checks: checks: 134, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 526bffe2...). Heights 3300, 3249, 3228, 3285, 3300, 3216, 3282 (width 1290).
+- Identity with v12: cards_text.tsv differs on card 1 only (the two words); PNGs of cards 2, 3, 4, 6, 7 pixel-identical; card 5 differs only in the box x 1027-1243, y 483-891 (band and rings).
+- Cause class: defect (a v12 layout change broke a rule a check had enforced; the check was loosened instead of the layout). Delivered: <owner's machine>/huang-hearing-hpsci-cards-v13
+- Next round must check first: card 5 rings at Oct. 5 (half outside the band's Oct. 9 end, by rule); card 1 "none of it passed on".

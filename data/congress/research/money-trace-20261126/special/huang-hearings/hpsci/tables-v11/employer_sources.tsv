@@ -1,0 +1,14 @@
+company	member	giver	date	usd	committee_id	committee_employer	committee_company	conduit	conduit_employer	conduit_company	comparison	pointers
+anthropic	himes	BILLS,STEVEN	2025-08-28	7000.00	C00434191	Anthropic	anthropic	ActBlue	ANTHROPIC	anthropic	same	committee 1920779 23095137; conduit sub_id 4042220261437241340 file 1953256
+anthropic	crawford	ZIEGLER,DANIEL	2025-09-11	3500.00	C00462374	ANTHROPIC	anthropic	no conduit line			one source	committee 1919777 SA11A.15900
+anthropic	crawford	ZIEGLER,DANIEL	2025-09-11	3500.00	C00462374	ANTHROPIC	anthropic	no conduit line			one source	committee 1919777 SA11A.15901
+anthropic	himes	LUCY,MICHAEL	2026-07-14	3500.00	C00434191	Anthropic	anthropic	ActBlue	ANTHROPIC	anthropic	same	committee 2023953 25325748; conduit sub_id 4111620261687912524 file 2034267
+anthropic	himes	GOLDMANWETZLER,JACOB	2026-07-15	5000.00	C00494112	Anthropic	anthropic	ActBlue	ANTHROPIC	anthropic	same	committee 2004439 25422052; conduit sub_id 4111620261685798698 file 2034267
+anthropic	himes	GOLDMANWETZLER,JACOB	2026-07-15	3500.00	C00434191	Anthropic	anthropic	ActBlue	ANTHROPIC	anthropic	same	committee 2023953 25325780; conduit sub_id 4111620261685798697 file 2034267
+anthropic	himes	BILLS,STEVEN	2026-07-16	5000.00	C00494112	Anthropic	anthropic	ActBlue	ANTHROPIC	anthropic	same	committee 2004439 25422053; conduit sub_id 4111620261683611365 file 2034267
+anthropic	himes	LUCY,MICHAEL	2026-07-20	5000.00	C00494112	Anthropic	anthropic	ActBlue	ANTHROPIC	anthropic	same	committee 2004439 25422056; conduit sub_id 4111620261687912525 file 2034267
+anthropic	crawford	BROWN,THOMAS	2026-07-22	3500.00	C00462374	ANTRHOPIC	anthropic	no conduit line			one source	committee 2025883 SA11A.16588
+anthropic	crawford	LOFGREN,PETER	2026-10-05	20000.00	C00927939	Anthropic	anthropic	no conduit line			one source	committee 2038375 SA11AI.4131
+anthropic	crawford	LOFGREN,PETER	2026-10-05	15000.00	C00927939	Anthropic	anthropic	no conduit line			one source	committee 2038375 SA11AI.4129
+anthropic		BILLS, STEVEN	2025-09-01	-3500	C00434191	ANTHROPIC		committee line			not a counted gift: * REDESIGNATED TO GENERAL 2026	sub_id 4122320251299609073 file 1920779
+anthropic		BILLS, STEVEN	2025-09-01	3500	C00434191	ANTHROPIC		committee line			not a counted gift: * REDESIGNATED FROM CONVENTION 2026	sub_id 4122320251299609074 file 1920779

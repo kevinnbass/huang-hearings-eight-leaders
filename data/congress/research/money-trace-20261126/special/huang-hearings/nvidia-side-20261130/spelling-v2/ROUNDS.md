@@ -21,3 +21,7 @@ Failed / tried: the bulk file as primary source (it omits Warren's Q3 2026 and m
 Next round must check first: post-general reports (due Dec. 3, 2026) and ActBlue/WinRed after Oct. 14 (rerun scan_raw.py: skips done files;
 then recount.py, recount.py --plant, tables.py, checks.py, summary.py); whether the session applies spelling_patch.diff to the measurement and the
 16 wording changes in cards_affected.tsv (all and banking sets); first-filed versions of 2020-21 amendments (before the archive) were not read.
+
+## Round 2 (2026-11-30; refunds, coordinator's addition): recorded in round 1's entry above (refunds.tsv, CHECKS C4/C7).
+
+## Round 3 (2026-11-30, ended 2026-12-01T00:34:10Z): committees the measurement's list lacks. Entry, files and results: committees-v3/ROUNDS.md.

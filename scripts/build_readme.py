@@ -85,6 +85,16 @@ def status_line():
         ms = '; '.join(f'{short[s]} {lr[s]["missed"]}' for s in order if lr[s]['missed'])
         out.append(f'Reader round {last}: blocking findings, planted faults excepted, {bl}, each fixed in these versions; '
                    + (f'every planted fault caught ({pl} of {pl}).' if not mi else f'{pl - mi} of {pl} planted faults caught (missed: {ms}).'))
+    # a round still running for some sets that others have finished (their versions here include it)
+    ahead = [(s, r) for s in order for r in rs[s] if r['kind'] == 'reader round' and num(r) > (done_rounds[-1] if done_rounds else 0)]
+    for s, r in ahead:
+        dsp = rd(HH / s / r['round'] / 'dispositions.tsv')
+        blk = [x for x in dsp if 'BLOCKING' in x['class'] and 'planted' not in x['class']]
+        uniq = [x for x in blk if 'same as' not in x['class']]
+        both = len(blk) - len(uniq)
+        out.append(f'The {short[s]} set has finished reader round {num(r)}: {len(uniq)} blocking fault{"s" if len(uniq) != 1 else ""}'
+                   + (f' ({"found by both readers" if both == len(uniq) == 1 else f"{both} found by both readers"})' if both else '')
+                   + f', fixed in its version here; {r["caught"]} of {r["planted"]} planted faults caught.')
     if ip:
         folders = sorted({r['folder'] for r in ip})
         sets = [s for s in order if any(r['set'] == s for r in ip)]
@@ -168,6 +178,23 @@ def main():
         lt.append(f"| {r['name']} | {g(v[0], x['anthropic_total_gifts'])} | {cents(v[1])} | {g(v[2], x['nvidia_total_gifts'])} | {cents(v[3])} |")
     lt.append('| **The eight** | ' + ' | '.join(f'**{cents(round(t, 2))}**' for t in tot) + ' |')
     vals['LOBBYISTS'] = '\n'.join(lt)
+    # lines whose name matches a lobbyist but whose filing shows no tie to the firm: in doubt, not counted (tables/in_doubt.tsv, decision exactly 'in doubt')
+    idt = [x for x in rd(HH / 'lobbyists-both-20261130' / 'tables' / 'in_doubt.tsv') if x['decision'] == 'in doubt']
+    words = {1: 'One line', 2: 'Two lines', 3: 'Three lines', 4: 'Four lines', 5: 'Five lines', 6: 'Six lines'}
+    side = lambda c: sum(1 for x in idt if x['company'] == c)
+    vals['LOB_DOUBT'] = (f"{words.get(len(idt), f'{len(idt)} lines')} to the eight ({cents(round(sum(float(x['amount']) for x in idt), 2))}; "
+                         f"{side('nvidia')} on Nvidia's side, {side('anthropic')} on Anthropic's) carry a name that matches one of these lobbyists but nothing on the "
+                         "filing that ties the giver to the firm; they are in doubt and not counted (`tables/in_doubt.tsv`).") if idt else ''
+    # earlier election cycles, every committee of each leader (spelling-v2/committees-v3/by_member_v3.tsv)
+    C3 = {(r['company'], r['member']): r for r in rd(NV2 / 'committees-v3' / 'by_member_v3.tsv')}
+    wa, e8 = C3[('nvidia', 'warren')], C3[('nvidia', 'the eight')]
+    an8 = C3[('anthropic', 'the eight')]
+    assert float(an8['p2020_24_with_added']) == 0, 'people who list Anthropic gave the eight something in 2020-2024: the sentence must change'
+    vals['EARLIER'] = (f"Earlier election cycles (2020–2024), counted over every committee of each leader: people who list Nvidia gave the eight "
+                       f"{cents(e8['p2020_24_with_added'])} from {e8['p2020_24_people_with_added']} people, {cents(wa['p2020_24_with_added'])} of it to Warren "
+                       f"({cents(wa['p2020_24_current_list'])} to her Senate campaign and {cents(wa['p2020_24_added_committees'])} to "
+                       f"{wa['added_committees_with_lines'].title().replace(' For ', ' for ')}); people who list Anthropic gave them nothing. These years are kept apart "
+                       "from the 2025–26 figures above (`data/congress/research/money-trace-20261126/special/huang-hearings/nvidia-side-20261130/spelling-v2/committees-v3/by_member_v3.tsv`).")
     # chip-export bills each leader sponsors or cosponsors, and how many lobbying reports of each company name each (its bill or companion)
     CB = REPO / 'data/congress/research/money-trace-20261126/special/chip-bills-gap-20261130/leaders.tsv'
     cb = rd(CB)
@@ -191,7 +218,7 @@ def main():
     # the lobbyist table to the rows that touch lobbyist figures; both omitted when the file is absent or empty
     kp = REPO / 'docs' / 'KNOWN_ISSUES.tsv'
     ki = list(csv.DictReader(open(kp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)) if kp.exists() else []
-    setname = lambda x: NAMES.get(x, {'all sets': 'All five sets'}.get(x, x))
+    setname = lambda x: ', '.join(NAMES.get(y, {'all sets': 'All five sets'}.get(y, y)) for y in x.split(', '))
 
     def touches_lobbyists(r):
         if re.search(r'lobbyist', r['issue'] + ' ' + r['card'], re.I):

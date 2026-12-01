@@ -880,8 +880,8 @@ def c62(planted):
     cs = v9() if planted else NOW; p = []
     if 'the two House Foreign Affairs leaders, whose committee Jensen Huang faces Dec. 1' not in cs['1']['headline'] or 'questioning' in cs['1']['headline']: p.append('card 1 headline')
     if 'Gifts from lobbyists at firms registered for either company: card 5.' not in cs['1']['text']: p.append('card 1 pointer')
-    if 'a group to which Anthropic announced $20 million in February and $20 million more on July 21, named Mast in its July 17 ad plan' not in cs['7']['text'] or 'has given $40 million' in cs['7']['text']: p.append('card 7 ads line')   # v11 (r6 read_s 7)
-    if f'all {sum(1 for r in rd(T / "lobbyists_confirm.tsv"))} counted gifts re-read' not in cs['9']['text'] or 'all 38 counted gifts' not in cs['9']['text']: p.append('sources card count')
+    if 'a group to which Anthropic announced $20 million in February and $20 million more on July 21, named Mast among 12 Republican members whose “strong records” its July 17 release said its ads would highlight' not in cs['7']['text'] or 'has given $40 million' in cs['7']['text']: p.append('card 7 ads line')   # v12 (r7 read_s 3)
+    if f'all {sum(1 for r in rd(T / "lobbyists_confirm.tsv"))} counted gifts re-read' not in cs['9']['text'] or 'all 39 counted gifts' not in cs['9']['text']: p.append('sources card count')   # v12: L v3 adds one gift
     return p
 check('C62', 'card 1 headline and pointer, card 7 ads line, sources card count of counted lobbyist gifts (r5 read_s; read_n 6; control: the v9 build)', c62, lambda: True)
 def c63(planted):
@@ -1026,6 +1026,71 @@ def c72(planted):
     if ps['meeks'].get('employer_two_filings_lines') != '2' or ps['mast'].get('employer_two_filings_lines') != '0': p.append('employer_two_filings_lines')
     return p
 check('C72', 'pair_summary.tsv (read by the combined set) carries the v11 fields: chip-export bills per member (leaders.tsv), seven approved, two-filing lines (control: tables-v10)', c72, lambda: True)
+
+# ---- v12 checks (reader round 7; lobbyists v3; height rule). Controls: the v11 build (build-v11/), the r7 planted copies, planted data.
+V11 = HERE / 'build-v11'
+def v11(): return {c['card']: c for c in rd(V11 / 'cards_text.tsv')}
+def c73(planted):
+    # B1 (L v3): card 5's Mast figures, the Brownstein row, the lobbyist count and the bar segment equal L v3 by_member/gifts; card 9's re-read count
+    cs = v11() if planted else NOW; x5 = (V11 if planted else B) / 'hfac-5.html'; p = []
+    bm = {r['member']: r for r in rd(LB / 'tables' / 'by_member.tsv')}; fr = [r for r in rd(T / 'lobbyists_firms.tsv') if r['member'] == 'mast' and r['side'] == 'nvidia' and r['firm'].startswith('BROWNSTEIN')]
+    t5 = cs['5']['text']; tot = float(bm['mast']['nvidia_total_usd']); ppl = sum(int(r['lobbyists']) for r in rd(T / 'lobbyists_firms.tsv'))
+    if f"Nvidia’s firms ${tot:,.0f}" not in t5: p.append(('Mast Nvidia total', tot))
+    if f"for Nvidia {fr[0]['lobbyists']} lobbyists (" not in t5 or f"${float(fr[0]['usd']):,.0f} BGR" not in t5: p.append('Brownstein row')
+    if f'of the {ppl} lobbyists here were' not in t5: p.append(('lobbyist count', ppl))
+    if f'data-seg="mast-n-other" data-usd="{float(bm["mast"]["nvidia_other_usd"]):.2f}"' not in x5.read_text(): p.append('bar segment')
+    if f'all {len(rd(T / "lobbyists_confirm.tsv"))} counted gifts re-read' not in cs['9']['text']: p.append('card 9 count')
+    lo = min(float(bm[m]['nvidia_' + c]) for m in ('mast', 'meeks') for c in BASECOLS)
+    if not (lo > 12500 and 'over $12,500 each' in cs['5']['headline']): p.append('headline floor')
+    return p
+check('C73', 'L v3: card 5 Mast Nvidia $14,375, Brownstein 15 lobbyists $11,375, "3 of the 31", bar segment 8375; card 9 "all 39"; headline floor on every basis (control: the v11 build)', c73, lambda: True)
+def c74(planted):
+    # B1 (L v3 in_doubt.tsv): card 9 states the in-doubt lines in one sentence, amounts and sides, no names; none counted
+    t = (v11() if planted else NOW)['9']['text']; dz = rd(T / 'lobbyists_in_doubt.tsv'); p = []
+    lz = [x for x in rd(LB / 'tables' / 'in_doubt.tsv') if x['member'] in ('mast', 'meeks') and x['decision'] == 'in doubt']
+    if len(dz) != len(lz): p.append('set table differs from L')
+    by = {x['side']: float(x['amount']) for x in dz}
+    want = f"{FMT2['word'](len(dz)).capitalize()} lines to Mast carry a name matching a lobbyist at a firm registered for Nvidia (${by['nvidia']:,.0f}) or for Anthropic (${by['anthropic']:,.0f}) but no employer; neither is counted."
+    if want not in t: p.append('in-doubt sentence')
+    for x in dz:
+        for part in re.findall(r'[A-Z]{3,}', x['name_as_filed'].upper()):
+            if part.title() in t: p.append(('a name of an in-doubt line printed', part))
+    if any(r['giver'].upper().startswith(('ROSEMARY', 'CAROL')) for r in rd(T / 'lobbyists_confirm.tsv')): p.append('an in-doubt line counted')
+    return p
+check('C74', 'L v3: card 9 says the two in-doubt lines to Mast ($500 Nvidia side, $250 Anthropic side) are not counted, no names (control: the v11 build)', c74, lambda: True)
+def c75(planted):
+    # r7 read_n 5 and read_s 3; height rule: card 6 title; card 7 ads row quoting the release word for word; the Sept. 8 Axios row moved to card 6, which carries it
+    cs = v11() if planted else NOW; p = []
+    if 'Chip bills the committee approved, and Meeks’s own' not in cs['6']['text']: p.append('card 6 title')
+    rel = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>|<style.*?</style>', ' ', (PG / 'pfa-consensus-20260717.html').read_text(errors='replace'), flags=re.S))))
+    if 'highlighting the strong records of 12 Republican members of Congress' not in rel: p.append('release words')
+    if 'named Mast among 12 Republican members whose “strong records” its July 17 release said its ads would highlight' not in cs['7']['text']: p.append('card 7 ads row')
+    if 'PRESS' in cs['7']['text'] or not ('Axios, Sept. 8, 2026' in cs['6']['text'] and 'ending its membership in ITI' in cs['6']['text']): p.append('Sept. 8 row not moved to card 6')
+    return p
+check('C75', 'card 6 title "Chip bills the committee approved, and Meeks\'s own"; card 7 ads row with the release\'s "strong records" (checked on the saved release); Sept. 8 Axios row moved to card 6 (control: the v11 build)', c75, lambda: True)
+def c76(planted):
+    # r7 planted faults (../r7-planted.tsv) are not in the build; each original text stands (control: the planted copies)
+    rows = [r for r in rd(HERE.parents[0] / 'audit-r7-controls' / 'r7-planted.tsv') if r['set'] == 'hfac']; p = []
+    if len(rows) != 4: p.append(('planted rows', len(rows)))
+    for r in rows:
+        n = re.search(r'hfac-(\d+)', r['page']).group(1)
+        cp = htmltext(HERE / 'audit-r7' / r['copy'] / r['page']); real = htmltext(B / f'hfac-{n}.html')
+        if r['planted'] not in cp: p.append(('planted text not in the copy', n, r['planted']))
+        if r['planted'] in (cp if planted else real): p.append(('planted text present', n, r['planted']))
+        if r['original'] not in real: p.append(('original text missing', n, r['original']))
+    return p
+check('C76', 'the r7 readers\' planted faults are not in the build; the true texts stand (control: the planted copies)', c76, lambda: True)
+def c77(planted):
+    # round 7 item 4: the shared table carries the seven approved bills, equal to the set's table; a7_text_checks check 31 has number words for seven (static read)
+    MM = HERE.parents[2]; vd = sorted((MM / 'versions').glob('r7-hfac-shared-*'))[-1]
+    sh = rd((vd if planted else MM / 'bills') / 'committee_approved_chip_bills.tsv'); mine = rd(T / 'committee_approved_chip_bills.tsv'); p = []
+    shm = [(r['bill'], r['date'], r['vote']) for r in sh if r['key'] == 'mast']
+    if shm != [(r['bill'], r['date'], r['vote']) for r in mine]: p.append(('shared table differs', len(shm)))
+    a7 = ((vd if planted else MM.parents[1] / 'scripts') / 'a7_text_checks.py').read_text()
+    nw = re.search(r'NW = \{([^}]*)\}', a7).group(1)
+    if f'{len(shm)}: ' not in nw: p.append('check 31 has no number word for the count')
+    return p
+check('C77', 'shared bills/committee_approved_chip_bills.tsv = the set\'s seven rows; a7_text_checks check 31 has a number word for seven (control: the versions copy taken before the change)', c77, lambda: True)
 
 if A.plant_fail:
     check('CP', 'planted FAIL (exit-status control run)', lambda planted: ['planted'], lambda: True)

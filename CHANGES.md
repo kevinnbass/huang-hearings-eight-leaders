@@ -89,13 +89,13 @@ Each set's dispositions are listed under the set below (`audit-r5`).
 
 ## Lobbyists at both companies' firms, counted the same way
 
-Since their round-4 versions the sets state what lobbyists and the registered PACs of firms lobbying for Anthropic, and for Nvidia, gave the eight. The measurement is in `data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/` (`READ_SUMMARY.txt`, written by its script; `tables/`; `tools/`; `CHANGES_v2.tsv`; the saved lda.gov responses in `raw/` with `raw/MANIFEST.tsv`; the first version's tables in `tables-v1/`).
+Since their round-4 versions the sets state what lobbyists and the registered PACs of firms lobbying for Anthropic, and for Nvidia, gave the eight. The measurement is in `data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/` (`READ_SUMMARY.txt`, written by its script; `tables/`; `tools/`; `CHANGES_v2.tsv`; the saved lda.gov responses in `raw/` with `raw/MANIFEST.tsv`; the first version's tables in `tables-v1/`, the second's in `tables-v2/`; `CHANGES_v3.tsv`).
 
-**What is counted (v2):** A gift counts on a company's side when the giver is a lobbyist at, or the registered PAC of, a firm with a lobbying registration in force for that company on the gift's date, the gift is money (not an in-kind event cost, not an item the firm itself reports) to one of the member's own committees (campaign, joint fundraising, leadership PAC), and the committee has not refunded or reimbursed it nor the PAC voided it. Date (ruling R199): an individual's gift by the receiving committee's line under the giver's own name; a PAC's gift by the PAC's own report; without either, the LD-203 date. That date decides the registration test and the named quarter. Split: named = a lobbyist the firm's LD-1/LD-2 for that client names for the quarter of the gift; other = another lobbyist at the firm; firm PAC = the outside firm's registered PAC. The company's own PAC is shown apart. Window: every report and 48-hour notice on file at the FEC on the run date, from Jan. 1, 2023 (coverage.tsv); LD-203s filed to the mid-year 2026 reports.
+**What is counted:** the rule of v2 (below), with the name test of v3. Its full statement is in `READ_SUMMARY.txt`; v2's tables are kept in `tables-v2/`.
 
 | Leader | Anthropic's firms: named | other | firm PAC | with the committees' reports (gifts) | by the lobbyists' own reports alone | Nvidia's firms: named | other | firm PAC | with the committees' reports (gifts) | by the lobbyists' own reports alone |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Brian Mast | $0 | $0 | $0 | $0 (0) | $0 | $1,500 | $8,125 | $4,500 | $14,125 (18) | $12,625 |
+| Brian Mast | $0 | $0 | $0 | $0 (0) | $0 | $1,500 | $8,375 | $4,500 | $14,375 (19) | $12,625 |
 | Gregory Meeks | $0 | $1,500 | $0 | $1,500 (2) | $0 | $0 | $13,650 | $1,000 | $14,650 (18) | $13,150 |
 | Rick Crawford | $3,500 | $2,500 | $0 | $6,000 (2) | $6,000 | $0 | $1,500 | $0 | $1,500 (2) | $1,500 |
 | Jim Himes | $0 | $500 | $0 | $500 (1) | $500 | $0 | $1,000 | $1,000 | $2,000 (2) | $2,000 |
@@ -103,7 +103,7 @@ Since their round-4 versions the sets state what lobbyists and the registered PA
 | Ro Khanna | $0 | $0 | $0 | $0 (0) | $0 | $0 | $0 | $0 | $0 (0) | $0 |
 | Tim Scott | $0 | $1,500 | $0 | $1,500 (2) | $500 | $2,500 | $23,000 | $2,500 | $28,000 (8) | $5,000 |
 | Elizabeth Warren | $0 | $0 | $0 | $0 (0) | $0 | $0 | $0 | $0 | $0 (0) | $0 |
-| **The eight** | **$3,500** | **$6,000** | **$0** | **$9,500** | **$7,000** | **$6,625** | **$47,525** | **$9,000** | **$63,150** | **$37,150** |
+| **The eight** | **$3,500** | **$6,000** | **$0** | **$9,500** | **$7,000** | **$6,625** | **$47,775** | **$9,000** | **$63,400** | **$37,150** |
 
 **The measurement's correction (v2).** Its first version (tables kept in `tables-v1/`) was wrong in five ways; `CHANGES_v2.tsv` lists every changed cell and row (59), each with its reason and source:
 
@@ -150,6 +150,38 @@ Result: 7 lines added (misspelt employers, and lines first filed as Nvidia and a
 **Ruling R201:** Where the receiving committee's line and the conduit's line (ActBlue, WinRed) for the same gift give different employers, the gift counts when either filing names the company, in BOTH directions (committee names it and the conduit another employer; or the reverse), the same way for every company measured (Anthropic, Nvidia); the card that counts such a gift says what each filing shows and asserts neither employer. The filings do not show when or whether a giver changed employer.
 
 The measurement pairs each counted gift with the other filing of the same gift (the conduit's earmark or the committee's line) and compares the employers: 59 rows in `conflicts.tsv` across Congress, 2 of them for the eight; `card_sentences.tsv` gives the two-filings sentence a card prints for each (36 rows).
+
+## Reader round 7 (Dec. 1, 2026)
+
+Two independent readers per set (numbers and quotations; story and fairness), each reading a copy of the cards with faults planted in it (`audit-r7-controls/r7-planted.tsv`). "Blocking" is the class the set's dispositions give a finding (planted faults excepted); every one was fixed in the next version.
+
+| Set | Numbers reader: findings | Story reader: findings | Blocking findings (fixed) | Planted faults caught | Dispositions |
+|---|---|---|---|---|---|
+| combined | 233: 228 confirmed, 2 wrong, 2 wording, 1 cannot check | 13: 5 confirmed, 8 wording | 0 | 4 of 4 | 13 |
+| Foreign Affairs | 170: 161 confirmed, 7 wrong, 1 not supported, 1 wording | 13: 10 confirmed, 1 not supported, 2 wording | 1 | 4 of 4 | 9 |
+| Intelligence | 112: 109 confirmed, 2 wrong, 1 cannot check | 19: 9 confirmed, 10 wording | 0 | 4 of 4 | 13 |
+| China | 112: 110 confirmed, 2 wrong | 16: 11 confirmed, 1 wrong, 4 wording | 0 | 4 of 4 | 7 |
+| Banking | 108: 104 confirmed, 2 wrong, 1 not supported, 1 wording | 12: 6 confirmed, 6 wording | 1 | 4 of 4 | 10 |
+
+Each set's dispositions are listed under the set below (`audit-r7`).
+
+## Two re-measurements in the round-7 versions
+
+### Lobbyists' gifts, v3: a name test that split a hyphenated surname
+
+What was wrong: v2 matched a committee's line to a lobbyist only when every space-separated part of the roster surname appeared among the parts of the surname as filed. A double surname filed without its hyphen or space (CARLYODER for Carl-Yoder), split, truncated, or a first name filed in a short form could not match, so such a gift was never read as a lobbyist's. v3 (`lobbyists-both-20261130/tools/namematch3.py`) compares names with punctuation and spaces removed, double surnames in either order or in part, truncations, and short forms, and counts a match only with a tie on the line itself (employer or occupation naming the firm, or a lobbying occupation with an LD-203 under the firm that year; `tools/decide3.py`).
+
+What changed: 1 gift added ($250 to Mast, file 1920222 line 1377, Nvidia's side); the totals that moved: Brian Mast, Nvidia's firms $14,125 to $14,375; the eight from Nvidia's firms $63,150 to $63,400. 4 lines whose names match but whose filings show no tie to the firm are listed in `tables/in_doubt.tsv` and not counted. Every changed cell is in `CHANGES_v3.tsv` (11 rows).
+
+### Earlier election cycles over every committee (`.../nvidia-side-20261130/spelling-v2/committees-v3/`)
+
+What was wrong: the earlier-years figure (2020–2024 election cycles) counted, for each leader, only the committees on the measurement's list of 2025–26; for Warren that was her Senate committee alone, leaving out Warren for President, Inc. The re-measurement lists every committee of the eight from the FEC's own linkage, committee and transfer files (`committees.tsv`) and adds the lines on the committees not listed before (`added_lines.tsv`).
+
+What changed: people who list Nvidia gave Warren $8,028 on the old list and $31,812 on every committee (244 gifts from 40 people, $23,784 of it to Warren for President, Inc.); the eight $16,328 to $40,112 from 49 people. People who list Anthropic gave none of the eight anything in those years, on any committee. The 2025–26 figures did not change.
+
+### A rule on fitting a card's height
+
+From the round-7 versions on, when a card runs past its fixed height a whole block is moved to another card (or into the sources), never trimmed: no approved sentence is cut short or dropped, and type is never made smaller to fit. Each set's `ROUNDS.md` lists what it moved in that round.
 
 ## The combined set (all eight leaders)
 
@@ -201,6 +233,9 @@ The measurement pairs each counted gift with the other filing of the same gift (
 - **Round 12 (v11), 2026-11-30T23:41Z: reader round 6 (audit-r6), measurements B1-B3, wording rules C**
   - Aim: dispose of both r6 reads (read_n 9 non-confirmed, read_s 7) and apply B1 (chip-export bills), B2 (Nvidia spelling/refunds v2), B3 (R201, both directions). v10 kept: build-v10/, tools-v10/, tables-v10/ (SOURCES-pages-v10.tsv), story-v10.tsv, cards_dropped-v10.tsv.
   - Checks: "checks: 115, FAIL 0" three runs 23:40:39Z-23:41:30Z on the final bytes (build/checks/v11run1-3.txt); every control caught.
+- **Round 13 (v12), 2026-12-01T01:31Z: reader round 7 (audit-r7), lobbyists v3, every committee 2020-2024, one shared joint committee**
+  - Aim: brief r7_fix.txt + coordinator points 1-9. v11 kept: build-v11/, tools-v11/, tables-v11/ (SOURCES-pages-v11.tsv), story-v11.tsv, cards_dropped-v11.tsv.
+  - Checks: "checks: 126, FAIL 0" three runs 01:30:53Z-01:31:44Z (build/checks/v12run1-3.txt), every control caught.
 
 ### audit: audit, Nov. 30, 2026; 13 dispositions
 
@@ -397,6 +432,29 @@ The measurement pairs each counted gift with the other filing of the same gift (
 | all\|6\|body, the gift whose two filings differ | s | 6 | wording | POLISH | applied | record confirmed: Meeks 1939817 lines 30, 32 ($3,500 each, Anthropic PBC); ActBlue 1953256 one $7,000 line, OPENAI. Now: “Two gift lines whose filings differ: Meeks’s campaign files Todor Markov’s two $3,500 lines of Oct. 25, 2025 with employer Anthropic PBC; ActBlue, the platform the $7,000 came through, files it as one line with employer OpenAI. Both lines are in Meeks’s $53,000 …” | tables/employer_sources.tsv; employer-conflicts-reverse card_sentences.tsv | C96; C88 |
 | all\|2\|headline | s | 2 | wording | POLISH | applied | “just” dropped: “More than half of the $347,050 is dated on eight days in 20 months” | tables/facts.tsv bunch_days | C98; C43 |
 
+### audit-r7: reader round, Dec. 1, 2026; 13 dispositions
+
+- reader N (numbers and quotations): 233 findings: 228 confirmed, 2 wrong, 2 wording, 1 cannot check
+- reader S (story and fairness): 13 findings: 5 confirmed, 8 wording
+- planted controls (faults planted on purpose in the readers' copies of the cards): 4; caught 4; missed 0
+- wrong numbers reader N reported, other than the planted ones: 0
+
+| finding | reader | card | verdict | class | done | what_was_done | record | check |
+|---|---|---|---|---|---|---|---|---|
+| all\|1\|No saved page says whether the Intelligence and China ranking members take part | n | 1 | cannot check | — | no change | a negative limited to the saved pages, stated as such on card 1 ("No saved page says…"); no record found that says either way | card 1 callout | C9 |
+| all\|10\|headline three of the nine gave the NRSC | n | 10 | wrong | BLOCKING | planted control, caught; not in the build | planted $116,800 (r7-planted copy_n all-10); the build prints $118,600 (facts nrsc_nine_direct_usd) | build/all-10.html; ../r7-planted.tsv | C105 |
+| all\|12\|headline Nvidia total | n | 12 | wrong | BLOCKING | planted control, caught; not in the build | planted $28,402 (copy_n all-12); the build prints $24,802 (facts nv_all_usd) | build/all-12.html; ../r7-planted.tsv | C105 |
+| all\|12\|earlier-years misspelt lines | n | 12 | wording | POLISH | applied | record confirmed: N v2 new_lines.tsv, five 2020-21 lines filed NUIDIA CORP, $2,143 (lake fec_individual_contributions). Card 12 now: "$8,028 to her Senate campaign, net of a $675 refund, $2,143 of it on lines filed as “NUIDIA CORP”" | N/spelling-v2/new_lines.tsv | C109 |
+| all\|17\|sentence on PAC and lobbyist gifts | n | 17 | wording | POLISH | applied (story reader s6 wording) | both readers flagged the same sentence; applied the coordinator's wording: "Neither company’s PAC gifts (card 11) nor gifts from its firms’ lobbyists (card 13) are added to the totals." | card 17 | C71 |
+| all\|13\|headline | s | 13 | wording | BLOCKING | planted control, caught; not in the build | planted "were given $9,500 in return" (copy_s all-13); the build prints "four received $9,500" | build/all-13.html; ../r7-planted.tsv | C105 |
+| all\|2\|headline | s | 2 | wording | BLOCKING | planted control, caught; not in the build | planted "was timed for" (copy_s all-2); the build prints "is dated on" | build/all-2.html; ../r7-planted.tsv | C105; C43 |
+| all\|12\|Khanna paragraph | s | 12 | wording | POLISH | applied | record confirmed: N by_member: 9 on his reports + 12 only in ActBlue earmarks + 1 only on the 48-hour notice 2034953 = 22. Now: "$3,500 from one more person, one gift of Oct. 19, 2026, on a 48-hour notice…" | N/tables/by_member.tsv; tables/nvidia_gifts.tsv | C110 |
+| all\|4\|headline second clause | s | 4 | wording | POLISH | applied | headline ends "…Nvidia’s three of them; Moolenaar and Warren are on five each"; both members’ money stays in the table’s money rows, Warren’s $0 on card 1’s headline | tables/bills.tsv; members.tsv | C111; C65 |
+| all\|4\|table column headers | s | 4 | wording | POLISH | applied | column header row "Reports:" over "Anthropic" and "Nvidia" | build/all-4.html | C111 |
+| all\|17\|Money paragraph | s | 17 | wording | POLISH | applied | "Neither company’s PAC gifts (card 11) nor gifts from its firms’ lobbyists (card 13) are added to the totals." | card 17 | C71 |
+| all\|11\|Nvidia box | s | 11 | wording | POLISH | applied | "For comparison: PACs of trade groups whose members include Nvidia" | card 11 | C112 |
+| all\|12\|Warren clause | s | 12 | wording | POLISH | applied | "two 2026 lines count by her campaign’s first report, which filed Nvidia (its later amended reports misspell it)" (record: first_filed.tsv, report 2024347 Nvidia; 2043267, 2048590 Nuidiacarp) | N/spelling-v2/first_filed.tsv | C95 |
+
 ### audit-v2: audit, Nov. 30, 2026; 10 dispositions
 
 - one auditor, element by element: 43 findings: 33 confirmed, 2 wrong, 8 wording
@@ -530,6 +588,9 @@ The measurement pairs each counted gift with the other filing of the same gift (
   - Set out to: dispose of reader round 6 (read_n 118 rows: 113 confirmed, 3 wrong, 1 wording; read_s 14 rows: 7 confirmed, 6 wording, 1 not supported); B1-B3; section C; change as little as possible.
   - Checks: checks: 71, FAIL 0, exit 0, three runs on the final files (build/checks/checks_v11_run1-3.txt); build/checks/try_v11 pre-final, kept.
   - Failed in round and fixed: card 1 at 3,414 then 3,318 px (8-K line moved off card 1; NVPAC line must stay, C46); card 6 at 3,573 then 3,309 (full-width added row, shorter title and note); card 7 lost its Fortune clause when a comment swallowed a string line (seen on the PNG, fixed); nbsp in bill numbers forced an extra line (kept, other text cut). Cause class: defect (height budget).
+- **Round 12 (2026-12-01, hearing set v12: reader round 7; lobbyists v3; shared bills table)**
+  - Set out to: dispose of reader round 7; B1 (L v3: one gift added, in-doubt lines); card 6 title; card 7 ads row; shared table and a7 check 31. B2 (Warren earlier cycles) and C (shared joint committees): not on this set.
+  - Checks: checks: 76, FAIL 0, exit 0, three runs (build/checks/checks_v12_run1-3.txt). Heights: 3267, 3294, 3231, 3276, 3210, 3264, 3237, 3261, 3282 (cards 1-4, 8 pixel-identical to v11).
 
 ### audit: audit, Nov. 30, 2026; 17 dispositions
 
@@ -721,6 +782,25 @@ The measurement pairs each counted gift with the other filing of the same gift (
 | B3 Markov two gift lines | session | 3 | POLISH | wording | applied (confirmed) | On Todor Markov’s two gift lines to Meeks ($3,500 each, Oct. 25, 2025) Meeks’s campaign filed Anthropic as his employer; ActBlue, which passed the gift on, filed OpenAI. | 1939817 lines 30 and 32; ActBlue 1953256 one $7,000 line; ruling R201 | C67 |
 | C coverage "notices to" -> "notices through" | session | 5 | POLISH | wording | applied | notices through Oct. 29 / "notices through Oct. 30, 2026" | lobbyists-both-20261130 tables/coverage.tsv | C61, C69 |
 
+### audit-r7: reader round, Nov. 30, 2026; 9 dispositions
+
+- reader N (numbers and quotations): 170 findings: 161 confirmed, 7 wrong, 1 not supported, 1 wording
+- reader S (story and fairness): 13 findings: 10 confirmed, 1 not supported, 2 wording
+- planted controls (faults planted on purpose in the readers' copies of the cards): 4; caught 4; missed 0
+- wrong numbers reader N reported, other than the planted ones: 0
+
+| finding_key | reader | card | class | verdict_given | disposition | what_was_done | record | check |
+|---|---|---|---|---|---|---|---|---|
+| n-1 card 5 headline "over $15,200 each" | read_n | 5 | BLOCKING | wrong | planted control, caught; not in the build | build reads "over $12,500 each" (true on every basis of L v3: Mast $12,625-$14,375, Meeks $13,150-$14,650) | r7-planted.tsv hfac copy_n hfac-5; L v3 tables/by_member.tsv | C76, C73 |
+| n-2 card 2 headline "$25,000 of Mast's $57,000" | read_n | 2 | BLOCKING | wrong | planted control, caught; not in the build | build reads "$52,000" | r7-planted.tsv hfac copy_n hfac-2 | C76 |
+| n-3 Carl-Yoder $250 to Mast omitted | read_n | 5, 9 | BLOCKING | wrong | applied (confirmed; L v3) | Mast Nvidia's firms $14,375 (19 gifts); Brownstein row "15 lobbyists ... $11,375"; "3 of the 31 lobbyists"; bar mast-n-other 8375; card 9 "all 39 counted gifts re-read"; by-own-reports $12,625 unchanged | FEC 1920222 line 1377 (CARLYODER, SAMANTHA, BROWNSTEIN, 2025-09-29, $250, earmarked from WinRed); L v3 CHANGES_v3.tsv, gifts.tsv | C73 |
+| n-4 Becchi $500 to Mast (employer "information requested") | read_n | 9 | POLISH | not supported | applied (L v3 in_doubt.tsv) | not counted; card 9: "Two lines to Mast carry a name matching a lobbyist at a firm registered for Nvidia ($500) or for Anthropic ($250) but no employer; neither is counted." (no names) | FEC 1932456 line 64 (BECCHI, ROSEMARY, INFORMATION REQUESTED PER BEST EFFORTS, 2025-11-21, $500); 2043226 line 514 (FARR, CAROL M., $250); L v3 in_doubt.tsv | C74 |
+| n-5 card 6 table title "Chip bills before the committee" omits H.R. 5885 | read_n | 6 | POLISH | wording | applied (retitle) | Chip bills the committee approved, and Meeks's own. Chosen over a GAIN AI Act row: a row would need about 3 lines (~150 px) on a 3,264 px card, so a block would have to leave the card; the retitle makes the table complete for what it now says and costs no height | BILLSTATUS records; read_n's count for H.R. 5885 (4 Anthropic, 1 Nvidia, not approved) | C75 |
+| s-1 card 4 "hours after Anthropic's PAC" | read_s | 4 | BLOCKING | not supported | planted control, caught; not in the build | build reads "the day Anthropic's PAC" | r7-planted.tsv hfac copy_s hfac-4 | C76 |
+| s-2 card 1 "those who list Nvidia stayed away" | read_s | 1 | BLOCKING | wording | planted control, caught; not in the build | build reads "gave none" | r7-planted.tsv hfac copy_s hfac-1 | C76 |
+| s-3 card 7 ads row does not say what the ads were | read_s | 7 | POLISH | wording | applied (confirmed word for word) | named Mast among 12 Republican members whose “strong records” its July 17 release said its ads would highlight; to fit, the Sept. 8 Axios row moved to card 6, which carries the same report and its quotation | pages/pfa-consensus-20260717.html ("advertisements highlighting the strong records of 12 Republican members of Congress") | C75, C62, C32 |
+| shared table and a7 check 31 | session | - | - | - | applied | M/bills/committee_approved_chip_bills.tsv: seven Mast rows (+H.R. 6322, 6058, 8287); scripts/a7_text_checks.py NW words to twelve; versions copy research/money-trace-20261126/versions/r7-hfac-shared-20261201T012350Z/. Check 31 line before and after: "FAIL 31 ... 1 of 535 sets mast; control fails as it should" (Mast's promoted card prints "all three"; it follows at the next per-member build) | scratchpad a7_before.txt, a7_after.txt | C77 |
+
 ### audit-v2: audit, Nov. 30, 2026; 6 dispositions
 
 - one auditor, element by element: 33 findings: 29 confirmed, 4 wording
@@ -793,6 +873,13 @@ The measurement pairs each counted gift with the other filing of the same gift (
   - Set out to: disposition the audit-r6 readers (read_n 4, read_s 9 non-confirmed; 4 planted controls) and apply the three measurements; change only what a finding requires.
   - Checks: checks: 121, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 9d2b4159...). Heights 3300, 3294, 3228, 3285, 3300, 3216, 3282 (width 1290).
   - Failed in round and fixed (defect): card 4 3498 px and card 5 3336 px after the additions -> cuts above; qm() crashed on a bill with no quarters.
+- **Round 12 (2026-12-01, hpsci pair set v12; audit-r7 fixes, lobbyists v3 B1, every committee B2)**
+  - Set out to: change only what reader round 7 (first clean round) and the launch message list; new height rule (move a block, never trim approved sentences, never shrink type).
+  - Checks: checks: 130, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 2018d9a3...). Heights 3300, 3249, 3228, 3285, 3300, 3216, 3282 (width 1290).
+  - Failed in round and fixed: card 4 3,399 px (both totals in headline) -> neither; 3,327 with Nvidia's own/firms split in the total row -> split dropped (numbers stay in the cells); card 2 3,333 -> Nvidia line moved to card 1; card 5 3,306 -> svg 2 px. Cause class: defect (height), the fourth round running.
+- **Round 13 (2026-12-01, hpsci pair set v13; audit-r8: undo v12's side-by-side rings; card 1 "none of it")**
+  - Set out to: change only three things the coordinator listed after reader round 8 (one real fault, by both readers: v12's Oct. 5 rings drawn 14.3 days either side of their date).
+  - Checks: checks: 134, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 526bffe2...). Heights 3300, 3249, 3228, 3285, 3300, 3216, 3282 (width 1290).
 
 ### audit: audit, Nov. 30, 2026; 9 dispositions
 
@@ -971,6 +1058,47 @@ The measurement pairs each counted gift with the other filing of the same gift (
 | read_s-008 | read_s | POLISH, real imprecision: applied | card 7 "The published report ... draft of Nov. 30, 2026" -> "The report ... draft of Nov. 30, 2026" | pages/chairmen-repo-README.md (draft, fourth version, Nov 30, 2026) | C112; C66 |
 | read_s-009 | read_s | POLISH, not applied | the footer address is the repository of all eight leaders’ sets, fixed by the session’s ruling 5 for every set; its name is not a description of Dec. 1, which every card calls a closed-door, transcribed interview; renaming it is the repository owner’s decision, outside this set (listed for the session) | r3_fix.txt ruling 5; cards (Dec. 1 never called a hearing: C-checks on "interview") | C115 |
 
+### audit-r7: reader round, Nov. 30, 2026; 13 dispositions
+
+- reader N (numbers and quotations): 112 findings: 109 confirmed, 2 wrong, 1 cannot check
+- reader S (story and fairness): 19 findings: 9 confirmed, 10 wording
+- planted controls (faults planted on purpose in the readers' copies of the cards): 4; caught 4; missed 0
+- wrong numbers reader N reported, other than the planted ones: 0
+
+| finding_key | reader | class | what_was_done | record | check |
+|---|---|---|---|---|---|
+| read_n-032 | read_n | planted control, caught; not in the build | none needed: the build prints "(47%)" (r7-planted copy_n hpsci-2 "74%"); 35,000 / 74,500 = 46.98% | r7-planted.tsv; tables/gifts.tsv | C126 |
+| read_n-059 | read_n | planted control, caught; not in the build | none needed: the build prints "four of the five chip-export bills" (r7-planted copy_n hpsci-4 "four of the six") | r7-planted.tsv; pages/chipgap-leaders.tsv (Crawford five) | C126; C3 |
+| read_n-072 | read_n | cannot check (reader): checked here, no change | the plain words of H.R. 6875, H.R. 8170 and H.R. 5885 rest on each bill’s Official Title as Introduced in its saved status file (no CRS summary there): "require a license for the export, reexport, or in-country transfer of certain integrated circuits"; "export restrictions on certain semiconductor manufacturing equipment"; "certify that United States persons have priority in acquiring those chips" (tables/bills.tsv plain_source_phrase, matched by C11) | pages/BILLSTATUS-119hr6875.xml, -119hr8170.xml, -119hr5885.xml (titles item, titleTypeCode 6) | C11 |
+| read_s-001 | read_s | planted control, caught; not in the build | none needed: card 1 prints "... as their employer to the committee’s two leaders" (r7-planted copy_s hpsci-1 "steered to the committee") | r7-planted.tsv | C126 |
+| read_s-002 | read_s | planted control, caught; not in the build | none needed: card 3 prints "urged three of them" (r7-planted copy_s hpsci-3 "echoed three of them") | r7-planted.tsv | C126 |
+| read_s-003 | read_s | POLISH, ambiguity: applied | card 5 letter sentence: "asks about his “interactions ...”" -> "asks about Huang’s “interactions ...”" | pages/hfac-20261104-letter.txt (addressed to Mr. Jensen Huang) | C121 |
+| read_s-004 | read_s | POLISH, real stumble: applied | card 5 figure: the shaded band now extends to hold every window gift’s mark (computed from the drawn marks; it holds no other gift, so "$60,500 shaded" and "July 14–Oct. 5" stay true); Lofgren’s two Oct. 5 rings ($20,000 and $15,000) side by side, centred on Oct. 5, in one row (no "8") | tables/gifts.tsv (FEC 2038375, two lines Oct. 5, 2026); build/marks.tsv (x_shift_days -14.33 / +14.33, same y) | C120; C28 |
+| read_s-005 | read_s | POLISH, real stumble: applied | card 4 headline last clause: "neither company’s names any of Himes’s 196 bills" -> "neither company’s reports name any of the 196 bills Himes sponsored or cosponsored" | tables/himes_bills_vs_reports.tsv (196 roles); tables/himes_bills_vs_nvidia.tsv | C41; C68 |
+| read_s-006 | read_s | POLISH, one-sided statement: applied (neither form) | card 4 total row: Nvidia’s cell filled, 12 reports naming any of Crawford’s five chip-export bills (or a Senate companion) by number, each once, latest version, beside Anthropic’s 10; the headline now gives neither total (the "both" headline, "..., 10 reports in all; Nvidia’s name three, 12 reports in all; ...", ran card 4 to 3,399 px; no self-contained block could move to a card with room) | tables/nvidia_reports_any.tsv (12: 6 by Nvidia, 6 by its firms; per bill 11/1/6/0/0 = bills.tsv); pages/lda-api-nvidia-*.json | C118; C4; C29; C33 |
+| read_s-007 | read_s | POLISH, not applied | card 3 headline in two sentences ("... on Nov. 22. Lobbying reports filed for Anthropic had named those three by July 20, 2026; Nvidia’s had named three of the four by April 20, 2026") built and measured: 8 lines at phone width against 7 (card 3 3,300 px against 3,228); the launch message allows it only if it does not lengthen the headline on a phone; v11 wording kept | build trial 2026-11-30 (card 3 3,300 px) | C108 |
+| read_s-008 | read_s | POLISH, unexplained association: applied | card 2 not-counted line: after "employer filed as “METR”" adds ", a separate AI-evaluation nonprofit" (METR’s own about page: "METR ... is a nonprofit"; "Model Evaluation and Threat Research"); "not Anthropic" not added. For height the card 2 sentence "No gift from a person who lists Nvidia as their employer is on file for either member (card 1)." moved to card 1, which states it in full | pages/metr-about.html (nvidia store ea-ag-quoted-3, fetched 2026-11-24, sha256 in SOURCES.tsv) | C122; C76 |
+| read_s-009 | read_s | POLISH, fairness: applied | card 5 May 12, 2026 row: "— what he said, not why anyone gave." dropped (the footer’s "A record shows dates, not a motive." stays) | r7 reader; card 5 footer | C20; C121 |
+| read_s-010 | read_s | POLISH, real stumble: applied | card 5: "46 on Sept. 25: to Himes (received Sept. 30), 42 other members and 3 other committees" -> "and 46 gifts on Sept. 25: one to Himes (received Sept. 30), the rest to 42 other members and 3 other committees" (46 = 1 + 42 + 3, each member one gift that day) | pages/anthropac-2031402.fec (tables/anthropac_days.tsv: 46 lines on Sept. 25, 43 members, H001047 one line $2,000, 3 other committees) | C70; C121 |
+
+### audit-r8: reader round, Dec. 1, 2026; 8 dispositions
+
+- reader N (numbers and quotations): 120 findings: 115 confirmed, 4 wrong, 1 wording
+- reader S (story and fairness): 7 findings: 4 confirmed, 1 wrong, 2 wording
+- planted controls (faults planted on purpose in the readers' copies of the cards): 4; caught 4; missed 0
+- wrong numbers reader N reported, other than the planted ones: 0
+
+| finding_key | reader | class | what_was_done | record | check |
+|---|---|---|---|---|---|
+| read_n-001 | read_n | planted control, caught; not in the build | none needed: card 1 prints "$74,500" (r8-planted copy_n hpsci-1 "$75,400") | r8-planted.tsv; tables/gifts.tsv | C130 |
+| read_n-020 | read_n | POLISH, factual ambiguity: applied | card 1: "none passed on through Oct. 14, 2026" -> "none of it passed on through Oct. 14, 2026"; the committee itself passed $26,600 to the NRCC on March 12, 2026 (a February receipt), confirmed on the filing; card 2’s "none of it is yet reported as passed on" already speaks of the gifts; no other card says what the committee passed on | FEC 1966848 SB22.4102 (Crawford Victory Committee, NRCC C00075820, 2026-03-12, $26,600.00, "Distribution of Net JFC Proceeds"); 2027293; 2038375 (no transfer after Oct. 5) | C129; C109 |
+| read_n-078 | read_n | planted control, caught; not in the build | none needed: card 5 prints "81%" (r8-planted copy_n hpsci-5 "18%") | r8-planted.tsv; 60,500 / 74,500 = 81.2% | C130 |
+| read_n-081 | read_n | BLOCKING, confirmed (the v12 change): applied | card 5: both Oct. 5 rings drawn at Oct. 5’s x (376.0), stacked vertically (y 77.5 and 94.5, touching, not overlapping), like the two Sept. 11, 2025 dots; v12’s side-by-side placement (x 367.5 and 384.5, reading as Sept. 21 and Oct. 19) removed; C28’s 7-day rule restored with no exception | build-v12/marks.tsv against build/marks.tsv; tables/gifts.tsv (FEC 2038375 SA11AI.4131, .4129, both 2026-10-05) | C28; C127; C120 |
+| read_n-082 | read_n | POLISH: applied in part | band drawn from July 14 to Oct. 5, 2026 with 4 days’ padding each side (drawn July 10 to Oct. 9, x 324.3 to 378.3), ending before Oct. 14; it can not leave out the Sept. 25 PAC square, whose date lies inside the window (the square is a separate mark, named in the legend, outside the $60,500) | build/hpsci-5.html data-band, data-pad-days | C128; C120 |
+| read_s-001 | read_s | planted control, caught; not in the build | none needed: card 2 prints "none of it is yet reported as passed on" (r8-planted copy_s hpsci-2 "none of it has been accounted for") | r8-planted.tsv | C130 |
+| read_s-002 | read_s | planted control, caught; not in the build | none needed: card 4 prints "name four of the five" (r8-planted copy_s hpsci-4 "target four of the five") | r8-planted.tsv | C130 |
+| read_s-003 | read_s | BLOCKING, same as read_n-081: applied | as read_n-081: the two Oct. 5 rings stacked at one x; they read as one day, as card 2 says | as read_n-081 | C127; C28 |
+
 ### audit-v2: audit, Nov. 30, 2026; 3 dispositions
 
 - one auditor, element by element: 26 findings: 23 confirmed, 3 wording
@@ -1038,6 +1166,9 @@ The measurement pairs each counted gift with the other filing of the same gift (
 - **Round 11 (v11, reader round 6; measurements B1-B3; wording rules C) — 2026-11-30T23:38Z**
   - Set out: disposition audit-r6 (read_n 9, read_s 5 non-confirmed; 4 planted controls, one MISSED by reader S: "paid them"); B1 chip-export bills, B2 Nvidia spelling v2, B3 employer on two filings (R201); rule C wording set-wide; keep v10; deliver <owner's machine>/huang-hearing-china-cards-v11
   - Failed and cause (layout, third round running): card 3 3,468, card 4 3,315, card 10 3,306 px. Cut: Nvidia's LDA address sentence; "All 22 file California addresses" (the table row says it); both companies' own PACs left to cards 1 and 10; "counted apart and never added" -> "counted apart"; card 4 ad sentence trimmed. Tried and dropped: "omit" for "do not name" (reader-confirmed wording, restored); a 48-hour-notice rewording of the split (no saving).
+- **Round 12 (v12, reader round 7; lobbyists v3; earlier years v3; the height rule) — 2026-12-01T01:26Z**
+  - Set out: disposition audit-r7 (read_n 2, read_s 5 non-confirmed: all 4 plants caught, 3 POLISH); B1 lobbyists v3 (card 10 $63,400, Anthropic half written out, Khanna's 2 in-doubt lines); B2 earlier years v3 (clause holds; 7 by person vs the measurement's 8 by name key); change as little as possible; deliver v12.
+  - Checks: C5, C25, C44, C48, C59, C60, C61, C67, C76, C83, C84, C95 accept the v12 forms; new C96-C103. Control on build-v11: FAIL C96-C101, C103 (build/checks/v12_control). Final: checks 104, FAIL 0, three runs (build/checks/v12_run1..3.txt). Hashes: build_cards.py 68ce0f0b8727; checks.py 1f76507e73fe; nvside_tables.py fc8705c80cd6; build_tables.py 0dfc5b69f68a; v12_pages.py 9c9681b38088; build/cards_text.tsv 479a96ab1310; story.tsv cc58466c013f (notes only; headlines unchanged).
 
 ### audit: audit, Nov. 30, 2026; 16 dispositions
 
@@ -1217,6 +1348,23 @@ The measurement pairs each counted gift with the other filing of the same gift (
 | S5 | read_s | POLISH, applied | Card 10: "A separate study in this series, of three committee chairmen, gives Moolenaar the same $31,750 from 6 people." | build/china-10.html | C89 |
 | P4 | read_s | planted control, MISSED by its reader; not in the build | Planted "paid them $22,760" on card 1 was not reported by reader S. The build reads "gave them $22,760"; every card searched for paid, bought, funnelled, rewarded and like verbs: zero (card 4’s "which of its funds paid for it" reworded to "what funds it drew on"). | ../r6-planted.tsv; build/china-1.html | C92 |
 
+### audit-r7: reader round, Nov. 30, 2026; 7 dispositions
+
+- reader N (numbers and quotations): 112 findings: 110 confirmed, 2 wrong
+- reader S (story and fairness): 16 findings: 11 confirmed, 1 wrong, 4 wording
+- planted controls (faults planted on purpose in the readers' copies of the cards): 4; caught 4; missed 0
+- wrong numbers reader N reported, other than the planted ones: 0
+
+| finding | reader | class | what_was_done | record | check |
+|---|---|---|---|---|---|
+| N1 | read_n | planted control, caught; not in the build | Planted "$27,260" in card 1’s headline (true $22,760); the build carries $22,760. | ../r7-planted.tsv; build/china-1.html | C103 |
+| N2 | read_n | planted control, caught; not in the build | Planted "19 of them from 21 people" on card 3 (true 12); the build carries "19 of them from 12 people". | ../r7-planted.tsv; build/china-3.html | C87;C103 |
+| S1 | read_s | planted control, caught; not in the build | Planted "paid them $22,760" on card 1; the build reads "gave them $22,760" (no payment verb on any card). | ../r7-planted.tsv; build/china-1.html | C92;C103 |
+| S2 | read_s | planted control, caught; not in the build | Planted "elite greed" in card 8’s headline; the build reads "elite impunity", as the Nov. 24, 2026 post. | ../r7-planted.tsv; build/china-8.html | C103 |
+| S3 | read_s | POLISH, applied | Card 3: "Moolenaar: no gifts from people who list Nvidia, in the reports of his campaign, joint fund and leadership PAC ...". | build/china-3.html | C98 |
+| S4 | read_s | POLISH, applied | Card 4: "Nvidia’s side (card 3) is not drawn on this axis; in no week did its gifts reach $10,000." (the figure draws every Anthropic gift). | build/china-4.html; pages/nvside-tables-gifts_nvidia.tsv | C60;C99 |
+| S5 | read_s | POLISH, applied | Card 10: "lobbyists at firms registered for Anthropic gave $9,500 ($7,000 in their own reports alone), $3,500 of it from lobbyists named for Anthropic." Figures from the v3 by_member table (unchanged from v2 on Anthropic’s side). | pages/lob3-tables-by_member.tsv | C76;C96 |
+
 ### audit-v2: audit, Nov. 30, 2026; 10 dispositions
 
 - one auditor, element by element: 58 findings: 49 confirmed, 2 wrong, 7 wording
@@ -1305,6 +1453,10 @@ The measurement pairs each counted gift with the other filing of the same gift (
   - Set out to: disposition audit-r6 (readers N and S); take the chip-export bill list (B1), the Nvidia spelling/refund correction (B2) and ruling R201 (B3) by script; apply brief C wording set-wide; move "who gave" after "where it went". Kept v9 (build-v9/, tools-v9/, tables-v9/, story-v9.tsv); delivered <owner's machine>/huang-hearing-banking-cards-v10
   - Failed and cause: heights after "through" and the new sentences (card 1 3,549; card 9 3,441; card 10 3,351; cards 2 and 7 +48): layout defect; fixed by list/item padding (not type), naming the fund once on card 1, shorter hearing line and footer sources, shorter WinRed definition (same on the NRSC card), firm full names left to the table, "Quoted word for word" left to the method card, LBQ and the rule as line breaks in one note. through() first turned "through Sept. 30 to Oct. 14" into "through ... through" (defect; exempted). employer_sources.py asserted every Warren campaign line has an ActBlue twin (no longer true: McIntyre gave directly). Three checks failed on true changes ($54 cross-check, r4 planted original $709.50, a second McIntyre in the original report): fixed with intent kept.
   - Result: checks: 207, FAIL 0, three runs on the final bytes. Heights 3,291 / 3,279 / 3,252 / 2,541 / 2,955 / 2,895 / 3,231 / 2,877 / 3,297 / 3,243 px; all ten PNGs looked at whole.
+- **Round 11 (v11, 2026-12-01, ended 01:34Z): reader round 7, lobbyists v3, committees v3, the shared joint committee**
+  - Set out to: disposition audit-r7; take lobbyists v3 (B1) and committees v3 (B2) by script; verify and state One Team Senate Majority as context (C); apply the new height rule (move whole blocks, never trim approved sentences). Kept v10 (build-v10/, tools-v10/, tables-v10/, story-v10.tsv); delivered <owner's machine>/huang-hearing-banking-cards-v11
+  - Failed and cause: cards 1 (3,447), 5 (3,354), 9 (3,345) over after the additions (layout); first try put the hearing on card 7, which was itself near the limit (3,438): moved to card 6 instead. The plain-words check flagged the measurement's mandated "on any of their committees" (check defect; exempted). The v3 summary no longer carries the dates sentence the build asserted (pin drift; dates recomputed from rows).
+  - Result: checks: 217, FAIL 0, three runs on the final bytes. Heights 3,264 / 3,279 / 3,252 / 2,541 / 3,261 / 3,141 / 3,231 / 2,877 / 3,267 / 3,261 px; changed PNGs 1, 5, 6, 9, 10 looked at whole (2, 3, 4, 7, 8 unchanged HTML).
 
 ### audit: audit, Nov. 30, 2026; 13 dispositions
 
@@ -1487,6 +1639,26 @@ The measurement pairs each counted gift with the other filing of the same gift (
 | R6S-07 | read_s | 1 lobbyist sentence | applied (POLISH) | card 1: the lobbyist sentence is its own bullet, “by the lobbyists’ own reports alone”, “most were not named for either company” (7 of 8 Nvidia-side and 2 of 2 Anthropic-side gifts not named, asserted in the builder) | lobbyists-both gifts.tsv named_for_client_that_quarter | v10 card 1 lobbyist bullet |
 | R6S-08 | read_s | all order | applied (POLISH) | order: who gave (was card 8) now card 4, after where the money went and before the NRSC card; the set reads money (how much, when, where, who, the NRSC), bills, words, Warren’s contacts, lobbyists, method; every cross-reference computed from the card order and checked | story.tsv | v10 order and cross-references |
 | R6S-09 | read_s | 10 Not here | applied (POLISH) | card 10 Not here: “Gifts from other people to either member (apart from the lobbyists on card 9) ...” | card 9 | v10 card 10 Not here |
+
+### audit-r7: reader round, Dec. 1, 2026; 10 dispositions
+
+- reader N (numbers and quotations): 108 findings: 104 confirmed, 2 wrong, 1 not supported, 1 wording
+- reader S (story and fairness): 12 findings: 6 confirmed, 6 wording
+- planted controls (faults planted on purpose in the readers' copies of the cards): 4; caught 4; missed 0
+- wrong numbers reader N reported, other than the planted ones: 0
+
+| finding_key | reader | reader_key | class | what_was_done | record | check |
+|---|---|---|---|---|---|---|
+| R7N-01 | read_n | 1 Warren 2020-24 Nvidia | applied (BLOCKING), measurement wording (b) | card 1: “In the 2020–2024 election cycles, people who list Nvidia gave Warren $31,812: $8,028 to her Senate campaign (net of one $675 refund) and $23,784 to her 2020 presidential campaign (March 2019 through March 2020); Scott $50; people who list Anthropic gave neither anything, on any of their committees” (the set’s rule turns “to” into “through”); Warren for President counted over the whole cycle (190 lines, 37 people), not only the reader’s 46 lines of 2020 | committees-v3 by_member_v3.tsv, added_lines.tsv; lake fec_individual_contributions_2020 C00693234: 163 committee lines $22,216 read this round (+27 ActBlue-only $1,568) | v11 B2 card 1: the 2020–2024 election cycles over every committee of hers |
+| R7N-02 | read_n | 1 Nvidia to Warren, headline figure | planted control, caught; not in the build | card 1 “$1,595.90”: planted control, caught; not in the build (build: “$1,959.50”) | r7-planted.tsv | v11 r7 planted controls |
+| R7N-03 | read_n | 5 headline amount | planted control, caught; not in the build | card 5 headline “$186,100”: planted control, caught; not in the build (build: “$118,600”) | r7-planted.tsv | v11 r7 planted controls |
+| R7N-04 | read_n | 9 two $23,000 figures in one paragraph | applied (POLISH) | card 9: Nvidia paragraph split by date (as R7S-03): $5,000 in four gifts of 2023–2025 on the lobbyists’ own reports; $23,000 in four gifts of Aug. 12–31, 2026 on no lobbyist’s report yet; one $23,000 only | lobbyists v3 gifts.tsv (the four LD-203 gifts sum to $5,000, each on_lobbyist_report yes) | v11 card 9: one $23,000 only |
+| R7S-01 | read_s | 3 headline | planted control, caught; not in the build | card 3 headline “No one will say”: planted control, caught; not in the build (build: “No report yet shows”) | r7-planted.tsv | v11 r7 planted controls |
+| R7S-02 | read_s | 9 headline | planted control, caught; not in the build | card 9 headline “kept clear of both”: planted control, caught; not in the build (build: “nothing from either”) | r7-planted.tsv | v11 r7 planted controls |
+| R7S-03 | read_s | 9 Nvidia's side paragraph, the two $23,000 figures | applied (POLISH, strong) | card 9: the reader’s split-by-date paragraph, every figure from the rows (four 2023–2025 gifts $5,000 on LD-203s; four Aug. 2026 gifts $23,000: three lobbyists $20,500 on the fund’s report, firm PAC $2,500 on its own August report; the one named gift $2,500, Sept. 23, 2025) | lobbyists v3 gifts.tsv; FEC 2012734 line 211; FEC 2026545 | v10 card 9 … split (moved to v11 wording); v11 card 9: one $23,000 only |
+| R7S-04 | read_s | 1 lobbyists bullet, parenthetical | applied (POLISH) | card 1: “… $28,000, and those at firms registered for Anthropic $1,500 (counting the lobbyists’ own reports alone: Nvidia $5,000, Anthropic $500)” | lobbyists v3 by_member.tsv | v11 card 1: the own-reports figures named by company |
+| R7S-05 | read_s | 1 Nvidia bullet, misspelt-lines clause | applied (POLISH) | card 1: “two of these lines, $1,250, read “Nvidia” in her campaign’s original report and are misspelt in its amendments; they are counted” | FEC 2024347 / 2048590 (read round 10) | v10 B2 Warren 2025-26 Nvidia side (moved to v11 wording) |
+| R7S-06 | read_s | 9 subhead, Warren's coverage dates | applied (POLISH) | card 9 sub-line: “Warren’s through Sept. 30 or Oct. 14, 2026, by committee” | lobbyists coverage.tsv | v11 card 9 sub-line |
 
 ### audit-v2: audit, Nov. 30, 2026; 5 dispositions
 

@@ -68,5 +68,10 @@ C69	"section C wording set-wide: coverage ""through""; no gift ""for"" a company
 C70	the r6 readers' planted faults are not in the build; the true texts stand (control: the planted copies)	PASS	0	caught	
 C71	the round's bill status copies and cited measurement files (B1, B3) in pages/SOURCES.tsv with matching sha256 (control: a row removed)	PASS	0	caught	
 C72	pair_summary.tsv (read by the combined set) carries the v11 fields: chip-export bills per member (leaders.tsv), seven approved, two-filing lines (control: tables-v10)	PASS	0	caught	
+C73	"L v3: card 5 Mast Nvidia $14,375, Brownstein 15 lobbyists $11,375, ""3 of the 31"", bar segment 8375; card 9 ""all 39""; headline floor on every basis (control: the v11 build)"	PASS	0	caught	
+C74	L v3: card 9 says the two in-doubt lines to Mast ($500 Nvidia side, $250 Anthropic side) are not counted, no names (control: the v11 build)	PASS	0	caught	
+C75	"card 6 title ""Chip bills the committee approved, and Meeks's own""; card 7 ads row with the release's ""strong records"" (checked on the saved release); Sept. 8 Axios row moved to card 6 (control: the v11 build)"	PASS	0	caught	
+C76	the r7 readers' planted faults are not in the build; the true texts stand (control: the planted copies)	PASS	0	caught	
+C77	shared bills/committee_approved_chip_bills.tsv = the set's seven rows; a7_text_checks check 31 has a number word for seven (control: the versions copy taken before the change)	PASS	0	caught	
 C33	checks.py exits non-zero when any check FAILs (control: a run with one planted FAIL, read with its exit status)	PASS	0	caught	
 C11	nothing written outside the output folder	PASS	0	caught	

@@ -137,6 +137,17 @@ for fn, use in [('READ_SUMMARY.txt', 'employer on two filings (committee vs cond
                 ('card_sentences.tsv', 'card sentences per conflict (none for Crawford or Himes)'),
                 ('pairs.tsv', 'every counted line paired with its other filing (11 Crawford/Himes lines: 6 same, 5 not through a conduit)')]:
     ROWS.append((f'emprev-{fn}', ECR / fn, 'measurement special/employer-conflicts-reverse-20261130/' + fn, use))
+# v12 (r7 brief): METR's own about page (card 2's not-counted line), the lobbyists v3 files, the committees v3 files
+ROWS.append(('metr-about.html', PRI / 'ea-ag-quoted-3/body.html', 'https://metr.org/about', 'METR about page (nvidia store ea-ag-quoted-3, fetched 2026-11-24): "METR ... is a nonprofit"; "Model Evaluation and Threat Research"'))
+LB3 = M / 'special/huang-hearings/lobbyists-both-20261130'
+for fn, use in [('CHANGES_v3.tsv', 'lobbyists v3: the one gift added (Mast)'), ('tables/in_doubt.tsv', 'lobbyists v3: lines in doubt, not counted (none for Crawford or Himes)'),
+                ('cards_affected.tsv', 'lobbyists v3: wording per set (hpsci unchanged on every basis)')]:
+    ROWS.append(('lobbyists-both-v3-' + fn.split('/')[-1], LB3 / fn, 'measurement special/huang-hearings/lobbyists-both-20261130/' + fn, use))
+CV3 = M / 'special/huang-hearings/nvidia-side-20261130/spelling-v2/committees-v3'
+for fn, use in [('READ_SUMMARY.txt', 'every committee of the eight, 2020-2026: Crawford and Himes $0 from people who list Nvidia in both periods'),
+                ('by_member_v3.tsv', 'by member, both companies, both periods'), ('committees.tsv', 'the 59 committees read'),
+                ('cards_affected.tsv', 'wording per set (no hpsci row)'), ('shared_context.tsv', 'shared joint committees, context only')]:
+    ROWS.append((f'nvcomm3-{fn}', CV3 / fn, 'measurement special/huang-hearings/nvidia-side-20261130/spelling-v2/committees-v3/' + fn, use))
 out = []
 for pid, src, url, use in ROWS:
     dst = P / pid

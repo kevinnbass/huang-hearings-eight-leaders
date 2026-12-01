@@ -1,15 +1,15 @@
 check	status	detail	control
 card count within 10	PASS	10 PNG, 10 text	failed as it must
-banking-1.png 1290 wide, height within 3300	PASS	1290x3291	failed as it must
+banking-1.png 1290 wide, height within 3300	PASS	1290x3264	failed as it must
 banking-2.png 1290 wide, height within 3300	PASS	1290x3279	failed as it must
 banking-3.png 1290 wide, height within 3300	PASS	1290x3252	failed as it must
 banking-4.png 1290 wide, height within 3300	PASS	1290x2541	failed as it must
-banking-5.png 1290 wide, height within 3300	PASS	1290x2955	failed as it must
-banking-6.png 1290 wide, height within 3300	PASS	1290x2895	failed as it must
+banking-5.png 1290 wide, height within 3300	PASS	1290x3261	failed as it must
+banking-6.png 1290 wide, height within 3300	PASS	1290x3141	failed as it must
 banking-7.png 1290 wide, height within 3300	PASS	1290x3231	failed as it must
 banking-8.png 1290 wide, height within 3300	PASS	1290x2877	failed as it must
-banking-9.png 1290 wide, height within 3300	PASS	1290x3297	failed as it must
-banking-10.png 1290 wide, height within 3300	PASS	1290x3243	failed as it must
+banking-9.png 1290 wide, height within 3300	PASS	1290x3267	failed as it must
+banking-10.png 1290 wide, height within 3300	PASS	1290x3261	failed as it must
 Scott $75,000 from 9 lines in the filing	PASS	75000.00 9	
 Warren $0: whole-word test finds 0 in her filings and 9 in the control	PASS	22 filings	failed as it must
 22.4% share printed (cards 3)	PASS	22.4	failed as it must
@@ -40,7 +40,7 @@ every money figure and share on the cards is logged with its source	PASS	{}	fail
 logged numbers equal facts.tsv	PASS	[]	
 quotations word for word (20)	PASS	[]	failed as it must
 no street address, email or phone	PASS	{}	failed as it must
-card 1: at most 14 rows in a list or table	PASS	5	failed as it must
+card 1: at most 14 rows in a list or table	PASS	4	failed as it must
 card 1: fairness line and Built date	PASS		
 card 2: at most 14 rows in a list or table	PASS	0	failed as it must
 card 2: fairness line and Built date	PASS		
@@ -192,7 +192,7 @@ v9 pair_summary carries the v2 lobbyist fields (own reports alone, from 2024, co
 v9 order: card 9 kept ninth with the card 1 pointer (R5S-09)	PASS		failed as it must
 v9 R5 dispositions: one row per non-confirmed finding of both readers	PASS	12 rows	failed as it must
 v10 r6 planted controls: the build has the true text, not the planted ($57,000; $5,500; refused; at his request)	PASS	4 planted	failed as it must
-v10 card 9 the $23,000 on no lobbyist’s report, split: three lobbyists on the fund’s report, the firm PAC on its own August report (R6N-06, R6S-03)	PASS	Of the $28,000, $23,000 (four gifts of Aug. 12–31, 2026) is on no lobbyist’s rep	failed as it must
+v10 card 9 the $23,000 on no lobbyist’s report, split: three lobbyists on the fund’s report, the firm PAC on its own August report (R6N-06, R6S-03)	PASS	$5,000 in four gifts of 2023–2025, on the lobbyists’ own reports; $23,000 in fou	failed as it must
 v10 card 9 no same-same comparison with the nine’s gifts (R6S-04)	PASS		failed as it must
 v10 card 9 limit and rule apart: each starts its own line (R6S-05)	PASS		failed as it must
 v10 B2 Warren 2025-26 Nvidia side: $1,959.50, the two first-filed lines read on the original and the amendment (R6N-03, R6N-04)	PASS	['15127189', '15151360']	failed as it must
@@ -206,3 +206,13 @@ v10 wording rules (brief C): date ranges read through; the lobbyists’ own repo
 v10 pair_summary carries the spelling-v2 and split fields	PASS		failed as it must
 v10 SOURCES.tsv cites the three measurements and the two status files with correct sha256	PASS		failed as it must
 v10 R6 dispositions: one row per non-confirmed finding of both readers	PASS	17 rows	failed as it must
+v11 r7 planted controls: the build has the true text, not the planted ($1,595.90; $186,100; kept clear of; No one will say)	PASS	4 planted	failed as it must
+v11 B2 card 1: the 2020–2024 election cycles over every committee of hers ($31,812 = $8,028 Senate net + $23,784 presidential), measurement wording (b) (R7N-01)	PASS		failed as it must
+v11 card 9: one $23,000 only, the paragraph split by date (R7N-04, R7S-03)	PASS		failed as it must
+v11 card 1: the own-reports figures named by company (R7S-04)	PASS		failed as it must
+v11 card 9 sub-line: Warren’s coverage “or … by committee” (R7S-06)	PASS		failed as it must
+v11 B1 lobbyists v3: Scott’s and Warren’s counted rows unchanged; none in doubt inside a registration (control: Mast 2)	PASS	10 rows	failed as it must
+v11 C card 5: One Team Senate Majority as context, verified on its own filings (26 lines, $487,392.55, 18 people; 64 participants incl. Scott’s campaign and leadership PAC; no share memo for these givers)	PASS	26 lines, 64 participants	failed as it must
+v11 height rule: the hearing block on the bills card with its source; the other-people lines on the sources card; card 9’s names note in its sources line	PASS		failed as it must
+v11 SOURCES.tsv cites lobbyists v3, committees v3 and the shared committee’s filings with correct sha256	PASS		failed as it must
+v11 R7 dispositions: one row per non-confirmed finding of both readers	PASS	10 rows	failed as it must

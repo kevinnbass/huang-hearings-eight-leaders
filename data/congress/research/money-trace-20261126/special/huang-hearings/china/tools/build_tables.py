@@ -490,7 +490,9 @@ def main():
         s['lobbyists_coverage_end_by_committee'] = lb['coverage_end_by_committee']
         s['lobbyists_basis'] = ('lobbyist at, or PAC of, a firm registered for the company on the gift date (individual: committee\'s date; PAC: its own report), to the '
                                 'member\'s own committees; LD-203s Jan. 2023-June 2026; every committee report and 48-hour notice on file Nov. 30, 2026 (coverage_end_by_committee); '
-                                'never added to counted_usd (../lobbyists-both-20261130 v2)')
+                                'never added to counted_usd (../lobbyists-both-20261130 v3)')
+        s['lobbyists_in_doubt_lines'] = sum(1 for r in rd(T / 'lobbyists_in_doubt.tsv') if r['member_key'] == k)   # v12: matched a name, gave no employer or another; not counted
+        s['lobbyists_in_doubt_usd'] = f"{sum(float(r['amount']) for r in rd(T / 'lobbyists_in_doubt.tsv') if r['member_key'] == k):.2f}"
         s['anthropic_lobbyist_rows_read_not_counted'] = sum(1 for r in rd(T / 'anthropic_lobbyist_rows.tsv') if r['member_key'] == k)
         # v11: fields other sets read (B1 chip-export bills; B3 gifts whose two filings differ on employer, R201)
         es = [r for r in rd(T / 'employer_source.tsv') if r['member_key'] == k and r['employers_differ'] == 'yes'] if (T / 'employer_source.tsv').exists() else []

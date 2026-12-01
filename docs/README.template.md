@@ -51,6 +51,7 @@ the scripts that rebuild it all, and the audits the cards went through.
   the FEC filings on file {{FILED}}. Warren received none. Counted the same way, people who list Nvidia as their employer gave
   {{NV_TOTAL}} from {{NV_PEOPLE}} people, to {{NV_WITH}} of the eight. Both totals have the same limit, in the words all five sets print:
   "{{SMALL_GIFT}}"
+- {{EARLIER}}
 
 Gifts from lobbyists and PACs of firms registered to lobby for each company (from
 `data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/tables/by_member.tsv`):
@@ -59,7 +60,7 @@ Gifts from lobbyists and PACs of firms registered to lobby for each company (fro
 
 A lobbyist's gift is the lobbyist's own money; most of these lobbyists were not named on the firm's filings for that company; a firm
 lobbies for many clients; these sums are never added to the employer-listed totals above; and the lobbyists' reports for July to
-December 2026 are due Jan. 30, 2027.{{LOB_FAULTS}}
+December 2026 are due Jan. 30, 2027. {{LOB_DOUBT}}{{LOB_FAULTS}}
 
 Chip-export bills the eight sponsor or cosponsor ({{CHIP_N}} measures), and how many lobbying reports filed for each company name each
 (the bill, its companion in the other chamber, or its title; counts in the order of the bills; from

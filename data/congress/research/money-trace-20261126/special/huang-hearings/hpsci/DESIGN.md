@@ -5,3 +5,8 @@
 4. Checks pinned to exact wording must be re-pinned every round (17 this round). Accepted cost: each re-pin keeps its older-build control, so wording cannot drift silently.
 5. Outside tables shift under the set (member_subject_bills gained H.R. 6322 mid-round). Redesign: build_tables diff against tables-vN every round; any unexpected diff is read before cards change.
 Attacked by: audit-r6 read_n (H.R. 6322), read_s (wording); next reader should attack card 4 and the rule-C list.
+6. Height rule (r7 brief, round 12): when an addition does not fit, move a self-contained block to another card where it belongs or to the sources card and say so; never trim sentences readers
+   approved and never shrink type. Round 12 applied it: card 2's Nvidia sentence moved to card 1 (already stated there in full); a headline asked for "both or neither" took "neither" when "both" could not fit
+   and no block could move (cards 3, 6, 7 have 6-28 px of room; the blocks on card 4 are 85 px or more). Free room per card is the binding budget: record it each round (heights in ROUNDS.md).
+7. A clean set takes only fixes a reader rates blocking or a factual ambiguity, never restyling (coordinator, round 13). Round 12 restyled card 5's rings on a POLISH finding and loosened
+   C28 to let it pass; round 8's readers both caught the result as a fault. A check is never relaxed to admit a new layout: the layout changes to meet the check.

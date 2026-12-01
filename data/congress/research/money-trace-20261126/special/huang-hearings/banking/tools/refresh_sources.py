@@ -95,6 +95,29 @@ for f in ('pages/BILLSTATUS-119s1473.xml', 'pages/BILLSTATUS-119sres598.xml'):
         b = (B / f).read_bytes()
         rows.append([f, hashlib.sha256(b).hexdigest(), str(len(b)), f'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s{"res" if "sres" in f else ""}/{f[6:]}',
                      'v10: copied from special/chip-bills-gap-20261130/pages (fetched from govinfo 2026-11-30T22:53Z); card 6 note'])
+# v11 (brief r7 B1, B2, C): lobbyists v3, committees v3, the shared joint committee's own filings and statement of organisation
+_have = {r[0] for r in rows}
+_LB = _M / 'special/huang-hearings/lobbyists-both-20261130'
+_CV = _M / 'special/huang-hearings/nvidia-side-20261130/spelling-v2/committees-v3'
+for f, note in ((_LB / 'CHANGES_v3.tsv', 'B1 lobbyists v3: every field changed from v2 (one Mast gift added; Scott and Warren unchanged)'),
+                (_LB / 'tables/in_doubt.tsv', 'B1 lobbyists v3: lines in doubt (none for Scott or Warren inside a registration)'),
+                (_LB / 'cards_affected.tsv', 'B1 lobbyists v3: wording per set (banking: unchanged)'),
+                (_CV / 'READ_SUMMARY.txt', 'B2 committees v3: every committee of the eight, 2020-2026'),
+                (_CV / 'by_member_v3.tsv', 'B2 committees v3: Warren 2020-24 $31,812 (Senate $8,028 net + Warren for President $23,784)'),
+                (_CV / 'added_lines.tsv', 'B2 committees v3: the Warren for President lines (190 counted; lake cross-check 163 committee lines $22,216)'),
+                (_CV / 'shared_context.tsv', 'C committees v3: shared joint committees, lines naming either company'),
+                (_CV / 'cards_affected.tsv', 'B2 committees v3: wording (b) per card'),
+                (_M / 'filings/C00897918/2024256.fec', 'C One Team Senate Majority July-Sept. 2026 report (26 lines naming Anthropic; transfers out)'),
+                (_M / 'filings/C00897918/2036758.fec', 'C One Team Senate Majority pre-general report, Oct. 1-14, 2026 (its latest; no line naming Anthropic, no transfer)')):
+    if str(f) not in _have:
+        b = f.read_bytes()
+        rows.append([str(f), hashlib.sha256(b).hexdigest(), str(len(b)), '(local measurement or saved FEC filing, referenced in place)', 'v11: ' + note])
+for f, url, note in (('pages/fec-C00897918-2010870-F1A.fec', 'https://docquery.fec.gov/dcdev/posted/2010870.fec', 'v11: One Team Senate Majority statement of organisation, amendment of Sept. 4, 2026 (64 participants, F1S); fetched 2026-11-30'),
+                     ('pages/lake-cm26-onet-participants.tsv', '(lake.fec_committee_master_2026, lake-psql)', 'v11: the participants’ designation, type and candidate id'),
+                     ('pages/lake-cn26-onet-participants.tsv', '(lake.fec_candidate_master_2026, lake-psql)', 'v11: the participants’ candidates')):
+    if f not in _have:
+        b = (B / f).read_bytes()
+        rows.append([f, hashlib.sha256(b).hexdigest(), str(len(b)), url, note])
 with open(S, 'w', newline='', encoding='utf-8') as f:
     csv.writer(f, delimiter='\t', lineterminator='\n').writerows(rows)
 print('re-hashed:', changed, '; rows', len(rows) - 1)

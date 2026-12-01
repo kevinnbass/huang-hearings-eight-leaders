@@ -9,3 +9,9 @@
 5. Pinned-string checks break on every wording fix (12 this round). Keep them, but each new wording fix adds its own check with the previous build as control.
 6. Readers miss plants (S missed "paid them"): verb and wording rules are now script checks on every visible word (C91, C92), not left to the reader.
 Attacked by: reader rounds 3-6 (N and S), the cross-check, and the controls on build-v10.
+7. Height rule (round 12; the coordinator's r7 brief, after three rounds where a cut made to fit was then flagged): when an addition does not fit, move a
+   self-contained block to the card where it belongs or to the sources card, say so, and check the move (C101: block word for word at its new place, gone from
+   the old). Never trim a sentence readers approved; never shrink type. Round 12 moved the bills sources block (10 -> 6), kept the small-gift sentence on
+   card 1 only, and left card 4's Dec. 1 row to card 1 and the figure label.
+8. Measurement drift: shared measurements are re-run under the set (lobbyists v2 -> v3 mid-round). Copies carry a version prefix (lob2-, lob3-); the old rows
+   are marked SUPERSEDED, never deleted; a sha check against the source fails first when a measurement moves.

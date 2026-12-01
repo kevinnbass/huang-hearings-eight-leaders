@@ -38,3 +38,9 @@ Redesign (applied in part): a method clause lives once, on card 17, and the figu
 the ActBlue/WinRed gloss now on card 1 only). Next addition to cards 4, 12 or 17 must take a whole card's method paragraph to card 17 or split the card
 (card 12: Khanna detail vs. Warren/earlier years) through story.tsv; checks should pin the facts (figures, which filing says what), not whole sentences.
 Attacked by: reader round 6 (planted controls all caught); the three measurements B1-B3.
+
+# DESIGN note, extended (round 13, v12): the height rule
+Rule (brief r7, after three rounds in which a cut made to fit was flagged): when an addition does not fit, move a self-contained block to another card of the set
+where it belongs, or to the sources card, and say so; never trim sentences readers approved, never shrink type. Applied: card 12's counting rules to card 17;
+card 17's "Where it ended up" to card 9 and "The appearances" to card 16. Checks C114 pin each moved block to exactly one card. Checks pin facts and blocks, not
+cards, so a move re-points a check instead of breaking it (C49, C63, C70, C72 now read the new home).

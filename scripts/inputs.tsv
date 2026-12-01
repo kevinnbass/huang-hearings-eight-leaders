@@ -33,6 +33,7 @@ C:research/money-trace-20261126/fec-efile-bulk/20251117.zip	zip_members:1925030.
 C:research/money-trace-20261126/fec-efile-bulk/20260131.zip	zip_members:1942128.fec		https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/electronic/20260131.zip	FEC daily e-filing archive (one filing kept)
 C:research/money-trace-20261126/fec-efile-bulk/20260519.zip	zip_members:1976467.fec		https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/electronic/20260519.zip	FEC daily e-filing archive (one filing kept)
 C:research/money-trace-20261126/fec-efile-bulk/20260617.zip	zip_members:1983907.fec		https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/electronic/20260617.zip	FEC daily e-filing archive (one filing kept)
+C:research/money-trace-20261126/fec-efile-bulk/20260904.zip	whole		derived: a file of the project (see what the set tools read it for)	20260904.zip
 C:research/money-trace-20261126/fec-efile-bulk/20261021.zip	zip_members:2034953.fec		https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com/bulk-downloads/electronic/20261021.zip	FEC daily e-filing archive (one filing kept)
 C:research/money-trace-20261126/fec-efile-bulk/index.tsv	whole		https://www.fec.gov/data/browse-data/?tab=bulk-data (the project’s index of its daily e-filing archives)	index of the FEC daily e-filing archives on file
 C:research/money-trace-20261126/filings/C00027466/1881856.fec	fec_lines		https://docquery.fec.gov/dcdev/posted/1881856.fec	FEC electronic filing 1881856 of committee C00027466
@@ -218,6 +219,7 @@ C:research/money-trace-20261126/filings/C00833319/1939526.fec	whole		https://doc
 C:research/money-trace-20261126/filings/C00833319/1964299.fec	whole		https://docquery.fec.gov/dcdev/posted/1964299.fec	FEC electronic filing 1964299 of committee C00833319
 C:research/money-trace-20261126/filings/C00833319/1995048.fec	whole		https://docquery.fec.gov/dcdev/posted/1995048.fec	FEC electronic filing 1995048 of committee C00833319
 C:research/money-trace-20261126/filings/C00833319/2025484.fec	whole		https://docquery.fec.gov/dcdev/posted/2025484.fec	FEC electronic filing 2025484 of committee C00833319
+C:research/money-trace-20261126/filings/C00897918/2024256.fec	whole		https://docquery.fec.gov/dcdev/posted/2024256.fec	FEC electronic filing 2024256 of committee C00897918
 C:research/money-trace-20261126/filings/C00912543/1942426.fec	whole		https://docquery.fec.gov/dcdev/posted/1942426.fec	FEC electronic filing 1942426 of committee C00912543
 C:research/money-trace-20261126/filings/C00912543/1947852.fec	whole		https://docquery.fec.gov/dcdev/posted/1947852.fec	FEC electronic filing 1947852 of committee C00912543
 C:research/money-trace-20261126/filings/C00912543/1955438.fec	whole		https://docquery.fec.gov/dcdev/posted/1955438.fec	FEC electronic filing 1955438 of committee C00912543
@@ -602,3 +604,7 @@ NV:research/lobbying_bill_reports.csv	whole		derived: a table of the owner’s N
 NV:research/lobbying_filings.csv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	lobbying_filings.csv
 NV:research/lobbyist_gifts_map.csv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	lobbyist_gifts_map.csv
 NV:research/nv13_v4_20261130/lobbying/rows/reports_naming_bills.tsv	whole		derived: a table of the owner’s Nvidia project (built from FEC and Senate lobbying records)	reports_naming_bills.tsv
+C:research/money-trace-20261126/filings/C00897918/2036758.fec	whole		https://docquery.fec.gov/dcdev/posted/2036758.fec	One Team Senate Majority (C00897918), FEC filing 2036758, read by the Banking set's checks for later Anthropic lines
+C:research/money-trace-20261126/versions/r7-hfac-shared-20261201T012350Z/committee_approved_chip_bills.tsv	whole		derived: the project's copy of the shared bills table taken before round 7 changed it (control for the Foreign Affairs set's check C77)	shared bills table before round 7
+C:research/money-trace-20261126/versions/r7-hfac-shared-20261201T012350Z/a7_text_checks.py	grep:NW = {		derived: the project's copy of the text checks taken before round 7 changed them (control for check C77)	text checks before round 7 (only the line with the number words is read)
+C:scripts/a7_text_checks.py	grep:NW = {		derived: the project's card text checks	the project's card text checks (only the line with the number words is read, by the Foreign Affairs set's check C77)

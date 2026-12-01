@@ -33,7 +33,7 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def skip_set_file(rel):
+def skip_set_file(rel, done=()):
     """Files of a set folder that are not imported: agent prompts, caches, auditors' scratch, and the PNGs of superseded builds
     (their HTML and tables are kept: the checks' controls read them)."""
     parts = rel.split('/')
@@ -43,10 +43,12 @@ def skip_set_file(rel):
         return True
     if rel in RELOCATE:
         return False
-    if parts[0] in IN_PROGRESS:
+    if parts[0] in IN_PROGRESS and parts[0] not in done:
         return True                   # a reader round still running (its copies hold planted faults, no dispositions yet): not included
     if len(parts) > 1 and parts[0].startswith('audit') and parts[1] == 'work':
         return True                   # auditors' scratch
+    if len(parts) > 3 and parts[0].startswith('audit') and parts[1].startswith('read_') and parts[2] == 'work':
+        return True                   # a reader's own scratch (raw filing scans, query outputs): its findings and dispositions are kept
     if len(parts) > 1 and parts[0].startswith('audit') and parts[1] in ('copy_n', 'copy_s'):
         return rel.endswith('.png')   # the readers' copies of the cards with planted faults: kept (a check reads them), labelled, no PNGs
     if 'planted' in rel.split('/')[-1]:
@@ -60,7 +62,14 @@ SPELLING_V2_READ = {'spelling-v2/raw/2024347.tsv', 'spelling-v2/lake/own_2024.ts
 # a file of a measurement kept only in part: the lines a set reads (Banking's check reads the 2022-cycle lines naming McIntyre from this
 # 45 MB extract; nothing records its sha256)
 SIBLING_LINES = {('nvidia-side-20261130', 'spelling-v2/lake/own_2024.tsv'): 'MCINTYRE'}
-IN_PROGRESS = ('audit-r7',)            # reader rounds still running: their copies hold planted faults and they have no dispositions yet
+IN_PROGRESS = ('audit-r8',)            # reader rounds still running: their copies hold planted faults and they have no dispositions yet
+
+
+def finished_in(set_dir):
+    """Rounds of IN_PROGRESS already finished for one set while others still run: both readers done and the set's dispositions written.
+    Such a round is imported for that set (with its planted faults, from the round's control file, for that set only)."""
+    return tuple(f for f in IN_PROGRESS if (set_dir / f / 'dispositions.tsv').exists()
+                 and all((set_dir / f / r / 'DONE').exists() for r in ('read_n', 'read_s')))
 # a control file a check reads, moved under the audit folder it belongs to (its name says it holds planted faults); the check's path follows
 RELOCATE = {'audit-v4-planted.tsv': 'audit-v4/audit-v4-planted.tsv'}
 CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-planted.tsv'"),
@@ -72,6 +81,10 @@ CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-p
               ("HERE.parents[0] / 'r5-planted.tsv'", "HERE.parents[0] / 'audit-r5-controls' / 'r5-planted.tsv'"),
               ("HERE.parent / 'r6-planted.tsv'", "HERE.parent / 'audit-r6-controls' / 'r6-planted.tsv'"),
               ("HERE.parents[0] / 'r6-planted.tsv'", "HERE.parents[0] / 'audit-r6-controls' / 'r6-planted.tsv'"),
+              ("HERE.parent / 'r7-planted.tsv'", "HERE.parent / 'audit-r7-controls' / 'r7-planted.tsv'"),
+              ("HERE.parents[0] / 'r7-planted.tsv'", "HERE.parents[0] / 'audit-r7-controls' / 'r7-planted.tsv'"),
+              ("HERE.parent / 'r8-planted.tsv'", "HERE.parent / 'audit-r8-controls' / 'r8-planted.tsv'"),
+              ("HERE.parents[0] / 'r8-planted.tsv'", "HERE.parents[0] / 'audit-r8-controls' / 'r8-planted.tsv'"),
               # SOURCES.tsv rows that named a file by its absolute project path name the repository's copy relative to the set
               # (localize_sources): the check that looks for the absolute path also accepts the relative row it became
               ("srcs7 = lambda pth: {r['file'] for r in rd(pth)}",
@@ -81,7 +94,7 @@ CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-p
 # control tables at the top of the sets' folder that a check reads: imported into a labelled audit folder (the check's path follows)
 ROOT_CONTROLS = {'r2-planted.tsv': 'audit-r2-controls/r2-planted.tsv', 'r3-planted.tsv': 'audit-r3-controls/r3-planted.tsv',
                  'r4-planted.tsv': 'audit-r4-controls/r4-planted.tsv', 'r5-planted.tsv': 'audit-r5-controls/r5-planted.tsv',
-                 'r6-planted.tsv': 'audit-r6-controls/r6-planted.tsv'}
+                 'r6-planted.tsv': 'audit-r6-controls/r6-planted.tsv', 'r7-planted.tsv': 'audit-r7-controls/r7-planted.tsv'}
 ROOT_CONTROL_LABEL = ('CONTROL TABLE, NOT CARD CONTENT. The table in this folder lists the faults planted on purpose in a reader round\'s\n'
                       'copies of the cards (each set\'s audit-rN/copy_n and copy_s), so that a check can test that the readers caught them.\n')
 CONTROL_LABEL = ('CONTROL COPIES, NOT THE CARDS. The pages in this folder are an independent reader\'s copy of this set\'s cards with\n'
@@ -202,7 +215,7 @@ def import_sets(project, excerpts):
             for f in sorted(fn):
                 p = Path(dp) / f
                 rel = p.relative_to(src).as_posix()
-                if skip_set_file(rel):
+                if skip_set_file(rel, finished_in(src)):
                     continue
                 if s in ('nvidia-side-20261130', 'lobbyists-both-20261130') and re.match(r'(?:spelling-v2/)?work/', rel) and \
                         p.stat().st_size > 1_000_000:
@@ -265,6 +278,22 @@ def import_sets(project, excerpts):
                 q = Path(dp) / d
                 if q.is_dir() and not any(q.iterdir()):
                     q.rmdir()
+    # a round still running for some sets: its control file only with the rows of the sets that have finished it (the others' planted
+    # faults stay out while their readers read)
+    for f in IN_PROGRESS:
+        n = f.split('-')[1]
+        src = hh / f'{n}-planted.tsv'
+        fin = [x for x in SETS if f in finished_in(hh / x)]
+        dst = DATA / 'congress' / HHREL / f'{f}-controls' / f'{n}-planted.tsv'
+        if src.exists() and fin:
+            ls = src.read_bytes().decode('utf-8').splitlines(keepends=True)
+            col = ls[0].rstrip('\n').split('\t').index('set')
+            b = ''.join([ls[0]] + [l for l in ls[1:] if l.split('\t')[col] in fin]).encode('utf-8')
+            changed += write_if_changed(dst, b)
+            changed += write_if_changed(dst.parent / 'CONTROL_README.txt', (ROOT_CONTROL_LABEL + f'\nThis copy holds only the rows of the sets that '
+                                        f'finished this round ({", ".join(fin)}); the round is still running for the others.\n').encode())
+            rows.append(['(controls)', 'n/a', f'data/congress/{HHREL}/{f}-controls/{n}-planted.tsv', sha(b), len(b), sha(src.read_bytes()),
+                         src.stat().st_size, utc(src)])
     for name, rel in ROOT_CONTROLS.items():
         src = hh / name
         if src.exists():
@@ -762,7 +791,7 @@ def main():
     for s in SETS:
         for f in IN_PROGRESS:
             d = Path(a.project) / HHREL / s / f
-            if d.is_dir():
+            if d.is_dir() and f not in finished_in(Path(a.project) / HHREL / s):
                 w.writerow([s, f, sum(1 for x in d.iterdir() if x.is_dir() and (x / 'DONE').exists())])
     write_if_changed(REPO / 'docs' / 'IN_PROGRESS.tsv', buf.getvalue().encode())
     for s in SETS:

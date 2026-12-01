@@ -967,7 +967,10 @@ fact('fund_q3_from', _m.group(1), 'LB tables/coverage.tsv last_report of C007765
 fact('fund_q3_to', _m.group(2), 'LB tables/coverage.tsv last_report of C00776526 (filing 2026545)')
 # the dates covered, as LB states them (asserted on its v2 summary text, written by script)
 _lbs = re.sub(r'\s+', ' ', (LB / 'READ_SUMMARY.txt').read_text(encoding='utf-8'))
-assert 'from Jan. 1, 2023 (coverage.tsv); LD-203s filed to the mid-year 2026 reports' in _lbs and 'LD-203s for July-Dec. 2026 (due Jan. 30, 2027)' in _lbs
+# v11: the v3 summary no longer repeats the dates covered; they are recomputed from the line table (LD-203 items dated 2023 through the mid-year 2026 reports)
+_ldd = [g['ld203_date'] for g in lbg_all if g.get('ld203_date') and g['on_lobbyist_report'] == 'yes']
+assert ('from Jan. 1, 2023 (coverage.tsv); LD-203s filed to the mid-year 2026 reports' in _lbs and 'LD-203s for July-Dec. 2026 (due Jan. 30, 2027)' in _lbs) or \
+    ('TOTALS BY MEMBER, v3' in _lbs and '(b) from 2023' in _lbs and min(_ldd) >= '2023-01-01' and max(_ldd) <= '2026-06-30'), (min(_ldd), max(_ldd))
 fact('lb_ld203_from', '2023-01-01', 'LB READ_SUMMARY.txt: LD-203s filed Jan. 2023 to the mid-year 2026 reports')
 fact('lb_ld203_through', '2026-06-30', 'LB READ_SUMMARY.txt')
 # brief D: the members' Nvidia figures under the shared keys are the like-for-like ones (conduits included), so a set comparing keys shows no false difference
@@ -1049,6 +1052,55 @@ fact('cb_banking_unnamed', '; '.join(r['bill'] for r in cbx if int(r['anthropic_
 fact('cb_warren_n', sum(1 for r in _ld if not r['bill'].startswith('S.Res')), 'CB leaders.tsv: Warren’s chip-export bills (resolutions apart)')
 fact('cb_warren_res', '; '.join(r['bill'] for r in _ld if r['bill'].startswith('S.Res')), 'CB leaders.tsv: Warren’s chip-export resolutions')
 fact('cb_scott_n', 0, 'CB leaders.tsv: Scott none (borderline only)')
+
+# ================= 17. v11 (brief r7): every committee of the member's own in the 2020-2024 election cycles (committees-v3, CV3), the lobbyists' in-doubt lines,
+# and the shared joint committee One Team Senate Majority (tables/shared_jfc_*.tsv, written by tools/shared_jfc.py from the committee's own filings)
+CV3 = NS / 'spelling-v2/committees-v3'
+_bm3 = {(r['company'], r['member']): r for r in rd(CV3 / 'by_member_v3.tsv')}
+_al3 = [r for r in rd(CV3 / 'added_lines.tsv') if r['member'] == 'warren' and r['kind'] in ('counted', 'counted (conduit)')]
+_wp = sum(Decimal(r['amount']) for r in _al3)
+assert {r['committee_id'] for r in _al3} == {'C00693234'} and f'{_wp:.2f}' == _bm3[('nvidia', 'warren')]['p2020_24_added_committees']
+assert Decimal(_bm3[('nvidia', 'warren')]['p2020_24_with_added']) == Decimal(facts['nv7_warren_early_usd'][0]) + _wp
+assert all(Decimal(_bm3[(c_, w_)]['p2526_added_committees']) == 0 for c_ in ('anthropic', 'nvidia') for w_ in ('scott', 'warren'))
+assert all(Decimal(_bm3[('anthropic', w_)]['p2020_24_with_added']) == 0 for w_ in ('scott', 'warren')) and Decimal(_bm3[('nvidia', 'scott')]['p2020_24_added_committees']) == 0
+fact('nv11_warren_pres_usd', f'{_wp:.2f}', 'CV3 added_lines.tsv: Warren for President, Inc. (C00693234), counted lines (committee and ActBlue-only), = by_member_v3')
+fact('nv11_warren_pres_lines', len(_al3), 'CV3 added_lines.tsv')
+fact('nv11_warren_pres_people', len({r['giver'].upper() for r in _al3}), 'CV3 added_lines.tsv (name as filed)')
+fact('nv11_warren_pres_first', min(r['date'] for r in _al3), 'CV3 added_lines.tsv')
+fact('nv11_warren_pres_last', max(r['date'] for r in _al3), 'CV3 added_lines.tsv')
+fact('nv11_warren_cycles_usd', _bm3[('nvidia', 'warren')]['p2020_24_with_added'], 'CV3 by_member_v3.tsv p2020_24_with_added (Senate campaign net of refunds + presidential campaign)')
+fact('nv11_scott_cycles_usd', _bm3[('nvidia', 'scott')]['p2020_24_with_added'], 'CV3 by_member_v3.tsv')
+# lobbyists v3: lines in doubt inside a firm's registration on the line's date (a set whose member has one says so on its sources card)
+_idb = [r for r in rd(LB / 'tables/in_doubt.tsv') if r['member'] in ('scott', 'warren')]
+fact('lb3_in_doubt_inside_registration_sw', sum(1 for r in _idb if r['decision'] == 'in doubt'), 'LB v3 tables/in_doubt.tsv: Scott’s and Warren’s lines in doubt inside a registration (the rest are outside the firm’s registration on the date)')
+fact('lb3_in_doubt_outside_registration_sw', sum(1 for r in _idb if r['decision'] != 'in doubt'), 'LB v3 tables/in_doubt.tsv')
+# the shared joint committee
+_sj = rd(T / 'shared_jfc_context.tsv')
+_sp = rd(T / 'shared_jfc_participants.tsv')
+_ss = rd(T / 'shared_jfc_scott_shares.tsv')
+_sx = rd(T / 'shared_jfc_transfers.tsv')
+_nk = lambda n: ((n.split(',')[0].upper().replace('-', ' ').split() or [''])[-1], (n.split(',')[1].split() or [''])[0].upper())
+fact('sj_lines', len(_sj), 'tables/shared_jfc_context.tsv (One Team Senate Majority’s own reports)')
+fact('sj_usd', f"{sum(Decimal(r['usd']) for r in _sj):.2f}", 'tables/shared_jfc_context.tsv')
+fact('sj_people', len({_nk(r['name_as_filed']) for r in _sj}), 'tables/shared_jfc_context.tsv (surname and first name)')
+fact('sj_first', min(r['date'] for r in _sj), 'tables/shared_jfc_context.tsv')
+fact('sj_last', max(r['date'] for r in _sj), 'tables/shared_jfc_context.tsv')
+fact('sj_of_nine', len({_nk(r['name_as_filed']) for r in _sj if r['among_the_nine'] == 'yes'}), 'tables/shared_jfc_context.tsv among_the_nine')
+fact('sj_participants', len(_sp), 'tables/shared_jfc_participants.tsv (Form 1 amendment 2010870, Sept. 4, 2026)')
+fact('sj_participants_scott', '; '.join(r['participant'] for r in _sp if r['scott_committee']), 'tables/shared_jfc_participants.tsv')
+fact('sj_scott_share_memos', sum(1 for r in _ss if r['kind'] == 'share memo'), 'tables/shared_jfc_scott_shares.tsv: share memo lines on Scott’s reports through Sept. 30, 2026')
+fact('sj_scott_share_memos_these_givers', 0, 'tools/shared_jfc.py asserts none names one of these givers or Anthropic')
+fact('sj_transfers_since_first_usd', f"{sum(Decimal(r['usd']) for r in _sx if r['date'] >= min(x['date'] for x in _sj)):.2f}", 'tables/shared_jfc_transfers.tsv: transfers out dated on or after the first Anthropic line')
+fact('sj_transfers_to_scott_since_first', '; '.join(f"{r['date']} {r['usd']} {r['recipient']}" for r in _sx if r['scott_committee'] and r['date'] >= min(x['date'] for x in _sj)), 'tables/shared_jfc_transfers.tsv')
+fact('sj_latest_report_with_transfer', max(r['report_period'] for r in _sx), 'tables/shared_jfc_transfers.tsv: latest report listing a transfer (its pre-general report, Oct. 1-14, 2026, lists none)')
+assert int(facts['sj_lines'][0]) == 26 and facts['sj_usd'][0] == '487392.55' and int(facts['sj_people'][0]) == 18 and any(r['participant_id'] == 'C00540302' for r in _sp)
+for r in ps:
+    k = r['key']
+    r['nvidia_employer_2020_2024_all_committees_usd'] = facts[f'nv11_{k}_cycles_usd'][0]
+    r['nvidia_employer_2020_2024_basis'] = 'committees-v3 by_member_v3.tsv: every committee of the member’s own (Warren: Senate campaign net of a $675 refund + Warren for President, Inc.)'
+    r['shared_jfc_context'] = (f"One Team Senate Majority (C00897918, shared by {facts['sj_participants'][0]} committees): {facts['sj_lines'][0]} gifts, ${Decimal(facts['sj_usd'][0]):,.2f}, from {facts['sj_people'][0]} people who list Anthropic, "
+                               f"{facts['sj_first'][0]} to {facts['sj_last'][0]}; no share on Scott’s reports through 2026-09-30; not counted (R38)") if k == 'scott' else 'none'
+wt('pair_summary.tsv', ps, list(ps[0].keys()))
 
 # ---------------------------------------------------------------- facts
 wt('facts.tsv', [{'key': k, 'value': v, 'source': s} for k, (v, s) in facts.items()], ['key', 'value', 'source'])

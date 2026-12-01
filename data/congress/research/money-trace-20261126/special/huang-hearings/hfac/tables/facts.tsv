@@ -210,18 +210,18 @@ lob_mast_a_gifts	0	lobbyists.tsv mast anthropic_total_gifts
 lob_mast_a_min	0.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
 lob_mast_a_people	0	distinct lobbyists counted (firm PACs apart)
 lob_mast_a_named_people	0	distinct lobbyists named for the company that quarter
-lob_mast_n_total	14125.0	lobbyists.tsv mast nvidia_total_usd
+lob_mast_n_total	14375.0	lobbyists.tsv mast nvidia_total_usd
 lob_mast_n_named	1500.0	lobbyists.tsv mast nvidia_named_usd
-lob_mast_n_other	8125.0	lobbyists.tsv mast nvidia_other_usd
+lob_mast_n_other	8375.0	lobbyists.tsv mast nvidia_other_usd
 lob_mast_n_firmpac	4500.0	lobbyists.tsv mast nvidia_firmpac_usd
 lob_mast_n_ld203	12625.0	lobbyists.tsv mast nvidia_lobbyist_reports_basis_usd
-lob_mast_n_committee	1500.0	lobbyists.tsv mast nvidia_committee_reports_only_usd
-lob_mast_n_f24	14125.0	lobbyists.tsv mast nvidia_from2024_total_usd
+lob_mast_n_committee	1750.0	lobbyists.tsv mast nvidia_committee_reports_only_usd
+lob_mast_n_f24	14375.0	lobbyists.tsv mast nvidia_from2024_total_usd
 lob_mast_n_f24ld203	12625.0	lobbyists.tsv mast nvidia_from2024_lobbyist_reports_basis_usd
-lob_mast_n_withcomm	14125.0	lobbyists.tsv mast nvidia_with_committee_reports_usd
-lob_mast_n_gifts	18	lobbyists.tsv mast nvidia_total_gifts
+lob_mast_n_withcomm	14375.0	lobbyists.tsv mast nvidia_with_committee_reports_usd
+lob_mast_n_gifts	19	lobbyists.tsv mast nvidia_total_gifts
 lob_mast_n_min	12625.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
-lob_mast_n_people	15	distinct lobbyists counted (firm PACs apart)
+lob_mast_n_people	16	distinct lobbyists counted (firm PACs apart)
 lob_mast_n_named_people	3	distinct lobbyists named for the company that quarter
 lob_meeks_a_total	1500.0	lobbyists.tsv meeks anthropic_total_usd
 lob_meeks_a_named	0.0	lobbyists.tsv meeks anthropic_named_usd
@@ -250,7 +250,7 @@ lob_meeks_n_min	13150.0	the smallest of the measurement's bases (own reports alo
 lob_meeks_n_people	13	distinct lobbyists counted (firm PACs apart)
 lob_meeks_n_named_people	0	distinct lobbyists named for the company that quarter
 lob_nv_floor	12500.0	largest multiple of 500 below the smaller Nvidia-side sum on every basis (by_member.tsv)
-lob_people_all	30	lobbyists counted for either company, both members
+lob_people_all	31	lobbyists counted for either company, both members
 lob_named_all	3	of them, named for that company
 lob_before_reg_usd	1000.0	lobbyists_rows.tsv: the one gift dated before its firm's registration (by the committee's date, rule R199), not counted
 cov_mast_rep_min	2026-10-14	L coverage.tsv: earliest report coverage end of the member's committees
@@ -267,5 +267,8 @@ empdiff_member	meeks	employer_sources.tsv member
 empdiff_giver	MARKOV,TODOR	employer_sources.tsv giver
 empdiff_lines	2	employer_sources.tsv: committee lines of that gift
 empdiff_line_usd	3500.0	employer_sources.tsv: each committee line
-lob_confirm_n	38	lobbyists_confirm.tsv rows (every counted line re-read)
+lob_confirm_n	39	lobbyists_confirm.tsv rows (every counted line re-read)
+doubt_n	2	lobbyists_in_doubt.tsv rows (Mast only)
+doubt_nvidia_usd	500.0	lobbyists_in_doubt.tsv side=nvidia
+doubt_anthropic_usd	250.0	lobbyists_in_doubt.tsv side=anthropic
 meeks_letter_date	2025-07-28	quotes.tsv row 7 date (Meeks-Krishnamoorthi letter)

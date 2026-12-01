@@ -153,7 +153,8 @@ assert all(r['found'] == 'yes' for r in PPL.values()), 'a title is not on its pa
 assert all(r['found_word_for_word'] == 'yes' for r in Q.values()), 'a quotation is not word for word in its source'
 NAME = {'crawford': 'Crawford', 'himes': 'Himes'}
 TERMS = rd('terms.tsv'); assert all(t['found'] == 'yes' for t in TERMS), 'a defined term is not on its page'
-APD = rd('anthropac_days_summary.tsv')   # v8: AnthroPAC's same-day counts from its own reports (was anthropac_same_day.tsv, from a table with duplicate rows)
+APD = rd('anthropac_days_summary.tsv')
+APDAYS = rd('anthropac_days.tsv'); NUMW = {1: 'one', 2: 'two', 3: 'three'}   # v8: AnthroPAC's same-day counts from its own reports (was anthropac_same_day.tsv, from a table with duplicate rows)
 NVS = {r['member']: r for r in rd('nvidia_side.tsv')}   # v8: gifts from people who list Nvidia as their employer (nvidia-side measurement, confirmed on the filings)
 NVPAC = rd('nvpac.tsv')[0]
 FOURT = rd('chairmen_four_both_sides.tsv')
@@ -249,6 +250,8 @@ for b in cb:
 F['c_reports'] = len(uu)
 F['c_reports_inhouse'] = sum(1 for r in REPS if r['uuid'] in uu and r['in_house'] == '1')
 F['c_reports_outside'] = F['c_reports'] - F['c_reports_inhouse']
+NRA = rd('nvidia_reports_any.tsv')   # v12: Nvidia's reports naming any of Crawford's chip-export bills, each once, latest version
+F['nv_reports'] = len(NRA); F['nv_reports_inhouse'] = sum(1 for r in NRA if r['registrant'] == 'NVIDIA CORPORATION')
 F['h_bills_named'] = sum(1 for b in BL if b['member'] == 'himes')
 F['reports_through'] = ONF['anthropic']['last_posted_date']   # v7 (audit-r3 read_n): the last filing on file (Oct. 21), not the last report naming a bill
 F['census_n'] = len(CEN)
@@ -300,7 +303,7 @@ def card1():
             f'The other {F["com_zero"]} got none. Not shown: the delegate.</div></div>'
             '<ul class="pts">'
             f'<li><b>Where it went.</b> Crawford: {usd(F["crawford_campaign"])} to his campaign; {usd(F["crawford_joint"])} to his joint fundraising committee, Crawford Victory Committee (it raises money for several committees and splits it; '
-            f'{"none passed on" if F["jfc_passed_on"] == 0 else usd(F["jfc_passed_on"]) + " passed on"} through Oct. 14, 2026). '
+            f'{"none of it passed on" if F["jfc_passed_on"] == 0 else usd(F["jfc_passed_on"]) + " of it passed on"} through Oct. 14, 2026). '   # v13 (audit-r8 read_n-020): of the gifts, not the committee (it passed $26,600 to the NRCC on March 12, 2026)
             f'Himes: {usd(F["himes_campaign"])} to his campaign; {usd(F["himes_leadership"])} to his leadership PAC, BEEPAC (a member’s PAC for giving to others).</li>'
             f'<li><b>Not in these totals.</b> Anthropic’s PAC: Crawford {usd(oth("crawford", "AnthroPAC"))}, Himes {usd(oth("himes", "AnthroPAC"))}. '
             f'{lob1()} '
@@ -417,8 +420,9 @@ def card3():
                  + (f'{b["in_house"]} by Anthropic, {b["outside"]} by its firms · for {qm(b["quarters"])}' if b['quarters'] else 'in no report')   # v11: H.R. 6322
                  + '</span></td>'
                  f'<td class="a">{b["anthropic_reports_either"]}</td><td class="nv">{b["nvidia_reports_either"]}</td></tr>')
+    # v12 (audit-r7 r7s-006): Nvidia's total by the same rule (tables/nvidia_reports_any.tsv), its own and its firms' apart
     rows += (f'<tr class="tot"><td>Reports naming any, each once ({F["c_reports_inhouse"]} by Anthropic, {F["c_reports_outside"]} by its outside firms); none names all {nw5.get(F["c_bills"], F["c_bills"])}</td>'
-             f'<td class="a">{F["c_reports"]}</td><td></td></tr>')
+             f'<td class="a">{F["c_reports"]}</td><td class="nv">{F["nv_reports"]}</td></tr>')
     UN = rd('bill_reports_no_number.tsv')
     ua = [r for r in UN if r['side'] == 'anthropic']; un_ = [r for r in UN if r['side'] == 'nvidia']
     nw = {1: 'one', 2: 'two', 3: 'three'}
@@ -450,9 +454,10 @@ def card3():
     assert heckset == mine - {only_mine} and len(heckset) == 3
     # v10 (audit-r5 read_s-007): no parenthesis in the headline (it read as five bills); which four goes in the table label
     # v11 (audit-r6 read_n hpsci-4-48/-52; brief B1): he cosponsors five chip-export bills; H.R. 6322 is named in no report of either company
-    head = (f'Anthropic’s lobbying reports name {nw5[F["c_bills_named"]]} of the {nw5[F["c_bills"]]} chip-export bills Crawford cosponsors, '
-            f'{F["c_reports"]} reports in all; '
-            f'Nvidia’s name {nw5.get(n_nv, n_nv)}; neither company’s names any of Himes’s {len(HBR)} bills')
+    # v12 (audit-r7 r7s-005/-006): both companies' report totals stand side by side in the table's total row; the headline gives neither
+    #      ("10 reports in all; Nvidia's ..., 12 reports in all" ran the card 38 px past 3,300 with no block that could move)
+    head = (f'Anthropic’s lobbying reports name {nw5[F["c_bills_named"]]} of the {nw5[F["c_bills"]]} chip-export bills Crawford cosponsors; '
+            f'Nvidia’s name {nw5.get(n_nv, n_nv)}; neither company’s reports name any of the {len(HBR)} bills Himes sponsored or cosponsored')
     assert len(unnamed) == 1
     tlabel = f'Crawford’s chip-export bills: the {nw2[len(heckset)]} Heck named, the {only_mine}, and one no report names'   # v7 (audit-r3): one subject; Nvidia's side
     body = (f'<div class="box"><table class="bt"><thead><tr><th>{tlabel}</th><th>Anthropic reports</th><th>Nvidia reports</th></tr></thead>'
@@ -493,10 +498,10 @@ def card4():
     X = lambda d: L + pw * ((D(d) if isinstance(d, str) else d) - d0).days / (d1 - d0).days
     y_tot0, y_tot1 = 20, 62   # v10: totals area 8 px shorter (height), gift rows moved up with it
     lanes = {'cg': 86, 'hg': 122, 'ca': 160, 'ha': 186, 'an': 208}   # v10 (audit-r5 read_s-003): acts rows 6 px further from the gift rows than in v9
-    H = 226
+    H = 224   # v12: 2 px shorter (height; the PAC sentence's added words)
     svg = [f'<svg width="{Wd}" height="{H}" viewBox="0 0 {Wd} {H}" font-family="Inter" font-size="{FS}">']
     xa, xb = X(F['win_first']), X(F['win_last'])
-    svg.append(f'<rect x="{xa:.1f}" y="{y_tot0 - 12}" width="{xb - xa:.1f}" height="{lanes["hg"] + 22 - y_tot0 + 12}" fill="#F8ECE6" opacity="0.8"/>')
+    BAND_AT = len(svg); svg.append('')   # v12 (audit-r7 r7s-004): the band is filled in after the gifts are drawn, wide enough to hold every window gift's mark
     m = date(2025, 5, 1)
     while m <= d1:
         x = X(m)
@@ -544,11 +549,25 @@ def card4():
         seen[(k, g['date'][:7])] = n + 1
         r = max(RMIN, 11 * math.sqrt(float(g['usd']) / 35000))
         x = X(g['date'])
-        y0 = y0 + ([0, -8, 8, -16, 16, -24][n] if g['to'] != 'joint' else [0, -15, 15][n])
+        pair = [h for h in G if h['member'] == k and h['date'] == g['date'] and h['to'] == 'joint'] if g['to'] == 'joint' else []
+        if len(pair) == 2:   # v13 (audit-r8 read_n-081/read_s-003): a same-day pair at its date's x, stacked vertically, touching, not overlapping (v12 drew them 14 days apart)
+            rr = [max(RMIN, 11 * math.sqrt(float(h['usd']) / 35000)) for h in pair]
+            sep = rr[0] + rr[1] + 1.5
+            y0 = y0 + (-sep / 2 if g is pair[0] else sep / 2)
+        else:
+            y0 = y0 + ([0, -8, 8, -16, 16, -24][n] if g['to'] != 'joint' else [0, -15, 15][n])
         col = ACC if k == 'crawford' else NAVY
         kind = {'campaign': 'circle', 'joint': 'ring', 'leadership': 'bull'}[g['to']]
         svg.append(mark(kind, x, y0, r, col))
         MARKS.append(['gift', k, g['date'], g['usd'], kind, f'gifts.tsv {g["fec_file"]} {g["fec_tran"]}', f'{(x - X(g["date"])) * (d1 - d0).days / pw:.2f}', 'main', f'{x:.1f}', f'{y0:.1f}', f'{r:.1f}'])
+    # v13 (coordinator, audit-r8): the band runs from the first to the last gift date it is tagged with, the same small padding each side, never past Oct. 14
+    BPAD = 4
+    bl, br = D(F['win_first']) - timedelta(days=BPAD), D(F['win_last']) + timedelta(days=BPAD)
+    assert br <= date(2026, 10, 14)
+    xa, xb = X(bl), X(br)
+    outside = [m for m in MARKS if m[0] == 'gift' and not (W0 <= m[2] <= W1) and xa <= float(m[8]) <= xb]
+    assert not outside, 'the band holds only the window’s gifts'
+    svg[BAND_AT] = f'<rect x="{xa:.1f}" y="{y_tot0 - 12}" width="{xb - xa:.1f}" height="{lanes["hg"] + 22 - y_tot0 + 12}" fill="#F8ECE6" opacity="0.8" data-band="{F["win_first"]}..{F["win_last"]}" data-pad-days="{BPAD}"/>'
     for o in OTH:
         if not o['channel'].startswith('AnthroPAC'):
             continue   # v9: lobbyists' gifts are drawn below, both companies' firms, from tables/lobby_confirm.tsv
@@ -643,7 +662,7 @@ def card4():
     rec = [('2025-05-16', 'plus', NAVY, 'Himes and others back limits on Nvidia chip exports'),
            (Q['A2']['date'], 'star', MUT, 'Anthropic–Nvidia partnership announced'),
            ('2025-12-19', 'plus', ACCD, f'Crawford: “{Q["C1"]["quote"].split(" they need")[0].replace("We must ", "")} …”'),   # v7: cut shorter (height), ellipsis kept
-           (Q['H2']['date'], 'plus', NAVY, f'Himes, {occ}: “{Q["H2"]["quote"]}” — what he said, not why anyone gave.'),
+           (Q['H2']['date'], 'plus', NAVY, f'Himes, {occ}: “{Q["H2"]["quote"]}”'),   # v12 (audit-r7 r7s-009): the tag dropped
            ('2026-07-09', 'tri', ACCD, 'Crawford introduces H.R. 9624 (card 3)'),
            ]
     dl = ''.join(f'<div class="dl"><span>{icon(k, c, 3.8)}</span><span class="d">{md(d)}</span><span>{esc(t)}</span></div>' for d, k, c, t in rec)
@@ -666,14 +685,18 @@ def card4():
         tw = " (one twice)" if twice == 1 else f" ({twice} twice)" if twice else ""
         if o == 0:
             return f'{n}{" gifts" if first else ""} on {md(a["pac_date"], False)}, all to members: {NAME[a["member"]]} (received {md(a["recipient_date"], False)}) and {m - 1} others{tw}'
-        return f'{n}{" gifts" if first else ""} on {md(a["pac_date"], False)}: to {NAME[a["member"]]} (received {md(a["recipient_date"], False)}), {m - 1} other members{tw} and {o} other committees'
+        # v12 (audit-r7 r7s-010): "and 46 gifts on Sept. 25: one to Himes (...), the rest to 42 other members and 3 other committees"
+        nm_ = sum(1 for x in APDAYS if x['pac_date'] == a['pac_date'] and x['member_bioguide'] == RK[a['member']]['bioguide'])
+        assert n == nm_ + (int(a['gifts_to_members']) - nm_) + o
+        return (f'{"" if first else "and "}{n} gifts on {md(a["pac_date"], False)}: {NUMW.get(nm_, nm_)} to {NAME[a["member"]]} (received {md(a["recipient_date"], False)}), '
+                f'the rest to {m - 1} other members{tw} and {o} other committees')
     pac = ('Anthropic’s PAC lists ' + pday(APD[0], True) + '; ' + '; '.join(pday(a) for a in APD[1:]) + f'. Nvidia’s PAC: none through {md(F["nvpac_through"], False)}.')
     body = (f'<div class="box chart"><div class="sec in">Gifts from {EMPP}</div>{"".join(svg)}'
             f'<div class="sec in" style="margin-top:4px">November 2026, day by day: acts and dates</div>{"".join(sv)}{lg}{offax()}'
             f'<div style="padding:0 13px"><div class="mini">The dated record</div>{dl}{nk}'
             f'<div class="note">Of the shaded {usd(F["win_usd"])}, {usd(sum(float(g["usd"]) for g in win if g["member"] == "crawford"))} went to Crawford and '
             f'{usd(sum(float(g["usd"]) for g in win if g["member"] == "himes"))} to Himes. {pac} '
-            f'The chairmen’s first joint letter (dated {md(Q["D3"]["date"], False)}) cites “{esc(Q["L2"]["quote"])} …” and asks about his “{esc(Q["L3"]["quote"])},” '
+            f'The chairmen’s first joint letter (dated {md(Q["D3"]["date"], False)}) cites “{esc(Q["L2"]["quote"])} …” and asks about Huang’s “{esc(Q["L3"]["quote"])},” '   # v12 (audit-r7 r7s-003)
             f'a Megaspeed executive (a Singapore company, per The Hill); Himes did not sign it.</div></div></div>')
     foot = ('<b>A person’s gift is that person’s own money. A record shows dates, not a motive.</b><br>'
             f'Sources: FEC reports (on file Nov. 26, 2026); lobbying reports and lobbyists’ own reports; committee releases; MeriTalk; posts on X. {FOOT}.')
@@ -724,13 +747,13 @@ def card6():
                 f'<i>{p["n"]} gift{"s" if p["n"] > 1 else ""}, {dtxt}, to {" and ".join(TO[t] for t in sorted(p["to"]))} · as filed: {esc(p["occ"])}, {esc(" / ".join(sorted(p["emp"])))}</i></span>'
                 f'<span class="a">{usd(p["usd"])}</span></div>')
     out += (f'<div class="gv" style="border-top:1.5px solid #E1DCD0"><span class="g">{F["pair_people"]} people, {F["pair_gifts"]} gifts'
-            f'<i>No gift from a person who lists Nvidia as their employer is on file for either member (card 1).</i></span><span class="a">{usd(F["pair_usd"])}</span></div>')   # v9: folded from the note (height)
+            f'</span><span class="a">{usd(F["pair_usd"])}</span></div>')   # v12 (r7 height rule): the Nvidia sentence moved to card 1, where it stands in full (room for the METR words)
     ncu = sum(float(r['usd']) for r in NC)
     nct = NC[0] if NC else None
     extra = ''
     if nct:
         extra = (f'<div class="gv z"><span class="g">Not counted: one more giver → Crawford'   # v2 (audits A29, A30): no name, no address basis
-                 f'<i>{len(NC)} gifts, {md(nct["date"])}, employer filed as “{esc(nct["employer_on_this_line"])}”.</i></span><span class="a">{usd(ncu)}</span></div>')
+                 f'<i>{len(NC)} gifts, {md(nct["date"])}, employer filed as “{esc(nct["employer_on_this_line"])}”, {METR_WHAT}.</i></span><span class="a">{usd(ncu)}</span></div>')
     head = (f'One of the {F["pair_people"]} givers, Peter Lofgren, gave {usd(F["lof_usd"])} of the {usd(F["pair_usd"])} ({pct0(F["lof_share"])}) in {F["lof_gifts"]} gifts on '
             f'{"one day" if F["lof_days"] == 1 else str(F["lof_days"]) + " days"} to Crawford’s joint fundraising committee; '
             f'{"none of it is yet reported as passed on" if F["jfc_passed_on"] == 0 else usd(F["jfc_passed_on"]) + " is reported as passed on"}')   # v6 (audit-r2): moved to card 2; no act beside the gift
@@ -741,6 +764,7 @@ def card6():
 
 # v9: lobbyists' gifts, both companies, by one rule (tables/lobbyists_both.tsv; each line confirmed on the filings, tables/lobby_confirm.tsv)
 LCF = rd('lobby_confirm.tsv')
+METR_WHAT = 'a separate AI-evaluation nonprofit'   # v12 (audit-r7 r7s-008): pages/metr-about.html: “METR (pronounced “meter”) is a nonprofit that studies the most advanced AI agents”; “Model Evaluation and Threat Research” (checked in checks.py C122)
 TOC = {'CRAWFORD FOR CONGRESS': 'campaign', 'HIMES FOR CONGRESS': 'campaign', 'RURAL AMERICA COUNTS PAC': 'leadership PAC'}
 
 

@@ -1,0 +1,30 @@
+PASS C1 hyphenless: "CONBOYDEPASQUALE, ANNMARIE" vs ANNMARIE  CONBOY-DEPASQUALE | v3: surname without punctuation or spaces; first name as filed; v2: missed
+PASS C1 spaced: "STEIN METZ, ADAM" vs ADAM  STEINMETZ | v3: surname without punctuation or spaces; first name as filed; v2: missed
+PASS C1 truncated: "ROBILLIAR, ROBERT" vs ROBERT JOHN ROBILLIARD | v3: surname truncated; first name as filed; v2: missed
+PASS C1 nickname: "MOSCHELLA, BILL" vs WILLIAM  MOSCHELLA | v3: surname as filed; common short form; v2: missed
+PASS C1 instance as filed: "CARLYODER, SAMANTHA" vs SAMANTHA  CARL-YODER | v3: surname without punctuation or spaces; first name as filed; v2: missed
+PASS C1 negative: "CARLYODER, JOHN" vs SAMANTHA CARL-YODER | not matched
+PASS C1 negative: "MOSCHELLA, ROBERT" vs WILLIAM MOSCHELLA | not matched
+PASS C2 old mode reproduces v2: _gifts_raw.json | 
+PASS C2 old mode reproduces v2: gifts_ld203.tsv | 
+PASS C2 old mode reproduces v2: by_member_ld203.tsv | 
+PASS C2 old mode reproduces v2: not_found.tsv | 
+PASS C2 old mode reproduces v2: recipient_side.tsv | 
+PASS C2 old mode reproduces v2: gifts.tsv | 
+PASS C2 old mode reproduces v2: by_member.tsv | 
+PASS C2 old mode reproduces v2: aliases.tsv | 
+PASS C2 old mode reproduces v2: date_straddles.tsv | 
+PASS C2 old mode reproduces v2: payments_to_givers.tsv | 
+PASS C2 old mode reproduces v2: nonfeca_items.tsv | 
+PASS C2 old mode reproduces v2: recipient_rows.json | 
+PASS C3 plant hyphenless (CONBOYDEPASQUALE, ANNMARIE) found and counted by v3 | ANNMARIE CONBOY-DEPASQUALE: counted (surname without punctuation or spaces; first name as filed)
+PASS C3 plant spaced (STEIN METZ, ADAM) found and counted by v3 | ADAM STEINMETZ: counted (surname without punctuation or spaces; first name as filed)
+PASS C3 plant truncated (ROBILLIAR, ROBERT) found and counted by v3 | ROBERT JOHN ROBILLIARD: counted (surname truncated; first name as filed)
+PASS C3 plant nickname (MOSCHELLA, BILL) found and counted by v3 | WILLIAM MOSCHELLA: counted (surname as filed; common short form)
+PASS C3 plant hyphenless (CONBOYDEPASQUALE, ANNMARIE) missed by v2 | not counted: not a registered lobbyist (no LD-203 filed by this name under the f
+PASS C3 plant spaced (STEIN METZ, ADAM) missed by v2 | not counted: not a registered lobbyist (no LD-203 filed by this name under the f
+PASS C3 plant truncated (ROBILLIAR, ROBERT) missed by v2 | not counted: not a registered lobbyist (no LD-203 filed by this name under the f
+PASS C3 plant nickname (MOSCHELLA, BILL) missed by v2 | not counted: not a registered lobbyist (no LD-203 filed by this name under the f
+PASS C4 no line counted without a positive tie | 0 counted without a tie; counted lines 10
+PASS C4 no in-doubt line passed to the totals | 0
+controls 29 FAIL 0

@@ -1,0 +1,66 @@
+HDR | FEC | 8.5 | FEC Webforms | 8.5.0.0 | FEC-1876938 | 17
+F1A | C00897918 |  | ONE TEAM SENATE MAJORITY |  | 421 OFFICE PARK DRIVE |  | MOUNTAIN BROOK | AL | 35223 |  | ONETEAMSM@CROSBYOTT.COM |  |  | 20260904 | OTTENHOFF | BENJAMIN |  |  |  | 20260904 | I |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | NONE |  |  |  |  |  |  |  |  |  |  |  |  | OTTENHOFF | BENJAMIN |  |  |  | 421 OFFICE PARK DRIVE |  | MOUNTAIN BROOK | AL | 35223 | TREASURER |  | OTTENHOFF | BENJAMIN |  |  |  | 421 OFFICE PARK DRIVE |  | MOUNTAIN BROOK | AL | 35223 | TREASURER |  |  |  |  |  |  |  |  |  |  |  |  |  | CHAIN BRIDGE BANK | 1445-A LAUGHLIN AVENUE |  | MCLEAN | VA | 22101 |  |  |  |  |  |  | 
+F1S | C00897918 | FLORIDA LEADS | C00896092 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | JOBS OPPORTUNITY NOW POLITICAL ACTION COMMITTEE | C00896688 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | SUNUNU SENATOR | C00924092 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | LIVE FREE OR DIE PAC | C00924753 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | NRSC | C00027466 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | HAGEMAN FOR WYOMING | C00788943 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | TAFOYA FOR SENATE | C00935528 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | 1890 PAC | C00799809 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | FIRST AND TEN | C00936039 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | ROGERS FOR SENATE | C00849810 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | WHATLEY FOR SENATE | C00913996 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | MR PAC | C00850610 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | NORTH CAROLINA FIRST | C00914028 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | ASHLEY FOR IOWA | C00706267 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | FIGHT ON PAC | C00762328 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | ALASKANS FOR DAN SULLIVAN | C00570994 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | FAMILIES FOR JAMES LANKFORD | C00466482 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | HUSTED FOR SENATE | C00896019 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | MOODY FOR FLORIDA | C00895763 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | TRUE NORTH PAC | C00571000 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | REPUBLICAN MAJORITY FUND | C00296640 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | PAC FOR AMERICA 2 | C00772442 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | DEFEND OUR CONSERVATIVE SENATE PAC (DOC'S PAC) | C00632323 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | DIRIGO PAC | C00391797 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | JIM RISCH FOR U.S. SENATE COMMITTEE | C00440362 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | KANSANS FOR MARSHALL | C00576173 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | COLLINS FOR SENATOR | C00314575 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | CINDY HYDE-SMITH FOR US SENATE | C00675348 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | PETE RICKETTS FOR SENATE | C00832436 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | COTTON FOR SENATE, INC. | C00499988 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | TEAM GRAHAM, INC. | C00458828 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | ROUNDS FOR SENATE | C00532465 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | TEAM HAGERTY | C00718627 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | CAPITO FOR WEST VIRGINIA | C00539825 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | FRIENDS OF JOHN THUNE | C00409581 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | TIM SCOTT FOR AMERICA | C00540302 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | FRIENDS OF JOHN BARRASSO | C00436386 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | CONSERVATIVES HARVESTING SUCCESS PAC | C00678813 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | AMERICAN EXCELLENCE PAC | C00832501 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | FUND FOR AMERICA'S FUTURE | C00388934 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | THE PETER NORBECK LEADERSHIP PAC | C00571976 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | SENATE EAGLE PAC | C00719971 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | WILD AND WONDERFUL PAC | C00489336 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | HEARTLAND VALUES PAC | C00409003 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | TOMORROW IS MEANINGFUL PAC | C00495887 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | COMMON VALUES PAC | C00442368 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | LEADERSHIP AND ACCOUNTABILITY ARE NATIONAL KEYS PAC | C00492058 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | ALME FOR SENATE | C00942060 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | ACCOUNTABLE LEADERS FOR MONTANA'S EXCELLENCE | C00942326 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | BARRY MOORE FOR U.S. SENATE | C00720375 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | HELP ELECT REPUBLICANS NOW | C00692715 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | TRUSTWORTHY REPUBLICANS ALWAYS SERVE HUMBLY | C00784868 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | HERN FOR SENATE | C00943142 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | ANDY BARR FOR SENATE, INC. | C00467571 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | BUILDING AMERICA'S REPUBLICAN REPRESENTATION PAC | C00572271 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | KEN PAXTON FOR SENATE | C00901918 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | MIKE COLLINS FOR SENATE | C00544684 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | TEXAS FIRST LEADERSHIP PAC | C00941906 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | OVERHAUL PAC | C00802595 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | JULIA LETLOW FOR LOUISIANA | C00935411 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | BARRY MOORE FOR SENATE | C00954974 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | START RISING PAC | C00764761 | N |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | BERT FOR SENATE 2026 | C00934265 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+F1S | C00897918 | DARLINE FOR SENATE | C00957308 | S |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 

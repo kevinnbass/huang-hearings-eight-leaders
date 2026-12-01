@@ -1,0 +1,78 @@
+LOBBYISTS' GIFTS TO THE EIGHT HUANG-HEARING LEADERS, v3 (name-matching correction), written by tools/summary3.py on 2026-11-30; every figure summed from tables/
+
+What changed in v3. v2 matched a committee line to a lobbyist only when every space-separated part of the roster surname appeared among the
+line's surname parts, and the first letters agreed (tools/recipient2.py; the same test in gifts2.fec_match and combine2.same_person). A surname
+filed without its hyphen or space ('CARLYODER' for Carl-Yoder), split by a space, truncated, or a first name filed as a short form with another
+initial ('BILL' for William) could not match, so such a line was never read as a lobbyist's. v3 (tools/namematch3.py) compares surnames with
+punctuation, spaces, accents and suffixes removed, double surnames in either order or in part, truncations of 5+ letters, and first names by
+initial, short form, prefix, middle name or nickname; and it reads ActBlue's and WinRed's earmarked lines (2025-26 e-filings; 2023-24 lake bulk).
+A name match is only a candidate: it is counted only with a positive tie on the line (tools/decide3.py): employer or occupation naming the firm, or a
+lobbying occupation with a blank or requested employer, a first name agreeing in full and an LD-203 under the firm that year. Otherwise: in doubt (not
+counted), or rejected where the line itself says otherwise (another employer, retired, another occupation, a first name that differs).
+
+TOTALS BY MEMBER, v3 (v2 in brackets where different). (b) = with the committees' reports; (a) = the lobbyists' own LD-203s only.
+  NVIDIA'S FIRMS
+    Mast       (b) from 2023 $14,375 [$14,125]; (a) from 2023 $12,625; (b) from 2024 $14,375 [$14,125]; (a) from 2024 $12,625; named $1,500; other $8,375 [$8,125]; firm PAC $4,500; gifts 19 [18]
+    Meeks      (b) from 2023 $14,650; (a) from 2023 $13,150; (b) from 2024 $14,650; (a) from 2024 $13,150; named $0; other $13,650; firm PAC $1,000; gifts 18
+    Crawford   (b) from 2023 $1,500; (a) from 2023 $1,500; (b) from 2024 $1,000; (a) from 2024 $1,000; named $0; other $1,500; firm PAC $0; gifts 2
+    Himes      (b) from 2023 $2,000; (a) from 2023 $2,000; (b) from 2024 $2,000; (a) from 2024 $2,000; named $0; other $1,000; firm PAC $1,000; gifts 2
+    Moolenaar  (b) from 2023 $2,875; (a) from 2023 $2,875; (b) from 2024 $2,875; (a) from 2024 $2,875; named $2,625; other $250; firm PAC $0; gifts 4
+    Khanna     (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    Scott      (b) from 2023 $28,000; (a) from 2023 $5,000; (b) from 2024 $27,000; (a) from 2024 $4,000; named $2,500; other $23,000; firm PAC $2,500; gifts 8
+    Warren     (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    The eight  (b) from 2023 $63,400 [$63,150]; (a) from 2023 $37,150; (b) from 2024 $61,900 [$61,650]; (a) from 2024 $35,650; named $6,625; other $47,775 [$47,525]; firm PAC $9,000; gifts 53 [52]
+  ANTHROPIC'S FIRMS
+    Mast       (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    Meeks      (b) from 2023 $1,500; (a) from 2023 $0; (b) from 2024 $1,500; (a) from 2024 $0; named $0; other $1,500; firm PAC $0; gifts 2
+    Crawford   (b) from 2023 $6,000; (a) from 2023 $6,000; (b) from 2024 $6,000; (a) from 2024 $6,000; named $3,500; other $2,500; firm PAC $0; gifts 2
+    Himes      (b) from 2023 $500; (a) from 2023 $500; (b) from 2024 $500; (a) from 2024 $500; named $0; other $500; firm PAC $0; gifts 1
+    Moolenaar  (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    Khanna     (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    Scott      (b) from 2023 $1,500; (a) from 2023 $500; (b) from 2024 $1,500; (a) from 2024 $500; named $0; other $1,500; firm PAC $0; gifts 2
+    Warren     (b) from 2023 $0; (a) from 2023 $0; (b) from 2024 $0; (a) from 2024 $0; named $0; other $0; firm PAC $0; gifts 0
+    The eight  (b) from 2023 $9,500; (a) from 2023 $7,000; (b) from 2024 $9,500; (a) from 2024 $7,000; named $3,500; other $6,000; firm PAC $0; gifts 7
+
+CHANGED GIFTS (CHANGES_v3.tsv)
+  mast | SAMANTHACARLYODER | 250.00 | file 1920222 line 1377 | nvidia: row: (none) -> nvidia lobbyist contribution; $250.00; counted yes; other (new in v3: committee line, name: surname without punctuation or spaces; first name as filed; tie: employer or occupation); file 1920222 line 1377 (SA11AI; $250.00) C00632257 CARLYODER, SAMANTHA
+
+CANDIDATES READ (tables/candidates_v3.tsv: one per committee or conduit line and roster lobbyist whose names match, 2023 to the latest report on file)
+  anthropic: counted 3; in doubt 1; in doubt, outside registration 5; matched to an LD-203 item 15; rejected 4211; same gift as a committee line (context) 1111; tied, outside registration 5; ALL candidates read 5351
+  nvidia: counted 7; in doubt 3; in doubt, outside registration 19; matched to an LD-203 item 76; rejected 7872; same gift as a committee line (context) 2188; tied, outside registration 18; ALL candidates read 10183
+  "counted" lines are those with a tie inside the registration; counted gifts are in gifts.tsv. Context lines are conduit lines of a gift the committee also lists.
+
+IN DOUBT, NOT COUNTED, inside a registration on the line's date (tables/in_doubt.tsv): 4 lines, $4,255
+  khanna nvidia: Jones, Rachel 2025-03-12 $3,500 (report; file 1886959 line 1682); roster: RACHEL JONES HENSLER (THE NICKLES GROUP, LLC); one part of a double surname; first name as filed; employer Information Requested, occupation Information Requested, Jacksonville FL
+  khanna nvidia: URBAN, DAVID 2025-12-21 $5 (conduit-efile; conduit C00401224 file 1953256 tran SA11AI_763454368); roster: DAVID URBAN (BGR GOVERNMENT AFFAIRS); as v2 (surname parts and first initial); employer SELF EMPLOYED, occupation SELF EMPLOYED, SEATTLE WA
+  mast nvidia: BECCHI, ROSEMARY 2025-11-21 $500 (report; file 1932456 line 64); roster: ROSEMARY BECCHI (BROWNSTEIN HYATT FARBER SCHREC); as v2 (surname parts and first initial); employer INFORMATION REQUESTED PER BEST EFFORTS, occupation INFORMATION REQUESTED PER BEST EFFORTS, MILLBURN NJ
+  mast anthropic: FARR, CAROL M. 2026-06-03 $250 (report; file 2043226 line 514); roster: CAROLINE FARR (CONTINENTAL STRATEGY, LLC); as v2 (surname parts and first initial); employer INFORMATION REQUESTED PER BEST EFFORTS, occupation INFORMATION REQUESTED PER BEST EFFORTS, WAUCHULA FL
+  (and 24 lines in doubt on dates outside the firm's registration: not countable on either reading)
+
+REVERSE CHECK: counted gifts whose committee line agrees with the lobbyist's name only by initial or with another first name: 0
+
+SENTENCES TRUE UNDER EVERY BASIS, v3 ((a) or (b); from 2023 or from 2024)
+ - hfac: Mast: from lobbyists and PACs of firms registered for Nvidia $12,625 to $14,375 ($1,500 from lobbyists named for Nvidia); for Anthropic nothing; Meeks: from lobbyists and PACs of firms registered for Nvidia $13,150 to $14,650 (nothing from lobbyists named for Nvidia); for Anthropic $0 to $1,500
+ - hpsci: Crawford: from lobbyists and PACs of firms registered for Nvidia $1,000 to $1,500 (nothing from lobbyists named for Nvidia); for Anthropic $6,000; Himes: from lobbyists and PACs of firms registered for Nvidia $2,000 (nothing from lobbyists named for Nvidia); for Anthropic $500
+ - china: Moolenaar: from lobbyists and PACs of firms registered for Nvidia $2,875 ($2,625 from lobbyists named for Nvidia); for Anthropic nothing; Khanna: from lobbyists and PACs of firms registered for Nvidia nothing (nothing from lobbyists named for Nvidia); for Anthropic nothing
+ - banking: Scott: from lobbyists and PACs of firms registered for Nvidia $4,000 to $28,000 ($2,500 from lobbyists named for Nvidia); for Anthropic $500 to $1,500; Warren: from lobbyists and PACs of firms registered for Nvidia nothing (nothing from lobbyists named for Nvidia); for Anthropic nothing
+ - all: Nvidia's firms $35,650 to $63,400 ($6,625 named); Anthropic's firms $7,000 to $9,500 ($3,500 named).
+
+CARDS AFFECTED (cards_affected.tsv)
+  hfac card 5 body: $14,125 -> $14,375 (Mast, nvidia firms, total, with committee reports (b), from 2023)
+  all card 13 body: $14,125 -> $14,375 (Mast, nvidia firms, total, with committee reports (b), from 2023)
+  hfac card 5 body: $11,125 -> $11,375 (Mast, BROWNSTEIN HYATT FARBER SCHRECK, LLP, dollars)
+  hfac card 5 body: 14 lobbyists -> 15 lobbyists (Mast, BROWNSTEIN HYATT FARBER SCHRECK, LLP, lobbyists)
+  hfac card 9 body: 38 counted gifts -> 39 counted gifts (set hfac: both companies, counted gifts)
+  hfac card 5 body: 30 lobbyists -> 31 lobbyists (set hfac: both companies, lobbyists counted)
+  hfac card 5 body: of the 30 lobbyists -> of the 31 lobbyists (set hfac: both companies, lobbyists counted)
+  china card 10 body: $63,150 -> $63,400 (set all: nvidia, total (b))
+  all card 1 body: $63,150 -> $63,400 (set all: nvidia, total (b))
+  all card 13 headline: $63,150 -> $63,400 (set all: nvidia, total (b))
+  all card 13 body: $63,150 -> $63,400 (set all: nvidia, total (b))
+  all card 13 body: $47,525 -> $47,775 (set all: nvidia, other lobbyists)
+  hfac card 5 headline check: Nvidia side: Mast and Meeks "over $12,500 each"; Anthropic side: "nothing to Mast", "$1,500 to Meeks" by his committee's report: HOLDS on every basis: v3 Mast Nvidia $12,625 to $14,375, Meeks $13,150 to $14,650 across (a)/(b) and from 2023/2024
+  all card 13 headline check: Since 2023 ... gave six of the eight $63,150; at Anthropic's firms, four received $9,500: CHANGES: v3: Nvidia's firms $63,400 (b) from 2023 (was $63,150); six of the eight still; Anthropic $9,500 to four, unchanged; (a) $37,150 unchanged
+  banking card 9 headline check: Scott $28,000 (Nvidia), $1,500 (Anthropic); Warren nothing: HOLDS on every basis: v3 unchanged
+  china card 1 headline check: no lobbyist figure in the headline; the body's Moolenaar $2,875 and Khanna $0: HOLDS on every basis: v3 unchanged
+  hpsci card 1-2 headline check: no lobbyist figure in a headline; body figures Crawford $6,000/$1,500, Himes $500/$2,000: HOLDS on every basis: v3 unchanged
+
+CONTROLS (work/controls3.tsv, tools/controls3.py): 29 run, 0 failed.

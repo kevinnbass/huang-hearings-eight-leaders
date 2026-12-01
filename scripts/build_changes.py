@@ -152,8 +152,9 @@ def main():
                   'Since their round-4 versions the sets state what lobbyists and the registered PACs of firms lobbying for Anthropic, and for Nvidia, '
                   'gave the eight. The measurement is in `data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/` '
                   '(`READ_SUMMARY.txt`, written by its script; `tables/`; `tools/`; `CHANGES_v2.tsv`; the saved lda.gov responses in `raw/` with '
-                  '`raw/MANIFEST.tsv`; the first version\'s tables in `tables-v1/`).', '',
-                  '**What is counted (v2):** ' + (clean(' '.join(rule.group(1).split())) if rule else '(see READ_SUMMARY.txt)'), '',
+                  '`raw/MANIFEST.tsv`; the first version\'s tables in `tables-v1/`, the second\'s in `tables-v2/`; `CHANGES_v3.tsv`).', '',
+                  '**What is counted:** the rule of v2 (below), with the name test of v3. '
+                  + (clean(' '.join(rule.group(1).split())) if rule else 'Its full statement is in `READ_SUMMARY.txt`; v2\'s tables are kept in `tables-v2/`.'), '',
                   '| Leader | Anthropic\'s firms: named | other | firm PAC | with the committees\' reports (gifts) | by the lobbyists\' own reports alone | '
                   'Nvidia\'s firms: named | other | firm PAC | with the committees\' reports (gifts) | by the lobbyists\' own reports alone |',
                   '|---|---|---|---|---|---|---|---|---|---|---|'])
@@ -184,6 +185,50 @@ def main():
         L.extend(['', '**Limits** (as the cards state them): a lobbyist\'s gift is the lobbyist\'s own money; most of these lobbyists were not named on '
                   'the firm\'s filings for that company; firms lobby for many clients; these sums are never added to the employer-listed totals; '
                   'lobbyists\' reports for July to December 2026 are due Jan. 30, 2027.', ''])
+
+    def round7():
+        # reader round 7, the two re-measurements the round-7 versions rest on, and the rule on fitting a card's height
+        reader_round('audit-r7')
+        L.extend(['## Two re-measurements in the round-7 versions', ''])
+        if (LBD / 'CHANGES_v3.tsv').exists() and (LBD / 'tables-v2/by_member.tsv').exists():
+            c3 = RR.rd(LBD / 'CHANGES_v3.tsv')
+            v2 = {r['member']: r for r in RR.rd(LBD / 'tables-v2/by_member.tsv')}
+            v3 = {r['member']: r for r in RR.rd(LBD / 'tables/by_member.tsv')}
+            new = [r for r in c3 if r['field'] == 'row' and r['old'] == '(none)']
+            moved = [(m, k) for m in v3 for k in ('anthropic_total_usd', 'nvidia_total_usd') if m in v2 and v2[m][k] != v3[m][k]]
+            t8 = lambda d, k: sum(float(r[k]) for r in d.values())
+            idt = [x for x in RR.rd(LBD / 'tables/in_doubt.tsv') if x['decision'] == 'in doubt']
+            L.extend(['### Lobbyists\' gifts, v3: a name test that split a hyphenated surname', '',
+                      'What was wrong: v2 matched a committee\'s line to a lobbyist only when every space-separated part of the roster surname '
+                      'appeared among the parts of the surname as filed. A double surname filed without its hyphen or space (CARLYODER for Carl-Yoder), '
+                      'split, truncated, or a first name filed in a short form could not match, so such a gift was never read as a lobbyist\'s. '
+                      'v3 (`lobbyists-both-20261130/tools/namematch3.py`) compares names with punctuation and spaces removed, double surnames in '
+                      'either order or in part, truncations, and short forms, and counts a match only with a tie on the line itself (employer or '
+                      'occupation naming the firm, or a lobbying occupation with an LD-203 under the firm that year; `tools/decide3.py`).', '',
+                      f'What changed: {len(new)} gift{"s" if len(new) != 1 else ""} added ('
+                      + '; '.join(f"{c2(r['key'].split(' | ')[2])} to {r['key'].split(' | ')[0].title()}, {r['key'].split(' | ')[3]}, {dict(nvidia="Nvidia's", anthropic="Anthropic's")[r['key'].split(' | ')[4]]} side" for r in new)
+                      + f'); the totals that moved: ' + '; '.join(f"{v3[m]['name']}, {k.split('_')[0].title()}\'s firms {c2(v2[m][k])} to {c2(v3[m][k])}" for m, k in moved)
+                      + f'; the eight from Nvidia\'s firms {c2(t8(v2, "nvidia_total_usd"))} to {c2(t8(v3, "nvidia_total_usd"))}. '
+                      f'{len(idt)} lines whose names match but whose filings show no tie to the firm are listed in `tables/in_doubt.tsv` and not counted. '
+                      f'Every changed cell is in `CHANGES_v3.tsv` ({len(c3)} rows).', ''])
+        C3p = MT / 'special/huang-hearings/nvidia-side-20261130/spelling-v2/committees-v3/by_member_v3.tsv'
+        if C3p.exists():
+            c3 = {(r['company'], r['member']): r for r in RR.rd(C3p)}
+            wa, e8 = c3[('nvidia', 'warren')], c3[('nvidia', 'the eight')]
+            L.extend(['### Earlier election cycles over every committee (`.../nvidia-side-20261130/spelling-v2/committees-v3/`)', '',
+                      'What was wrong: the earlier-years figure (2020–2024 election cycles) counted, for each leader, only the committees on the '
+                      'measurement\'s list of 2025–26; for Warren that was her Senate committee alone, leaving out Warren for President, Inc. '
+                      'The re-measurement lists every committee of the eight from the FEC\'s own linkage, committee and transfer files (`committees.tsv`) '
+                      'and adds the lines on the committees not listed before (`added_lines.tsv`).', '',
+                      f'What changed: people who list Nvidia gave Warren {c2(wa["p2020_24_current_list"])} on the old list and '
+                      f'{c2(wa["p2020_24_with_added"])} on every committee ({wa["p2020_24_gifts_with_added"]} gifts from {wa["p2020_24_people_with_added"]} people, '
+                      f'{c2(wa["p2020_24_added_committees"])} of it to {wa["added_committees_with_lines"].title().replace(" For ", " for ")}); the eight '
+                      f'{c2(e8["p2020_24_current_list"])} to {c2(e8["p2020_24_with_added"])} from {e8["p2020_24_people_with_added"]} people. '
+                      'People who list Anthropic gave none of the eight anything in those years, on any committee. The 2025–26 figures did not change.', ''])
+        L.extend(['### A rule on fitting a card\'s height', '',
+                  'From the round-7 versions on, when a card runs past its fixed height a whole block is moved to another card (or into the '
+                  'sources), never trimmed: no approved sentence is cut short or dropped, and type is never made smaller to fit. Each set\'s '
+                  '`ROUNDS.md` lists what it moved in that round.', ''])
 
     def measurements():
         L.extend(['## Three measurements the round-6 versions rest on', ''])
@@ -227,6 +272,7 @@ def main():
     lobbyists()
     reader_round('audit-r6')
     measurements()
+    round7()
     for s, title in SETS:
         L += [f'## {title}', '', '### Versions', '']
         for head, items in rounds(s):

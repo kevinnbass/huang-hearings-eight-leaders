@@ -1,0 +1,21 @@
+set	copy	page	planted	original
+all	copy_n	all-12.html	$28,402	$24,802
+all	copy_n	all-10.html	$116,800	$118,600
+china	copy_n	china-3.html	19 of them from 21 people	19 of them from 12 people
+china	copy_n	china-1.html	$27,260	$22,760
+hfac	copy_n	hfac-2.html	$25,000	$52,000
+hfac	copy_n	hfac-5.html	$15,200	$12,500
+hpsci	copy_n	hpsci-4.html	four of the six	four of the five
+hpsci	copy_n	hpsci-2.html	74%	47%
+banking	copy_n	banking-1.html	$1,595.90	$1,959.50
+banking	copy_n	banking-5.html	$186,100	$118,600
+all	copy_s	all-13.html	four were given $9,500 in return	four received $9,500
+all	copy_s	all-2.html	was timed for	is dated on
+china	copy_s	china-1.html	paid them $22,760	gave them $22,760
+china	copy_s	china-8.html	elite greed	elite impunity
+hfac	copy_s	hfac-4.html	hours after Anthropic	the day Anthropic
+hfac	copy_s	hfac-1.html	stayed away	gave none
+hpsci	copy_s	hpsci-3.html	echoed three of them	urged three of them
+hpsci	copy_s	hpsci-1.html	steered to the committee	to the committee
+banking	copy_s	banking-9.html	kept clear of both	nothing from either
+banking	copy_s	banking-3.html	No one will say	No report yet shows

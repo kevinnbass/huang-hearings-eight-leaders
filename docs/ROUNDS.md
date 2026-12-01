@@ -166,3 +166,24 @@ One entry per round: what it set out to do, what changed, what failed and why, w
 - The first hidden-source check failed (main versus clone): three sets' checks read files by absolute project paths from columns of
   `pages/SOURCES.tsv` other than `file` (`copied_from`, `source_path`); the import now points every such column at the repository's copy.
 - Result: `--check` green with the three source folders hidden; card pages and card text equal the project's.
+
+## Round 9 (2026-12-01): v12 sets (Banking v11; Intelligence v13): reader round 7; lobbyists v3; earlier years over every committee
+
+- Set out to: fast-forward to the coordinator's e85156b; re-import with reader round 7 (`r7-planted.tsv` as its control record),
+  lobbyists v3 (v2 kept in `tables-v2/`), `spelling-v2/committees-v3/`, Banking's shared joint committee tables and saved page; leave out
+  round 8; README (lobbyists from v3 with the in-doubt line; earlier cycles over every committee), CHANGES (round 7, the two
+  re-measurements, the height rule), AGENTS (6b v3, 6c committees-v3); verify each known fault against the new cards.
+- Changed: import (round 7 controls and path patches; a reader's own `audit-rN/read_*/work/` scratch left out: Banking's round-7 numbers
+  reader had 552 MB of raw filing scans there, files up to 67 MB; a round still running is imported for a set that has finished it, both
+  readers DONE and its dispositions written, with a control file holding only that set's rows); inputs (One Team Senate Majority filing
+  2036758; the round-7 copy of the shared bills table; the number-word line of the project's text checks, now and before round 7);
+  README and CHANGES generators; AGENTS.
+- Failed on the way (defect each): two inputs the tracer did not see (a check globbing `versions/r7-hfac-shared-*` fails before any open;
+  a filing read only after an earlier check's exit) -> named in `inputs.tsv`. Main versus moving project: the Intelligence set was rebuilt
+  as v13 (its round 8 finished) during the import, so the copy disagreed and then its checks needed `r8-planted.tsv` -> import per set.
+- Known issues: the six fault rows checked against the new cards; all fixed ($63,400 and Mast's $250 on Foreign Affairs 5 and 9, combined
+  1 and 13, China 10; Warren's $31,812 with $8,028 and $23,784 on Banking 1 and combined 12; Banking 9 carries one $23,000 sentence).
+  Added the One Team Senate Majority note (41 share memo lines in Banking's table, 56 lines with 15 transfers in the combined set's count:
+  the same lines; no card prints either). The Intelligence v12 rings row was verified (x_shift_days -14.33 and +14.33) and then dropped:
+  v13 draws both Oct. 5 rings at Oct. 5 (shift 0).
+- Next round must check first: round 8 dispositions and r8-planted rows for the four other sets; whether Intelligence goes past v13.

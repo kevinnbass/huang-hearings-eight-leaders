@@ -1,0 +1,6 @@
+fact	value	record
+district	California 17	research/roster_serving.csv (K000389, CA-17)
+counties of the district	Alameda County; Santa Clara County	census--tab20_cd11920_county20_natl.txt rows GEOID_CD119_20 = 0617
+Santa Clara County share of the district land area	0.703	census--tab20_cd11920_county20_natl.txt
+Nvidia principal executive offices	2788 San Tomas Expressway, Santa Clara, CA 95051	repo--nvda-20261111-8k.htm (Form 8-K cover page)
+Khanna givers who list Nvidia, filing a California address	22 of 22	nvidia_gifts.tsv state column

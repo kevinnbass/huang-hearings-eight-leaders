@@ -476,7 +476,7 @@ def card2():
     def rows_of(lst):
         return ''.join(f'<div class="dl"><span class="dd">{esc(w)}</span>{icon(sh, col, CARD, hol)}<span>{esc(t)}</span></div>' for d, w, sh, col, hol, t in lst)
     dl = (f'<div class="sec" data-group="gifts">Gifts: $10,000 or more within a week</div>{rows_of(gifts_i)}'
-          f'<div class="sec" data-group="acts" style="margin-top:12px">The Dec. 1 interview</div>{rows_of(acts_i)}')
+          '')   # v12: the Dec. 1 row ({len(acts_i)}) left to card 1's first bullet and the figure's own Dec. 1 label (height rule)
     # v6 (R200): the v5 "Not counted: $7,000 ..." note is gone (now false); the reattributed lines are dots and are explained on card 8
     ncl = [r for r in rd('not_counted.tsv') if r['member_key'] == 'khanna']
     assert not ncl, 'a reattribution line filed with Anthropic is not counted: the card wording assumes none'
@@ -503,7 +503,7 @@ def nv_burst_line():
             cur.append(g)
         best = max(best, sum(float(x['amount']) for x in cur))
     assert best < 10000, best
-    return f'Nvidia’s side ({cr("nvside")}) is not drawn: in no week did its gifts reach $10,000.'
+    return f'Nvidia’s side ({cr("nvside")}) is not drawn on this axis; in no week did its gifts reach $10,000.'
 
 
 def pfa_line():
@@ -593,6 +593,11 @@ def card3():
     page(POS['bills'], 'The business before them', hl, body)
 
 
+BILLS_SRC = ('Congress.gov status files for each bill (sponsor, cosponsors and dates). Lobbying reports: those filed with '
+             'the Senate by Anthropic, the firms it hired, and Nvidia. Bills on AI or chips: each member’s bills whose title or Congress’s '
+             'summary (or the sponsor’s release) mentions artificial intelligence or chip exports.')   # v12: moved here from the sources card (height rule)
+
+
 def card4():
     blocks = ''.join(bill_block(b) for b in BL if b['in_nov12_release'] != 'yes')
     oth = ''
@@ -608,7 +613,8 @@ def card4():
     assert len(named_k) == 1 and named_k[0]['code'] == 'hr8170'
     body = (f'<div class="box">{COLH}{blocks}{bills_note()}</div>'
             f'<div class="box"><div class="sec">Their other bills on AI or chips, none named in Anthropic’s reports</div>'
-            f'<div class="note" style="margin-top:0">Khanna: the only bill of his that Anthropic’s reports name is the MATCH Act ({cr("bills")}).</div>{oth}</div>')
+            f'<div class="note" style="margin-top:0">Khanna: the only bill of his that Anthropic’s reports name is the MATCH Act ({cr("bills")}).</div>{oth}'
+            f'<div class="src"><b>Sources.</b> {esc(BILLS_SRC)}</div></div>')
     _TEXT.append((POS['bills2'], 'body', re.sub(r'<[^>]+>', ' ', body)))
     page(POS['bills2'], 'His own bill', hl, body)
 
@@ -744,7 +750,7 @@ def lob_sources(n_ld, n_rs):
     nvb = [r for r in LBG if r['member_key'] == 'moolenaar' and r['counted'] == 'no' and r['shown_apart_as'] == 'before or after registration' and '(nvidia ' in r['reason']]
     assert len(nvb) == int(m['nvidia_not_counted_before_registration'])
     yrs = sorted({r['gift_date'][:4] for r in nvb})
-    e8 = {r['member']: r for r in tsv(HERE / 'pages/lob2-tables-by_member.tsv')}
+    e8 = {r['member']: r for r in tsv(HERE / 'pages/lob3-tables-by_member.tsv')}   # v12: the v3 measurement
     assert len(e8) == 8
     S8 = lambda f: sum(float(r[f]) for r in e8.values())
     nt, nl, nn = S8('nvidia_total_usd'), S8('nvidia_lobbyist_reports_basis_usd'), S8('nvidia_named_usd')
@@ -759,7 +765,8 @@ def lob_sources(n_ld, n_rs):
             f'Not counted, dated before the firm registered for the company: {n_ld} items naming Moolenaar from lobbyists at firms later registered for Anthropic '
             f'(2023–24) and {len(nvb)} from lobbyists or firms later registered for Nvidia ({yrs[0]}–{yrs[-1][2:]}); and {n_rs} lines on the '
             f'committees’ reports that match a lobbyist’s name only (employer and occupation as filed fit neither). Across the eight committee leaders in this series, '
-            f'lobbyists and firm PACs of firms registered for Nvidia gave {usd(nt)} ({usd(nl)} in the lobbyists’ own reports alone), {usd(nn)} of it from lobbyists named for Nvidia; lobbyists at firms registered for Anthropic, {usd(at)} ({usd(al)}), {usd(an)} named. Firms lobby for many clients. '
+            f'lobbyists and firm PACs of firms registered for Nvidia gave {usd(nt)} ({usd(nl)} in the lobbyists’ own reports alone), {usd(nn)} of it from lobbyists named for Nvidia; lobbyists at firms registered for Anthropic gave {usd(at)} ({usd(al)} in their own reports alone), {usd(an)} of it from lobbyists named for Anthropic. '
+            f'{in_doubt_line()}Firms lobby for many clients. '
             'A lobbyist’s gift is the lobbyist’s own money; the reports do not show whether a client asked for it.')
 
 
@@ -842,14 +849,14 @@ def card_nv():
     assert 'COUNTOURIS' in co['giver_as_filed'].upper() and co['other_source_employers'] == 'NOT EMPLOYED' and 'QADRI' in qa['giver_as_filed'].upper()
     assert all(any(g['date'] == r['date'] and abs(float(g['amount']) - float(r['usd'])) < 0.005 and g['kind'].startswith('counted')
                    for g in NSL if g['giver'].upper().split(',')[0] == r['giver_as_filed'].upper().split(',')[0]) for r in cur)   # both in the $22,760
-    earlier = (f'Earlier, kept apart: {usd(float(k["nv_2020_2024_usd"]))} to Khanna from {k["nv_2020_2024_people"]} people who list Nvidia, '
-               f'{e_first[:4]}–{e_last[2:4]}; none to Moolenaar or from people who list Anthropic. Three gifts list Nvidia on one filing only and count ({cr("sources")}): '
+    earlier = (f'Earlier, kept apart: {usd(float(k["nv_2020_2024_usd"]))} to Khanna from {k["nv_2020_2024_people"]} people who list Nvidia '
+               f'(counted by person; one filed under {num_word(int(k["nv_2020_2024_most_name_forms"]))} forms of his name), {e_first[:4]}–{e_last[2:4]}; none to Moolenaar or from people who list Anthropic. Three gifts list Nvidia on one filing only and count ({cr("sources")}): '
                f'in the {usd(float(k["nv_2020_2024_usd"]))}, {usd(float(pr["usd"]))} of {dlong(pr["date"])} (ActBlue: UCI & Nvidia; Khanna’s report: UC Irvine); '
                f'in the {usd(float(k["nv_usd"]))}, {usd(float(co["usd"]))} of {dlong(co["date"])} and {person(qa["giver_as_filed"]).split()[-1]}’s {usd(float(qa["usd"]))} of '
                f'{dlong(qa["date"])} (Khanna’s report: Nvidia for both; ActBlue: not employed, and {qa["other_source_employers"].title()}).')
     assert 'UCI & NVIDIA' in pr['employer_counted_line'].upper() and 'UC IRVINE' in pr['other_source_employers'].upper()
     assert float(m['trade_pac_usd']) == 0 and float(k['trade_pac_usd']) == 0
-    moo = ('Moolenaar: none, in the reports of his campaign, joint fund and leadership PAC (a PAC a member runs to give to others), WinRed or ActBlue.')
+    moo = ('Moolenaar: no gifts from people who list Nvidia, in the reports of his campaign, joint fund and leadership PAC (a PAC a member runs to give to others), WinRed or ActBlue.')
     assert all(float(SUM[x]['anthropac_usd']) == 0 for x in KEYS)
     pacs = ('PACs of trade groups that include Nvidia (Semiconductor Industry Association, ITI, TechNet): none.')   # v11: both companies' own PACs left to cards 1 and 10 (height)
     body = (f'<div class="box">'
@@ -858,7 +865,7 @@ def card_nv():
             f'<div class="box">'
             f'<div class="nt hd"><span>Who gave on Nvidia’s side · as filed</span><span style="text-align:right">Gifts</span><span style="text-align:right">To Khanna</span></div>{trs}'
             f'<div class="note">{esc(dist)} {esc(moo)} {esc(pacs)}</div>'
-            f'<div class="note">{esc(earlier)} {esc(UNDER200)}</div>'
+            f'<div class="note">{esc(earlier)}</div>'   # v12: the small-gift sentence kept on card 1 (it stood on both; height rule)
             f'<div class="note">{esc(lob_note())}</div></div>')
     _TEXT.append((POS['nvside'], 'body', re.sub(r'<[^>]+>', ' ', body)))
     page(POS['nvside'], 'Nvidia’s side', hl, body)
@@ -977,6 +984,19 @@ assert 'closed-door, transcribed interview on December 1, 2026' not in _n4
 DEC1_NOV4 = f'“{q("Q28")}” on Nov. 18'
 
 
+def in_doubt_line():
+    """v12 (lobbyist measurement v3, in_doubt.tsv): lines that match a lobbyist's name but give no employer or another, not counted; amounts, no names."""
+    d = rd('lobbyists_in_doubt.tsv')
+    out = ''
+    for k in KEYS:
+        dk = sorted((r for r in d if r['member_key'] == k), key=lambda r: -float(r['amount']))
+        if dk:
+            amts = ' and '.join(usd(float(r['amount'])) for r in dk)
+            out += (f'{num_word(len(dk)).capitalize()} lines to {SUR[k]} ({amts}) that match a lobbyist’s name but give no employer or another are not counted. ')
+    assert abs(sum(float(r['amount']) for r in d if r['member_key'] == 'khanna') - float(LB['khanna']['nvidia_in_doubt_usd']) - float(LB['khanna']['anthropic_in_doubt_usd'])) < 0.005
+    return out
+
+
 def es_line():
     """v10 (brief C): the employer source rule in a few words, with this set's count from tables/employer_source.tsv."""
     a, n = es_rows('anthropic'), es_rows('nvidia')
@@ -1003,9 +1023,6 @@ def card9():
         ('Lobbyists', lob_sources(n_ld, n_rs)),
         ('Dec. 1', 'The Intelligence Committee’s release of Nov. 17, 2026 (“transcribed interviews”) and the chairmen’s letter of Nov. 12 '
                    f'(“{q("Q21")}”); their Nov. 4 letter had asked for {DEC1_NOV4}.'),
-        ('The bills', 'Congress.gov status files for each bill (sponsor, cosponsors and dates). Lobbying reports: those filed with '
-                      'the Senate by Anthropic, the firms it hired, and Nvidia. Bills on AI or chips: each member’s bills whose title or Congress’s '
-                      'summary (or the sponsor’s release) mentions artificial intelligence or chip exports.'),
         ('The hearing and the posts', f'Transcript of the June 25, 2025 hearing, as published by the House. Posts on X for {win}, read in full; '
                                       'reposts are marked as such.'),
         ('Not shown', 'A gift from a person who lists Anthropic or Nvidia as their employer is that person’s own money, not the company’s. A lobbying report names a bill, not a position. '

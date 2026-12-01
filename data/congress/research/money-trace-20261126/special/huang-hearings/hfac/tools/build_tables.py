@@ -137,7 +137,9 @@ def role_xml(x, bg):
     if bg in sp: return 'sponsor'
     if co and re.search(r'<bioguideId>' + bg + r'</bioguideId>(?:(?!</item>).)*?<sponsorshipWithdrawnDate>', co.group(0), re.S): return ''
     return 'cosponsor' if co and bg in co.group(0) else ''
-cabx = [dict(r, mast_role='', meeks_role='') for r in cab if r['key'] == 'mast']
+# v12: the shared table now carries the three added rows too (round 7, item 4); the set derives them again from the bill files and asserts the shared rows agree
+shared_added = {r['bill']: r for r in cab if r['key'] == 'mast' and r['bill'] in ADDED}
+cabx = [dict(r, mast_role='', meeks_role='') for r in cab if r['key'] == 'mast' and r['bill'] not in ADDED]
 for r in cabx:
     r['mast_role'] = next((x['role'] for x in subj + named if x['member_key'] == 'mast' and x['bill'] == r['bill']), '')
     r['meeks_role'] = next((x['role'] for x in subj + named if x['member_key'] == 'meeks' and x['bill'] == r['bill']), '')
@@ -155,6 +157,8 @@ for b in ADDED:
                  'vote': t.group(2) + '-' + t.group(3), 'source': f'pages/BILLSTATUS-119{g["code"]}.xml ({t.group(1)})',
                  'anthropic_reports': g['anthropic_reports_family'], 'nvidia_reports': g['nvidia_reports_family'],
                  'note': 'added v11 (B1, chip-bills-gap-20261130 bills.tsv/leaders.tsv): named in no report of either company', 'mast_role': roles['mast'], 'meeks_role': roles['meeks']})
+for r in cabx:
+    if r['bill'] in shared_added: assert all(shared_added[r['bill']][k] == r[k] for k in ('date', 'vote', 'anthropic_reports', 'nvidia_reports')), r['bill']
 CABH = ['key', 'bill', 'name', 'committee', 'action', 'date', 'vote', 'source', 'anthropic_reports', 'nvidia_reports', 'note', 'mast_role', 'meeks_role']
 w('committee_approved_chip_bills.tsv', CABH, [[r[k] for k in CABH] for r in cabx])
 bills = []

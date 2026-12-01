@@ -34,6 +34,9 @@ def main():
     wr('lobbyists.tsv', out, ['scope'] + [k for k in out[0] if k != 'scope'])
     mine = [dict(r) for r in rows if r['member'] in MEM]
     wr('lobbyists_rows.tsv', mine)
+    # v12 (L v3): the in-doubt lines of the two members (not counted; the sources card states them by amount and side, no names)
+    idz = [dict(x) for x in rd(L / 'tables' / 'in_doubt.tsv') if x['member'] in MEM and x['decision'] == 'in doubt']
+    wr('lobbyists_in_doubt.tsv', idz, list(rd(L / 'tables' / 'in_doubt.tsv')[0].keys()))
     for m in MEM:
         for side in ('anthropic', 'nvidia'):
             c = [r for r in mine if r['member'] == m and r['client_side'] == side and r['counted'] == 'yes']
@@ -46,7 +49,9 @@ def main():
             assert abs(ld - float(bm[m][f'{side}_lobbyist_reports_basis_usd'])) < .01, (m, side, ld)
             f24 = sum(float(r['amount']) for r in c if r['from_2024'] == 'yes'); f24l = sum(float(r['amount']) for r in c if r['from_2024'] == 'yes' and r['on_lobbyist_report'] == 'yes')
             assert abs(f24 - float(bm[m][f'{side}_from2024_total_usd'])) < .01 and abs(f24l - float(bm[m][f'{side}_from2024_lobbyist_reports_basis_usd'])) < .01, (m, side, f24, f24l)
-            assert float(bm[m][f'{side}_in_doubt_usd']) == 0, (m, side, 'v2: no gift in doubt')
+            # v12 (L v3): lines in doubt (in_doubt.tsv: a name matching a lobbyist, no employer or another) are recorded, never counted; the sum must equal by_member
+            dz = [x for x in rd(L / 'tables' / 'in_doubt.tsv') if x['member'] == m and x['side'] == side and x['decision'] == 'in doubt']
+            assert abs(sum(float(x['amount']) for x in dz) - float(bm[m][f'{side}_in_doubt_usd'])) < .01, (m, side, 'in doubt')
     # 2. firms: counted rows by member, company and firm
     fr = {}
     for r in mine:
@@ -140,7 +145,7 @@ def main():
     PS = T / 'pair_summary.tsv'; ps = rd(PS); hdr = list(ps[0].keys())
     new = ['nvidia_employer_usd', 'nvidia_employer_people', 'nvidia_employer_basis', 'nvpac_usd', 'trade_pacs_listing_nvidia_usd',
            'anthropic_lobbyists_usd', 'anthropic_lobbyists_named_usd', 'anthropic_lobbyists_ld203_usd', 'nvidia_lobbyists_usd', 'nvidia_lobbyists_named_usd',
-           'nvidia_lobbyists_ld203_usd', 'nvidia_lobbyists_doubt_usd', 'lobbyists_basis',
+           'nvidia_lobbyists_ld203_usd', 'nvidia_lobbyists_doubt_usd', 'anthropic_lobbyists_doubt_usd', 'lobbyists_basis',
            # v10: the v2 measurement's other bases and parts, so the combined set compares like with like
            'anthropic_lobbyists_gifts', 'anthropic_lobbyists_firmpac_usd', 'anthropic_lobbyists_from2024_usd', 'anthropic_lobbyists_from2024_ld203_usd',
            'nvidia_lobbyists_gifts', 'nvidia_lobbyists_other_usd', 'nvidia_lobbyists_firmpac_usd', 'nvidia_lobbyists_from2024_usd', 'nvidia_lobbyists_from2024_ld203_usd',
@@ -154,19 +159,19 @@ def main():
                  nvpac_usd=ns[k]['nvpac_usd'], trade_pacs_listing_nvidia_usd=f"{sum(float(x['usd']) for x in tp if x['member'] == k):.2f}",
                  anthropic_lobbyists_usd=b['anthropic_total_usd'], anthropic_lobbyists_named_usd=b['anthropic_named_usd'], anthropic_lobbyists_ld203_usd=b['anthropic_lobbyist_reports_basis_usd'],
                  nvidia_lobbyists_usd=b['nvidia_total_usd'], nvidia_lobbyists_named_usd=b['nvidia_named_usd'], nvidia_lobbyists_ld203_usd=b['nvidia_lobbyist_reports_basis_usd'],
-                 nvidia_lobbyists_doubt_usd=b['nvidia_in_doubt_usd'],
+                 nvidia_lobbyists_doubt_usd=b['nvidia_in_doubt_usd'], anthropic_lobbyists_doubt_usd=b['anthropic_in_doubt_usd'],
                  lobbyists_basis='lobbyists and PACs of firms registered for the company on the gift\'s date (dated by rule R199), to the member\'s own committees; the lobbyists\' own reports (LD-203, Jan. 2023 to June 2026) and every committee report and 48-hour notice on file Nov. 30, 2026 (coverage by committee in lobbyists_coverage_end_by_committee); *_ld203_usd = by the lobbyists\' own reports alone; not added to the employer totals',
                  anthropic_lobbyists_gifts=b['anthropic_total_gifts'], anthropic_lobbyists_firmpac_usd=b['anthropic_firmpac_usd'],
                  anthropic_lobbyists_from2024_usd=b['anthropic_from2024_total_usd'], anthropic_lobbyists_from2024_ld203_usd=b['anthropic_from2024_lobbyist_reports_basis_usd'],
                  nvidia_lobbyists_gifts=b['nvidia_total_gifts'], nvidia_lobbyists_other_usd=b['nvidia_other_usd'], nvidia_lobbyists_firmpac_usd=b['nvidia_firmpac_usd'],
                  nvidia_lobbyists_from2024_usd=b['nvidia_from2024_total_usd'], nvidia_lobbyists_from2024_ld203_usd=b['nvidia_from2024_lobbyist_reports_basis_usd'],
                  lobbyists_not_counted_before_registration_usd=f"{sum(float(x['amount']) for x in nb):.2f}", lobbyists_coverage_end_by_committee=b['coverage_end_by_committee'],
-                 lobbyists_measurement_version='lobbyists-both-20261130 v2')
+                 lobbyists_measurement_version='lobbyists-both-20261130 v3')
     wr('pair_summary.tsv', ps, hdr)
     # 6. L's files cited, with sha256 (v10: the v2 files; the v1 summary and checks are no longer cited)
-    for fn in ('READ_SUMMARY.txt', 'CHANGES_v2.tsv', 'tables/by_member.tsv', 'tables/gifts.tsv', 'tables/coverage.tsv', 'tools/checks2.py', 'raw/MANIFEST.tsv'):
+    for fn in ('READ_SUMMARY.txt', 'CHANGES_v2.tsv', 'CHANGES_v3.tsv', 'cards_affected.tsv', 'tables/by_member.tsv', 'tables/gifts.tsv', 'tables/in_doubt.tsv', 'tables/coverage.tsv', 'tools/checks2.py', 'raw/MANIFEST.tsv'):
         SRC.append(dict(file=f'(not copied) lobbyists-both-20261130/{fn}', sha256=sha(L / fn), copied_from=str(L / fn),
-                        url_or_note='the lobbyist measurement v2 (both companies, one rule; written by its tools/summary2.py); v10, cited by path'))
+                        url_or_note='the lobbyist measurement v3 (both companies, one rule; v3 adds the hyphen-less surname match and the in-doubt lines); v12, cited by path'))
     sp = PG / 'SOURCES.tsv'; allrows = rd(sp)
     drop = {'(not copied) lobbyists-both-20261130/tools/checks.py'}
     new_by = {r['file']: r for r in SRC}

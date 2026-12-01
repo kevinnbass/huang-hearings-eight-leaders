@@ -1,0 +1,13 @@
+path	sha256	bytes
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/special/chip-bills-gap-20261130/bills.tsv	bc0b3a61504e0334f045fc21e5ac39a1d4ea393b27ea3604ebb959d4c28a7a07	93669
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/special/chip-bills-gap-20261130/leaders.tsv	9b859092bd4777f96b094e92f39fccede51dbbb0340fc9e57174ac8c82006744	5497
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/members.sqlite	28520c0b19860928b2b24836b946a895aa66d1060fcbcffbb3fc8572a86e1995	1206263808
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/rankings.tsv	97cf6914978bd9ae819a9b88f7b67dea3268644863b2609d2fefc36efdf323a3	153469
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/jfc_all/jfc_member_shares.tsv	513a654bbb81e589203ae0937e768a902908f861eb766da4a93da7604ded7c69	120834
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/bills/committee_approved_chip_bills.tsv	ff48af4d41ecd5db77974293283e14979122eff791fe1b141c98ab2c7ad4d29f	1011
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/bills/member_named_bills.tsv	509d168ad62c50e53a047b5f7b66356a95e499f23475a380aff0e836299f3133	157922
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/bills/member_subject_bills.tsv	b56d61801329176aff1805e6a445a90c80611eaee02e86c8a7969ed711704acf	1371022
+/mnt/data/projects/anthropic/congress/research/posts-study-20261126/posts_all.tsv	a8f967f67d11f8809a52cabf1e0a40b45fe375f6e88d4d8318a1bfafa769d412	30059780
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/lanes/mt6-mast/rows.tsv	cfea43d52ba0ce9e9fd11a0b2391f1a23581a79f36e66b07bbdaef0e113469f6	21884
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/lanes/mt6-meeks/rows.tsv	b893fa4394259d66a680e3630addfd8d1fed9a14039e4a23622fe30759fb69b7	42620
+/mnt/data/projects/anthropic/congress/research/money-trace-20261126/members.sqlite.buildinfo	a6305c3878ad9b91b66ee8b5c6fe27f3f1878b5587f4e265eb335eba9504119c	187

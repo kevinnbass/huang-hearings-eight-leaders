@@ -1,0 +1,11 @@
+measure	value
+anthropic_counted_gifts	21
+anthropic_with_conduit_line	11
+anthropic_sources_differ	2
+anthropic_conduit_lines_to_six	6
+anthropic_conduit_lines_unmatched	0
+nvidia_conduit_lines_to_six	0
+nvidia_committee_lines_counted	0
+nvidia_sources_differ	0
+conduit_lines_read_to_six	46
+rule	R10 and R36 (either the conduit's or the committee's own line filing the company counts; where they differ the card says what both show); R11 first-filed line; R24 another employer alone not counted; applied to both companies

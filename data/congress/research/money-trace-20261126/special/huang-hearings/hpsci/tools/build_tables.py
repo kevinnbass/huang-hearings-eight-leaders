@@ -403,6 +403,16 @@ for b in [x for x in bills if x[0] == 'crawford']:
     f_lat = [r for r in nvl if _pat(num).search(_atext(r)) or _pat(comp).search(_atext(r))]
     nvrows.append([num, comp, len(f_all), sum(1 for r in f_all if r['filing_type'].endswith('A')), len(f_lat), b[16],
                    ' '.join(sorted(r['filing_uuid'][:8] + ':' + r['filing_type'] for r in f_all))])
+# v12 (audit-r7 read_s r7s-006): Nvidia's total by the card's own rule (a report naming any of Crawford's chip-export bills or its Senate companion by number,
+#      latest version, each report once), beside Anthropic's 10
+nvany = {}
+for b in [x for x in bills if x[0] == 'crawford']:
+    f_lat = [r for r in nvl if _pat(b[1]).search(_atext(r)) or (b[9] and _pat(b[9]).search(_atext(r)))]
+    assert len(f_lat) == int(b[16]), (b[1], len(f_lat), b[16])
+    for r in f_lat:
+        nvany.setdefault(r['filing_uuid'], (r, set()))[1].add(b[1])
+w('nvidia_reports_any.tsv', ['uuid', 'registrant', 'year', 'period', 'posted', 'filing_type', 'crawford_bills_named'],
+  [[u, r['registrant']['name'], r['filing_year'], r['filing_period'], r['dt_posted'][:10], r['filing_type'], '; '.join(sorted(bs))] for u, (r, bs) in sorted(nvany.items(), key=lambda x: x[1][0]['dt_posted'])])
 w('nvidia_filings_vs_reports.tsv', ['bill', 'companion', 'filings_any_version', 'of_which_amendments', 'reports_latest_version', 'bills_tsv_nvidia_reports', 'filings'], nvrows)
 
 # (3) the two lobbyists' gifts to Crawford's committees in 2026 Q2 (LD-203), and whether the firm's Anthropic LD-2 for that quarter lists the lobbyist

@@ -1,0 +1,44 @@
+changed figures 26
+   Mast, nvidia firms, total, with committee reports (b), from 2023 14125.0 -> 14375.0
+   Mast, nvidia firms, (b) from 2024 14125.0 -> 14375.0
+   Mast, nvidia firms, other lobbyists 8125.0 -> 8375.0
+   Mast, nvidia firms, counted gifts 18 -> 19
+   Mast, BROWNSTEIN HYATT FARBER SCHRECK, LLP, dollars 11125.0 -> 11375.0
+   Mast, BROWNSTEIN HYATT FARBER SCHRECK, LLP, lobbyists 14 -> 15
+   set hfac: nvidia, total (b) 28775.0 -> 29025.0
+   set hfac: nvidia, (b) from 2024 28775.0 -> 29025.0
+   set hfac: nvidia, other lobbyists 21775.0 -> 22025.0
+   set hfac: nvidia, counted gifts 36 -> 37
+   set hfac: nvidia, lobbyists counted 28 -> 29
+   set hfac: both companies, total (b) 30275.0 -> 30525.0
+   set hfac: both companies, (b) from 2024 30275.0 -> 30525.0
+   set hfac: both companies, other lobbyists 23275.0 -> 23525.0
+   set hfac: both companies, counted gifts 38 -> 39
+   set hfac: both companies, lobbyists counted 30 -> 31
+   set all: nvidia, total (b) 63150.0 -> 63400.0
+   set all: nvidia, (b) from 2024 61650.0 -> 61900.0
+   set all: nvidia, other lobbyists 47525.0 -> 47775.0
+   set all: nvidia, counted gifts 52 -> 53
+   set all: nvidia, lobbyists counted 38 -> 39
+   set all: both companies, total (b) 72650.0 -> 72900.0
+   set all: both companies, (b) from 2024 71150.0 -> 71400.0
+   set all: both companies, other lobbyists 53525.0 -> 53775.0
+   set all: both companies, counted gifts 59 -> 60
+   set all: both companies, lobbyists counted 44 -> 45
+hfac 5 body | Mast, nvidia firms, total, with committee reports (b), from 2023 | $14,125 -> $14,375 | printed text found; the v2 value equals the card; v3 changes it
+all 13 body | Mast, nvidia firms, total, with committee reports (b), from 2023 | $14,125 -> $14,375 | printed text found; the v2 value equals the card; v3 changes it
+hfac 5 body | Mast, BROWNSTEIN HYATT FARBER SCHRECK, LLP, dollars | $11,125 -> $11,375 | printed text found; the v2 value equals the card; v3 changes it
+hfac 5 body | Mast, BROWNSTEIN HYATT FARBER SCHRECK, LLP, lobbyists | 14 lobbyists -> 15 lobbyists | printed text found; the v2 value equals the card; v3 changes it
+hfac 9 body | set hfac: both companies, counted gifts | 38 counted gifts -> 39 counted gifts | printed text found; the v2 value equals the card; v3 changes it
+hfac 5 body | set hfac: both companies, lobbyists counted | 30 lobbyists -> 31 lobbyists | printed text found; the v2 value equals the card; v3 changes it
+hfac 5 body | set hfac: both companies, lobbyists counted | of the 30 lobbyists -> of the 31 lobbyists | printed text found; the v2 value equals the card; v3 changes it
+china 10 body | set all: nvidia, total (b) | $63,150 -> $63,400 | printed text found; the v2 value equals the card; v3 changes it
+all 1 body | set all: nvidia, total (b) | $63,150 -> $63,400 | printed text found; the v2 value equals the card; v3 changes it
+all 13 headline | set all: nvidia, total (b) | $63,150 -> $63,400 | printed text found; the v2 value equals the card; v3 changes it
+all 13 body | set all: nvidia, total (b) | $63,150 -> $63,400 | printed text found; the v2 value equals the card; v3 changes it
+all 13 body | set all: nvidia, other lobbyists | $47,525 -> $47,775 | printed text found; the v2 value equals the card; v3 changes it
+hfac 5 headline check | Nvidia side: Mast and Meeks "over $12,500 each"; Anthropic side: "nothing to Mast", "$1,500 to Meeks" by his committee's report |  ->  | HOLDS on every basis: v3 Mast Nvidia $12,625 to $14,375, Meeks $13,150 to $14,650 across (a)/(b) and from 2023/2024
+all 13 headline check | Since 2023 ... gave six of the eight $63,150; at Anthropic's firms, four received $9,500 |  ->  | CHANGES: v3: Nvidia's firms $63,400 (b) from 2023 (was $63,150); six of the eight still; Anthropic $9,500 to four, unchanged; (a) $37,150 unchanged
+banking 9 headline check | Scott $28,000 (Nvidia), $1,500 (Anthropic); Warren nothing |  ->  | HOLDS on every basis: v3 unchanged
+china 1 headline check | no lobbyist figure in the headline; the body's Moolenaar $2,875 and Khanna $0 |  ->  | HOLDS on every basis: v3 unchanged
+hpsci 1-2 headline check | no lobbyist figure in a headline; body figures Crawford $6,000/$1,500, Himes $500/$2,000 |  ->  | HOLDS on every basis: v3 unchanged

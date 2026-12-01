@@ -38,6 +38,13 @@ PAC = rd(P / 'nvside-tables-pac_gifts.tsv')
 # v9 (reader N3): the 2020-24 givers to Khanna counted by person; one giver filed under four forms of his name (tools/v9_pages.py writes the table)
 E24P = len({r['person_key'] for r in rd(T / 'nvside_2020_2024_people.tsv')})
 assert E24P == 7
+# v12 (committees-v3 note): the measurement counts 8 by name key (surname + first given name as filed); the set counts 7 by person (one giver's four
+# name forms merged on surname, city, state, occupation and a shared first-name prefix: tables/nvside_2020_2024_people.tsv merge_basis)
+_nk = lambda n: (n.split(',')[0].strip().upper(), n.split(',')[1].split()[0].upper() if ',' in n and n.split(',')[1].split() else '')
+E24N = len({_nk(r['giver_as_filed']) for r in rd(T / 'nvside_2020_2024_people.tsv')})
+E24F = max(len([r for r in rd(T / 'nvside_2020_2024_people.tsv') if r['person_key'] == pk]) for pk in {r['person_key'] for r in rd(T / 'nvside_2020_2024_people.tsv')})
+_v3 = {r['member']: r for r in rd(HERE.parent / 'nvidia-side-20261130/spelling-v2/committees-v3/by_member_v3.tsv') if r['company'] == 'nvidia'}
+assert E24N == int(_v3['khanna']['p2020_24_people_with_added']) == 8 and E24F == 4, (E24N, E24F)
 DG = [r for r in rd(M / 'donor_gifts.tsv') if r['member_key'] in KEYS]
 AG = rd(T / 'gifts.tsv')
 
@@ -129,7 +136,8 @@ for k in KEYS:
         'nv_line_states': ';'.join(f'{s_}:{n_}' for s_, n_ in sorted(states.items())), 'nv_givers_ca': ca_people,
         'an_usd': f'{sum(aamt):.2f}', 'an_people': len(a_people), 'an_gifts': len(a), 'an_median_gift': f'{(st.median(aamt) if aamt else 0):.2f}',
         'an_largest_gift': f'{max(aamt, default=0):.2f}', 'an_givers_ca': a_ca,
-        'nv_2020_2024_usd': f'{e_usd:.2f}', 'nv_2020_2024_people': (E24P if k == 'khanna' else b['nvidia_2020_2024_people']),   # v9 (reader N3): by person (tables/nvside_2020_2024_people.tsv), not by name as filed
+        'nv_2020_2024_usd': f'{e_usd:.2f}', 'nv_2020_2024_people': (E24P if k == 'khanna' else b['nvidia_2020_2024_people']),
+        'nv_2020_2024_name_keys': (E24N if k == 'khanna' else 0), 'nv_2020_2024_most_name_forms': (E24F if k == 'khanna' else 0),   # v9 (reader N3): by person (tables/nvside_2020_2024_people.tsv), not by name as filed
         'nv_2020_2024_first': min((r['date'] for r in e), default=''), 'nv_2020_2024_last': max((r['date'] for r in e), default=''),
         'trade_pac_usd': f'{sum(float(r["usd"]) for r in tp):.2f}', 'nvpac_usd': b['nvpac_usd'],
     })

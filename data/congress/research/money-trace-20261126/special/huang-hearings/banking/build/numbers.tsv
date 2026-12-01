@@ -21,9 +21,11 @@ card	printed	value	source
 1	$1,304	1304.00	facts nv7_warren_own_usd
 1	$655.50	655.50	facts nv7_warren_conduit_usd
 1	$1,250	1250.00	facts nv7_warren_firstfiled_usd
+1	$31,812	31812.00	facts nv11_warren_cycles_usd
 1	$8,028	8028.00	facts nv7_warren_early_usd
 1	$675	675.00	facts nv7_warren_early_refund_usd
-1	$50	50.00	facts nv7_scott_early_usd
+1	$23,784	23784.00	facts nv11_warren_pres_usd
+1	$50	50.00	facts nv11_scott_cycles_usd
 1	$28,000	28000.00	facts lb_scott_nvidia_usd
 1	$1,500	1500.00	facts lb_scott_anthropic_usd
 1	$5,000	5000.00	facts lb_scott_nvidia_ld203_usd
@@ -85,9 +87,10 @@ card	printed	value	source
 5	$292,486.63	292486.63	facts nrsc_via_jfc_usd
 5	9	9	facts nrsc_via_jfc_committees
 5	17	17	facts nrsc_via_jfc_lines
-5	14	14	facts nrsc_rest_lines
-5	12	12	facts nrsc_rest_memo
-5	2	2	facts nrsc_rest_direct
+5	64	64	facts sj_participants
+5	26	26	facts sj_lines
+5	$487,392.55	487392.55	facts sj_usd
+5	18	18	facts sj_people
 5	$226.82	226.82	facts nv_nrsc_usd
 5	$118,600	118600.00	facts nrsc_direct_nine_usd (headline)
 5	three	3	facts nrsc_direct_nine_people (headline, word)
@@ -140,13 +143,15 @@ card	printed	value	source
 9	$500	500.00	facts lb_scott_anthropic_from2024_ld203_usd
 9	$28,000	28000.00	facts lb_scott_nvidia_usd
 9	8	8	facts lb_scott_nvidia_gifts
-9	$2,500	2500.00	facts lb_scott_nvidia_named_usd
-9	$23,000	23000.00	facts lb_scott_nvidia_other_usd
-9	$2,500	2500.00	facts lb_scott_nvidia_firmpac_usd
+9	$5,000	5000.00	lobbyist_gifts nvidia on LD-203
 9	$23,000	23000.00	facts lb_scott_nvidia_cmte_only_usd
 9	$20,500	20500.00	facts lb_scott_nvidia_cmte_only_lobbyist_usd
 9	$2,500	2500.00	facts lb_scott_nvidia_cmte_only_firmpac_usd
+9	$2,500	2500.00	lobbyist_gifts named
 9	$1,500	1500.00	facts lb_scott_anthropic_usd
 9	$28,000	28000.00	facts lb_scott_nvidia_usd (headline)
 9	$1,500	1500.00	facts lb_scott_anthropic_usd (headline)
 10	$192.01	192.01	facts nrsc_pay_anthropic_usd
+10	14	14	facts nrsc_rest_lines
+10	12	12	facts nrsc_rest_memo
+10	2	2	facts nrsc_rest_direct

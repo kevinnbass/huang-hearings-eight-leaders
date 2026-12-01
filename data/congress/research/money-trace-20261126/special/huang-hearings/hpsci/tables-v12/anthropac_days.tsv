@@ -1,0 +1,55 @@
+pac_date	fec_file	tran	recipient_as_filed	recipient_committee_id	entity	usd	route	candidate_or_sponsor_id	member_bioguide	member_name
+2026-07-07	2007147	22761031	Crawford For Congress	C00462374	CCM	1000.00	campaign committee	H0AR01083	C001087	"Eric A. ""Rick"" Crawford"
+2026-07-07	2007147	22761033	Chris Coons For Delaware	C00475392	CCM	2500.00	campaign committee	S0DE00092	C001088	Christopher A. Coons
+2026-07-07	2007147	22761034	Rounds For Senate	C00532465	CCM	1500.00	campaign committee	S4SD00049	R000605	Mike Rounds
+2026-07-07	2007147	22761035	Mike Rogers For Congress	C00367862	CCM	2500.00	campaign committee	H2AL03032	R000575	Mike Rogers
+2026-07-07	2007147	22761041	American Security PAC	C00439521	PAC	4000.00	leadership PAC	H2AL03032	R000575	Mike Rogers
+2026-07-07	2007147	22761044	Cramer For Senate	C00504704	CCM	1000.00	campaign committee	S8ND00120	C001096	Kevin Cramer
+2026-07-07	2007147	22761047	Friends Of Mark Warner	C00438713	CCM	2500.00	campaign committee	S6VA00093	W000805	Mark R. Warner
+2026-07-07	2007147	22785513	Mast For Congress	C00632257	CCM	2500.00	campaign committee	H6FL18097	M001199	Brian J. Mast
+2026-09-25	2031402	23345076	Emmer For Congress	C00545749	CCM	2500.00	campaign committee	H4MN06087	E000294	Tom Emmer
+2026-09-25	2031402	23345077	Pete Ricketts For Senate	C00832436	CCM	2000.00	campaign committee	S6NE00129	R000618	Pete Ricketts
+2026-09-25	2031402	23345078	Bilirakis For Congress	C00408534	CCM	3500.00	campaign committee	H6FL09070	B001257	Gus M. Bilirakis
+2026-09-25	2031402	23345079	Fry For Congress	C00786657	CCM	2500.00	campaign committee	H2SC07280	F000478	Russell Fry
+2026-09-25	2031402	23345080	Tim Sheehy For Montana	C00844159	CCM	3500.00	campaign committee	S4MT00183	S001232	Tim Sheehy
+2026-09-25	2031402	23345081	Bernie Moreno For Senate	C00837484	CCM	3500.00	campaign committee	S4OH00192	M001242	Bernie Moreno
+2026-09-25	2031402	23345082	Guy For Congress	C00657833	CCM	3500.00	campaign committee	H8PA18199	R000610	Guy Reschenthaler
+2026-09-25	2031402	23345083	Winning For America PAC	C00826362	PAC	1000.00	leadership PAC	S2MO00544	S001227	Eric Schmitt
+2026-09-25	2031402	23345084	House Conservatives Fund	C00326439	PAC	5000.00	other committee (Leadership PAC, no sponsoring member)			
+2026-09-25	2031402	23345085	August Pfluger For Congress	C00719294	CCM	2500.00	campaign committee	H0TX11230	P000048	August Pfluger
+2026-09-25	2031402	23345086	Scott Franklin For Congress	C00742247	CCM	2500.00	campaign committee	H0FL15104	F000472	Scott Franklin
+2026-09-25	2031402	23345087	Rob Wittman For Congress	C00441014	CCM	2500.00	campaign committee	H8VA01147	W000804	Robert J. Wittman
+2026-09-25	2031402	23345088	Pallone For Congress	C00226928	CCM	2500.00	campaign committee	H8NJ03073	P000034	Frank Pallone, Jr.
+2026-09-25	2031402	23345089	Troy Carter For Congress	C00763649	CCM	2500.00	campaign committee	H2LA02149	C001125	Troy A. Carter
+2026-09-25	2031402	23345090	Katherine Clark For Congress	C00541888	CCM	3500.00	campaign committee	H4MA05084	C001101	Katherine M. Clark
+2026-09-25	2031402	23345091	DCCC	C00000935	PTY	15000.00	party committee			
+2026-09-25	2031402	23345092	Ted Lieu For Congress	C00556506	CCM	3500.00	campaign committee	H4CA33119	L000582	Ted Lieu
+2026-09-25	2031402	23345093	New Democrat Coalition Action Fund	C00409730	PAC	5000.00	other committee (PAC, no sponsoring member)			
+2026-09-25	2031402	23345094	Friends Of Dave McCormick	C00851980	CCM	2000.00	campaign committee	S2PA00661	M001243	David McCormick
+2026-09-25	2031402	23345095	Rick Scott For Florida	C00676965	CCM	2500.00	campaign committee	S8FL00273	S001217	Rick Scott
+2026-09-25	2031402	23345096	Ted Budd For Senate	C00614776	CCM	2500.00	campaign committee	S2NC00505	B001305	Ted Budd
+2026-09-25	2031402	23345097	Team Hagerty	C00718627	CCM	2000.00	campaign committee	S0TN00169	H000601	Bill Hagerty
+2026-09-25	2031402	23345098	People For Ben	C00443689	CCM	3500.00	campaign committee	S0NM00058	L000570	Ben Ray Luján
+2026-09-25	2031402	23345099	The Reed Committee	C00238907	CCM	3500.00	campaign committee	S6RI00163	R000122	Jack Reed
+2026-09-25	2031402	23345100	Friends Of Schumer	C00346312	CCM	3500.00	campaign committee	S8NY00082	S000148	Charles E. Schumer
+2026-09-25	2031402	23345101	Blumenthal For Connecticut	C00492991	CCM	3500.00	campaign committee	S0CT00177	B001277	Richard Blumenthal
+2026-09-25	2031402	23345102	Mark Kelly For Senate	C00696526	CCM	3500.00	campaign committee	S0AZ00350	K000377	Mark Kelly
+2026-09-25	2031402	23345103	Alex Padilla For Senate	C00765164	CCM	3500.00	campaign committee	S2CA00955	P000145	Alex Padilla
+2026-09-25	2031402	23345104	Warnock For Georgia	C00736876	CCM	2500.00	campaign committee	S0GA00559	W000790	Raphael G. Warnock
+2026-09-25	2031402	23345105	Friends Of Maria	C00349506	CCM	3500.00	campaign committee	S8WA00194	C000127	Maria Cantwell
+2026-09-25	2031402	23345106	Martin Heinrich For Senate	C00434563	CCM	3500.00	campaign committee	S2NM00088	H001046	Martin Heinrich
+2026-09-25	2031402	23345107	Derek Tran For Congress	C00851790	CCM	1500.00	campaign committee	H4CA45170	T000491	Derek Tran
+2026-09-25	2031402	23345110	Liccardo For Congress	C00858688	CCM	2000.00	campaign committee	H4CA16197	L000607	Sam T. Liccardo
+2026-09-25	2031402	23345111	Lofgren For Congress	C00289603	CCM	2000.00	campaign committee	H4CA16049	L000397	Zoe Lofgren
+2026-09-25	2031402	23345112	Lance Gooden For Congress Committee	C00662601	CCM	1000.00	campaign committee	H8TX05144	G000589	Lance Gooden
+2026-09-25	2031402	23345114	Brad Knott For Congress	C00855361	CCM	1000.00	campaign committee	H4NC13116	K000405	Brad Knott
+2026-09-25	2031402	23345115	Alabama First PAC	C00821058	PAC	3500.00	leadership PAC	S2AL00145	B001319	Katie Boyd Britt
+2026-09-25	2031402	23345116	Texans For Henry Cuellar Congressional Campaign	C00371302	CCM	1250.00	campaign committee	H2TX23082	C001063	Henry Cuellar
+2026-09-25	2031402	23345117	Pete Aguilar For Congress	C00510461	CCM	3500.00	campaign committee	H2CA31125	A000371	Pete Aguilar
+2026-09-25	2031402	23345119	Adam Smith For Congress Committee	C00304709	CCM	2000.00	campaign committee	H6WA09025	S000510	Adam Smith
+2026-09-25	2031402	23345121	Himes For Congress	C00434191	CCM	2000.00	campaign committee	H8CT04172	H001047	James A. Himes
+2026-09-25	2031402	23345122	Herb Conaway For Congress	C00859496	CCM	1250.00	campaign committee	H4NJ03080	C001136	Herbert C. Conaway, Jr.
+2026-09-25	2031402	23345123	Don Davis For NC	C00795211	CCM	1250.00	campaign committee	H2NC02287	D000230	Donald G. Davis
+2026-09-25	2031402	23345124	Dr. Raul Ruiz For Congress	C00502575	CCM	1250.00	campaign committee	H2CA36439	R000599	Raul Ruiz
+2026-09-25	2031402	23345125	Gabe Vasquez For Congress	C00789404	CCM	1250.00	campaign committee	H2NM02191	V000136	Gabe Vasquez
+2026-09-25	2031402	23345126	The Pat Harrigan Committee	C00802298	CCM	2500.00	campaign committee	H2NC13243	H001101	Pat Harrigan

@@ -231,3 +231,26 @@
 - Dispositions: audit-r6/dispositions.tsv (15 rows: N1-N9, S1-S5, P4 missed plant).
 - Next round checks first: DESIGN.md; Khanna's and Moolenaar's post-general reports (due Dec. 3) and the employer scan rerun after them (conduit_extract.sh
   skips done reports; add the new ones to the index first); a fresh read of cards 3, 6, 10 and the card 4 PFA sentence.
+
+## Round 12 (v12, reader round 7; lobbyists v3; earlier years v3; the height rule) — 2026-12-01T01:26Z
+- Set out: disposition audit-r7 (read_n 2, read_s 5 non-confirmed: all 4 plants caught, 3 POLISH); B1 lobbyists v3 (card 10 $63,400, Anthropic half written out,
+  Khanna's 2 in-doubt lines); B2 earlier years v3 (clause holds; 7 by person vs the measurement's 8 by name key); change as little as possible; deliver v12.
+- Kept v11: build-v11/, tools-v11/, tables-v11/, story-v11.tsv, cards_dropped-v11.tsv, pages/SOURCES-pages-v11.tsv (copies; nothing removed).
+- Pin drift seen first: the lobbyist measurement moved to v3 under the set, so C84 (lob2 sha == measurement file) failed on the v11 build before any edit.
+  New tools/v12_pages.py: lob3-* (7) and nvc3-* (3) copies with sha256, lob2 rows marked SUPERSEDED, lobbyists_both*/coverage rebuilt from lob3 (pair figures
+  unchanged; Khanna in_doubt $3,505), new tables/lobbyists_in_doubt.tsv. nvside_tables: nv_2020_2024_name_keys 8, nv_2020_2024_most_name_forms 4 (asserted vs
+  by_member_v3). pair_summary: lobbyists_in_doubt_lines/_usd, basis "v3".
+- Card text: card 3 "Moolenaar: no gifts from people who list Nvidia, ..."; "from 7 people who list Nvidia (counted by person; one filed under four forms of his name)";
+  card 4 "is not drawn on this axis; in no week ..."; card 10 $63,400, "lobbyists at firms registered for Anthropic gave $9,500 ($7,000 in their own reports alone),
+  $3,500 of it from lobbyists named for Anthropic", "Two lines to Khanna ($3,500 and $5) that match a lobbyist's name but give no employer or another are not counted."
+- Height rule (new): first build 3,375 / 3,315 / 3,390 px (cards 3, 4, 10). Moved, not trimmed: the bills sources block card 10 -> card 6 (word for word, under
+  "Sources."); the small-gift sentence kept on card 1 only (it stood on cards 1 and 3); card 4's "The Dec. 1 interview" row left to card 1's first bullet and the
+  figure's own Dec. 1 label. Cause class: layout (fourth round running).
+- Checks: C5, C25, C44, C48, C59, C60, C61, C67, C76, C83, C84, C95 accept the v12 forms; new C96-C103. Control on build-v11: FAIL C96-C101, C103
+  (build/checks/v12_control). Final: checks 104, FAIL 0, three runs (build/checks/v12_run1..3.txt).
+  Hashes: build_cards.py 68ce0f0b8727; checks.py 1f76507e73fe; nvside_tables.py fc8705c80cd6; build_tables.py 0dfc5b69f68a; v12_pages.py 9c9681b38088;
+  build/cards_text.tsv 479a96ab1310; story.tsv cc58466c013f (notes only; headlines unchanged).
+- Heights: 3261, 3261, 3186, 3150, 2949, 3171, 2259, 3225, 1614, 3156 (all 1290). Looked at 3, 4, 6, 10 whole; 1, 2, 5, 7, 8, 9 html identical to v11.
+- Dispositions: audit-r7/dispositions.tsv (7 rows).
+- Next round checks first: whether the three moves read well (card 6 sources line; card 4 without the Dec. 1 row; card 3 without the small-gift sentence);
+  measurement drift (lob3-*, nvc3-* sha vs source: C84/C102 fail first if a measurement moves again); post-general reports due Dec. 3.

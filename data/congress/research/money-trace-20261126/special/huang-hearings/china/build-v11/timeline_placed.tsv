@@ -1,0 +1,56 @@
+x	y	r	kind	ref	lane	lane_top	lane_bottom
+185.24	98.00	4.16	gift	moolenaar|1	moolenaar	70	166
+275.39	98.00	3.60	gift	moolenaar|2	moolenaar	70	166
+282.62	87.00	5.50	gift	moolenaar|3	moolenaar	70	166
+283.90	109.00	5.50	gift	moolenaar|4	moolenaar	70	166
+284.32	131.00	5.50	gift	moolenaar|5	moolenaar	70	166
+343.43	98.00	3.89	gift	moolenaar|6	moolenaar	70	166
+346.83	87.00	2.60	gift	moolenaar|7	moolenaar	70	166
+96.79	208.00	2.60	gift	khanna|1	khanna	166	286
+126.56	208.00	3.89	gift	khanna|2	khanna	166	286
+126.56	197.00	3.89	gift	khanna|3	khanna	166	286
+139.31	208.00	2.60	gift	khanna|4	khanna	166	286
+146.54	208.00	3.29	gift	khanna|5	khanna	166	286
+179.29	208.00	3.89	gift	khanna|6	khanna	166	286
+179.29	197.00	3.89	gift	khanna|7	khanna	166	286
+179.29	219.00	3.89	gift	khanna|8	khanna	166	286
+179.29	186.00	3.89	gift	khanna|9	khanna	166	286
+179.71	230.00	3.89	gift	khanna|10	khanna	166	286
+179.71	175.00	3.89	gift	khanna|11	khanna	166	286
+179.71	241.00	3.89	gift	khanna|12	khanna	166	286
+179.71	252.00	2.60	gift	khanna|13	khanna	166	286
+323.02	208.00	3.89	gift	khanna|14	khanna	166	286
+323.02	197.00	3.89	gift	khanna|15	khanna	166	286
+336.63	208.00	3.89	gift	khanna|16	khanna	166	286
+336.63	197.00	3.89	gift	khanna|17	khanna	166	286
+337.90	219.00	3.89	gift	khanna|18	khanna	166	286
+338.75	186.00	3.89	gift	khanna|19	khanna	166	286
+144.42	54.00	4.60	hearing	L01	committee	36	70
+355.76	54.00	4.60	letter	L06	committee	36	70
+359.16	44.00	4.60	letter	L07	committee	36	70
+361.29	64.00	4.60	statement	L08	committee	36	70
+367.24	54.00	4.60	hearing	L09	committee	36	70
+110.82	148.00	4.60	bill	H.R. 2683 original cosponsor	moolenaar	70	166
+126.98	148.00	4.60	bill	H.R. 3447 original cosponsor	moolenaar	70	166
+198.85	148.00	4.60	bill	H.R. 5885 sponsor	moolenaar	70	166
+219.26	148.00	4.60	bill	H.R. 6875 original cosponsor	moolenaar	70	166
+263.91	148.00	4.60	bill	H.R. 8170 original cosponsor	moolenaar	70	166
+317.06	148.00	4.60	ads	L10	moolenaar	70	166
+328.97	148.00	4.60	bill	H.R. 9340 cosponsor	moolenaar	70	166
+227.76	264.00	4.60	statement	L02	khanna	166	286
+266.89	264.00	4.60	event	L03	khanna	166	286
+319.19	264.00	4.60	letter	L04	khanna	166	286
+335.35	264.00	4.60	statement	L05	khanna	166	286
+341.30	254.00	4.60	bill	H.R. 8170 cosponsor	khanna	166	286
+359.59	159.00	3.60	posts	moolenaar	moolenaar	70	166
+363.20	280.00	3.60	posts	khanna	khanna	166	286
+233.29	305.00	4.00	report	b0e6f976-3cb6-499d-885e-9ae42150c81e	anthropic	286	324
+233.29	296.00	4.00	report	f1f12efe-e53f-4396-886b-2fb674e4e22e	anthropic	286	324
+271.14	305.00	4.00	report	342832c2-08e4-49cf-99d3-8c0a79549a6c	anthropic	286	324
+271.56	296.00	4.00	report	90cc74f3-1bd5-40c1-bba0-8d6e00fbb200	anthropic	286	324
+309.84	305.00	4.00	report	eae91755-71b5-4876-89fa-b65a1e0fb75a	anthropic	286	324
+310.26	296.00	4.00	report	812e5787-90df-48ef-a801-500468d63047	anthropic	286	324
+310.26	314.00	4.00	report	9389667a-a5ea-4572-bf77-a71207627990	anthropic	286	324
+348.53	305.00	4.00	report	7c921e66-2c9a-4838-afc6-82fc4633c673	anthropic	286	324
+349.38	296.00	4.00	report	2cc797fa-e091-4272-96a3-bc0f11dc1c3e	anthropic	286	324
+349.38	314.00	4.00	report	d0b9f104-2212-4fcc-8304-5c978c366768	anthropic	286	324

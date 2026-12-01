@@ -169,14 +169,15 @@ found), `CHECKS.txt` (its checks, each with a control), `ROUNDS.md`, `tables/` (
 - **Due next:** the committees' post-general reports (due Dec. 3, 2026), NVPAC's next report, and ActBlue's and WinRed's reports after
   Oct. 14, 2026 (the measurement's `ROUNDS.md`, "Next round must check first").
 
-## 6b. Rerunning the lobbyist count (both companies' firms), v2
+## 6b. Rerunning the lobbyist count (both companies' firms), v3
 
 The sets' lobbyist figures come from `data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/`:
-`READ_SUMMARY.txt` (written by `tools/summary2.py`; every figure summed from `tables/`), `tables/by_member.tsv` (the source of every
+`READ_SUMMARY.txt` (written by `tools/summary3.py`; every figure summed from `tables/`), `tables/by_member.tsv` (the source of every
 figure the README prints: `*_total_usd` with the committees' reports, `*_lobbyist_reports_basis_usd` by the lobbyists' own reports
 alone), `tables/gifts.tsv` (every item, with its class and whether it is counted), `tables/coverage.tsv` (one window: every report and
-48-hour notice of the 22 committees on file on Nov. 30, 2026), `CHANGES_v2.tsv` (every cell v2 changed from v1, with why; v1's tables in
-`tables-v1/`), `raw/` (the lda.gov responses with `raw/MANIFEST.tsv`), `fec/`, `lake/`, `tools/`. Its FEC-line caches (`work/fec_lines*.json`,
+48-hour notice of the 22 committees on file on Nov. 30, 2026), `CHANGES_v2.tsv` and `CHANGES_v3.tsv` (every cell each version changed, with why; v1's tables in
+`tables-v1/`, v2's in `tables-v2/`), `tables/in_doubt.tsv` (lines whose names match a lobbyist but whose filings show no tie to the firm: not
+counted; the README states how many), `raw/` (the lda.gov responses with `raw/MANIFEST.tsv`), `fec/`, `lake/`, `tools/`. Its FEC-line caches (`work/fec_lines*.json`,
 276 and 395 MB) are not copied; its small work files are.
 
 - **What this repository reruns:** `build_all.py --check` rebuilds the sets from those tables; the combined set's checks C73 and C77 hold
@@ -185,11 +186,13 @@ alone), `tables/gifts.tsv` (every item, with its class and whether it is counted
   project, from the measurement's folder (read each tool's parser first; none takes `--help`): `tools/fec_fetch2.py` and
   `tools/fec_pacfiles2.py` (move `fec/api/*-filings-*` aside first to refresh), `tools/fec_lines2.py`, `tools/gifts2.py`,
   `tools/recipient2.py`, `tools/combine2.py`, `tools/changes2.py`, `tools/summary2.py`, then `tools/checks2.py` three times (exit 1 on any
-  FAIL). New LD-203s: `tools/fetch.py <outdir> <slug> <url>` first (2.1 s apart; skips pages already saved), then `tools/roster.py`.
+  FAIL). Then v3's name test (`tools/namematch3.py`, `tools/decide3.py`), in its `ROUNDS.md` order: `tools/gifts3.py`, `tools/recipient3.py`
+  (about 12 minutes), `tools/combine3.py`, `tools/changes3.py`, `tools/post3.py` (database queries), `tools/controls3.py` three times,
+  `tools/cards3.py`, `tools/summary3.py`. New LD-203s: `tools/fetch.py <outdir> <slug> <url>` first (2.1 s apart; skips pages already saved), then `tools/roster.py`.
 - **Due next:** the committees' post-general reports (Dec. 3, 2026), LD-2s for the fourth quarter (Jan. 20, 2027), LD-203s for July to
   December 2026 (Jan. 30, 2027), senators' year-end reports (Jan. 31, 2027).
 
-## 6c. The three measurements of the round-6 versions
+## 6c. The measurements of the round-6 and round-7 versions
 
 Each is kept here with its summary, tables, checks and tools; rerunning any of them needs the owner's project (the data each scans is far
 larger than this repository). In each case read the measurement's own `ROUNDS.md`, "Next round must check first", before a rerun.
@@ -207,6 +210,12 @@ larger than this repository). In each case read the measurement's own `ROUNDS.md
   `by_member_v2.tsv` (`p2526_corrected`, `p2526_people`; its row "the eight" for the totals). Its raw byte scans and bulk and database
   extracts (780 MB) are not copied, except the two files above. Rerun in the project: `tools/scan_raw.py <out_dir> [--jobs N]` (skips files
   done), `tools/recount.py`, `tools/recount.py --plant`, `tools/tables.py`, `tools/checks.py` (exit 1 on any FAIL), `tools/summary.py`.
+- **Earlier election cycles over every committee** (`.../nvidia-side-20261130/spelling-v2/committees-v3/`, round 7; read by the sets and the
+  README: `by_member_v3.tsv`, `committees.tsv`, `added_lines.tsv`, `shared_context.tsv`, `refunds_v3.tsv`, `READ_SUMMARY.txt`, `CHECKS.txt`).
+  Lists every committee of the eight, 2020-2026 (FEC linkage, committee and transfer files), and adds the gifts on committees the earlier
+  list lacked (for Warren, Warren for President, Inc.); the README's earlier-cycles sentence reads `by_member_v3.tsv` (`p2020_24_*`).
+  Rerun in the project with its `tools/` (`committees.py`, `ids.py`, `early3.py`, `scan_raw_added.py`, `fuzzy_added.py`, `recount3.py`,
+  `tables3.py`, `checks3.py`, `summary3.py`); its `ROUNDS.md` says what each wrote. Read that and each parser first.
 - **Employers on two filings** (`data/congress/research/money-trace-20261126/special/employer-conflicts-reverse-20261130/`; read by the sets:
   `conflicts.tsv`, `card_sentences.tsv`; ruling R201 in `data/congress/research/money-trace-20261126/rulings.tsv`). Pairs every counted gift
   with the other filing of the same gift and compares the employers, in both directions. Rerun in the project: `tools/raw_conduits.py`

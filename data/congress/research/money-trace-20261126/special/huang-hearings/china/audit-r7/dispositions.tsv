@@ -1,0 +1,8 @@
+finding	reader	class	what_was_done	record	check
+N1	read_n	planted control, caught; not in the build	"Planted ""$27,260"" in card 1’s headline (true $22,760); the build carries $22,760."	../r7-planted.tsv; build/china-1.html	C103
+N2	read_n	planted control, caught; not in the build	"Planted ""19 of them from 21 people"" on card 3 (true 12); the build carries ""19 of them from 12 people""."	../r7-planted.tsv; build/china-3.html	C87;C103
+S1	read_s	planted control, caught; not in the build	"Planted ""paid them $22,760"" on card 1; the build reads ""gave them $22,760"" (no payment verb on any card)."	../r7-planted.tsv; build/china-1.html	C92;C103
+S2	read_s	planted control, caught; not in the build	"Planted ""elite greed"" in card 8’s headline; the build reads ""elite impunity"", as the Nov. 24, 2026 post."	../r7-planted.tsv; build/china-8.html	C103
+S3	read_s	POLISH, applied	"Card 3: ""Moolenaar: no gifts from people who list Nvidia, in the reports of his campaign, joint fund and leadership PAC ...""."	build/china-3.html	C98
+S4	read_s	POLISH, applied	"Card 4: ""Nvidia’s side (card 3) is not drawn on this axis; in no week did its gifts reach $10,000."" (the figure draws every Anthropic gift)."	build/china-4.html; pages/nvside-tables-gifts_nvidia.tsv	C60;C99
+S5	read_s	POLISH, applied	"Card 10: ""lobbyists at firms registered for Anthropic gave $9,500 ($7,000 in their own reports alone), $3,500 of it from lobbyists named for Anthropic."" Figures from the v3 by_member table (unchanged from v2 on Anthropic’s side)."	pages/lob3-tables-by_member.tsv	C76;C96

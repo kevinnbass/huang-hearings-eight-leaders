@@ -9,3 +9,4 @@
 8. Read shared measurements by sha256 (C50, C58, C71) so drift fails a check instead of surfacing in a reader round.
 9. Attacked by: reader rounds 3-6 (two independent readers each, planted controls). Next: the r7 read on v11.
 10. Stop rule: one more clean read (no BLOCKING, no factual POLISH) ends the set's rounds.
+11. Height rule (round 7 brief, 2026-12-01): when an addition does not fit, move a self-contained block to another card where it belongs, or to the sources card, and say so; never trim approved sentences; never shrink type. Round 12: the Sept. 8 Axios row moved from card 7 to card 6 (which already carries the report and its quotation); for card 9 no card had room for a block, so its block spacing was reduced (type unchanged) and reported.

@@ -46,3 +46,25 @@ Next round must check first: Dec. 3, 2026 post-general reports (House committees
 in Oct. 15-Nov. 23, or only the Sept. 24 check?); Jan. 20/30, 2027 LD-2s and LD-203s; Senators' year-end reports Jan. 31, 2027. Rerun:
 fec_fetch2.py files (move fec/api/*-filings-* aside first to refresh), fec_pacfiles2.py (likewise), fec_lines2.py, gifts2, recipient2,
 combine2, changes2, summary2, checks2 x3.
+
+## Round 3 (2026-11-30; congress session d18de85a subagent): name-matching gap (Carl-Yoder), measured for all eight and both companies
+Set out: an independent reader found Samantha Carl-Yoder's $250 to Mast for Congress (file 1920222 line 1377, filed "CARLYODER", employer BROWNSTEIN) not counted.
+Cause (defect, matcher): recipient2.py's `who` test (and gifts2.fec_match, combine2.same_person) needs every space-separated part of the roster surname among
+the line's surname parts: nrm('CARL-YODER') = 'CARL YODER' is never a subset of {'CARLYODER'}. Same blind spot for spaced, truncated surnames and short
+first names with another initial (BILL/William). The line itself was on file in v2 (recipient_side.tsv, "employer names the firm; not a lobbyist").
+Changed (this folder only): tables-v2/ (v2 tables + READ_SUMMARY_v2.txt, sha256 in work/tables_v2_sha256.txt); new tools: namematch3.py (old predicates
+verbatim + wide matcher + index), decide3.py (reading decision, conduit lines, plants), people3.py, conduit3_parse.py + conduit3_one.sh (18 in-force
+ActBlue/WinRed 2025-26 reports from fec-efile-bulk, on workers; work/conduit3/), lake_conduit3.py (2023-24 conduit lines, lake bulk, other_id),
+gen3.py (writes gifts3/recipient3/combine3 from the v2 scripts by counted patches; V3_MATCH=old|new, V3_OUT), changes3, post3, cards3, controls3, summary3.
+Tables v3: gifts.tsv (+match_basis), by_member.tsv (in_doubt_usd filled), recipient_side.tsv (+match_basis, decision, tie, reading, would_need), in_doubt.tsv,
+candidates_v3.tsv; CHANGES_v3.tsv, cards_affected.tsv, READ_SUMMARY.txt; hashes work/v3_sha256.txt.
+Result: one gift added, Carl-Yoder $250 (Nvidia, other lobbyist): Mast (b) $14,375 (was $14,125), (a) $12,625 unchanged; the eight, Nvidia $63,400 (b)
+(was $63,150), (a) $37,150 unchanged; Anthropic unchanged ($9,500 / $7,000). In doubt, not counted, inside a registration: 4 lines (Becchi $500 Mast; Farr
+$250 Mast, Anthropic side; R. Jones $3,500 and D. Urban $5 Khanna). Reverse check: 0 counted gifts rest on an initial-only or differing first name.
+Controls: work/controls3.tsv, 29 PASS x3 (old mode = v2 byte for byte on 12 outputs; 4 plants found by v3, missed by v2; no line counted without a tie).
+Failed on the way: (defect) conduit lines unfiltered (900k) made the dedupe quadratic -> prefilter to roster-name or firm-employer lines; (defect) a conduit
+line of a gift already on an LD-203 (Steinmetz $125) would have double-counted -> matched to the LD-203 item; (defect) first-initial matches with a
+different full first name were "in doubt" (182 lines) -> rejected by strict_first; name clash: v2 scripts use a local `nm`, so the module is NM3.
+Next round must check first: Dec. 3 post-general reports and Jan. 2027 LD-203s (does Carl-Yoder's or Becchi's year-end LD-203 list the Mast gifts?);
+rerun order: gifts3, recipient3 (about 12 min on a worker), combine3 (5 min), changes3, post3 (lake queries), controls3 x3, cards3, summary3.
+The five card sets are not changed here: cards_affected.tsv lists the wording for the session.

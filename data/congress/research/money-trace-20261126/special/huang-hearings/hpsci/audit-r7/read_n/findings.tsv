@@ -1,0 +1,113 @@
+key	card	element	card_value	source_value	source	verdict	note
+hpsci	1	headline total	$74,500	$74,500 (11 lines: 45,500 + 29,000)	filings C00462374/1919777,2025883; C00927939/2038375; C00434191/1920779,2023953; C00494112/2004439	confirmed	
+hpsci	1	givers	6 people	Lofgren, Ziegler, Brown (Crawford); Bills, Goldman-Wetzler, Lucy (Himes)	same filings	confirmed	
+hpsci	1	Crawford total/people	$45,500 from 3 people	3500+3500+3500+15000+20000=45,500; 3 names	1919777 SA11A.15900/15901; 2025883 SA11A.16588; 2038375 SA11AI.4129/4131	confirmed	
+hpsci	1	Himes total/people	$29,000 from 3 people	7000+3500+3500+5000+5000+5000=29,000; 3 names	1920779 23095137; 2023953 25325748/25325780; 2004439 25422052/53/56	confirmed	
+hpsci	1	Crawford rank	#23 of the 433 serving House members	rank 23 (22 above) among 433 non-candidate House rows	rankings.tsv counted column, recomputed by script	confirmed	rank depends on all 433 totals in rankings.tsv; Crawford/Himes totals re-derived from filings, others not
+hpsci	1	Himes rank	#63 (tied)	rank 63, tied with Angie Craig $29,000	rankings.tsv recomputed	confirmed	same limit
+hpsci	1	committee members	26 voting members; 14 got none; delegate not shown	HLIG: 27 entries incl. Plaskett (delegate); 12 nonzero, 14 zero	pages/cl-committee-membership-current.html (yaml) + rankings.tsv	confirmed	
+hpsci	1	committee list Crawford	$45,500	$45,500	rankings.tsv counted	confirmed	
+hpsci	1	committee list Cline	$37,500	$37,500	rankings.tsv counted; Cline lines in dossier-cline/anthropic_lines.csv sum 37,500	confirmed	
+hpsci	1	committee list Krishnamoorthi	$37,035	$37,035	rankings.tsv counted	confirmed	value as in rankings.tsv; not re-derived from that member's filings
+hpsci	1	committee list Hill	$34,000	$34,000	rankings.tsv counted	confirmed	value as in rankings.tsv; not re-derived from that member's filings
+hpsci	1	committee list LaHood	$30,500	$30,500	rankings.tsv counted	confirmed	value as in rankings.tsv; not re-derived from that member's filings
+hpsci	1	committee list Himes	$29,000	$29,000	rankings.tsv counted	confirmed	
+hpsci	1	committee list Gottheimer	$24,000	$24,000	rankings.tsv counted	confirmed	value as in rankings.tsv; not re-derived from that member's filings
+hpsci	1	committee list Fallon	$8,500	$8,500	rankings.tsv counted	confirmed	value as in rankings.tsv; not re-derived from that member's filings
+hpsci	1	committee list Perry	$5,357	$5,357 (5,357.14)	rankings.tsv counted	confirmed	value as in rankings.tsv; not re-derived from that member's filings
+hpsci	1	committee list Fitzpatrick	$3,500	$3,500	rankings.tsv counted	confirmed	value as in rankings.tsv; not re-derived from that member's filings
+hpsci	1	committee list Crenshaw	$3,500	$3,500	rankings.tsv counted	confirmed	value as in rankings.tsv; not re-derived from that member's filings
+hpsci	1	committee list Steube	$3,500	$3,500	rankings.tsv counted	confirmed	value as in rankings.tsv; not re-derived from that member's filings
+hpsci	1	chair most / ranking sixth	most; sixth	order 45.5,37.5,37.035,34,30.5,29	as above	confirmed	
+hpsci	1	Where it went Crawford	$10,500 campaign; $35,000 JFC; none passed on through Oct. 14	10,500 campaign; 35,000 CVC; CVC 12G/Q3 show only NRCC distribution (Mar.) and Anedot fees	C00927939/1966848,2027293,2038375	confirmed	
+hpsci	1	JFC splits money for several committees	several committees	Form 1 1926731: Crawford for Congress, RAC PAC, NRCC	fec-efile-bulk 20251124.zip 1926731	confirmed	
+hpsci	1	Where it went Himes	$14,000 campaign; $15,000 BEEPAC	3500+3500+7000=14,000; 5000x3=15,000	as above	confirmed	
+hpsci	1	AnthroPAC	Crawford $1,000, Himes $2,000	SA11C 1000 (20260805) in 2025883; SA11C 2000 (20260930) in 2023953	filings	confirmed	
+hpsci	1	lobbyists Anthropic firms	Crawford $6,000, Himes $500	Keiser 3,500 (RAC PAC 1976862, 2026-04-14), Zaki 2,500 (1995534, 2026-04-30); Rosenstock 500 (2014801, 2026-04-23)	LD-203 raw (lobbyists-both raw/ld203) + committee filings	confirmed	holds on every basis column of by_member.tsv
+hpsci	1	lobbyists Nvidia firms	Crawford $1,500, Himes $2,000	Ledwin 500 (2023-06-30) + Leffingwell 1,000 (2037456, 2026-03-31); Robilliard 1,000 (1965764) + BHFS PAC 1,000 (PAC report 1947386 dated 2026-01-29)	LD-203 raw; committee filings; fec-1947386	confirmed	Tiber Creek registered for Nvidia from 2022-10-26; BHFS from 2025-07-15
+hpsci	1	Nvidia-employer gifts	none in either member's reports or ActBlue/WinRed through Oct. 14	0 Nvidia-like lines in all 113 efiles of the 5 committees; 0 in conduit hit files for these committee ids	fec-efile-bulk (113 files scanned by me); nvidia-side raw/ conduit hits	confirmed	
+hpsci	1	Nvidia PAC	registered Aug. 27, 2026; none through Sept. 30	F1N 2009877 dated 20260827; F3XN 2022059 (Aug 17-Sep 30) has no SB23 line	pages/nvpac-2009877.fec, nvpac-2022059.fec	confirmed	
+hpsci	1	small-gift sentence	must list a giver by name once gifts pass $200	"""Aggregates over $200 ... during the election cycle"""	pages/fec-help-cand-individual-contributions.txt	confirmed	
+hpsci	1	Nov. 12 quotation	"""appear for a closed-door, transcribed interview on December 1, 2026,"""	letter image: same words	pages/chinaselect-20261112-letter.png	confirmed	
+hpsci	1	Nov. 17	they said he would	HPSCI release Nov. 17: Huang Dec. 1, GC Dec. 2, transcribed interviews	pages/hpsci-20261117-huang-agree.txt	confirmed	
+hpsci	2	headline percent	$35,000 of the $74,500 (74%)	35,000/74,500 = 46.98% (47%)	computed	wrong	"BLOCKING: percentage is wrong (digits transposed). Fix: ""(47%)""."
+hpsci	2	headline	2 gifts on one day; none yet reported passed on	2 lines 20261005; CVC 12G shows no transfer out	2038375	confirmed	
+hpsci	2	row Lofgren	2 gifts Oct. 5, 2026, JFC, Member of Technical Staff, Anthropic, $35,000	2038375 SA11AI.4129 15,000 + .4131 20,000	committee filings (and ActBlue earmarks for Himes rows)	confirmed	
+hpsci	2	row Bills	2 gifts Aug. 28, 2025 and July 16, 2026, campaign + LPAC, AI Researcher, Anthropic, $12,000	1920779 23095137 7,000; 2004439 25422053 5,000	committee filings (and ActBlue earmarks for Himes rows)	confirmed	
+hpsci	2	row Goldman-Wetzler	2 gifts July 15, 2026, $8,500, Researcher	2023953 25325780 3,500; 2004439 25422052 5,000	committee filings (and ActBlue earmarks for Himes rows)	confirmed	
+hpsci	2	row Lucy	2 gifts July 14-20, 2026, $8,500, Member Of Technical Staff	2023953 25325748 3,500 (07-14); 2004439 25422056 5,000 (07-20)	committee filings (and ActBlue earmarks for Himes rows)	confirmed	
+hpsci	2	row Ziegler	2 gifts Sept. 11, 2025, $7,000, RESEARCHER, ANTHROPIC	1919777 SA11A.15900/15901 3,500 each	committee filings (and ActBlue earmarks for Himes rows)	confirmed	
+hpsci	2	row Brown	1 gift July 22, 2026, $3,500, EXECUTIVE, ANTRHOPIC	2025883 SA11A.16588	committee filings (and ActBlue earmarks for Himes rows)	confirmed	
+hpsci	2	total row	6 people, 11 gifts, $74,500	6, 11, 74,500	computed	confirmed	
+hpsci	2	not counted METR	"one giver, 2 gifts Sept. 8, 2025, ""METR"", $6,000"	Tao Lin 3,500 + 2,500, 20250908, employer METR	1919777 SA11A.15872/15873	confirmed	only one filing (direct gift); no platform record naming Anthropic
+hpsci	2	lobbyist table Crawford Anthropic	$6,000: Keiser (named) $3,500; Ballard a lobbyist $2,500	Keiser named on Navigators Q2 2026 Anthropic report; Zaki not on Ballard roster	lda-api-anthropic-2026.json; LD-203 raw	confirmed	
+hpsci	2	lobbyist table Crawford Nvidia	$1,500 Tiber Creek: 2 lobbyists; $500 in 2023, $1,000 since 2024	Ledwin 500 2023-06-30; Leffingwell 1,000 2026-03-31	LD-203 raw reg20744; 2037456	confirmed	
+hpsci	2	lobbyist table Himes Anthropic	$500 Thorn Run: a lobbyist	Rosenstock 500 2026-04-23 (Thorn Run reg. for Anthropic 2025-12-01)	LD-203; 2014801	confirmed	
+hpsci	2	lobbyist table Himes Nvidia	$2,000 BHFS: a lobbyist and the firm PAC	Robilliard 1,000 + BHFS PAC 1,000	LD-203; 1965764; fec-1947386	confirmed	
+hpsci	2	five of the six not named	5 of 6	lobbyists: Keiser (named), Zaki, Ledwin, Leffingwell, Rosenstock, Robilliard (not named)	roster.tsv rows checked against LDA API lobbyist lists	confirmed	
+hpsci	2	coverage	LD-203 Jan. 2023-June 2026; committees through Oct. 14-30	coverage.tsv dates; year-end LD-203 due Jan. 30	lobbyists-both coverage.tsv	confirmed	
+hpsci	3	Nov. 12 quotation	"""This situation is a prime example ... in the NDAA."""	same words	pages/hfac-20261112-release.html	confirmed	
+hpsci	3	Heck quotation	"""We've long championed ... swiftly pass them."""	same words; author/date in embed	pages/heck-20261122-post.html, heck-20261122-embed.json	confirmed	
+hpsci	3	Anthropic reports since	OVERWATCH since April 19, 2026; Chip Security & MATCH since July 20, 2026; none names H.R. 2683	first posted: Aquia 342832c2 2026-04-19; 812e5787/9389667a 2026-07-20; no RAS in any	lda-api-anthropic-*.json scanned by number	confirmed	
+hpsci	3	Nvidia reports since	Chip Security since July 18, 2025; OVERWATCH & RAS since April 20, 2026; none names MATCH	65879724 2025-07-18; e3bcdce8/00bbd66f 2026-04-20; no MATCH	lda-api-nvidia-*.json	confirmed	
+hpsci	3	headline by-dates	Anthropic three by July 20, 2026; Nvidia three of four by April 20, 2026	as above	same	confirmed	
+hpsci	3	Crawford cosponsors three, not fourth; Himes none	3/0	C001087 on hr3447, hr6875, hr8170; not hr2683; H001047 on none	BILLSTATUS files	confirmed	
+hpsci	3	H.R. 9624	introduced July 9; voice vote July 20; reported Nov. 18, 2026	actions as stated	BILLSTATUS-119hr9624.xml	confirmed	
+hpsci	3	S. 4615 quotation	"""provisions related to Artificial Intelligence"" in April-June 2026 report"	"812e5787 Q2 2026: ""S.4615 - Intelligence Authorization Act for Fiscal Year 2027; provisions related to Artificial Intelligence"""	lda-api-anthropic-2026.json	confirmed	
+hpsci	3	none of 69 name H.R. 9624	0 of 69	0 of 80 saved LD-1/LD-2 files (69 LD-2, 11 LD-1); control 8 name H.R. 6875	saved ld2-*.html (sha256 as census)	confirmed	
+hpsci	3	partnership quotation	"Nov. 18, 2025 ""a deep technology partnership"""	"""establishing a deep technology partnership"", Published Nov 18, 2025"	pages/anthropic-20251118-nvidia-partnership.html	confirmed	
+hpsci	3	Heck titles	"""Sarah Heck, Head of Public Policy, Anthropic"" (April 2026 agenda); ""Sarah Heck, Head of External Affairs, Anthropic"" (Nov. 2025)"	both as printed	pages/aspen-agenda-heck-title.txt; atlantic-20251105-geotech.html	confirmed	
+hpsci	4	headline count of Crawford chip-export bills	"""four of the six chip-export bills Crawford cosponsors"""	five: H.R. 3447, 5885, 6322, 6875, 8170 (of the 22 measures; no borderline bill either); table lists five	BILLSTATUS files of all 13 House measures in chip-bills-gap bills.tsv (fetched Nov. 27-30)	wrong	"BLOCKING: headline says six; the record and the card's own table show five. Fix: ""four of the five chip-export bills Crawford cosponsors""."
+hpsci	4	Himes chip-export bills	none	H001047 on none of the 13 House chip-export measures	BILLSTATUS files	confirmed	
+hpsci	4	headline 10 reports; Nvidia three	10; three	10 distinct Anthropic filings; Nvidia names 3447, 5885, 6875	lda-api JSON scan	confirmed	
+hpsci	4	Himes 196 bills	196, none named	196 (6 sponsor, 190 cosponsor) in BILLSTATUS-119 hr/hres/hjres/hconres zips; 0 named by number/related bill in either company's filings	lanes/mt6-neal/pages/BILLSTATUS-119-*.zip; lda-api JSON	confirmed	title search for Anthropic not repeated by me
+hpsci	4	row H.R. 3447	Original cosponsor May 15, 2025; 5 (2 Anthropic, 3 firms) Apr-Sept 2026; Nvidia 11	2025-05-15 original; 812e,d0b9 + 9389,7c92,2cc7; Nvidia 13 filings, 11 latest versions (3A, 4A replace originals)	BILLSTATUS + lda-api JSON	confirmed	
+hpsci	4	row H.R. 5885	Cosponsor Nov. 18, 2025; 2 (1+1) Oct-Dec 2025; Nvidia 1	2025-11-18; f1f12efe + b0e6f976 (S.3150); Tiber Creek 4da03236	BILLSTATUS + lda-api JSON	confirmed	
+hpsci	4	row H.R. 6875	Original cosponsor Dec. 18, 2025; 8 (3+5) Jan-Sept 2026; Nvidia 6	2025-12-18 original; 8 filings, 3 in-house; Nvidia e3bc,00bb,4cae,6228,f0e5,017c	BILLSTATUS + lda-api JSON	confirmed	
+hpsci	4	row H.R. 8170	Cosponsor April 21, 2026; 5 (2+3) April-Sept 2026; Nvidia 0	2026-04-21; same 5 as Chip Security; Nvidia none	BILLSTATUS + lda-api JSON	confirmed	
+hpsci	4	row H.R. 6322	Cosponsor April 21, 2026; 0; 0	2026-04-21; 0; 0	BILLSTATUS + lda-api JSON	confirmed	
+hpsci	4	union row	10 (4 Anthropic, 6 firms); none names all five	10 = f1f1,90cc,812e,d0b9 + b0e6,3428,eae9,9389,7c92,2cc7; max 3 bills in one	lda-api JSON	confirmed	
+hpsci	4	not counted GAIN without number	two more Anthropic reports (12 with them)	"ba2fc44f (S.Amdt. 3505 ... GAIN AI Act) and Aquia 7d16065c (""GAIN AI Act"")"	lda-api JSON	confirmed	
+hpsci	4	not counted SA 3505	two more Nvidia reports; one Anthropic report calls it GAIN	adf866b5 (3A) and e76ce48d (4A) latest versions; ba2fc44f	lda-api JSON	confirmed	
+hpsci	4	AI bills no report names	Crawford H.R. 8283 (Apr. 21, 2026), H.R. 9363 (July 14, 2026); Himes H.R. 2152 (Mar. 14, 2025), H.R. 3514 (June 17, 2025; summary mentions AI)	"roles/dates as printed; 3514 summary: ""decisions that are made using artificial intelligence""; none named by number"	BILLSTATUS files (lanes pages); lda-api JSON	confirmed	
+hpsci	4	bill descriptions OVERWATCH, MATCH, GAIN	"""a license to export certain advanced chips""; ""export limits on chipmaking equipment""; ""U.S. buyers first in line ..."""	no CRS summary in the saved status files	BILLSTATUS hr6875, hr8170, hr5885	cannot check	descriptions not checkable on the saved files; Chip Security and Stop Stealing descriptions match CRS summaries
+hpsci	5	headline 81%	81% of $74,500 July 14-Oct. 5, 2026	60,500/74,500 = 81.2%	computed	confirmed	
+hpsci	5	headline $14,000 Aug.-Sept. 2025	$14,000	Bills 7,000 (Aug. 28) + Ziegler 7,000 (Sept. 11)	filings	confirmed	
+hpsci	5	shaded split	$38,500 Crawford, $22,000 Himes	3,500+35,000; 3,500+5,000+3,500+5,000+5,000	filings	confirmed	
+hpsci	5	figure gift dots	dots at dates	x-to-date: Himes 2025-08-28, 2026-07-14/15/16/19; Crawford 2025-09-11, 2026-07-21, 2026-10-05; all within 7 days of filing dates	svg coordinates vs tick scale (0.5946 px/day)	confirmed	
+hpsci	5	figure running totals	Crawford $45,500; Himes $29,000	step heights sum 42.0 px = 45,500 and 26.8 px = 29,000 at 0.923 px per $1,000	svg polyline	confirmed	
+hpsci	5	April 21 markers	two Crawford triangles at April 21, 2026	two triangles at x 276.8 (= 2026-04-21): MATCH and Stop Stealing our Chips; H.R. 8283 (same day) is not a chip-export bill and is not drawn	svg + BILLSTATUS	confirmed	
+hpsci	5	other Crawford triangles	chip-export bills cosponsored; H.R. 9624 introduced	2025-05-15, 2025-11-18, 2025-12-18, 2026-07-09 (9624)	svg + BILLSTATUS	confirmed	
+hpsci	5	report markers	Anthropic reports naming Crawford's bills	10 marks: Jan. 20 (2), Apr. 19-20 (2), July 19-20 (3), Oct. 17-19 (3) vs posted Jan 20, Apr 19/20, Jul 19/20/20, Oct 18/20/20	svg + lda-api	confirmed	
+hpsci	5	lobbyist markers	diamonds/hexagons	Nvidia: 2026-01-29 (BHFS PAC), 02-02 (Robilliard), 03-31 (Leffingwell); Anthropic: 04-14 (Keiser), 04-23 (Rosenstock), 04-30 (Zaki)	svg + filings	confirmed	
+hpsci	5	AnthroPAC squares	July 7 Crawford; Sept. 25 Himes	x = 2026-07-07 and 2026-09-24/25	svg + anthropac files	confirmed	
+hpsci	5	AnthroPAC July 7	8 gifts, all to members: Crawford + 6 others (one twice)	8 SB23 on 20260707: Crawford, Coons, Rounds, Rogers + American Security PAC (sponsor H2AL03032 = Rogers), Cramer, Warner, Mast	pages/anthropac-2007147.fec; fec-api-committee-C00439521.json	confirmed	
+hpsci	5	AnthroPAC Sept. 25	46: Himes, 42 other members, 3 other committees	46 SB23 on 20260925: 41 candidate committees incl. Himes + Winning for America PAC (Schmitt) + Alabama First PAC (Britt) = 43 members; DCCC, New Democrat Coalition Action Fund, House Conservatives Fund	pages/anthropac-2031402.fec; fec-api-committee JSONs	confirmed	
+hpsci	5	received dates	Crawford Aug. 5; Himes Sept. 30	20260805; 20260930	2025883; 2023953	confirmed	
+hpsci	5	May 16, 2025	Himes and others back limits on Nvidia chip exports	"joint statement May 16, 2025: ""We applaud the administration's efforts to limit exports of advanced AI chips to China, including recent actions to further restrict exports of Nvidia chips"""	pages/hpscidem-20250516-middle-east.html	confirmed	
+hpsci	5	Dec. 19, 2025 quotation	"""starve China of the compute …"""	"""We must starve China of the compute they need to compete"""	pages/hfac-20251219-overwatch-release.html	confirmed	
+hpsci	5	May 12, 2026 quotation	"""We ought to be cultivating, not damaging, our relationship with the producer of this remarkable new technology"""	same words; MeriTalk May 12, 2026; Politico Security Summit	pages/meritalk-20260512-himes.html	confirmed	
+hpsci	5	November acts	Crawford 4, 12 letters; 13 Lutnick letter; 15, 16, 22 remarks; 17 release; 23 statement. Himes 10, 15 interviews; 23 statement	Nov. 4 letter; Nov. 12 letter; Nov. 13 HouseIntelDems post; The Hill Sunday Nov. 15; X Nov. 16; Fox News Sunday Nov. 22; Nov. 17 & 23 releases; NPR Nov. 10; CBS Nov. 15; Himes Nov. 23 release; marks at those days	pages (hfac-20261104-letter.txt, chinaselect letter, aol, posts_all.tsv, fox-20261122-live.html, hpsci/hpscidem releases, npr, cbs)	confirmed	
+hpsci	5	Nov. 4 letter quotations	"""Recent reports raise ... U.S. technology …""; ""interactions with a publicly reported People's Republic of China (PRC) intelligence asset,"""	same words; cut marked	pages/hfac-20261104-letter.txt	confirmed	
+hpsci	5	Himes did not sign Nov. 4	not a signer	signed by Mast, Moolenaar, Crawford	same	confirmed	
+hpsci	5	Megaspeed Singapore per The Hill	Singapore company	"""Megaspeed International, a Singapore-based company"""	pages/aol-20261115-crawford-thehill.html	confirmed	
+hpsci	5	Election Day; interview marker	Nov. 3; Dec. 1	x 86.8 = Nov. 3; 377.6 = Dec. 1	svg	confirmed	
+hpsci	6	Himes NPR quotation	"""He wants to sell chips to China, and he has advocated for his right to do so, possibly against the interests of the United States."""	same words; Nov. 10, 2026; Morning Edition	pages/npr-kunc-20261110-himes.html	confirmed	
+hpsci	6	Crawford X Nov. 16 quotation	"""The potential security breach with Nvidia ... this technology."""	same words	posts-study posts_all.tsv url .../2122351596738654716	confirmed	
+hpsci	6	Committee Democrats Nov. 13 post	"""Today, Ranking Member Jim Himes ... chip export controls."""	same words; reposted by @jahimes	posts_all.tsv url .../2121384638790963280	confirmed	
+hpsci	6	Crawford Hill Sunday quotation	"""Again, a little premature ... exactly what happened"""	same words; NewsNation's The Hill Sunday	pages/aol-20261115-crawford-thehill.html	confirmed	
+hpsci	6	Himes CBS quotation	"""… if you read the reporting here, ... to China …"""	"same words, cut both ends marked; ""he"" = Lutnick (question about Lutnick)"	pages/cbs-20261115-himes.html	confirmed	
+hpsci	6	post counts	5 of Crawford's 22 (1 own); 1 of Himes's 18 (0 own)	22 Crawford rows Oct. 30-Nov. 24, 5 match (1 own); 18 Himes rows, 1 match (repost)	posts-study posts_all.tsv recount by regex huang|nvidia|chip|lutnick	confirmed	
+hpsci	7	ANTRHOPIC spelling	one filing	Brown line 2025883	filing	confirmed	
+hpsci	7	refunds none	none here	no negative line except Bills memo redesignation	filings	confirmed	
+hpsci	7	113 filings	five committees' 113 filings (48-hour notices included)	113 index rows for C00462374, C00927939, C00570770, C00434191, C00494112 (F3/F3X/F6/F1/F99, all versions)	fec-efile-bulk/index.tsv; all 113 read by me	confirmed	count includes F1/F99 and 2023-24 amendments filed in 2025
+hpsci	7	Bills memo lines	dated Sept. 1, 2025; $3,500 of $7,000 from convention to general; net zero	23139056 -3,500 C2026 memo X; 23139057 +3,500 G2026 memo X, both 20250901	1920779	confirmed	
+hpsci	7	three-chairmen repo	same $45,500; Tiber Creek $1,000 from 2024; ARI PAC $1,000	README draft fourth version Nov. 30, 2026: Crawford $45,500; Nvidia firms $1,000; ARI's PAC $1,000	/home/kevin/code/huang-three-chairmen-ties/README.md	confirmed	
+hpsci	7	interview releases	"Nov. 17 ""transcribed interviews""; Nov. 23 ""as previously planned"""	same words	pages/hpsci-20261117-huang-agree.txt; hpsci-20261123-reinstatement.txt; hfac-20261123-release.html	confirmed	
+hpsci	7	80 saved filings	69 LD-2 (one amendment), 11 LD-1; control 8 name H.R. 6875	80 files, 69 LD-2 / 11 LD-1 by form text, 8 name H.R. 6875, 1 names S. 4615, 0 H.R. 9624/2683	saved ld2-*.html (sha256 match census)	confirmed	the one amendment: census flag and API 2A record, not re-read
+hpsci	7	Nvidia PAC name and report	NVIDIA Corporation Employees Federal PAC; one report, no gift	F1N name; F3XN 2022059 no SB23	nvpac files	confirmed	
+hpsci	7	committee file	saved Nov. 29, 2026; 26 voting + 1 delegate	file mtime 2026-11-29; HLIG 27 entries	SOURCES.tsv origin	confirmed	
+hpsci	all	Dec. 1 never called a hearing	interview only	"no ""hearing"" for Dec. 1 on any card (only in the repository URL)"	card text scan	confirmed	
+hpsci	all	no street address	none	none printed	card text scan	confirmed	
+hpsci	all	lines naming Anthropic not counted or disclosed	-	every line naming Anthropic in all 113 filings of the five committees and in ActBlue/WinRed earmarks to them is counted (11), shown as AnthroPAC (2) or disclosed (2 Bills memo lines); METR gifts disclosed	fec-efile-bulk scan; nvidia-side raw conduit hits	confirmed	
+hpsci	all	R201 two-filing employer rule	-	all 6 Himes gifts appear in ActBlue earmarks with employer ANTHROPIC, same as committee; no Crawford gift via a platform; no disagreement for either company	conduit hit lines	confirmed	

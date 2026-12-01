@@ -1,0 +1,4 @@
+tran_id	back_ref	election_code	election_other	date	usd	employer	occupation	memo_flag	memo_text
+23095137	23095137E	C2026	Convention	20250828	7000.00	Anthropic	AI Researcher		* Earmarked Contribution: See Below
+23139056		C2026	Convention	20250901	-3500.00	Anthropic	AI Researcher	X	* Redesignated to General 2026
+23139057	23139056	G2026		20250901	3500.00	Anthropic	AI Researcher	X	* Redesignated from Convention 2026

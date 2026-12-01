@@ -85,6 +85,8 @@ c_bills_nv	3
 c_reports	10
 c_reports_inhouse	4
 c_reports_outside	6
+nv_reports	12
+nv_reports_inhouse	6
 h_bills_named	0
 reports_through	2026-10-21
 census_n	80

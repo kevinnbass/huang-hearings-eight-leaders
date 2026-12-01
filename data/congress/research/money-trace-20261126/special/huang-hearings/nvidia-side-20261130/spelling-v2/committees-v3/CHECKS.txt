@@ -1,0 +1,12 @@
+PASS  K1 old committee list reproduces the current Anthropic figures: each member = rankings.tsv; the eight $347,050 from 30 people
+PASS  K1 old committee list reproduces the current Nvidia figures (round 2): 2025-26 $24,802.45, 2020-24 $16,328 (Warren $8,028, Khanna $8,250, Scott $50)
+PASS  K1 control: the comparison can fail (the 2020-24 Nvidia total moves with the added committees)
+PASS  K2 planted lines at added committees are found: Warren for President 2026 'NUIDIA CORP' $777 (new list; old list misses it), an ActBlue earmark 'ANTHROPIC' $55 to Meeks Victory Fund, a 2022 'ANTHROPIC PBC' $333 at Tim Scott's American Opportunity; none in the real run
+PASS  K3 the reader's instance: Warren for President's own lines dated 2020, Nvidia: $5,377, 46 gifts, 24 people, Jan. 3 - March 23, 2020
+PASS  K4 committee discovery control: the lake linkage pull finds every member's current principal campaign committee (8) and Warren for President
+PASS  K5 shared joint committees: 133 share lines from them read on the members' own reports (2025-26), none naming either company; Anthropic gifts at One Team Senate Majority (50 lines incl. WinRed copies) are context, not counted (R38)
+PASS  K6 refund search: run on Warren's Senate 2024 lines it finds and nets the $675 refund of July 2, 2024 (control); at the added committees it read 3647 refund lines (22Y), none to a counted giver
+PASS  K7 every old wording in cards_affected.tsv occurs in its set's build/cards_text.tsv (6 rows)
+PASS  K8 fuzzy pass over 114116 distinct string rows at the added committees (2020-24): finds the Nvidia strings (control: 'NVIOIA CORP', a misspelling) and no Anthropic company string
+PASS  K9 Warren 2020-24: $8,028 + $23,784 = $31,812; no other member changes in either period
+checks: 0 FAIL

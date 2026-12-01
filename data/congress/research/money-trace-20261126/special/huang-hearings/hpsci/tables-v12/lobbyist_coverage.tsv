@@ -1,0 +1,6 @@
+member	committee_id	committee	role	last_report	report_coverage_end	last_notice_line_date	coverage_end	source
+crawford	C00462374	CRAWFORD FOR CONGRESS	campaign	F3 12G file 2035979 (2026-10-01 to 2026-10-14, received 2026-10-22)	2026-10-14	2026-10-29	2026-10-29	pages/lobbyists-both-coverage.tsv
+crawford	C00927939	CRAWFORD VICTORY COMMITTEE	joint fundraising	F3X 12G file 2038375 (2026-10-01 to 2026-10-14, received 2026-10-22)	2026-10-14	-	2026-10-14	pages/lobbyists-both-coverage.tsv
+crawford	C00570770	RURAL AMERICA COUNTS PAC (RAC PAC)	leadership PAC	F3X 12G file 2035980 (2026-10-01 to 2026-10-14, received 2026-10-22)	2026-10-14	-	2026-10-14	pages/lobbyists-both-coverage.tsv
+himes	C00434191	HIMES FOR CONGRESS	campaign	F3 12G file 2036404 (2026-10-01 to 2026-10-14, received 2026-10-22)	2026-10-14	2026-10-30	2026-10-30	pages/lobbyists-both-coverage.tsv
+himes	C00494112	BEEPAC (BUILDING ECONOMIC EMPOWERMENT PAC)	leadership PAC	F3X 12G file 2036471 (2026-10-01 to 2026-10-14, received 2026-10-22)	2026-10-14	-	2026-10-14	pages/lobbyists-both-coverage.tsv

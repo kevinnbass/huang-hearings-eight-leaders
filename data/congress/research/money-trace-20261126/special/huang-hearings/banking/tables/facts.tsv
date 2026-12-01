@@ -291,3 +291,25 @@ cb_banking_unnamed	S. 1473; S. 3374; S. 3519; S.Res. 598	tables/chip_bills_banki
 cb_warren_n	5	CB leaders.tsv: Warren’s chip-export bills (resolutions apart)
 cb_warren_res	S.Res. 598	CB leaders.tsv: Warren’s chip-export resolutions
 cb_scott_n	0	CB leaders.tsv: Scott none (borderline only)
+nv11_warren_pres_usd	23784.00	CV3 added_lines.tsv: Warren for President, Inc. (C00693234), counted lines (committee and ActBlue-only), = by_member_v3
+nv11_warren_pres_lines	190	CV3 added_lines.tsv
+nv11_warren_pres_people	37	CV3 added_lines.tsv (name as filed)
+nv11_warren_pres_first	2019-03-31	CV3 added_lines.tsv
+nv11_warren_pres_last	2020-03-23	CV3 added_lines.tsv
+nv11_warren_cycles_usd	31812.00	CV3 by_member_v3.tsv p2020_24_with_added (Senate campaign net of refunds + presidential campaign)
+nv11_scott_cycles_usd	50.00	CV3 by_member_v3.tsv
+lb3_in_doubt_inside_registration_sw	0	LB v3 tables/in_doubt.tsv: Scott’s and Warren’s lines in doubt inside a registration (the rest are outside the firm’s registration on the date)
+lb3_in_doubt_outside_registration_sw	24	LB v3 tables/in_doubt.tsv
+sj_lines	26	tables/shared_jfc_context.tsv (One Team Senate Majority’s own reports)
+sj_usd	487392.55	tables/shared_jfc_context.tsv
+sj_people	18	tables/shared_jfc_context.tsv (surname and first name)
+sj_first	2026-07-13	tables/shared_jfc_context.tsv
+sj_last	2026-08-06	tables/shared_jfc_context.tsv
+sj_of_nine	7	tables/shared_jfc_context.tsv among_the_nine
+sj_participants	64	tables/shared_jfc_participants.tsv (Form 1 amendment 2010870, Sept. 4, 2026)
+sj_participants_scott	TIM SCOTT FOR AMERICA; TOMORROW IS MEANINGFUL PAC	tables/shared_jfc_participants.tsv
+sj_scott_share_memos	41	tables/shared_jfc_scott_shares.tsv: share memo lines on Scott’s reports through Sept. 30, 2026
+sj_scott_share_memos_these_givers	0	tools/shared_jfc.py asserts none names one of these givers or Anthropic
+sj_transfers_since_first_usd	1563845.41	tables/shared_jfc_transfers.tsv: transfers out dated on or after the first Anthropic line
+sj_transfers_to_scott_since_first	2026-08-06 13534.15 TOMORROW IS MEANINGFUL PAC; 2026-09-29 3446.18 TIM SCOTT FOR AMERICA	tables/shared_jfc_transfers.tsv
+sj_latest_report_with_transfer	2026-07-01 to 2026-09-30	tables/shared_jfc_transfers.tsv: latest report listing a transfer (its pre-general report, Oct. 1-14, 2026, lists none)

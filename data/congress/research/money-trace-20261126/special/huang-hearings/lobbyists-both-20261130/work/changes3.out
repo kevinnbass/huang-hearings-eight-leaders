@@ -1,0 +1,12 @@
+11 Counter({('by_member.tsv', 'nvidia_in_doubt_usd'): 2, ('gifts.tsv', 'row'): 1, ('by_member.tsv', 'anthropic_in_doubt_usd'): 1, ('by_member.tsv', 'nvidia_other_usd'): 1, ('by_member.tsv', 'nvidia_other_gifts'): 1, ('by_member.tsv', 'nvidia_total_usd'): 1, ('by_member.tsv', 'nvidia_total_gifts'): 1, ('by_member.tsv', 'nvidia_with_committee_reports_usd'): 1, ('by_member.tsv', 'nvidia_committee_reports_only_usd'): 1, ('by_member.tsv', 'nvidia_from2024_total_usd'): 1})
+gifts.tsv | mast | SAMANTHACARLYODER | 250.00 | file 1920222 line 1377 | nvidia | row | (none) => nvidia lobbyist contribution; $250.00; counted yes; other
+by_member.tsv | mast | anthropic_in_doubt_usd | 0.00 => 250.00
+by_member.tsv | mast | nvidia_other_usd | 8125.00 => 8375.00
+by_member.tsv | mast | nvidia_other_gifts | 12 => 13
+by_member.tsv | mast | nvidia_total_usd | 14125.00 => 14375.00
+by_member.tsv | mast | nvidia_total_gifts | 18 => 19
+by_member.tsv | mast | nvidia_with_committee_reports_usd | 14125.00 => 14375.00
+by_member.tsv | mast | nvidia_committee_reports_only_usd | 1500.00 => 1750.00
+by_member.tsv | mast | nvidia_from2024_total_usd | 14125.00 => 14375.00
+by_member.tsv | mast | nvidia_in_doubt_usd | 0.00 => 500.00
+by_member.tsv | khanna | nvidia_in_doubt_usd | 0.00 => 3505.00

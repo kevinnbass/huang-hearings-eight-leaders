@@ -1,0 +1,117 @@
+side	member_key	giver_as_filed	date	usd	counted_from	employer_counted_line	other_source	other_source_employers	other_source_lines	employers_differ	rule
+anthropic	khanna	Kernion, Jackson	2025-03-05	250.00	committee	Anthropic PBC	conduit			no partner line	
+anthropic	khanna	Jensen, Kate	2025-05-14	3500.00	committee	Anthropic	conduit			no partner line	
+anthropic	khanna	Jensen, Kate	2025-05-14	3500.00	committee	Anthropic	conduit			no partner line	
+anthropic	khanna	GARDNER-PRICE, DELIA	2025-06-13	50.00	conduit	ANTHROPIC	committee			no partner line	
+anthropic	khanna	Bleich, Jeff	2025-06-30	2500.00	committee	Anthropic	conduit			no partner line	
+anthropic	khanna	Bills, Steven	2025-09-15	3500.00	committee	Anthropic PBC	conduit			no partner line	
+anthropic	khanna	Bills, Steven	2025-09-15	3500.00	committee	Anthropic PBC	conduit			no partner line	
+anthropic	khanna	Lofgren, Peter	2025-09-15	3500.00	committee	Anthropic	conduit			no partner line	
+anthropic	khanna	Lofgren, Peter	2025-09-15	3500.00	committee	Anthropic	conduit			no partner line	
+anthropic	khanna	Lin, Tao	2025-09-16	3500.00	committee	Anthropic PBC	conduit			no partner line	
+anthropic	khanna	Thomas, Drake	2025-09-16	3500.00	committee	Anthropic	conduit			no partner line	
+anthropic	khanna	Thomas, Drake	2025-09-16	3500.00	committee	Anthropic	conduit			no partner line	
+anthropic	khanna	Lin, Tao	2025-09-16	500.00	committee	Anthropic PBC	conduit			no partner line	
+anthropic	khanna	Jandali, Abdul Rahman	2026-08-19	3500.00	committee	Anthropic	conduit			no partner line	
+anthropic	khanna	Jandali, Abdul Rahman	2026-08-19	3500.00	committee	Anthropic	conduit			no partner line	
+anthropic	khanna	Saunders, William	2026-09-20	3500.00	committee	Anthropic	conduit	ANTHROPIC	bulk indiv26 sub_id 4110520261641516637 | bulk indiv26 sub_id 4110520261641516637 | conduit report 2033365 SA11AI_836968177 | conduit report 2033365 SA11AI_836968177	no	
+anthropic	khanna	Ziegler, Daniel	2026-09-20	3500.00	committee	Anthropic Pbc	conduit	ANTHROPIC PBC	bulk indiv26 sub_id 4110520261644420533 | bulk indiv26 sub_id 4110520261644420533 | conduit report 2033365 SA11AI_836968008 | conduit report 2033365 SA11AI_836968008	no	
+anthropic	khanna	Leike, Jan	2026-09-23	3500.00	committee	Anthropic	conduit	ANTHROPIC	bulk indiv26 sub_id 4110520261637684647 | bulk indiv26 sub_id 4110520261637684647 | conduit report 2033365 SA11AI_838471992 | conduit report 2033365 SA11AI_838471992	no	
+anthropic	khanna	Hubinger, Evan	2026-09-25	3500.00	committee	Anthropic	conduit	ANTHROPIC	bulk indiv26 sub_id 4110520261636212088 | bulk indiv26 sub_id 4110520261636212088 | conduit report 2033365 SA11AI_839065933 | conduit report 2033365 SA11AI_839065933	no	
+anthropic	moolenaar	Ziegler, Daniel	2025-09-29	4000.00	committee	Anthropic PBC	conduit	ANTHROPIC PBC | Anthropic PBC	bulk indiv26 sub_id 4030220261367855580 | bulk indiv26 sub_id 4030220261367855580 | conduit report 1942656 AE206232D17D44EA9A19 | conduit report 1942656 AE206232D17D44EA9A19	no	
+anthropic	moolenaar	Ziegler, Daniel	2026-04-29	3000.00	committee	Anthropic PBC	conduit			no partner line	
+anthropic	moolenaar	Lin, Tao	2026-05-16	7000.00	committee	Anthropic PBC	conduit			no partner line	
+anthropic	moolenaar	Bricken, Trenton	2026-05-19	7000.00	committee	Anthropic PBC	conduit			no partner line	
+anthropic	moolenaar	Lofgren, Peter	2026-05-20	7000.00	committee	Anthropic PBC	conduit			no partner line	
+anthropic	moolenaar	Burns, Collin	2026-10-06	3500.00	committee	Anthropic	conduit	ANTHROPIC | Anthropic	bulk indiv26 sub_id 4110920261655440495 | bulk indiv26 sub_id 4110920261655440495 | conduit report 2038450 A9C91DE42C9A94C0C927 | conduit report 2038450 A9C91DE42C9A94C0C927	no	
+anthropic	moolenaar	Huang, Sihao	2026-10-14	250.00	committee	Anthropic	conduit	ANTHROPIC | Anthropic	bulk indiv26 sub_id 4110920261656224290 | bulk indiv26 sub_id 4110920261656224290 | conduit report 2038450 A36E2D34F2432458A8A5 | conduit report 2038450 A36E2D34F2432458A8A5	no	
+nvidia	khanna	Albanese, Lane	2026-10-19	3500.00	notice	NVIDIA	none (a 48-hour notice; no report yet)			no partner line	
+nvidia	khanna	ALVAREZ, JESUS	2025-09-04	50.00	conduit	NVIDIA CORP	committee			no partner line	
+nvidia	khanna	ALVAREZ, JESUS	2026-03-03	100.00	conduit	NVIDIA CORP	committee			no partner line	
+nvidia	khanna	Alvarez, Jesus	2026-05-18	100.00	committee	Nvidia Corp	conduit	NVIDIA CORP	conduit report 2034262 SA11AI_800820044 | conduit report 2034262 SA11AI_800820044	no	
+nvidia	khanna	Alvarez, Jesus	2026-06-30	25.00	committee	Nvidia Corp	conduit	NVIDIA CORP	conduit report 2034264 SA11AI_812434796 | conduit report 2034264 SA11AI_812434796	no	
+nvidia	khanna	ANAND, SATISH	2026-05-30	50.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	AZZAM, OMAR	2026-07-17	100.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	BARCLAY, BRANDON	2025-06-11	10.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	Byrne, William	2026-03-27	1000.00	committee	NVIDIA	conduit			no partner line	
+nvidia	khanna	Byrne, William	2026-05-01	2500.00	committee	NVIDIA	conduit			no partner line	
+nvidia	khanna	Byrne, William	2026-05-01	1000.00	committee	NVIDIA	conduit			no partner line	
+nvidia	khanna	CHAPMAN, ROBERT	2025-02-20	100.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	CHAPMAN, ROBERT	2025-04-25	100.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	Countouris, Cynthia	2025-04-22	20.00	committee	Nvidia	conduit	NOT EMPLOYED	conduit report 1909062 SA11AI_708108520	yes	R10/R36: counted if either filing lists the company; the card says what each shows
+nvidia	khanna	HAGOG, MOSTAFA	2026-05-10	25.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	Hagog, Mostafa	2026-05-29	25.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	Hagog, Mostafa	2026-06-29	25.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	Hagog, Mostafa	2026-07-15	25.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034267 SA11AI_816209927 | conduit report 2034267 SA11AI_816209927	no	
+nvidia	khanna	Hagog, Mostafa	2026-07-29	25.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	Hagog, Mostafa	2026-08-09	50.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034271 SA11AI_823665437 | conduit report 2034271 SA11AI_823665437	no	
+nvidia	khanna	Hagog, Mostafa	2026-08-29	25.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	Hagog, Mostafa	2026-09-29	25.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	Jahshan, Jibran	2026-05-18	3500.00	committee	NVIDIA	conduit			no partner line	
+nvidia	khanna	Jahshan, Jibran	2026-05-18	1500.00	committee	NVIDIA	conduit			no partner line	
+nvidia	khanna	KALAVESHI, ADRIAN	2026-05-19	50.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	LI, XUESONG	2025-02-21	15.00	conduit	NVIDIA CORP	committee			no partner line	
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-01-07	15.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-01-31	15.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-02-27	15.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-03-21	15.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-03-31	25.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-04-17	15.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-05-17	15.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-06-17	15.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	McCaffrey, Jonathan	2025-07-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 1953256 SA11AI_726216244 | conduit report 1953256 SA11AI_726216244	no	
+nvidia	khanna	McCaffrey, Jonathan	2025-08-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 1953256 SA11AI_733012473 | conduit report 1953256 SA11AI_733012473	no	
+nvidia	khanna	McCaffrey, Jonathan	2025-09-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 1953256 SA11AI_740331326 | conduit report 1953256 SA11AI_740331326	no	
+nvidia	khanna	McCaffrey, Jonathan	2025-10-17	15.00	committee	NVIDIA Corporation	conduit	NVIDIA	conduit report 1953256 SA11AI_749063552 | conduit report 1953256 SA11AI_749063552	no	
+nvidia	khanna	McCaffrey, Jonathan	2025-11-17	15.00	committee	NVIDIA Corporation	conduit	NVIDIA	conduit report 1953256 SA11AI_756245336 | conduit report 1953256 SA11AI_756245336	no	
+nvidia	khanna	McCaffrey, Jonathan	2025-12-17	15.00	committee	NVIDIA Corporation	conduit	NVIDIA	conduit report 1953256 SA11AI_762639123 | conduit report 1953256 SA11AI_762639123	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-01-08	50.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	McCaffrey, Jonathan	2026-01-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 1949164 SA11AI_769432423 | conduit report 1949164 SA11AI_769432423	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-01-24	24.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	McCaffrey, Jonathan	2026-02-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 1955709 SA11AI_777630435 | conduit report 1955709 SA11AI_777630435	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-03-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034257 SA11AI_785223089 | conduit report 2034257 SA11AI_785223089	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-04-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034260 SA11AI_792935117 | conduit report 2034260 SA11AI_792935117	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-05-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034262 SA11AI_800484387 | conduit report 2034262 SA11AI_800484387	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-06-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034264 SA11AI_808537460 | conduit report 2034264 SA11AI_808537460	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-06-30	25.00	committee	Nvidia	conduit	NVIDIA CORPORATION	conduit report 2034264 SA11AI_812369727 | conduit report 2034264 SA11AI_812369727	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-07-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034267 SA11AI_816739522 | conduit report 2034267 SA11AI_816739522	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-07-20	50.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034267 SA11AI_817589557 | conduit report 2034267 SA11AI_817589557	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-07-31	100.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034267 SA11AI_821094826 | conduit report 2034267 SA11AI_821094826	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-08-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 2034271 SA11AI_825763485 | conduit report 2034271 SA11AI_825763485	no	
+nvidia	khanna	McCaffrey, Jonathan	2026-09-17	15.00	committee	Nvidia	conduit	NVIDIA	conduit report 2033365 SA11AI_835934076 | conduit report 2033365 SA11AI_835934076	no	
+nvidia	khanna	MOHADDESS, SEYED	2026-09-22	10.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	OBERHEU, KENT	2025-03-05	50.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	Qadri, Syed Salman	2025-09-30	1000.00	committee	NVIDIA	conduit			no partner line	
+nvidia	khanna	Qadri, Syed Salman	2025-12-15	2500.00	committee	NVIDIA	conduit			no partner line	
+nvidia	khanna	Qadri, Syed Salman	2025-12-15	1000.00	committee	NVIDIA	conduit			no partner line	
+nvidia	khanna	Qadri, Syed Salman	2026-04-24	500.00	committee	NVIDIA	conduit			no partner line	
+nvidia	khanna	Qadri, Syed Salman	2026-07-16	250.00	committee	Nvidia	conduit	SEELOZ	bulk indiv26 sub_id 4111620261689712055 | bulk indiv26 sub_id 4111620261689712055 | conduit report 2034267 SA11AI_816589335	yes	R10/R36: counted if either filing lists the company; the card says what each shows
+nvidia	khanna	Qadri, Syed Salman	2026-09-20	1000.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	RAJA, ADNAN	2026-05-18	100.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	RAJA, ADNAN	2026-06-02	15.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	ROBINSON, JOHN	2025-04-19	10.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	ROMERO, KATHRYN	2025-06-30	50.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	ROMERO, KATHRYN	2025-10-31	50.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	ROMERO, KATHRYN	2026-10-12	100.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	Sadiq, Asim	2026-09-27	500.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	TE NIJENHUIS, ROLAND	2026-07-19	15.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	TE NIJENHUIS, ROLAND	2026-09-05	17.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	TE NIJENHUIS, ROLAND	2026-09-05	18.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	TE NIJENHUIS, ROLAND	2026-09-14	26.00	conduit	NVIDIA	committee			no partner line	
+nvidia	khanna	Vaidya, Ani	2026-09-28	1000.00	committee	Nvidia	conduit			no partner line	
+nvidia	khanna	SIKKA, HARBINDER	2019-12-03	500.00	committee (2019-24)	NVIDIA	conduit			no partner line	
+nvidia	khanna	MERGET, DANIEL	2020-01-15	500.00	committee (2019-24)	NVIDIA	conduit			no partner line	
+nvidia	khanna	VAIDYA, ANI	2020-09-19	1000.00	committee (2019-24)	NVIDIA CORP	conduit			no partner line	
+nvidia	khanna	VAIDYA, ANIRUDDHA SUDHIR	2020-11-08	1000.00	committee (2019-24)	NVIDIA CORP	conduit			no partner line	
+nvidia	khanna	VAIDYA, ANIRUDDHA SUDHIR	2021-03-29	100.00	committee (2019-24)	NVIDIA CORP	conduit			no partner line	
+nvidia	khanna	VAIDYA, ANI SUDHIR	2021-05-12	100.00	committee (2019-24)	NVIDIA CORPORATION	conduit			no partner line	
+nvidia	khanna	VAIDYA, ANIRUDDHA	2022-02-25	100.00	committee (2019-24)	NVIDIA CORPORATION	conduit			no partner line	
+nvidia	khanna	VAIDYA, ANIRUDDHA	2022-03-31	250.00	committee (2019-24)	NVIDIA CORPORATION	conduit	NVIDIA CORPORATION	lake sub_id 4051920221491340012	no	
+nvidia	khanna	VAIDYA, ANIRUDDHA SUDHIR	2022-06-29	200.00	committee (2019-24)	NVIDIA CORPORATION	conduit			no partner line	
+nvidia	khanna	VAIDYA, ANIRUDDHA SUDHIR	2022-09-13	250.00	committee (2019-24)	NVIDIA CORPORATION	conduit			no partner line	
+nvidia	khanna	VAIDYA, ANIRUDDHA SUDHIR	2023-03-28	1000.00	committee (2019-24)	NVIDIA CORPORATION	conduit			no partner line	
+nvidia	khanna	VAIDYA, ANIRUDDHA SUDHIR	2023-05-07	1000.00	committee (2019-24)	NVIDIA CORPORATION	conduit			no partner line	
+nvidia	khanna	QADRI, SYED SALMAN	2023-12-19	1000.00	committee (2019-24)	NVIDIA	conduit			no partner line	
+nvidia	khanna	ALBANESE, LANE ALLEN	2024-07-21	250.00	committee (2019-24)	NVIDIA	conduit	NVIDIA	lake sub_id 4020620251144315709	no	
+nvidia	khanna	PRITCHARD, MIKE	2024-09-11	500.00	conduit (2019-24)	UCI & NVIDIA	committee	UC IRVINE	lake sub_id 4110520241050872867	yes	R10/R36: counted if either filing lists the company; the card says what each shows
+nvidia	khanna	DAVE, JASMIN	2024-09-21	500.00	committee (2019-24)	NVIDIA	conduit			no partner line	

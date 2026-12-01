@@ -1,5 +1,5 @@
 member_key	committee_id	committee	role	report_coverage_end	last_notice_line_date	coverage_end	coverage_basis	source
-moolenaar	C00561530	MOOLENAAR FOR CONGRESS	campaign	2026-10-14	2026-10-31	2026-10-31	reports to 2026-10-14; 48-hour notices (contributions of $1,000+ in the last 20 days before the general election) to 2026-10-31	pages/lob2-tables-coverage.tsv
-moolenaar	C00938795	MOOLENAAR VICTORY FUND	joint fundraising	2026-09-30	-	2026-09-30	reports to 2026-09-30	pages/lob2-tables-coverage.tsv
-moolenaar	C00583526	TOGETHER UNITED FOR LIBERTY, INTEGRITY AND PROSPERITY PAC (TULIP PAC)	leadership PAC	2026-10-14	-	2026-10-14	reports to 2026-10-14	pages/lob2-tables-coverage.tsv
-khanna	C00503185	RO FOR CONGRESS INC	campaign	2026-10-14	2026-10-27	2026-10-27	reports to 2026-10-14; 48-hour notices (contributions of $1,000+ in the last 20 days before the general election) to 2026-10-27	pages/lob2-tables-coverage.tsv
+moolenaar	C00561530	MOOLENAAR FOR CONGRESS	campaign	2026-10-14	2026-10-31	2026-10-31	reports to 2026-10-14; 48-hour notices (contributions of $1,000+ in the last 20 days before the general election) to 2026-10-31	pages/lob3-tables-coverage.tsv
+moolenaar	C00938795	MOOLENAAR VICTORY FUND	joint fundraising	2026-09-30	-	2026-09-30	reports to 2026-09-30	pages/lob3-tables-coverage.tsv
+moolenaar	C00583526	TOGETHER UNITED FOR LIBERTY, INTEGRITY AND PROSPERITY PAC (TULIP PAC)	leadership PAC	2026-10-14	-	2026-10-14	reports to 2026-10-14	pages/lob3-tables-coverage.tsv
+khanna	C00503185	RO FOR CONGRESS INC	campaign	2026-10-14	2026-10-27	2026-10-27	reports to 2026-10-14; 48-hour notices (contributions of $1,000+ in the last 20 days before the general election) to 2026-10-27	pages/lob3-tables-coverage.tsv

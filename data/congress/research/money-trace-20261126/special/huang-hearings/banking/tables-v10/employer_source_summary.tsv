@@ -1,0 +1,3 @@
+side	gifts_in_both_sources	employer_differs_company	employer_differs_text_only	one_source_only	rule	control
+anthropic	8	0	0	2	R10/R36/R58: either source filing the company counts; where they differ the card says what both show	pair finder finds the 7 WinRed-earmarked lines of the nine and >= the 5 ActBlue twins the measurement marked; a planted Google/Anthropic pair is flagged
+nvidia	14	0	0	104	R10/R36/R58: either source filing the company counts; where they differ the card says what both show	pair finder finds the 7 WinRed-earmarked lines of the nine and >= the 5 ActBlue twins the measurement marked; a planted Google/Anthropic pair is flagged

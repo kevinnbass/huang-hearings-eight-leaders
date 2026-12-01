@@ -223,6 +223,12 @@ def compute():
     put('empdiff_lines', len(rs), 'employer_sources.tsv: committee lines of that gift'); assert len({r['usd'] for r in rs}) == 1
     put('empdiff_line_usd', float(rs[0]['usd']), 'employer_sources.tsv: each committee line')
     lc = rd('lobbyists_confirm.tsv'); put('lob_confirm_n', len(lc), 'lobbyists_confirm.tsv rows (every counted line re-read)')
+    # v12 (L v3): lines to the two members whose name matches a lobbyist but give no employer (in doubt, not counted); by side, amounts only
+    dz = rd('lobbyists_in_doubt.tsv'); assert all(x['member'] == 'mast' for x in dz)
+    put('doubt_n', len(dz), 'lobbyists_in_doubt.tsv rows (Mast only)')
+    for sd in ('nvidia', 'anthropic'):
+        xs = [x for x in dz if x['side'] == sd]; assert len(xs) == 1
+        put(f'doubt_{sd}_usd', float(xs[0]['amount']), f'lobbyists_in_doubt.tsv side={sd}')
     # card 7: the July 28, 2025 letter and the first gift, as two dated facts
     put('meeks_letter_date', rd('quotes.tsv')[7]['date'], 'quotes.tsv row 7 date (Meeks-Krishnamoorthi letter)')
     return F, H

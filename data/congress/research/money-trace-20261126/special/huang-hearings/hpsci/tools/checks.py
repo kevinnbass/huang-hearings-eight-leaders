@@ -55,7 +55,8 @@ def prev_build(v):
 PREV5 = prev_build('v5'); PREV4 = prev_build('v4')
 PREV6 = {int(r['card']): r['text'] for r in rd(HERE / 'build-v6/cards_text.tsv')}   # v7: the v6 build, same card order
 PREV7 = {int(r['card']): r['text'] for r in rd(HERE / 'build-v7/cards_text.tsv')}   # v8: the v7 build, same card order
-PREV8 = {int(r['card']): r['text'] for r in rd(HERE / 'build-v8/cards_text.tsv')}   # v9: the v8 build, same card order
+PREV8 = {int(r['card']): r['text'] for r in rd(HERE / 'build-v8/cards_text.tsv')}
+PREV11 = {int(r['card']): r['text'] for r in rd(HERE / 'build-v11/cards_text.tsv')}   # v12: the v11 build (controls)   # v9: the v8 build, same card order
 EMPP = 'people who list Anthropic as their employer'
 TEXT = {i: r['text'] for i, r in CT.items()}
 ALLT = ' '.join(TEXT.values())
@@ -152,7 +153,7 @@ EXP = [
     (1, f'The other {sum(1 for c in voting if float(c["counted"]) == 0)} got none'),
     (1, 'the sixth most' if comrank('himes') == 6 else 'XX'),
     (1, 'The chair got the most' if comrank('crawford') == 1 else 'XX'),
-    (4, f'name {W11[len(cbn)]} of the {W11[len(cb)]} chip-export bills Crawford cosponsors, {len(uu)} reports in all'),   # v11 wording   # v10 (audit-r5 read_s-007): no parenthesis; C95 recomputes the table label
+    (4, f'name {W11[len(cbn)]} of the {W11[len(cb)]} chip-export bills Crawford cosponsors;'),   # v12 wording: the report totals stand in the table's total row (C118)   # v10 (audit-r5 read_s-007): no parenthesis; C95 recomputes the table label
     (4, f'({sum(1 for r in REPS if r["uuid"] in uu and r["in_house"] == "1")} by Anthropic, {sum(1 for r in REPS if r["uuid"] in uu and r["in_house"] != "1")} by its outside firms)'),
     (3, f'none of the {sum(1 for r in cen if r["form"] == "LD-2")} lobbying reports filed for Anthropic names H.R. 9624' if not any(r['names_hr9624'] == 'yes' for r in cen) else 'XX'),
     (5, f'${pair - sum(float(g["usd"]) for g in win):,.0f} in Aug.–Sept. 2025'),
@@ -165,7 +166,7 @@ EXP = [
 def c_counts(texts):
     miss = [s for i, s in EXP if norm(s) not in norm(texts[i])]
     return (not miss, f'{len(EXP)} count phrases; missing: {miss[:3]}')
-planted = dict(TEXT); planted[4] = planted[4].replace(f'{len(uu)} reports in all', f'{len(uu) + 1} reports in all')
+planted = dict(TEXT); planted[4] = planted[4].replace('four of the five chip-export', 'four of the six chip-export')   # v12: the r7 planted fault
 check('C3', 'counts, ranks and day spans recomputed and found in the card text', c_counts, TEXT, planted)
 
 # ---- bar labels and table cells (HTML)
@@ -178,7 +179,7 @@ def c_cells(h2h3):
     want3 = []
     for b in cb:
         want3 += [('a', b['anthropic_reports_either']), ('nv', b['nvidia_reports_either'])]
-    want3 += [('a', str(len(uu)))]
+    want3 += [('a', str(len(uu))), ('nv', str(len(rd(T / 'nvidia_reports_any.tsv'))))]   # v12: Nvidia's total beside Anthropic's
     wantbars = [f'{round(float(c["counted"])):,}' for c in sorted(voting, key=lambda c: (-float(c['counted']), c['name_as_listed'])) if float(c['counted']) > 0]
     return (c2 == want2 and c3 == want3 and bars == wantbars, f'card 2 cells {len(c2)}, card 3 cells {len(c3)}, card 1 bars {len(bars)}')
 c2, _ = cells(3); c3, _ = cells(4); _, bars = cells(1)
@@ -342,10 +343,10 @@ def c_a22(h):
     svgs = ''.join(re.findall(r'<svg.*?</svg>', h, flags=re.S))
     t = vis(h)
     ok = ('May 12' not in re.sub(r'<[^>]+>', ' ', svgs) and 'Himes on Anthropic' not in svgs and 'at a Politico summit, on the administration’s conflict with Anthropic' in t
-          and 'Politico Security Summit' in MER and 'conflict between the Trump administration and Anthropic' in MER and 'not why anyone gave' in t)
-    return (ok, 'May 12: no figure label; row with occasion and limit')
+          and 'Politico Security Summit' in MER and 'conflict between the Trump administration and Anthropic' in MER and 'not why anyone gave' not in t)
+    return (ok, 'May 12: no figure label; row with occasion; v12 (audit-r7 r7s-009): no "not why anyone gave" tag (the footer limit covers it)')
 H4 = (B / 'hpsci-5.html').read_text()
-check('C20', 'A22 -> v7: no May 12 label on the figure; the May 12 row gives the occasion and the limit (control: the v6 card 5)', c_a22, H4, (HERE / 'build-v6/hpsci-5.html').read_text())
+check('C20', 'A22 -> v7/v12: no May 12 label on the figure; the May 12 row gives the occasion, without the "not why anyone gave" tag (control: the v11 card 5)', c_a22, H4, (HERE / 'build-v11/hpsci-5.html').read_text())
 
 # A23 as ruled (R199, Kevin): AnthroPAC drawn on the day the PAC reported sending it, not the receiving committee's date; the legend says so
 def c_a23(mk):
@@ -409,6 +410,7 @@ check('C27', 'rule 5: every card carries the repository footer, no version label
 # ================= v3 layout check: every drawn mark within 7 days of its date (pair_shift.tsv finding)
 def c_shift(mk):
     drawn = [m for m in mk if m['what'] != 'dated row']
+    # v13 (audit-r8): the rule restored with no exception (v12's same-day-pair allowance removed)
     bad = [(m['date'], m['x_shift_days']) for m in drawn if abs(float(m['x_shift_days'] or 0)) > 7]
     return (not bad and all(m['x_shift_days'] != '' for m in drawn), f'{len(drawn)} drawn marks; max shift {max(abs(float(m["x_shift_days"])) for m in drawn):.2f} days; over 7: {bad}')
 pl = [dict(m) for m in MK]
@@ -425,7 +427,7 @@ def c_allfour(h):
     nall = sum(1 for r in REPS if len(set(r['crawford_bills_or_companion'].split('; '))) == len(cb))
     # v11 (audit-r6 read_n-048): he cosponsors five; the headline says four of the five, and no report names all of them
     bad = bad or re.search(r'\ball (4|four|5|five) chip-export', h)
-    return (not bad and re.search(r'name four of the five chip-export bills Crawford cosponsors, \d+ reports in all', h) is not None and nall == 0 and 'none names all five' in TEXT[4], f'headline wording; reports naming all: {nall}')
+    return (not bad and re.search(r'name four of the five chip-export bills Crawford cosponsors;', h) is not None and 'reports in all' not in h and nall == 0 and 'none names all five' in TEXT[4], f'headline wording; reports naming all: {nall}')   # v12: totals in the table only
 check('C29', 'card 4 headline cannot be read as reports naming all four bills', c_allfour, CT[4]['headline'],
       'Anthropic’s lobbying reports name all 4 chip-export bills Crawford cosponsors, in 10 reports; they name none of Himes’s bills')
 UN = rd(T / 'bill_reports_no_number.tsv')
@@ -487,9 +489,9 @@ RNV = rd(T / 'reconcile_nvidia_read.tsv')[0]
 def c_x00b(t):
     a = sum(1 for r in UN if r['side'] == 'anthropic')
     n12 = len(uu) + a
-    ok = n12 == int(RNV['nvidia_read']) and f'({n12} with them)' in t and f'{len(uu)} reports in all' in t
+    ok = n12 == int(RNV['nvidia_read']) and f'({n12} with them)' in t and re.search(rf'none names all \w+ {len(uu)} {len(rd(T / "nvidia_reports_any.tsv"))} Counted', t) is not None   # v12: the 10 in the total row
     return (ok, f'{len(uu)} by number + {a} without a number = {n12}; nvidia read {RNV["nvidia_read"]}')
-check('C33', 'X00b: card 3 states the wider count (10 + 2 = 12) beside the 10', c_x00b, TEXT[4], PREV[4] + ' 10 reports in all')
+check('C33', 'X00b: card 4 states the wider count (10 + 2 = 12) beside the 10 of the total row (control: the v11 card 4)', c_x00b, TEXT[4], PREV11[4])
 
 ACT = rd(T / 'hr9624_actions.tsv')
 BS = (P / 'BILLSTATUS-119hr9624.xml').read_text()
@@ -588,7 +590,7 @@ def c_himes(arg):
     rel = {k for r in hbr for k in r['related_bills_119'].split()}
     hit = sorted((hc | rel) & NAMED); ctrl = sorted(cc & NAMED)
     tab = [r['bill'] for r in hbr if int(r['anthropic_filings_naming_own_number']) or int(r['anthropic_filings_naming_a_related_bill']) or r['title_matched_bills_named']]
-    ok = ('neither company’s names any of Himes’s' in h4 and not hit and not tab and len(hbr) == len(hc) and len(ctrl) >= 4)
+    ok = (f'neither company’s reports name any of the {len(hc)} bills Himes sponsored or cosponsored' in h4 and not hit and not tab and len(hbr) == len(hc) and len(ctrl) >= 4)
     return (ok, f'Himes bills {len(hc)} (+{len(rel)} related) vs {len(NAMED)} bills named in {len(API)} reports: hits {hit}; method control, Crawford bills found {ctrl}')
 check('C41', 'card 4 headline "Himes sponsors or cosponsors no bill these reports name", recomputed (control: Crawford’s bills found; planted: v5 headline)',
       c_himes, (CT[4]['headline'], HBR), (CT5[4]['headline'], HBR))
@@ -891,7 +893,7 @@ def c_nv4(h):
     n3 = sum(1 for b in cb if any(_bpat(b['bill'], b['companion']).search(_AT(r)) for r in L_))
     hz = sum(int(r['nvidia_filings_naming_it_or_a_related_bill']) for r in HBN if not r['bill'].startswith('CONTROL'))
     ctl = int(HBN[-1]['nvidia_filings_naming_it_or_a_related_bill'])
-    return (f'Nvidia’s name {"three" if n3 == 3 else n3};' in h and 'neither company’s names any of Himes’s' in h and hz == 0 and ctl > 0, f'Nvidia names {n3} of 4; Himes bills in Nvidia filings {hz}; control {ctl}')
+    return (f'Nvidia’s name {"three" if n3 == 3 else n3};' in h and 'neither company’s reports name any of the 196 bills Himes sponsored or cosponsored' in h and hz == 0 and ctl > 0, f'Nvidia names {n3} of 4; Himes bills in Nvidia filings {hz}; control {ctl}')
 check('C68', 'card 4 headline states Nvidia’s side (three of Crawford’s four; none of Himes’s), recomputed, with a control (control: the v6 headline)', c_nv4, CT[4]['headline'], CT6[4]['headline'])
 
 # C69: plain words: no unexplained abbreviations or form numbers; NDAA and Megaspeed defined at first use; terms from saved pages
@@ -938,9 +940,10 @@ def c_pac(t5):
             assert int(APS8[o['date']]['members_that_day']) == len(mem) and int(APS8[o['date']]['gifts_that_day']) == len(ls)
             d0, r0_ = mdf(o['date']).rsplit(',', 1)[0], mdf(o['recipient_date']).rsplit(',', 1)[0]
             tw = ' (one twice)' if twice == 1 else f' ({twice} twice)' if twice else ''
+            nme = sum(1 for b in ls if b == ('C001087' if who == 'Crawford' else 'H001047'))
             s_ = (f'on {d0}, all to members: {who} (received {r0_}) and {len(mem) - 1} others{tw}' if oth_ == 0
-                  else f'on {d0}: to {who} (received {r0_}), {len(mem) - 1} other members{tw} and {oth_} other committees')
-            if f'{len(ls)} gifts {s_}' not in t5 and f'; {len(ls)} {s_}' not in t5:
+                  else f'on {d0}: {"one" if nme == 1 else nme} to {who} (received {r0_}), the rest to {len(mem) - 1} other members{tw} and {oth_} other committees')   # v12 (audit-r7 r7s-010)
+            if f'{len(ls)} gifts {s_}' not in t5 and f'; and {len(ls)} gifts {s_}' not in t5:
                 miss.append(f'{len(ls)} {s_}')
     return (not miss, f'recomputed from the PAC’s reports: July 7 {len(PACD["2026-07-07"])} gifts, Sept. 25 {len(PACD["2026-09-25"])} gifts; missing: {miss}')
 check('C70', 'rule 2 (v8): card 5 gives each PAC day’s gifts, members (one counted once though given twice) and other committees, recomputed from AnthroPAC’s own reports (control: the v7 build)', c_pac, TEXT[5], PREV7[5])
@@ -1006,9 +1009,10 @@ def c_nopac(texts):
     return (not bad and _pac(), f'claims that Nvidia has no PAC or connected committee: {bad[:3]}')
 check('C75', 'v8: no card claims Nvidia has no PAC or connected committee (NVPAC registered Aug. 27, 2026) (control: a planted sentence of the stale kind)', c_nopac, TEXT,
       dict(TEXT, x='Nvidia: no committee named for or connected to Nvidia is in the FEC’s committee lists for 2020-2026.'))
-def c_nv2(t2):
-    return (_nvzero() and 'No gift from a person who lists Nvidia as their employer is on file for either member (card 1).' in t2, 'card 2 Nvidia line')
-check('C76', 'v8: card 2 (who gave) states that no giver who lists Nvidia is on file (control: the v7 build)', c_nv2, TEXT[2], PREV7[2])
+def c_nv2(texts):
+    t1, t2 = texts   # v12 (r7 height rule): the card 2 line moved to card 1, which states it in full beside the $74,500
+    return (_nvzero() and 'no gift from people who list Nvidia as their employer in either member’s reports' in t1 and 'lists Nvidia as their employer is on file' not in t2, 'Nvidia line on card 1 (moved from card 2)')
+check('C76', 'v8/v12: the statement that no giver who lists Nvidia is on file stands on card 1 (moved from card 2 for height) (control: the v11 build)', c_nv2, (TEXT[1], TEXT[2]), (PREV11[1], PREV11[2]))
 def c_nv5(t5):
     return (_pac() and 'Nvidia’s PAC: none through Sept. 30.' in t5, 'card 5 Nvidia PAC clause beside Anthropic’s PAC days')
 check('C77', 'v8: card 5 states Nvidia’s PAC beside Anthropic’s PAC days (control: the v7 build)', c_nv5, TEXT[5], PREV7[5])
@@ -1188,7 +1192,7 @@ def c_h4v10(arg):
     h, t = arg
     mine = {b['family'] for b in cbn}; hk = {r['family'] for r in FB10 if r['in_heck_nov22'] == 'yes'}
     (extra,) = sorted(mine - hk)
-    ok = ('(' not in h and h.startswith('Anthropic’s lobbying reports name four of the five chip-export bills Crawford cosponsors, ') and 'Nvidia’s name three;' in h
+    ok = ('(' not in h and h.startswith('Anthropic’s lobbying reports name four of the five chip-export bills Crawford cosponsors; ') and 'Nvidia’s name three;' in h
           and f'Crawford’s chip-export bills: the {W10[len(hk & mine)]} Heck named, the {extra}, and one no report names' in t)   # v11 wording
     return (ok, f'Crawford’s four = Heck’s {len(hk & mine)} + {extra}; parenthesis in headline {"(" in h}')
 check('C95', 'v10 (audit-r5 read_s-007): card 4 headline without the parenthesis; "which four" in the table label, recomputed (control: the v9 card 4)', c_h4v10, (CT[4]['headline'], TEXT[4]), (CT9[4]['headline'], PREV9[4]))
@@ -1344,7 +1348,7 @@ def c_own(t1):
     own = [m.start() for m in re.finditer(r'own money', t1)]
     ctx = [t1[max(0, i - 40):i] for i in own]
     ok = ('their own money' not in t1 and all('lobbyist’s own money' in t1[i - 20:i + 10] or 'person’s own money' in t1[i - 20:i + 10] for i in own)
-          and 'none passed on through Oct. 14, 2026' in t1 and 'passed on to Oct.' not in t1 and 'firm PAC at' not in t1)
+          and 'none of it passed on through Oct. 14, 2026' in t1 and 'passed on to Oct.' not in t1 and 'firm PAC at' not in t1)
     return (ok, f'"own money" contexts: {ctx}')
 check('C109', 'v11 (audit-r6 read_s-003/-004): card 1 says "own money" of lobbyists and people only, never of a list with a firm PAC; "through Oct. 14" (control: the v10 card 1)', c_own, TEXT[1], PREV10[1])
 def c_tib11(t2):
@@ -1404,8 +1408,8 @@ def c_disp6(rows):
     names = {r[0] for r in RES} | {'C115', 'C116', 'C117'}
     have = [r['finding_key'] for r in rows]
     bad = [r['finding_key'] for r in rows if r['check'] and not all(c.strip() in names for c in r['check'].split(';'))]
-    def cardt(pg):
-        return TEXT[int(pg.split('-')[1].split('.')[0])].replace('huang-hearings-eight-leaders', '')
+    def cardt(pg):   # v12: judged on the build the round-6 readers read (v11); a later change of the same words is the next round's
+        return PREV11[int(pg.split('-')[1].split('.')[0])].replace('huang-hearings-eight-leaders', '')
     planted_ok = all(p['original'] in cardt(p['page']) and p['planted'] not in cardt(p['page']) for p in PL6) and len(PL6) == 4
     npl = sum(1 for r in rows if r['class'].startswith('planted control, caught'))
     ok = set(keys) == set(have) and len(have) == len(set(have)) and not bad and planted_ok and npl == len(PL6) and all(r['class'] and r['what_was_done'] and r['record'] for r in rows)
@@ -1428,6 +1432,159 @@ def c_src11(srcs):
     return (not bad, f'{len(V11F)} v11 sources; missing or sha256 differs (copy or origin): {bad}')
 check('C117', 'v11: the three measurements’ files and H.R. 6322’s status file in pages/SOURCES.tsv with sha256 equal to copy and origin (control: one sha256 altered)', c_src11, SRC,
       dict(SRC, **{'chipgap-leaders.tsv': dict(SRC['chipgap-leaders.tsv'], sha256='0' * 64)}))
+
+
+# ================= v12 checks (audit-r7 fixes; brief B1-B2 and the height rule), each with a control (the v11 build or a planted row)
+CT11 = {int(r['card']): r for r in rd(HERE / 'build-v11/cards_text.tsv')}
+H11 = {int(p_.stem.split('-')[1]): p_.read_text() for p_ in (HERE / 'build-v11').glob('hpsci-*.html')}
+MK11 = rd(HERE / 'build-v11/marks.tsv')
+def c_nvtot(arg):
+    h4html, nra = arg
+    # recomputed from the saved listings by the card's rule: a report naming any of Crawford's chip-export bills or its Senate companion by number, latest version, once
+    L_ = _apil('nvidia')
+    hit = {r['filing_uuid'] for r in L_ for b in cb if _bpat(b['bill'], (b['companion'] or 'S. 0').split(';')[0].strip()).search(_AT(r))}
+    tot = re.search(r'<tr class="tot">.*?</tr>', h4html, re.S)
+    cells_ = re.findall(r'<td class="(a|nv)">(\d*)</td>', tot.group(0)) if tot else []
+    ok = len(hit) == len(nra) == 12 and cells_ == [('a', str(len(uu))), ('nv', str(len(hit)))] and {r['uuid'] for r in nra} == hit
+    return (ok, f'Nvidia reports naming any of the five, recomputed {len(hit)}, table {len(nra)}; total row cells {cells_}')
+NRA = rd(T / 'nvidia_reports_any.tsv')
+check('C118', 'v12 (audit-r7 r7s-006): card 4’s total row gives both companies’ totals by the same rule (Anthropic 10, Nvidia 12), Nvidia’s recomputed from the saved listings (control: the v11 card 4, Nvidia cell empty)',
+      c_nvtot, (HN[4], NRA), (H11[4], NRA))
+LB3 = {r['member']: r for r in rd(P / 'lobbyists-both-by_member.tsv')}
+IND = rd(P / 'lobbyists-both-v3-in_doubt.tsv')
+def c_lob3(arg):
+    bm, ind = arg
+    ok = True
+    for k in ('crawford', 'himes'):
+        for sd in ('anthropic', 'nvidia'):
+            ok &= abs(float(bm[k][f'{sd}_total_usd']) - float(LBT9[(k, sd)]['usd'])) < 0.005
+    mine = [r for r in ind if r['member'] in ('crawford', 'himes')]
+    ctl = sum(1 for r in ind if r['member'] == 'mast')
+    ok &= not mine and ctl > 0 and 'v3' in (P / 'lobbyists-both-READ_SUMMARY.txt').read_text()[:200]
+    ok &= not re.search(r'in doubt', ' '.join(TEXT.values()))
+    return (ok, f'v3 totals equal the set’s for both members and both companies; in-doubt lines for the pair {len(mine)} (Mast control {ctl})')
+check('C119', 'v12 (brief B1): lobbyists v3 leave Crawford’s and Himes’s figures unchanged on both sides; neither has an in-doubt line, so no in-doubt sentence (control: a planted Crawford in-doubt row)', c_lob3,
+      (LB3, IND), (LB3, IND + [dict(IND[0], member='crawford')]))
+def c_band(arg):
+    h5, mk = arg
+    band = re.search(r'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"[^>]*data-band', h5)
+    if not band:
+        return (False, 'no band')
+    x0_, x1_ = float(band.group(1)), float(band.group(1)) + float(band.group(2))
+    gm = [m for m in mk if m['what'] == 'gift']
+    inside = [m for m in gm if '2026-07-01' <= m['date'] <= '2026-10-31']
+    held = all(x0_ <= float(m['x']) <= x1_ for m in inside)   # v13: every window gift's centre (its date) inside the band
+    others = [m for m in gm if m not in inside and x0_ <= float(m['x']) <= x1_]
+    oct5 = [m for m in gm if m['date'] == '2026-10-05']
+    stacked = len(oct5) == 2 and oct5[0]['x'] == oct5[1]['x'] and abs(float(oct5[0]['y']) - float(oct5[1]['y'])) >= float(oct5[0]['r']) + float(oct5[1]['r'])
+    tot = sum(float(m['usd']) for m in inside)
+    ok = held and not others and stacked and abs(tot - 60500) < 0.005 and '$60,500 shaded' in vis(h5)
+    return (ok, f'band {x0_:.1f}-{x1_:.1f}; window gifts inside {held}; other gifts inside {len(others)}; Oct. 5 rings stacked at one x {stacked}; shaded sum {tot:.0f}')
+check('C120', 'v12/v13: the shaded band holds every window gift’s date and no other gift; the two Oct. 5 rings stacked at Oct. 5’s x; "$60,500 shaded" recomputed (control: the v12 card 5, rings 14 days apart)', c_band,
+      ((B / 'hpsci-5.html').read_text(), rd(B / 'marks.tsv')), ((HERE / 'build-v12/hpsci-5.html').read_text(), rd(HERE / 'build-v12/marks.tsv')))
+def c_c5(t5):
+    ok = ('asks about Huang’s “interactions' in t5 and 'asks about his “' not in t5 and 'not why anyone gave' not in t5
+          and 'and 46 gifts on Sept. 25: one to Himes (received Sept. 30), the rest to 42 other members and 3 other committees' in t5)
+    return (ok, 'card 5 letter names Huang; May 12 tag dropped; Sept. 25 sentence')
+check('C121', 'v12 (audit-r7 r7s-003/-009/-010): card 5 names Huang in the letter sentence, drops the May 12 tag, parses the Sept. 25 count (control: the v11 card 5)', c_c5, TEXT[5], PREV11[5])
+MET = norm(page_text(P / 'metr-about.html'))
+def c_metr(t2):
+    ok = ('employer filed as “METR”, a separate AI-evaluation nonprofit.' in t2 and 'is a nonprofit that studies the most advanced AI agents' in MET and 'Model Evaluation and Threat Research' in MET
+          and 'not Anthropic' not in t2 and 'metr-about.html' in SRC)
+    return (ok, 'card 2 METR words rest on METR’s saved about page')
+check('C122', 'v12 (audit-r7 r7s-008): card 2 says what METR is, as its own saved page says (a nonprofit; Model Evaluation and Threat Research), and no more (control: the v11 card 2)', c_metr, TEXT[2], PREV11[2])
+def c_h4v12(h):
+    return ('reports in all' not in h and 'neither company’s reports name any of the 196 bills Himes sponsored or cosponsored' in h and 'Nvidia’s name three;' in h, 'card 4 headline: both totals or neither (neither); Himes clause')
+check('C123', 'v12 (audit-r7 r7s-005/-006): card 4 headline gives both companies’ report totals or neither (neither; both in the total row) and says what makes the 196 bills Himes’s (control: the v11 headline)', c_h4v12, CT[4]['headline'], CT11[4]['headline'])
+CV3 = rd(P / 'nvcomm3-by_member_v3.tsv')
+def c_b2(rows):
+    pr = [r for r in rows if r['member'] in ('crawford', 'himes')]
+    zero = bool(pr) and all(float(r[c] or 0) == 0 for r in pr if r['company'].startswith('nvid') for c in ('p2526_with_added', 'p2020_24_with_added'))
+    an = [r for r in pr if r['company'].startswith('anth')]
+    anz = all(float(r['p2020_24_with_added'] or 0) == 0 for r in an)
+    ctl = any(r['member'] == 'warren' and r['company'].startswith('nvid') and float(r['p2020_24_with_added']) > 0 for r in rows)
+    hp = [r for r in rd(P / 'nvcomm3-cards_affected.tsv') if r['set'] == 'hpsci']
+    return (zero and anz and ctl and not hp, f'Nvidia both periods $0 for the pair {zero}; Anthropic 2020-24 $0 {anz}; Warren control {ctl}; hpsci rows in cards_affected {len(hp)}')
+check('C124', 'v12 (brief B2): every committee, both periods: people who list Nvidia gave Crawford and Himes $0, people who list Anthropic $0 in the 2020-24 cycles; no hpsci wording changes (control: a planted Crawford line)', c_b2, CV3,
+      CV3 + [dict(next(r for r in CV3 if r['member'] == 'crawford' and r['company'].startswith('nvid')), p2020_24_with_added='250.00')])
+V12F = ['metr-about.html', 'lobbyists-both-v3-CHANGES_v3.tsv', 'lobbyists-both-v3-in_doubt.tsv', 'lobbyists-both-v3-cards_affected.tsv', 'lobbyists-both-by_member.tsv', 'lobbyists-both-gifts.tsv',
+        'lobbyists-both-READ_SUMMARY.txt', 'nvcomm3-READ_SUMMARY.txt', 'nvcomm3-by_member_v3.tsv', 'nvcomm3-committees.tsv', 'nvcomm3-cards_affected.tsv', 'nvcomm3-shared_context.tsv']
+def c_src12(srcs):
+    bad = [f for f in V12F if f not in srcs or hashlib.sha256((P / f).read_bytes()).hexdigest() != srcs[f]['sha256'] or hashlib.sha256(Path(srcs[f]['origin']).read_bytes()).hexdigest() != srcs[f]['sha256']]
+    return (not bad, f'{len(V12F)} v12 sources; missing or sha256 differs (copy or origin): {bad}')
+check('C125', 'v12: the re-measurements’ files and METR’s page in pages/SOURCES.tsv with sha256 equal to copy and origin (control: one sha256 altered)', c_src12, SRC,
+      dict(SRC, **{'metr-about.html': dict(SRC['metr-about.html'], sha256='0' * 64)}))
+DSP7 = HERE / 'audit-r7' / 'dispositions.tsv'
+PL7 = [r for r in rd(HERE.parent / 'audit-r7-controls' / 'r7-planted.tsv') if r['set'] == 'hpsci']
+def c_disp7(rows):
+    keys = []
+    for rdr in ('read_n', 'read_s'):
+        for k, r in enumerate(rd(HERE / 'audit-r7' / rdr / 'findings.tsv'), 1):
+            if r['verdict'] != 'confirmed':
+                keys.append(f'{rdr}-{k:03d}')
+    names = {r[0] for r in RES} | {'C126'}
+    have = [r['finding_key'] for r in rows]
+    bad = [r['finding_key'] for r in rows if r['check'] and not all(c.strip() in names for c in r['check'].split(';'))]
+    def cardt(pg):
+        return TEXT[int(pg.split('-')[1].split('.')[0])].replace('huang-hearings-eight-leaders', '')
+    planted_ok = all(p['original'] in cardt(p['page']) and p['planted'] not in cardt(p['page']) for p in PL7) and len(PL7) == 4
+    npl = sum(1 for r in rows if r['class'].startswith('planted control, caught'))
+    ok = set(keys) == set(have) and len(have) == len(set(have)) and not bad and planted_ok and npl == len(PL7) and all(r['class'] and r['what_was_done'] and r['record'] for r in rows)
+    return (ok, f'{len(keys)} non-confirmed findings; rows {len(rows)}; planted dispositioned {npl}/{len(PL7)}; unknown checks {bad}; planted texts absent from the build {planted_ok}')
+D7R = rd(DSP7) if DSP7.exists() else []
+check('C126', 'v12: every non-confirmed audit-r7 finding dispositioned once (the four planted controls confirmed absent from the build), with record and check (control: one row removed)', c_disp7, D7R, D7R[1:])
+
+
+# ================= v13 checks (audit-r8: the v12 rings; card 1's "none of it"), each with a control (the v12 build)
+MK12 = rd(HERE / 'build-v12/marks.tsv')
+def c_samex(mk):
+    grp = {}
+    for m in mk:
+        if m['what'] == 'gift' and m['svg'] == 'main':
+            grp.setdefault((m['lane_or_member'], m['date']), []).append(m)
+    multi = {k: v for k, v in grp.items() if len(v) > 1}
+    bad = [k for k, v in multi.items() if len({x['x'] for x in v}) != 1]
+    return (bool(multi) and not bad, f'same-day groups {len(multi)} ({sorted(k[1] for k in multi)}); not sharing their x: {bad}')
+check('C127', 'v13 (audit-r8 read_n-081/read_s-003): every same-day pair of gifts in the figure shares its date’s x (control: the v12 marks)', c_samex, rd(B / 'marks.tsv'), MK12)
+def c_bandd(h5):
+    from datetime import date as _d, timedelta as _td
+    b = re.search(r'<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"[^>]*data-band="([\d-]+)\.\.([\d-]+)"(?: data-pad-days="(\d+)")?', h5)
+    if not b or not b.group(5):
+        return (False, 'band without its tag or padding')
+    d0_, d1_ = _d(2025, 5, 1), _d(2026, 11, 1); px = (404 - 66 - 12) / (d1_ - d0_).days
+    x0_, x1_ = float(b.group(1)), float(b.group(1)) + float(b.group(2)); pad = int(b.group(5))
+    da = d0_ + _td(days=round((x0_ - 66) / px)); db = d0_ + _td(days=round((x1_ - 66) / px))
+    f_, l_ = _d.fromisoformat(b.group(3)), _d.fromisoformat(b.group(4))
+    win = sorted(g['date'] for g in G if '2026-07-01' <= g['date'] <= '2026-10-31')
+    ok = (b.group(3) == win[0] and b.group(4) == win[-1] and abs((f_ - da).days - pad) <= 1 and abs((db - l_).days - pad) <= 1 and db <= _d(2026, 10, 14) and pad <= 7
+          and 'July 14–Oct. 5, 2026' in CT[5]['headline'])
+    return (ok, f'band drawn {da}..{db}; tagged {f_}..{l_}; padding {pad} days each side; ends by Oct. 14 {db <= _d(2026, 10, 14)}')
+check('C128', 'v13 (coordinator): the shaded band runs from its first to its last tagged gift date with the same padding each side, never past Oct. 14; its drawn extent matches its label within the padding (control: the v12 card 5)',
+      c_bandd, (B / 'hpsci-5.html').read_text(), (HERE / 'build-v12/hpsci-5.html').read_text())
+def c_ofit(t1):
+    cvc = rd(T / 'jfc.tsv')[0]
+    ok = float(cvc['reported_to_own_committees']) == 0 and 'none of it passed on through Oct. 14, 2026' in t1 and 'none passed on' not in t1
+    return (ok, 'card 1: "none of it passed on" (the $35,000; the committee itself passed $26,600 to the NRCC on March 12, 2026, FEC 1966848 SB22.4102)')
+check('C129', 'v13 (audit-r8 read_n-020): card 1 says none of the gifts was passed on, not that the committee passed on nothing (control: the v12 card 1)', c_ofit, TEXT[1], rd(HERE / 'build-v12/cards_text.tsv')[0]['text'])
+DSP8 = HERE / 'audit-r8' / 'dispositions.tsv'
+PL8 = [r for r in rd(HERE.parent / 'audit-r8-controls' / 'r8-planted.tsv') if r['set'] == 'hpsci']
+def c_disp8(rows):
+    keys = []
+    for rdr in ('read_n', 'read_s'):
+        for k, r in enumerate(rd(HERE / 'audit-r8' / rdr / 'findings.tsv'), 1):
+            if r['verdict'] != 'confirmed':
+                keys.append(f'{rdr}-{k:03d}')
+    names = {r[0] for r in RES} | {'C130'}
+    have = [r['finding_key'] for r in rows]
+    bad = [r['finding_key'] for r in rows if r['check'] and not all(c.strip() in names for c in r['check'].split(';'))]
+    def cardt(pg):
+        return TEXT[int(pg.split('-')[1].split('.')[0])].replace('huang-hearings-eight-leaders', '')
+    planted_ok = all(p['original'] in cardt(p['page']) and p['planted'] not in cardt(p['page']) for p in PL8) and len(PL8) == 4
+    npl = sum(1 for r in rows if r['class'].startswith('planted control, caught'))
+    ok = set(keys) == set(have) and len(have) == len(set(have)) and not bad and planted_ok and npl == len(PL8) and all(r['class'] and r['what_was_done'] and r['record'] for r in rows)
+    return (ok, f'{len(keys)} non-confirmed findings; rows {len(rows)}; planted dispositioned {npl}/{len(PL8)}; unknown checks {bad}; planted texts absent from the build {planted_ok}')
+D8R = rd(DSP8) if DSP8.exists() else []
+check('C130', 'v13: every non-confirmed audit-r8 finding dispositioned once (the four planted controls confirmed absent from the build), with record and check (control: one row removed)', c_disp8, D8R, D8R[1:])
 
 with open(OUTD / 'checks.tsv', 'w', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow(['check', 'status', 'what', 'detail']); w.writerows(RES)

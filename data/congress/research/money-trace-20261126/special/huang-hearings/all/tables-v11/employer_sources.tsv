@@ -1,0 +1,276 @@
+side	member	giver_as_filed	date	usd	counted_from	employer_on_counted_source	employer_on_other_source	result	pointer
+anthropic	khanna	KERNION,JACKSON	2025-03-05	250.00	committee	Anthropic PBC / Software Engineer	-	one source only (committee; not earmarked)	C00503185 file 1886959 line 425
+anthropic	khanna	JENSEN,KATE	2025-05-14	3500.00	committee	Anthropic / Head Of Sales	-	one source only (committee; not earmarked)	C00503185 file 1901934 line 586
+anthropic	khanna	JENSEN,KATE	2025-05-14	3500.00	committee	Anthropic / Head Of Sales	-	one source only (committee; not earmarked)	C00503185 file 1901934 line 587
+anthropic	khanna	GARDNERPRICE,DELIA	2025-06-13	50.00	platform	Anthropic (platform, counted from it)	no committee line	one source only (platform)	C00401224 file 1909062 tran SA11AI_718970028
+anthropic	khanna	BLEICH,JEFFREY	2025-06-30	2500.00	committee	Anthropic / Advisor	-	one source only (committee; not earmarked)	C00503185 file 1901934 line 607
+anthropic	himes	BILLS,STEVEN	2025-08-28	7000.00	committee	Anthropic / AI Researcher	ANTHROPIC (C00401224 file 1953256)	agree	C00434191 file 1920779 line 30
+anthropic	crawford	ZIEGLER,DANIEL	2025-09-11	3500.00	committee	ANTHROPIC / RESEARCHER	-	one source only (committee; not earmarked)	C00462374 file 1919777 line 37
+anthropic	crawford	ZIEGLER,DANIEL	2025-09-11	3500.00	committee	ANTHROPIC / RESEARCHER	-	one source only (committee; not earmarked)	C00462374 file 1919777 line 38
+anthropic	khanna	BILLS,STEVEN	2025-09-15	3500.00	committee	Anthropic PBC / AI Researcher	-	one source only (committee; not earmarked)	C00503185 file 1920491 line 482
+anthropic	khanna	BILLS,STEVEN	2025-09-15	3500.00	committee	Anthropic PBC / AI Researcher	-	one source only (committee; not earmarked)	C00503185 file 1920491 line 3543
+anthropic	khanna	LOFGREN,PETER	2025-09-15	3500.00	committee	Anthropic / Software Engineer	-	one source only (committee; not earmarked)	C00503185 file 1920491 line 1037
+anthropic	khanna	LOFGREN,PETER	2025-09-15	3500.00	committee	Anthropic / Software Engineer	-	one source only (committee; not earmarked)	C00503185 file 1920491 line 2444
+anthropic	khanna	LIN,TAO	2025-09-16	3500.00	committee	Anthropic PBC / Member Of Technical Staff	-	one source only (committee; not earmarked)	C00503185 file 1920491 line 1350
+anthropic	khanna	THOMAS,DRAKE	2025-09-16	3500.00	committee	Anthropic / Member Of Technical Staff	-	one source only (committee; not earmarked)	C00503185 file 1920491 line 249
+anthropic	khanna	THOMAS,DRAKE	2025-09-16	3500.00	committee	Anthropic / Member Of Technical Staff	-	one source only (committee; not earmarked)	C00503185 file 1920491 line 3365
+anthropic	khanna	LIN,TAO	2025-09-16	500.00	committee	Anthropic PBC / Member Of Technical Staff	-	one source only (committee; not earmarked)	C00503185 file 1920491 line 3191
+anthropic	moolenaar	ZIEGLER,DANIEL	2025-09-29	4000.00	committee	Anthropic PBC / Machine Learning Researcher	Anthropic PBC (C00694323 file 1942656)	agree	C00561530 file 1920520 line 158
+anthropic	mast	LOFGREN,PETER	2025-10-06	5000.00	committee	ANTHROPIC / SOFTWARE ENGINEER	-	one source only (committee; not earmarked)	C00632257 file 1932456 line 692
+anthropic	meeks	BILLS,STEVEN	2025-10-10	3500.00	committee	Anthropic PBC / AI Researcher	ANTHROPIC (C00401224 file 1953256)	agree	C00430991 file 1939817 line 14
+anthropic	meeks	BILLS,STEVEN	2025-10-10	3500.00	committee	Anthropic PBC / AI Researcher	ANTHROPIC (C00401224 file 1953256)	agree	C00430991 file 1939817 line 16
+anthropic	meeks	ZIEGLER,DANIEL	2025-10-13	3500.00	committee	Anthropic PBC / Machine Learning Researcher	ANTHROPIC PBC (C00401224 file 1953256)	agree	C00430991 file 1939817 line 64
+anthropic	meeks	ZIEGLER,DANIEL	2025-10-13	3500.00	committee	Anthropic PBC / Machine Learning Researcher	ANTHROPIC PBC (C00401224 file 1953256)	agree	C00430991 file 1939817 line 66
+anthropic	meeks	MARKOV,TODOR	2025-10-25	3500.00	committee	Anthropic PBC / Technical Staff	OPENAI (C00401224 file 1953256)	differ	C00430991 file 1939817 line 30
+anthropic	meeks	MARKOV,TODOR	2025-10-25	3500.00	committee	Anthropic PBC / Technical Staff	OPENAI (C00401224 file 1953256)	differ	C00430991 file 1939817 line 32
+anthropic	meeks	LIN,TAO	2025-10-28	3500.00	committee	Anthropic PBC / Technical Staff	ANTHROPIC PBC (C00401224 file 1953256)	agree	C00430991 file 1939817 line 22
+anthropic	meeks	LIN,TAO	2025-10-28	3500.00	committee	Anthropic PBC / Technical Staff	ANTHROPIC PBC (C00401224 file 1953256)	agree	C00430991 file 1939817 line 24
+anthropic	mast	ZIEGLER,DANIEL	2026-04-29	3500.00	committee	MACHINE LEARNING RESEARCHER / ANTHROPIC	-	one source only (committee; not earmarked)	C00632257 file 2043226 line 2119
+anthropic	mast	ZIEGLER,DANIEL	2026-04-29	3500.00	committee	MACHINE LEARNING RESEARCHER / ANTHROPIC	-	one source only (committee; not earmarked)	C00632257 file 2043226 line 2120
+anthropic	moolenaar	ZIEGLER,DANIEL	2026-04-29	3000.00	committee	Anthropic PBC / Machine Learning Researcher	-	one source only (committee; not earmarked)	C00561530 file 1993939 line 41
+anthropic	mast	BRICKEN,TRENTON	2026-05-01	7000.00	committee	ANTHROPIC / RESEARCHER	-	one source only (committee; not earmarked)	C00632257 file 2043226 line 177
+anthropic	mast	JONES,ANDREW	2026-05-01	7000.00	committee	ANTHROPIC / MEMBER OF TECHNICAL STAFF	-	one source only (committee; not earmarked)	C00632257 file 2043226 line 890
+anthropic	mast	GUPTA,RISHI	2026-05-04	15000.00	committee	ANTHROPIC / SOFTWARE ENGINEER	-	one source only (committee; not earmarked)	C00583161 file 1989553 line 34
+anthropic	mast	DENISON,CARSON	2026-05-04	7000.00	committee	ANTHROPIC / MEMBER OF TECHNICAL STAFF	-	one source only (committee; not earmarked)	C00632257 file 2043226 line 406
+anthropic	mast	LOFGREN,PETER	2026-05-04	2000.00	committee	ANTHROPIC / SOFTWARE ENGINEER	-	one source only (committee; not earmarked)	C00583161 file 1989553 line 43
+anthropic	mast	JOHNSTON,SCOTT	2026-05-11	3500.00	committee	MEMBER OF TECHNICAL STAFF / ANTHROPIC	-	one source only (committee; not earmarked)	C00632257 file 2043226 line 885
+anthropic	mast	JOHNSTON,SCOTT	2026-05-11	3500.00	committee	MEMBER OF TECHNICAL STAFF / ANTHROPIC	-	one source only (committee; not earmarked)	C00632257 file 2043226 line 886
+anthropic	moolenaar	LIN,TAO	2026-05-16	7000.00	committee	Anthropic PBC / Member of Technical Staff	-	one source only (committee; not earmarked)	C00561530 file 1993939 line 70
+anthropic	moolenaar	BRICKEN,TRENTON	2026-05-19	7000.00	committee	Anthropic PBC / Researcher	-	one source only (committee; not earmarked)	C00561530 file 1993939 line 75
+anthropic	moolenaar	LOFGREN,PETER	2026-05-20	7000.00	committee	Anthropic PBC / Member of Technical Staff	-	one source only (committee; not earmarked)	C00561530 file 1993939 line 83
+anthropic	meeks	LUCY,MICHAEL	2026-06-29	8500.00	committee	Anthropic, PBC / Member of Technical Staff	ANTHROPIC (C00401224 file 2034264)	agree	C00833319 file 2025484 line 72
+anthropic	meeks	NORDBY,ROSS	2026-06-29	8500.00	committee	Anthropic PBC / Technical Staff Member	ANTHROPIC PBC (C00401224 file 2034264)	agree	C00833319 file 2025484 line 84
+anthropic	meeks	LEE,RAPHAEL	2026-06-29	8000.00	committee	Anthropic, PBC / Member of Technical Staff	ANTHROPIC (C00401224 file 2034264)	agree	C00833319 file 2025484 line 68
+anthropic	scott	LIN,TAO	2026-07-13	8500.00	committee	ANTHROPIC / MEMBER OF TECHNICAL STAFF	Anthropic (C00694323 file 2026143)	agree	C00776526 file 2026545 line 15
+anthropic	scott	ZIEGLER,DANIEL	2026-07-13	8500.00	committee	ANTHROPIC PBC / MACHINE LEARNING RESEARCHER	Anthropic PBC (C00694323 file 2026143)	agree	C00776526 file 2026545 line 16
+anthropic	scott	JOHNSTON,SCOTT	2026-07-13	8500.00	committee	ANTHROPIC / MEMBER OF TECHNICAL STAFF	Anthropic (C00694323 file 2026143)	agree	C00776526 file 2026545 line 17
+anthropic	scott	MARKOV,TODOR	2026-07-13	8500.00	committee	ANTHROPIC / MEMBER OF TECHNICAL STAFF	Anthropic (C00694323 file 2026143)	agree	C00776526 file 2026545 line 18
+anthropic	scott	EHRLICH,JACOB	2026-07-13	8500.00	committee	ANTHROPIC / MTS	Anthropic (C00694323 file 2026143)	agree	C00776526 file 2026545 line 19
+anthropic	himes	LUCY,MICHAEL	2026-07-14	3500.00	committee	Anthropic / Member Of Technical Staff	ANTHROPIC (C00401224 file 2034267)	agree	C00434191 file 2023953 line 275
+anthropic	scott	CHEN,BRIAN	2026-07-14	8500.00	committee	ANTHROPIC / RESEARCH ENGINEER	Anthropic (C00694323 file 2026143)	agree	C00776526 file 2026545 line 14
+anthropic	himes	GOLDMANWETZLER,JACOB	2026-07-15	5000.00	committee	Anthropic / Researcher	ANTHROPIC (C00401224 file 2034267)	agree	C00494112 file 2004439 line 6
+anthropic	himes	GOLDMANWETZLER,JACOB	2026-07-15	3500.00	committee	Anthropic / Researcher	ANTHROPIC (C00401224 file 2034267)	agree	C00434191 file 2023953 line 135
+anthropic	himes	BILLS,STEVEN	2026-07-16	5000.00	committee	Anthropic / AI Researcher	ANTHROPIC (C00401224 file 2034267)	agree	C00494112 file 2004439 line 3
+anthropic	scott	EDWARDSAPPELL,ELIZABETH	2026-07-17	8500.00	platform	Anthropic (platform, counted from it)	no committee line	one source only (platform)	C00694323 file 2026143 tran A893B8FBA745A4E02B35
+anthropic	himes	LUCY,MICHAEL	2026-07-20	5000.00	committee	Anthropic / Member Of Technical Staff	ANTHROPIC (C00401224 file 2034267)	agree	C00494112 file 2004439 line 8
+anthropic	crawford	BROWN,THOMAS	2026-07-22	3500.00	committee	ANTRHOPIC / EXECUTIVE	-	one source only (committee; not earmarked)	C00462374 file 2025883 line 35
+anthropic	scott	KINGSLAND,NEERAV	2026-08-04	3500.00	committee	ANTHROPIC / TECHNOLOGY	-	one source only (committee; not earmarked)	C00776526 file 2026545 line 6
+anthropic	scott	LOFGREN,PETER	2026-08-10	12000.00	committee	ANTHROPIC / MEMBER OF TECHNICAL STAFF	-	one source only (committee; not earmarked)	C00776526 file 2026545 line 7
+anthropic	khanna	JANDALI,ABDUL	2026-08-19	3500.00	committee	Anthropic / GTM	-	one source only (committee; not earmarked)	C00503185 file 2025567 line 3880
+anthropic	khanna	JANDALI,ABDUL	2026-08-19	3500.00	committee	Anthropic / GTM	-	one source only (committee; not earmarked)	C00503185 file 2025567 line 3881
+anthropic	khanna	SAUNDERS,WILLIAM	2026-09-20	3500.00	committee	Anthropic / AI Researcher	ANTHROPIC (C00401224 file 2033365)	agree	C00503185 file 2025567 line 7383
+anthropic	khanna	ZIEGLER,DANIEL	2026-09-20	3500.00	committee	Anthropic Pbc / Machine Learning Researcher	ANTHROPIC PBC (C00401224 file 2033365)	agree	C00503185 file 2025567 line 9210
+anthropic	khanna	LEIKE,JAN	2026-09-23	3500.00	committee	Anthropic / Technical Staff	ANTHROPIC (C00401224 file 2033365)	agree	C00503185 file 2025567 line 4759
+anthropic	khanna	HUBINGER,EVAN	2026-09-25	3500.00	committee	Anthropic / Research Scientist	ANTHROPIC (C00401224 file 2033365)	agree	C00503185 file 2025567 line 3702
+anthropic	crawford	LOFGREN,PETER	2026-10-05	20000.00	committee	Anthropic / Member of Technical Staff	-	one source only (committee; not earmarked)	C00927939 file 2038375 line 5
+anthropic	crawford	LOFGREN,PETER	2026-10-05	15000.00	committee	Anthropic / Member of Technical Staff	-	one source only (committee; not earmarked)	C00927939 file 2038375 line 4
+anthropic	moolenaar	BURNS,COLLIN	2026-10-06	3500.00	committee	Anthropic / Member of Technical Staff	Anthropic (C00694323 file 2038450)	agree	C00561530 file 2039153 line 7
+anthropic	moolenaar	HUANG,SIHAO	2026-10-14	250.00	committee	Anthropic / Member of Technical Staff	Anthropic (C00694323 file 2038450)	agree	C00561530 file 2039153 line 18
+nvidia	khanna	Albanese, Lane	2026-10-19	3500.00	48-hour notice	NVIDIA / Engineering Manager	-	one source only (48-hour notice; no report yet)	file 2034953 tran 15055923
+nvidia	khanna	ALVAREZ, JESUS	2025-09-04	50.00	platform	NVIDIA CORP / SYSTEMS ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_737496557
+nvidia	khanna	ALVAREZ, JESUS	2026-03-03	100.00	platform	NVIDIA CORP / SYSTEMS ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034257 tran SA11AI_781910626
+nvidia	khanna	Alvarez, Jesus	2026-05-18	100.00	committee	Nvidia Corp / Systems Engineer	NVIDIA CORP (C00401224 file 2034262)	agree	C00503185 file 2016366 line 91
+nvidia	khanna	Alvarez, Jesus	2026-06-30	25.00	committee	Nvidia Corp / Systems Engineer	NVIDIA CORP (C00401224 file 2034264)	agree	C00503185 file 2016366 line 93
+nvidia	khanna	ANAND, SATISH	2026-05-30	50.00	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034262 tran SA11AI_804234870
+nvidia	khanna	AZZAM, OMAR	2026-07-17	100.00	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034267 tran SA11AI_816933228
+nvidia	khanna	BARCLAY, BRANDON	2025-06-11	10.00	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_718345383
+nvidia	khanna	Byrne, William	2026-03-27	1000.00	committee	NVIDIA / Director	-	one source only (committee; not earmarked)	C00503185 file 1964721 line 1032
+nvidia	khanna	Byrne, William	2026-05-01	2500.00	committee	NVIDIA / Director	-	one source only (committee; not earmarked)	C00503185 file 1978561 line 260
+nvidia	khanna	Byrne, William	2026-05-01	1000.00	committee	NVIDIA / Director	-	one source only (committee; not earmarked)	C00503185 file 1978561 line 1479
+nvidia	khanna	CHAPMAN, ROBERT	2025-02-20	100.00	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_692273569
+nvidia	khanna	CHAPMAN, ROBERT	2025-04-25	100.00	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_708942506
+nvidia	khanna	Countouris, Cynthia	2025-04-22	20.00	committee	Nvidia / Tech	NOT EMPLOYED (C00401224 file 1909062)	differ	C00503185 file 1901934 line 347
+nvidia	khanna	HAGOG, MOSTAFA	2026-05-10	25.00	platform	NVIDIA / COMPUTER ENGINEERING	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034262 tran SA11AI_798841726
+nvidia	khanna	Hagog, Mostafa	2026-05-29	25.00	committee	Nvidia / Computer Engineering	-	one source only (committee; not earmarked)	C00503185 file 2016366 line 1688
+nvidia	khanna	Hagog, Mostafa	2026-06-29	25.00	committee	Nvidia / Computer Engineering	-	one source only (committee; not earmarked)	C00503185 file 2016366 line 1689
+nvidia	khanna	Hagog, Mostafa	2026-07-15	25.00	committee	Nvidia / Computer Engineering	NVIDIA (C00401224 file 2034267)	agree	C00503185 file 2025567 line 3038
+nvidia	khanna	Hagog, Mostafa	2026-07-29	25.00	committee	Nvidia / Computer Engineering	-	one source only (committee; not earmarked)	C00503185 file 2025567 line 3040
+nvidia	khanna	Hagog, Mostafa	2026-08-09	50.00	committee	Nvidia / Computer Engineering	NVIDIA (C00401224 file 2034271)	agree	C00503185 file 2025567 line 3041
+nvidia	khanna	Hagog, Mostafa	2026-08-29	25.00	committee	Nvidia / Computer Engineering	-	one source only (committee; not earmarked)	C00503185 file 2025567 line 3043
+nvidia	khanna	Hagog, Mostafa	2026-09-29	25.00	committee	Nvidia / Computer Engineering	-	one source only (committee; not earmarked)	C00503185 file 2025567 line 3044
+nvidia	khanna	Jahshan, Jibran	2026-05-18	3500.00	committee	NVIDIA / Engineer	-	one source only (committee; not earmarked)	C00503185 file 2016366 line 2090
+nvidia	khanna	Jahshan, Jibran	2026-05-18	1500.00	committee	NVIDIA / Engineer	-	one source only (committee; not earmarked)	C00503185 file 2016366 line 2091
+nvidia	khanna	KALAVESHI, ADRIAN	2026-05-19	50.00	platform	NVIDIA / ENGINEERING MANAGER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034262 tran SA11AI_801160855
+nvidia	khanna	LI, XUESONG	2025-02-21	15.00	platform	NVIDIA CORP / ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_692527146
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-01-07	15.00	platform	NVIDIA / SW ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_683709089
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-01-31	15.00	platform	NVIDIA / SW ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_687587827
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-02-27	15.00	platform	NVIDIA / SW ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_694209785
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-03-21	15.00	platform	NVIDIA / SW ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_700285782
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-03-31	25.00	platform	NVIDIA / SW ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_703175899
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-04-17	15.00	platform	NVIDIA / SW ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_707210168
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-05-17	15.00	platform	NVIDIA / SW ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_713289172
+nvidia	khanna	MCCAFFREY, JONATHAN	2025-06-17	15.00	platform	NVIDIA / SW ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_719748329
+nvidia	khanna	McCaffrey, Jonathan	2025-07-17	15.00	committee	Nvidia / SW Engineer	NVIDIA (C00401224 file 1953256)	agree	C00503185 file 1920491 line 2747
+nvidia	khanna	McCaffrey, Jonathan	2025-08-17	15.00	committee	Nvidia / SW Engineer	NVIDIA (C00401224 file 1953256)	agree	C00503185 file 1920491 line 257
+nvidia	khanna	McCaffrey, Jonathan	2025-09-17	15.00	committee	Nvidia / SW Engineer	NVIDIA (C00401224 file 1953256)	agree	C00503185 file 1920491 line 2851
+nvidia	khanna	McCaffrey, Jonathan	2025-10-17	15.00	committee	NVIDIA Corporation / Software Engineer	NVIDIA (C00401224 file 1953256)	agree	C00503185 file 1940216 line 543
+nvidia	khanna	McCaffrey, Jonathan	2025-11-17	15.00	committee	NVIDIA Corporation / Software Engineer	NVIDIA (C00401224 file 1953256)	agree	C00503185 file 1940216 line 315
+nvidia	khanna	McCaffrey, Jonathan	2025-12-17	15.00	committee	NVIDIA Corporation / Software Engineer	NVIDIA (C00401224 file 1953256)	agree	C00503185 file 1940216 line 3883
+nvidia	khanna	McCaffrey, Jonathan	2026-01-08	50.00	committee	Nvidia / Social Worker	-	one source only (committee; not earmarked)	C00503185 file 1964721 line 3907
+nvidia	khanna	McCaffrey, Jonathan	2026-01-17	15.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 1949164)	agree	C00503185 file 1964721 line 3908
+nvidia	khanna	McCaffrey, Jonathan	2026-01-24	24.00	committee	Nvidia / Social Worker	-	one source only (committee; not earmarked)	C00503185 file 1964721 line 3910
+nvidia	khanna	McCaffrey, Jonathan	2026-02-17	15.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 1955709)	agree	C00503185 file 1964721 line 3911
+nvidia	khanna	McCaffrey, Jonathan	2026-03-17	15.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 2034257)	agree	C00503185 file 1964721 line 3913
+nvidia	khanna	McCaffrey, Jonathan	2026-04-17	15.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 2034260)	agree	C00503185 file 1978561 line 2310
+nvidia	khanna	McCaffrey, Jonathan	2026-05-17	15.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 2034262)	agree	C00503185 file 2016366 line 2672
+nvidia	khanna	McCaffrey, Jonathan	2026-06-17	15.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 2034264)	agree	C00503185 file 2016366 line 2674
+nvidia	khanna	McCaffrey, Jonathan	2026-06-30	25.00	committee	Nvidia / Social Worker	NVIDIA CORPORATION (C00401224 file 2034264)	agree	C00503185 file 2016366 line 2676
+nvidia	khanna	McCaffrey, Jonathan	2026-07-17	15.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 2034267)	agree	C00503185 file 2025567 line 5235
+nvidia	khanna	McCaffrey, Jonathan	2026-07-20	50.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 2034267)	agree	C00503185 file 2025567 line 5237
+nvidia	khanna	McCaffrey, Jonathan	2026-07-31	100.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 2034267)	agree	C00503185 file 2025567 line 5239
+nvidia	khanna	McCaffrey, Jonathan	2026-08-17	15.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 2034271)	agree	C00503185 file 2025567 line 5241
+nvidia	khanna	McCaffrey, Jonathan	2026-09-17	15.00	committee	Nvidia / Social Worker	NVIDIA (C00401224 file 2033365)	agree	C00503185 file 2025567 line 5243
+nvidia	khanna	MOHADDESS, SEYED	2026-09-22	10.00	platform	NVIDIA / PROGRAM MANAGER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2033365 tran SA11AI_837891721
+nvidia	khanna	OBERHEU, KENT	2025-03-05	50.00	platform	NVIDIA / UX DESIGNER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_696245439
+nvidia	khanna	Qadri, Syed Salman	2025-09-30	1000.00	committee	NVIDIA / Engineer	-	one source only (committee; not earmarked)	C00503185 file 1920491 line 1795
+nvidia	khanna	Qadri, Syed Salman	2025-12-15	2500.00	committee	NVIDIA / Engineer	-	one source only (committee; not earmarked)	C00503185 file 1940216 line 4861
+nvidia	khanna	Qadri, Syed Salman	2025-12-15	1000.00	committee	NVIDIA / Engineer	-	one source only (committee; not earmarked)	C00503185 file 1940216 line 4222
+nvidia	khanna	Qadri, Syed Salman	2026-04-24	500.00	committee	NVIDIA / Engineer	-	one source only (committee; not earmarked)	C00503185 file 1978561 line 2487
+nvidia	khanna	Qadri, Syed Salman	2026-07-16	250.00	committee	Nvidia / Engineer	SEELOZ (C00401224 file 2034267)	differ	C00503185 file 2025567 line 6712
+nvidia	khanna	Qadri, Syed Salman	2026-09-20	1000.00	committee	Nvidia / Engineer	-	one source only (committee; not earmarked)	C00503185 file 2025567 line 6714
+nvidia	khanna	RAJA, ADNAN	2026-05-18	100.00	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034262 tran SA11AI_800870027
+nvidia	khanna	RAJA, ADNAN	2026-06-02	15.00	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034264 tran SA11AI_804831829
+nvidia	khanna	ROBINSON, JOHN	2025-04-19	10.00	platform	NVIDIA / ENGINEERING MANAGER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_707522066
+nvidia	khanna	ROMERO, KATHRYN	2025-06-30	50.00	platform	NVIDIA / HR	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_722683333
+nvidia	khanna	ROMERO, KATHRYN	2025-10-31	50.00	platform	NVIDIA / HR	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_752825655
+nvidia	khanna	ROMERO, KATHRYN	2026-10-12	100.00	platform	NVIDIA / HR	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2038132 tran SA11AI_847450224
+nvidia	khanna	Sadiq, Asim	2026-09-27	500.00	committee	Nvidia / Engineer	-	one source only (committee; not earmarked)	C00503185 file 2025567 line 7324
+nvidia	khanna	TE NIJENHUIS, ROLAND	2026-07-19	15.00	platform	NVIDIA / IT BUSINESS APPLICATION ARCHITECT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034267 tran SA11AI_817450252
+nvidia	khanna	TE NIJENHUIS, ROLAND	2026-09-05	17.00	platform	NVIDIA / IT BUSINESS APPLICATION ARCHITECT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2033365 tran SA11AI_831959363
+nvidia	khanna	TE NIJENHUIS, ROLAND	2026-09-05	18.00	platform	NVIDIA / IT BUSINESS APPLICATION ARCHITECT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2033365 tran SA11AI_831959580
+nvidia	khanna	TE NIJENHUIS, ROLAND	2026-09-14	26.00	platform	NVIDIA / IT BUSINESS APPLICATION ARCHITECT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2033365 tran SA11AI_834920011
+nvidia	khanna	Vaidya, Ani	2026-09-28	1000.00	committee	Nvidia / Computer Engineer	-	one source only (committee; not earmarked)	C00503185 file 2025567 line 8637
+nvidia	scott	DU, WEIPING	2026-09-05	24.30	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit WinRed (C00694323) earmark file 2026143 tran A71C909327CA74D82903
+nvidia	scott	DU, WEIPING	2026-09-30	12.75	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit WinRed (C00694323) earmark file 2026143 tran A6F865F1A363F495F862
+nvidia	scott	Green, Jennifer	2026-10-06	45.90	platform	NVIDIA / hr	no committee line	one source only (platform)	conduit WinRed (C00694323) earmark file 2038450 tran A291FBDE3A57F40B985E
+nvidia	warren	BERLING, JONATHAN	2025-01-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_683347719
+nvidia	warren	BERLING, JONATHAN	2025-02-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_688612063
+nvidia	warren	BERLING, JONATHAN	2025-03-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_696123845
+nvidia	warren	BERLING, JONATHAN	2025-04-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_704811120
+nvidia	warren	BERLING, JONATHAN	2025-05-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_710987570
+nvidia	warren	BERLING, JONATHAN	2025-06-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_716987689
+nvidia	warren	BERLING, JONATHAN	2025-07-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_723842620
+nvidia	warren	BERLING, JONATHAN	2025-08-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_730297261
+nvidia	warren	BERLING, JONATHAN	2025-09-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_737649076
+nvidia	warren	BERLING, JONATHAN	2025-10-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_745960338
+nvidia	warren	BERLING, JONATHAN	2025-11-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_753845690
+nvidia	warren	BERLING, JONATHAN	2025-12-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_760209191
+nvidia	warren	BERLING, JONATHAN	2026-01-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1949164 tran SA11AI_766306101
+nvidia	warren	BERLING, JONATHAN	2026-02-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1955709 tran SA11AI_774730978
+nvidia	warren	BERLING, JONATHAN	2026-03-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034257 tran SA11AI_782395980
+nvidia	warren	BERLING, JONATHAN	2026-04-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034260 tran SA11AI_790310707
+nvidia	warren	BERLING, JONATHAN	2026-05-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034262 tran SA11AI_797500620
+nvidia	warren	BERLING, JONATHAN	2026-06-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034264 tran SA11AI_805633086
+nvidia	warren	Berling, Jonathan	2026-07-05	10.00	committee	NVIDIA / Software Engineer	NVIDIA (C00401224 file 2034267)	agree	C00500843 file 2048590 line 1402
+nvidia	warren	Berling, Jonathan	2026-08-05	10.00	committee	NVIDIA / Software Engineer	NVIDIA (C00401224 file 2034271)	agree	C00500843 file 2048590 line 1404
+nvidia	warren	Berling, Jonathan	2026-09-05	10.00	committee	NVIDIA / Software Engineer	NVIDIA (C00401224 file 2033365)	agree	C00500843 file 2048590 line 1406
+nvidia	warren	BERLING, JONATHAN	2026-10-05	10.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2038132 tran SA11AI_843796090
+nvidia	warren	GUZA, JACOB	2025-01-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_686644831
+nvidia	warren	GUZA, JACOB	2025-02-05	100.00	platform	NVIDIA / WEB DEVELOPER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_688765568
+nvidia	warren	GUZA, JACOB	2025-02-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_694072799
+nvidia	warren	GUZA, JACOB	2025-03-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_701871064
+nvidia	warren	GUZA, JACOB	2025-04-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_709229265
+nvidia	warren	GUZA, JACOB	2025-05-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_715175211
+nvidia	warren	GUZA, JACOB	2025-06-14	28.00	platform	NVIDIA / WEB DEVELOPER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_719286281
+nvidia	warren	GUZA, JACOB	2025-06-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_721766796
+nvidia	warren	GUZA, JACOB	2025-07-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_728278957
+nvidia	warren	GUZA, JACOB	2025-08-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_735538711
+nvidia	warren	GUZA, JACOB	2025-09-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_743252115
+nvidia	warren	GUZA, JACOB	2025-10-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_751601786
+nvidia	warren	GUZA, JACOB	2025-11-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_758476444
+nvidia	warren	GUZA, JACOB	2025-12-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_764452184
+nvidia	warren	GUZA, JACOB	2026-01-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1949164 tran SA11AI_772103885
+nvidia	warren	GUZA, JACOB	2026-02-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1955709 tran SA11AI_780515779
+nvidia	warren	GUZA, JACOB	2026-03-27	4.00	platform	NVIDIA / SOFTWARE ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034257 tran SA11AI_787752734
+nvidia	warren	Guza, Jacob	2026-04-27	4.00	committee	NVIDIA / Software Engineer	NVIDIA (C00401224 file 2034260)	agree	C00500843 file 1994840 line 7188
+nvidia	warren	Guza, Jacob	2026-05-27	4.00	committee	NVIDIA / Software Engineer	NVIDIA (C00401224 file 2034262)	agree	C00500843 file 1994840 line 7190
+nvidia	warren	Guza, Jacob	2026-06-27	4.00	committee	NVIDIA / Software Engineer	NVIDIA (C00401224 file 2034264)	agree	C00500843 file 1994840 line 7192
+nvidia	warren	Guza, Jacob	2026-07-27	4.00	committee	NVIDIA / Software Engineer	NVIDIA (C00401224 file 2034267)	agree	C00500843 file 2048590 line 7754
+nvidia	warren	Guza, Jacob	2026-08-27	4.00	committee	NVIDIA / Software Engineer	NVIDIA (C00401224 file 2034271)	agree	C00500843 file 2048590 line 7756
+nvidia	warren	Guza, Jacob	2026-09-27	4.00	committee	NVIDIA / Software Engineer	NVIDIA (C00401224 file 2033365)	agree	C00500843 file 2048590 line 7758
+nvidia	warren	LEVITES, YULIYA	2025-02-11	100.00	platform	NVIDIA / MARKETING	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_690354721
+nvidia	warren	LEVITES, YULIYA	2025-09-20	100.00	platform	NVIDIA / MARKETING	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_741370415
+nvidia	warren	MCGEE, LYNN	2025-01-07	10.00	platform	NVIDIA / PAYROLL ACCOUNTANT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_683750317
+nvidia	warren	MCGEE, LYNN	2025-03-15	10.00	platform	NVIDIA / PAYROLL ACCOUNTANT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_698700410
+nvidia	warren	MCGEE, LYNN	2025-07-16	5.00	platform	NVIDIA / PAYROLL ACCOUNTANT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_726138913
+nvidia	warren	MCGEE, LYNN	2025-09-28	10.00	platform	NVIDIA / PAYROLL ACCOUNTANT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1953256 tran SA11AI_743522141
+nvidia	warren	MCGEE, LYNN	2026-02-15	5.00	platform	NVIDIA / PAYROLL ACCOUNTANT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1955709 tran SA11AI_777215206
+nvidia	warren	MCGEE, LYNN	2026-04-10	5.00	platform	NVIDIA / PAYROLL ACCOUNTANT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034260 tran SA11AI_791357891
+nvidia	warren	MCGEE, LYNN	2026-05-31	10.00	platform	NVIDIA / PAYROLL ACCOUNTANT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034262 tran SA11AI_804536653
+nvidia	warren	MCGEE, LYNN	2026-08-12	12.50	platform	NVIDIA / PAYROLL ACCOUNTANT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2034271 tran SA11AI_824314296
+nvidia	warren	MCGEE, LYNN	2026-10-11	5.00	platform	NVIDIA / PAYROLL ACCOUNTANT	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 2038132 tran SA11AI_846866587
+nvidia	warren	SARKAR, AMBAR	2025-02-03	5.00	platform	NVIDIA / ENGINEER	no committee line	one source only (platform)	conduit ActBlue (C00401224) earmark file 1909062 tran SA11AI_688292300
+nvidia	warren	McIntyre, Bruce	2026-07-01	1000.00	committee	Nvidia (first filed, report 2024347; latest: Nuidiacarp) / Software Architect	-	one source only (committee; not earmarked)	C00500843 file 2048590 line 12832
+nvidia	warren	McIntyre, Bruce	2026-09-23	250.00	committee	Nvidia (first filed, report 2024347; latest: Nuidiacarp) / Software Architect	-	one source only (committee; not earmarked)	C00500843 file 2048590 line 12833
+nvidia (2020-2024)	khanna	SIKKA, HARBINDER	2019-12-03	500.00	committee	NVIDIA / DIRECTOR	-	one source only	C00503185 file 1375793 tran VN8J3F8CMQ2
+nvidia (2020-2024)	khanna	MERGET, DANIEL	2020-01-15	500.00	committee	NVIDIA / ENGINEER	-	one source only	C00503185 file 1384258 tran VN8J3F9MWK4
+nvidia (2020-2024)	khanna	VAIDYA, ANI	2020-09-19	1000.00	committee	NVIDIA CORP / COMPUTER ENGINEER	-	one source only	C00503185 file 1450499 tran VN8J3FQ5PX3
+nvidia (2020-2024)	khanna	VAIDYA, ANIRUDDHA SUDHIR	2020-11-08	1000.00	committee	NVIDIA CORP / COMPUTER ENGINEER	-	one source only	C00503185 file 1478948 tran VN8J3FVZPT3
+nvidia (2020-2024)	khanna	VAIDYA, ANIRUDDHA SUDHIR	2021-03-29	100.00	committee	NVIDIA CORP / COMPUTER ENGINEER	-	one source only	C00503185 file 1511244 tran VN8J3G0VT70
+nvidia (2020-2024)	khanna	VAIDYA, ANI SUDHIR	2021-05-12	100.00	committee	NVIDIA CORPORATION / COMPUTER ENGINEER	-	one source only	C00503185 file 1550644 tran VN8J3G27AD0
+nvidia (2020-2024)	khanna	VAIDYA, ANIRUDDHA	2022-02-25	100.00	committee	NVIDIA CORPORATION / COMPUTER ENGINEER	-	one source only	C00503185 file 1584699 tran VN8J3G7AXM0
+nvidia (2020-2024)	khanna	VAIDYA, ANIRUDDHA	2022-03-31	250.00	committee	NVIDIA CORPORATION / COMPUTER ENGINEER	NVIDIA CORPORATION (C00401224 file 1589733)	agree	C00503185 file 1584699 tran VN8J3G7R864
+nvidia (2020-2024)	khanna	VAIDYA, ANIRUDDHA SUDHIR	2022-06-29	200.00	committee	NVIDIA CORPORATION / COMPUTER ENGINEER	-	one source only	C00503185 file 1612874 tran VN8J3G8JC69
+nvidia (2020-2024)	khanna	VAIDYA, ANIRUDDHA SUDHIR	2022-09-13	250.00	committee	NVIDIA CORPORATION / COMPUTER ENGINEER	-	one source only	C00503185 file 1638859 tran VN8J3G97YD6
+nvidia (2020-2024)	khanna	VAIDYA, ANIRUDDHA SUDHIR	2023-03-28	1000.00	committee	NVIDIA CORPORATION / COMPUTER ENGINEER	-	one source only	C00503185 file 1698547 tran 8249724
+nvidia (2020-2024)	khanna	VAIDYA, ANIRUDDHA SUDHIR	2023-05-07	1000.00	committee	NVIDIA CORPORATION / COMPUTER ENGINEER	-	one source only	C00503185 file 1712772 tran 9081443
+nvidia (2020-2024)	khanna	QADRI, SYED SALMAN	2023-12-19	1000.00	committee	NVIDIA / ENGINEERING MANAGER	-	one source only	C00503185 file 1750344 tran 10490321
+nvidia (2020-2024)	khanna	ALBANESE, LANE ALLEN	2024-07-21	250.00	committee	NVIDIA / MANAGER	-	one source only	C00503185 file 1828358 tran 11342994
+nvidia (2020-2024)	khanna	PRITCHARD, MIKE	2024-09-11	500.00	platform	UCI & NVIDIA / RESEARCHER	UC IRVINE (C00503185 file 1828358)	differ	C00401224 file 1833806 tran SA11AI_636522588
+nvidia (2020-2024)	khanna	DAVE, JASMIN	2024-09-21	500.00	committee	NVIDIA / SENIOR DIRECTOR	-	one source only	C00503185 file 1828358 tran 11773897
+nvidia (2020-2024)	scott	WARNER, MICHAEL	2022-09-25	50.00	platform	NVIDIA / ENGINEERING	-	one source only	C00694323 file 1672783 tran A5E2185070B8645D3ABA
+nvidia (2020-2024)	warren	DAMSTEDT, BENJAMIN	2020-06-21	250.00	committee	NVIDIA / ATTORNEY	NVIDIA (C00401224 file 1427110)	agree	C00500843 file 1424879 tran 6976585
+nvidia (2020-2024)	warren	DAMSTEDT, BENJAMIN	2020-07-18	125.00	committee	NVIDIA / ATTORNEY	NVIDIA (C00401224 file 1434463)	agree	C00500843 file 1451061 tran 7009002
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2020-09-25	520.00	committee	NVIDIA CORP. / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1451061 tran 7065531
+nvidia (2020-2024)	warren	TELL, STEPHEN	2020-09-29	250.00	committee	NVIDIA / ENGINEER	NVIDIA (C00401224 file 1482832)	agree	C00500843 file 1451061 tran 7075072
+nvidia (2020-2024)	warren	DAMSTEDT, BENJAMIN	2020-10-11	37.00	committee	NVIDIA / ATTORNEY	-	one source only	C00500843 file 1557735 tran 7085893
+nvidia (2020-2024)	warren	DAMSTEDT, BENJAMIN	2020-10-11	500.00	committee	NVIDIA / ATTORNEY	NVIDIA (C00401224 file 1483193)	agree	C00500843 file 1557735 tran 7088139
+nvidia (2020-2024)	warren	TELL, STEPHEN	2020-10-14	62.00	committee	NVIDIA / ENGINEER	NVIDIA (C00401224 file 1483193)	agree	C00500843 file 1557735 tran 7090661
+nvidia (2020-2024)	warren	GUZA, JACOB	2022-10-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1685285 tran 13684486
+nvidia (2020-2024)	warren	GUZA, JACOB	2022-11-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1685285 tran 13708199
+nvidia (2020-2024)	warren	GUZA, JACOB	2022-12-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1685285 tran 13728787
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-01-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1698572 tran 13752967
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-02-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1698572 tran 13771032
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-03-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1698572 tran 13814457
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-04-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1711208 tran 13878286
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-05-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1711208 tran 13925963
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-06-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1711208 tran 13972902
+nvidia (2020-2024)	warren	DRULEA, OCTAVIAN	2023-07-19	50.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1729403 tran 14020977
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-07-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1729403 tran 14026493
+nvidia (2020-2024)	warren	DRULEA, OCTAVIAN	2023-08-10	50.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1729403 tran 14049048
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-08-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1729403 tran 14064436
+nvidia (2020-2024)	warren	DRULEA, OCTAVIAN	2023-09-26	28.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1729403 tran 14099238
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-09-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1729403 tran 14110355
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-10-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1746141 tran 14178862
+nvidia (2020-2024)	warren	DRULEA, OCTAVIAN	2023-10-28	50.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1746141 tran 14180620
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-11-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1746141 tran 14190118
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2023-12-06	400.00	committee	NVIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1746141 tran 14192959
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2023-12-06	904.00	committee	NVIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1746141 tran 14238547
+nvidia (2020-2024)	warren	GUZA, JACOB	2023-12-29	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1746141 tran 14229450
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-01-21	50.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1770752 tran 14263975
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-01-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1770752 tran 14276506
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2024-02-14	1630.00	committee	NVIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1770752 tran 14290348
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-02-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1770752 tran 14333274
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-03-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1770752 tran 14366582
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-04-27	4.00	committee	NVIDIA / ENGINEER	-	one source only	C00500843 file 1797179 tran 14424084
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2024-05-08	675.00	committee	NVIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1797179 tran 14420012
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2024-05-08	325.00	committee	NVIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1797179 tran 14420038
+nvidia (2020-2024)	warren	POULTON, JOHN	2024-05-08	350.00	committee	NVIDIA CORP / ENGINEER	-	one source only	C00500843 file 1797179 tran 14420006
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-05-27	4.00	committee	NVIDIA / ENGINEER	-	one source only	C00500843 file 1797179 tran 14449342
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-06-27	4.00	committee	NVIDIA / ENGINEER	-	one source only	C00500843 file 1797179 tran 14521259
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-06-28	28.00	committee	NVIDIA / ENGINEER	-	one source only	C00500843 file 1797179 tran 14538564
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-07-13	28.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1812571 tran 14574490
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-07-22	7.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1812571 tran 14584721
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-07-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1812571 tran 14600306
+nvidia (2020-2024)	warren	DRULEA, OCTAVIAN	2024-08-14	28.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1812571 tran 14643432
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-08-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1825551 tran 14675073
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-09-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1825551 tran 14744810
+nvidia (2020-2024)	warren	DRULEA, OCTAVIAN	2024-10-13	50.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1839604 tran 14769527
+nvidia (2020-2024)	warren	MCGEE, LYNN	2024-10-25	28.00	committee	NVIDIA / PAYROLL ACCOUNTANT	-	one source only	C00500843 file 1861883 tran 14794647
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-10-27	4.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1861883 tran 14793012
+nvidia (2020-2024)	warren	GUZA, JACOB	2024-11-02	35.00	committee	NVIDIA / SOFTWARE ENGINEER	-	one source only	C00500843 file 1861883 tran 14817553
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2020-10-23	520.00	committee	NUIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1557735 tran 7090859
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2021-03-22	541.00	committee	NUIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1557765 tran 13063729
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2021-02-08	541.00	committee	NUIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1557765 tran 7151636
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2021-05-03	100.00	committee	NUIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1557773 tran 13100747
+nvidia (2020-2024)	warren	MCINTYRE, BRUCE	2021-05-03	441.00	committee	NUIDIA CORP / SOFTWARE ARCHITECT	-	one source only	C00500843 file 1557773 tran 13105187

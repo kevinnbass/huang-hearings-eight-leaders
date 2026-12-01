@@ -188,17 +188,17 @@ card	part	printed	kind	ref	fmt
 4	body	9	literal	page count	
 5	head	$12,500	fact	lob_nv_floor	usd
 5	head	$1,500	fact	lob_meeks_a_total	usd
-5	body	$14,125	fact	lob_mast_n_total	usd
+5	body	$14,375	fact	lob_mast_n_total	usd
 5	body	$0	literal	lob_mast_a_total is 0 (lobbyists.tsv)	
 5	body	$14,650	fact	lob_meeks_n_total	usd
 5	body	$1,500	fact	lob_meeks_a_total	usd
-5	body	14	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BROWNSTEIN HYATT FARBER SCHRECK, LLP :: lobbyists	int
+5	body	15	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BROWNSTEIN HYATT FARBER SCHRECK, LLP :: lobbyists	int
 5	body	3	fact	lob_mast_n_named_people	int
 5	body	$1,500	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BROWNSTEIN HYATT FARBER SCHRECK, LLP :: named_usd	usd
 5	body	$4,500	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BROWNSTEIN HYATT FARBER SCHRECK, LLP :: firm_pac_usd	usd
 5	body	Sept. 2025	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BROWNSTEIN HYATT FARBER SCHRECK, LLP :: first	my
 5	body	Aug. 2026	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BROWNSTEIN HYATT FARBER SCHRECK, LLP :: last	my
-5	body	$11,125	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BROWNSTEIN HYATT FARBER SCHRECK, LLP :: usd	usd
+5	body	$11,375	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BROWNSTEIN HYATT FARBER SCHRECK, LLP :: usd	usd
 5	body	1	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BGR GOVERNMENT AFFAIRS :: lobbyists	int
 5	body	March 2026	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BGR GOVERNMENT AFFAIRS :: first	my
 5	body	$3,000	cell	lobbyists_firms.tsv :: member=mast && side=nvidia && firm=BGR GOVERNMENT AFFAIRS :: usd	usd
@@ -214,7 +214,7 @@ card	part	printed	kind	ref	fmt
 5	body	Sept. 2026	cell	lobbyists_firms.tsv :: member=meeks && side=anthropic && firm=THORN RUN PARTNERS :: first	my
 5	body	$1,500	cell	lobbyists_firms.tsv :: member=meeks && side=anthropic && firm=THORN RUN PARTNERS :: usd	usd
 5	body	3	fact	lob_named_all	int
-5	body	30	fact	lob_people_all	int
+5	body	31	fact	lob_people_all	int
 5	body	48	literal	48-hour notices (FEC Form 6)	
 5	body	Oct. 14	fact	cov_mast_rep_max	dshort
 5	body	Oct. 29	fact	cov_mast_notice	dshort
@@ -270,6 +270,7 @@ card	part	printed	kind	ref	fmt
 7	body	July 17, 2026	date	landmarks.tsv :: n=7 :: date	dlong
 7	body	$20 million	literal	page:anthropic-publicfirst-20260721.html	
 7	body	$20 million	literal	page:anthropic-publicfirst-20260721.html	
+7	body	12	fact	pfa_stated_n	int
 7	body	Aug. 19	fact	ad_start	dshort
 7	body	Sept. 2, 2026	fact	ad_end	dlong
 7	body	38	fact	ad_zips	int
@@ -277,8 +278,6 @@ card	part	printed	kind	ref	fmt
 7	body	$25,000	fact	ad_max	usd
 7	body	5	fact	tv_aired_n	int
 7	body	$5,725	fact	tv_aired_usd	usd
-7	body	Sept. 8, 2026	date	landmarks.tsv :: n=8 :: date	dlong
-7	body	6	literal	card number	
 7	body	Sept. 18, 2026	date	landmarks.tsv :: n=9 :: date	dlong
 7	body	9	literal	card number	
 7	body	7	literal	page number	
@@ -329,6 +328,9 @@ card	part	printed	kind	ref	fmt
 9	body	$5,725	fact	tv_aired_usd	usd
 9	body	Aug. 23	fact	tv_first_air	dshort
 9	body	30	literal	day of fact tv_last_air	
-9	body	38	fact	lob_confirm_n	int
+9	body	39	fact	lob_confirm_n	int
+9	body	two	fact	doubt_n	word
+9	body	$500	fact	doubt_nvidia_usd	usd
+9	body	$250	fact	doubt_anthropic_usd	usd
 9	body	9	literal	page number	
 9	body	9	literal	page count	
