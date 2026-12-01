@@ -8,12 +8,17 @@ A record shows dates, not a motive. A lobbying report names a bill, not a positi
 
 ## Known faults in these versions
 
-What is known and not yet fixed in the versions in this copy (2; from [`docs/KNOWN_ISSUES.tsv`](docs/KNOWN_ISSUES.tsv)): faults found by a reader round, and limits that only later filings can lift. Read a card with the rows that touch it.
+What is known and not yet fixed in the versions in this copy (7; from [`docs/KNOWN_ISSUES.tsv`](docs/KNOWN_ISSUES.tsv)): faults found by a reader round, and limits that only later filings can lift. Read a card with the rows that touch it.
 
 | Set | Version | Card | Fault | Status | Found by |
 |---|---|---|---|---|---|
 | All five sets | current | all | A limit, not a fault: every figure here is from the reports on file on Nov. 26-30, 2026. The committees' post-general reports (due Dec. 3, 2026) and the lobbyists' contribution reports for July-December 2026 (due Jan. 30, 2027) can add gifts on either side or change these figures. | stands until those reports are filed and read | the sets' own statements of their filings on file |
-| Select Committee on the CCP | v11 | 3 | Card 3 no longer carries two sentences of v10: "All 22 file California addresses." and "Nvidia's own lobbying reports give its address as Santa Clara, Calif." (cut to fit). Its table still gives "Givers in California, as filed: 22 of 22", and it still says Khanna's House website lists Nvidia's headquarters among his district's sites. | under review in reader round 7 | the coordinator, comparing v10 and v11 |
+| House Foreign Affairs | v11 | 5, 9 | A gift that meets the card's own rule is missing: $250 to Mast for Congress on Sept. 29, 2025 (FEC file 1920222, transaction SA11A.660778) from a lobbyist at a firm registered for Nvidia, whose double surname the committee filed without its hyphen. With it Mast's figure from Nvidia's firms is $14,375, not $14,125 (by the lobbyists' own reports alone it stays $12,625); the counts of lobbyists and of gifts re-read rise by one. The headline ('over $12,500 each') holds on every basis. | found in reader round 7; name matching is being re-measured for all eight leaders and both companies; fix in the next version | reader round 7, numbers reader |
+| All eight | v11 | 1, 13 | The same $250 gift is missing from the lobbyists' totals: the eight's $63,150 from Nvidia's firms is at least $250 low. Other gifts may be missing for the same cause (a name filed in another spelling) on either company's side until the re-measurement is done. | re-measurement running; fix in the next version | reader round 7 (Foreign Affairs set); the coordinator |
+| Select Committee on the CCP | v11 | 10 | Card 10 repeats the series' lobbyist totals ($63,150 and $9,500), which are at least $250 low on Nvidia's side (see the combined set's row). The pair's own figures are not affected. | fix in the next version | the coordinator |
+| Senate Banking | v10 | 1 | 'In the 2020-2024 election cycles people who list Nvidia gave Warren $8,028' counts her Senate committee only. Warren for President, Inc. (C00693234) received a further $5,377 in 46 gifts from 24 people who list Nvidia, Jan. 3 to March 23, 2020 (FEC bulk file, 2020 cycle). The Anthropic side is $0 either way. Earlier-years figures for the other leaders may be narrower than their wording in the same way. | found in reader round 7; every leader's committees in the earlier cycles are being listed and counted for both companies; fix in the next version | reader round 7, numbers reader |
+| All eight | v11 | 12 | The same earlier-years figure for Warren ($8,028) counts her Senate committee only (see the Banking set's row). | fix in the next version | the coordinator |
+| Senate Banking | v10 | 9 | Two neighbouring sentences each carry a $23,000 figure for different groups of gifts (six lobbyists' gifts of 2023-2026; four gifts of August 2026 including a firm PAC's). Each is right; side by side they read as one sum. | both round-7 readers; reworded in the next version | reader round 7 |
 
 ## The combined set: 17 cards on all eight leaders
 
@@ -110,7 +115,7 @@ A lobbyist's gift is the lobbyist's own money; most of these lobbyists were not 
 lobbies for many clients; these sums are never added to the employer-listed totals above; and the lobbyists' reports for July to
 December 2026 are due Jan. 30, 2027.
 
-**Known faults touching these figures:** 1 of the 2 rows in [Known faults in these versions](#known-faults-in-these-versions) (row 1 of that table).
+**Known faults touching these figures:** 5 of the 7 rows in [Known faults in these versions](#known-faults-in-these-versions) (rows 1, 2, 3, 4, 7 of that table).
 
 Chip-export bills the eight sponsor or cosponsor (16 measures), and how many lobbying reports filed for each company name each
 (the bill, its companion in the other chamber, or its title; counts in the order of the bills; from
