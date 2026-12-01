@@ -1,0 +1,11 @@
+id	date	lane	kind	label	list_text	source	phrase
+L01	2025-06-25	committee	hearing	Clark testifies	Anthropic’s co-founder Jack Clark testifies to the select committee; both question him	pages/hearing-20250625-transcript-nvstore.txt	Wednesday, June 25, 2025
+L02	2026-01-07	khanna	statement	Ranking member	Khanna is named ranking member of the committee	pages/khanna-ranking-member-20260107.txt	APPOINTED RANKING MEMBER
+L03	2026-04-09	khanna	event	With Huang at Stanford	Khanna and Huang speak at a Stanford event on U.S. leadership in AI	pages/stanford-20260409-event.txt	Thursday, Apr 09, 2026
+L04	2026-08-10	khanna	letter	Letter to Amodei	Khanna signs a letter asking Anthropic to release its incident logs	pages/khanna-letter-amodei-20260810.txt	August 10, 2026
+L05	2026-09-17	khanna	statement	“Compel”	Khanna says Anthropic has not committed to testify	pages/khanna-select-dems-20260917.txt	September 17, 2026
+L06	2026-11-04	committee	letter	Letters to Huang	The three chairmen ask Huang to brief their committees	pages/chairmen-letter-20261104.txt	November 4, 2026
+L07	2026-11-12	committee	letter	Second request	Second request to Huang; the chairmen name four chip bills	pages/chinaselect-20261112-second-request.txt	November 12, 2026
+L08	2026-11-17	committee	statement	Huang agrees	Huang agrees to a transcribed interview on Dec. 1	pages/intel-20261117-press.txt	November 17, 2026
+L09	2026-12-01	committee	hearing	Dec. 1	Huang before the three committees	pages/intel-20261117-press.txt	December 1st
+L10	2026-08-05	moolenaar	ads	Ad naming Moolenaar	Public First Action, which Anthropic says it gave $40 million, runs an ad naming Moolenaar to Aug. 25; Anthropic says the gifts “cannot be used to influence the election of any candidate”	pages/repo-ad-moolenaar-mi2.txt	First shown: Aug 5, 2026

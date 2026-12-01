@@ -176,6 +176,29 @@ for (k, b), c in sorted(CC.items(), key=lambda x: NB.get((x[0][0], x[0][1]), {})
     bills.append([k, b, nb['code'], c['family'], nb['title'], c['role'], nb['role_date'], nb['original'], nb['introduced'], c['companion'],
                   c['a_own'], c['a_companion_only'], c['a_either'], c['a_either_in_house'], c['a_either_outside'], c['a_quarters_either'],
                   c['n_either'], ' '.join(uu), PLAIN[b][0], PLAIN[b][1]])
+# v11 (audit-r6 read_n hpsci-4-48/-52; brief B1): the members' chip-export bills that the project table misses (chip-bills-gap-20261130 leaders.tsv:
+#      H.R. 6322 for Crawford). A bill named in no report enters with zero counts; its plain words rest on its CRS summary (checked against the status file).
+PLAIN['H.R. 6322'] = ('rewards for export-control whistleblowers',
+                      'whistleblower incentive program and establishes whistleblower protections for individuals who provide information')
+have = {(b[0], b[1]) for b in bills}
+CGL = rd(P / 'chipgap-leaders.tsv')
+for r in sorted([r for r in CGL if r['leader'] in KEYS], key=lambda r: r['date']):
+    if (r['leader'], r['bill']) in have:
+        old = next(b for b in bills if b[0] == r['leader'] and b[1] == r['bill'])
+        assert old[6] == r['date'] and int(old[12]) == int(r['anthropic_reports_naming_family']) - (2 if r['bill'] == 'H.R. 5885' else 0), (r['bill'], old[6], old[12])   # H.R. 5885: the measure counts the 2 by title only
+        assert int(old[16]) == int(r['nvidia_reports_naming_family']), r['bill']
+        continue
+    assert r['anthropic_reports_naming_family'] == '0' and r['nvidia_reports_naming_family'] == '0', 'a bill added here is named in no report (brief B1)'
+    import xml.etree.ElementTree as ET
+    x = ET.parse(P / f'BILLSTATUS-119{r["bill"].replace("H.R. ", "hr").replace("S. ", "s")}.xml').getroot().find('bill')
+    cos = [c for c in x.findall('cosponsors/item') if c.findtext('bioguideId') == KEYS[r['leader']]]
+    assert len(cos) == 1 and cos[0].findtext('sponsorshipDate') == r['date']
+    rel = [f'{"S." if i.findtext("type") == "S" else "H.R."} {i.findtext("number")}' for i in x.findall('relatedBills/item')]
+    bills.append([r['leader'], r['bill'], r['bill'].replace('H.R. ', 'hr').replace('S. ', 's'), r['family'], r['title'], 'cosponsor', r['date'],
+                  str(cos[0].findtext('isOriginalCosponsor') == 'True'), x.findtext('introducedDate'), '; '.join(rel), '0', '0', '0', '0', '0', '', '0', '',
+                  PLAIN[r['bill']][0], PLAIN[r['bill']][1]])
+assert sorted(b[1] for b in bills if b[0] == 'crawford') == sorted(r['bill'] for r in CGL if r['leader'] == 'crawford') and not [b for b in bills if b[0] == 'himes']
+bills.sort(key=lambda b: (b[0], b[6]))
 w('bills.tsv', ['member', 'bill', 'code', 'family', 'title', 'role', 'role_date', 'original_cosponsor', 'introduced', 'companion', 'anthropic_reports_own_number',
                 'anthropic_reports_companion_only', 'anthropic_reports_either', 'in_house', 'outside', 'quarters', 'nvidia_reports_either', 'report_uuids', 'plain', 'plain_source_phrase'], bills)
 reps = []
@@ -598,30 +621,42 @@ print('v8 tables written')
 # (a) lobbyists' and firm PACs' gifts to the two, Anthropic's firms and Nvidia's firms: copied by script from the lobbyists-both measurement
 #     (pages/lobbyists-both-by_member.tsv, -gifts.tsv; sha256 in SOURCES.tsv) with each counted line confirmed on the filings (tables/lobby_confirm.tsv)
 LBM = {r['member']: r for r in rd(P / 'lobbyists-both-by_member.tsv')}
-LBG = [r for r in rd(P / 'lobbyists-both-gifts.tsv') if r['member'] in KEYS and r['status'] == 'counted']
+# v10: the corrected (v2) measurement: counted yes/no, item_class, gift_date (individual: the receiving committee's date; PAC: the PAC's own report, ruling R199)
+LBG = [r for r in rd(P / 'lobbyists-both-gifts.tsv') if r['member'] in KEYS and r['counted'] == 'yes']
 LBC = rd(T / 'lobby_confirm.tsv')
 LBL = rd(T / 'lobby_confirm_lake.tsv')
-assert len(LBC) == len(LBG) and all(c['ld203_item_confirmed'] == 'yes' and c['fec_line_confirmed'] in ('yes', 'n/a') for c in LBC)
+assert len(LBC) == len(LBG) and all(c['ld203_item_confirmed'] == 'yes' and c['fec_line_confirmed'] in ('yes', 'n/a') and c['pac_report_confirmed'] in ('yes', 'n/a') for c in LBC)
 assert all(any(l['giver'] == c['giver'] and float(l['usd']) == float(c['usd']) for l in LBL) for c in LBC if c['fec_line_confirmed'] == 'n/a')
 FIRM = {'NAVIGATORS GLOBAL LLC (FORMERLY DC NAVIGATORS, LLC)': 'Navigators Global', 'BALLARD PARTNERS': 'Ballard Partners', 'TIBER CREEK GROUP': 'Tiber Creek Group',
         'BROWNSTEIN HYATT FARBER SCHRECK, LLP': 'Brownstein Hyatt Farber Schreck', 'THORN RUN PARTNERS': 'Thorn Run Partners'}
+COV = [r for r in rd(P / 'lobbyists-both-coverage.tsv') if r['member'] in KEYS]
 lbo = []
 for k in KEYS:
     b = LBM[k]
+    cv = sorted(r['coverage_end'] for r in COV if r['member'] == k)
     for side in ('anthropic', 'nvidia'):
         gs = [g for g in LBG if g['member'] == k and g['client_side'] == side]
         tot = sum(float(g['amount']) for g in gs)
         assert abs(tot - float(b[f'{side}_total_usd'])) < 0.005 and len(gs) == int(b[f'{side}_total_gifts'])
         named = sum(float(g['amount']) for g in gs if g['named_for_client_that_quarter'] == 'yes')
-        fpac = sum(float(g['amount']) for g in gs if g['firm_pac'] == 'yes')
+        fpac = sum(float(g['amount']) for g in gs if g['item_class'] == 'firm PAC contribution')
+        own = sum(float(g['amount']) for g in gs if g['on_lobbyist_report'] == 'yes')
         assert abs(named - float(b[f'{side}_named_usd'])) < 0.005 and abs(fpac - float(b[f'{side}_firmpac_usd'])) < 0.005
-        from24 = sum(float(g['amount']) for g in gs if g['committee_date'] >= '2024-01-01')
+        assert abs(own - float(b[f'{side}_lobbyist_reports_basis_usd'])) < 0.005
+        from24 = sum(float(g['amount']) for g in gs if g['gift_date'] >= '2024-01-01')
+        own24 = sum(float(g['amount']) for g in gs if g['gift_date'] >= '2024-01-01' and g['on_lobbyist_report'] == 'yes')
+        assert abs(from24 - float(b[f'{side}_from2024_total_usd'])) < 0.005 and abs(own24 - float(b[f'{side}_from2024_lobbyist_reports_basis_usd'])) < 0.005
         lbo.append([k, side, f'{tot:.2f}', len(gs), f'{named:.2f}', f'{tot - named - fpac:.2f}', f'{fpac:.2f}', f'{from24:.2f}',
                     '; '.join(sorted({FIRM[g['firm']] for g in gs})), '; '.join(sorted({g['giver'].title() for g in gs if g['named_for_client_that_quarter'] == 'yes'})),
-                    min((g['committee_date'] for g in gs), default=''), max((g['committee_date'] for g in gs), default=''),
-                    '; '.join(f"{g['giver']} {g['committee_date']} {float(g['amount']):.2f} LD-203 {g['ld203_filing_uuid'][:8]} / {g['fec_filing_and_line'][:60]}" for g in gs),
-                    'pages/lobbyists-both-by_member.tsv; pages/lobbyists-both-gifts.tsv; tables/lobby_confirm.tsv'])
-w('lobbyists_both.tsv', ['member', 'side', 'usd', 'gifts', 'named_usd', 'other_usd', 'firm_pac_usd', 'usd_from_2024', 'firms', 'named_lobbyists', 'first', 'last', 'lines', 'source'], lbo)
+                    min((g['gift_date'] for g in gs), default=''), max((g['gift_date'] for g in gs), default=''),
+                    '; '.join(f"{g['giver']} {g['gift_date']} ({g['gift_date_basis']}) {float(g['amount']):.2f} LD-203 {g['ld203_filing_uuid'][:8]} / {g['fec_filing_and_line'][:60]}" for g in gs),
+                    'pages/lobbyists-both-by_member.tsv; pages/lobbyists-both-gifts.tsv; tables/lobby_confirm.tsv',
+                    f'{own:.2f}', f'{tot:.2f}', f'{own24:.2f}', b[f'{side}_named_usd'], cv[0], cv[-1], '2023-01-01', '2026-06-30'])
+w('lobbyists_both.tsv', ['member', 'side', 'usd', 'gifts', 'named_usd', 'other_usd', 'firm_pac_usd', 'usd_from_2024', 'firms', 'named_lobbyists', 'first', 'last', 'lines', 'source',
+                         'usd_lobbyist_reports_only', 'usd_with_committee_reports', 'usd_from_2024_lobbyist_reports_only', 'named_usd_v2', 'committee_coverage_from', 'committee_coverage_to',
+                         'gifts_from', 'ld203_through'], lbo)
+w('lobbyist_coverage.tsv', ['member', 'committee_id', 'committee', 'role', 'last_report', 'report_coverage_end', 'last_notice_line_date', 'coverage_end', 'source'],
+  [[r['member'], r['committee_id'], r['committee'], r['role'], r['last_report'], r['report_coverage_end'], r['last_notice_line_date'], r['coverage_end'], 'pages/lobbyists-both-coverage.tsv'] for r in COV])
 # (b) the small-gift rule, each part from the FEC's own pages (saved by tools/fetch.py, sha256 in SOURCES.tsv)
 RULE = [('candidate committee: itemize over $200 in the election cycle', 'Aggregates over $200 when added to other contributions received from the same source during the election cycle', 'fec-help-cand-individual-contributions.html'),
         ('itemized entry carries employer', 'It includes the name, mailing address, employer, and occupation of the individual', 'fec-help-cand-individual-contributions.html'),
@@ -638,7 +673,7 @@ for r in RC9:
     if r['item'].startswith('lobbyist gift'):
         firm = re.search(r'\d{4}-\d\d-\d\d (.+?) for ', r['lines']).group(1)
         gs = [g for g in LBG if g['member'] == 'crawford' and g['firm'] == firm]
-        alln = sum(float(g['amount']) for g in gs); f24 = sum(float(g['amount']) for g in gs if g['committee_date'] >= '2024-01-01')
+        alln = sum(float(g['amount']) for g in gs); f24 = sum(float(g['amount']) for g in gs if g['gift_date'] >= '2024-01-01')
         r['this_set_usd'] = f'{alln:.2f}'
         r['reason'] = ('same gift, same rule (v9: lobbyists of both companies counted by one rule; card 2)' if abs(alln - float(r['repository_usd'])) < 0.005 else
                        f'this set counts from Jan. 2023 ({alln:.2f}); the repository from 2024 ({f24:.2f} here on its basis)')

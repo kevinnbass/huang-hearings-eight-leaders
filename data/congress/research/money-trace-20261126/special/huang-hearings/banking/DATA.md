@@ -59,3 +59,16 @@ facts gain nv_* (Nvidia side), nrsc_rest_memo, nrsc_rest_direct, anthropac_samed
 - tables/nvidia_reports_bills.tsv: now all Nvidia reports on file (2025 Q1-2026 Q3, 36); the v7 window kept in nvidia_reports_oct2025_sep2026.
 - facts.tsv: nv_scott_* / nv_warren_* now the like-for-like figures (82.95, 709.50); the committees'-own-reports reading under nvown_*; lb_* lobbyist facts.
 - pair_summary.tsv: adds nvidia_employer_* and lobbyists_{anthropic,nvidia}_firms_* columns and lobbyists_basis.
+
+## v9 (2026-11-30): measurement v2, reader round 5
+- tables/lobbyist_gifts.tsv, lobbyists_by_member.tsv: now from the corrected measurement (v2 schema: counted yes/no, item_class, gift_date by rule R199, on_lobbyist_report, from_2024).
+- tables/lobbyist_coverage.tsv: Scott's and Warren's rows of lobbyists-both-20261130/tables/coverage.tsv (every report and 48-hour notice on file, per committee).
+- tables/employer_source_pairs.tsv, employer_source_summary.tsv (tools/employer_sources.py, run before build_tables.py): every counted gift found in both a platform's (ActBlue, WinRed) and the committee's report, both employers; 8 Anthropic side, 14 Nvidia side, 0 differ. employer_source_lake_2020_2024.txt caches the lake's answer keyed by the query's sha256.
+- facts.tsv: lb_*_from2024_usd, lb_*_from2024_ld203_usd, lb_*_cov_*, lb_scott_firmpac_date, fund_q3_*, tg_* (trade-group PACs), es_* (employer source).
+- pair_summary.tsv: adds lobbyists_*_firms_from2024_usd, _from2024_ld203_usd, lobbyists_own_reports_only_note, lobbyists_coverage, trade_group_pacs_to_member, employer_source_pairs.
+
+## v10 (2026-11-30): reader round 6, chip-export bills, Nvidia spelling and refunds
+- tables/chip_bills_banking.tsv: Senate chip-export measures (special/chip-bills-gap-20261130 bills.tsv, class in) sent to Banking: report counts both companies, Warren's role, Senate passage date; drives card 6's "also sent to Banking" note.
+- tables/nvidia_side_gifts.tsv gains Warren's two first-filed lines (note column: first-filed rule R11); tables/nvidia_side_2020_2024.tsv gains five misspelt 2020-21 lines and one refund row (negative amount, kind "counted (refund of the gift of ...)"). Source: nvidia-side-20261130/spelling-v2.
+- facts: nv7_<who>_early_refund_usd/_n, nv7_<who>_firstfiled_n/_usd, lb_<who>_<side>_cmte_only_n/_lobbyist_usd/_lobbyist_n/_firmpac_usd, cb_*. nvown_* (latest versions, word NVIDIA only) is not the counted figure.
+- pair_summary.tsv gains nvidia_employer_own_reports_usd, _conduit_only_usd, _2020_2024_usd, _2020_2024_refunds_netted_usd, _first_filed_lines, _basis, lobbyists_<side>_firms_cmte_only_lobbyist_usd / _cmte_only_firmpac_usd.

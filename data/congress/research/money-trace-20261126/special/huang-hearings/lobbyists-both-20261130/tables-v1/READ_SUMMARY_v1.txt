@@ -1,0 +1,75 @@
+LOBBYISTS' GIFTS TO THE EIGHT HUANG-HEARING LEADERS, ANTHROPIC AND NVIDIA COUNTED THE SAME WAY (measured 2026-11-30)
+
+Rule (one rule, both companies, all eight). A gift counts on a company's side when the giver is a lobbyist at, or the PAC of, a
+firm with a lobbying registration in force for that company on the gift's date (the client's effective date on the firm's LD-1/LD-2
+to any termination), and the gift is to one of the member's own committees (campaign, joint fundraising, leadership PAC). It is read
+from the lobbyist's or firm's own LD-203 (current version, filed Jan. 2023 to the mid-year 2026 reports) or, where no LD-203 item
+matches, from the receiving committee's own FEC report (project ruling R14). Split as in the three-chairmen repository: "named" = a
+lobbyist whom the firm's LD-1/LD-2 for that client names for the quarter of the gift; "other" = another lobbyist at the firm;
+"firm PAC" = the outside firm's own report or PAC. The company's own PAC (AnthroPAC, NVPAC) is shown apart, never added. Dated by the
+receiving committee (the LD-203 date beside it); no test changes when the committee's date is used instead.
+
+                  ANTHROPIC'S FIRMS                              NVIDIA'S FIRMS
+                  named   other   firm PAC  total  (gifts)       named   other    firm PAC  total    (gifts)
+  Mast            0       0       0         $0     (0)           1,500   9,125    4,500     $15,125  (19)
+  Meeks           0       1,500   0         $1,500 (2)           0       13,650   973       $14,623  (18)
+  Crawford        3,500   2,500   0         $6,000 (2)           0       1,500    0         $1,500   (2)
+  Himes           0       500     0         $500   (1)           0       1,000    1,000     $2,000   (2)
+  Moolenaar       0       0       0         $0     (0)           2,625   250      0         $2,875   (4)
+  Khanna          0       0       0         $0     (0)           0       0        0         $0       (0)
+  Scott           0       1,500   0         $1,500 (2)           2,500   23,000   2,500     $28,000  (8)
+  Warren          0       0       0         $0     (0)           0       0        0         $0       (0)
+  The eight       3,500   6,000   0         $10,000 (7)          6,625   48,525   8,973     $64,123  (53)
+                  (Meeks's Nvidia firm-PAC figure is $973.31; the eight's Nvidia total $64,123.31.)
+Of these, on the committees' reports only (no LD-203 yet: July-Dec. 2026 reports are due Jan. 30, 2027, or the lobbyist's LD-203
+omits the line): Anthropic Meeks $1,500 (Thorn Run, Sept. 2026), Scott $1,000 (Kountoupes, Sept. 21, 2026); Nvidia Mast $1,500,
+Meeks $500, Scott $23,000 (Kuipers Blake $12,000, Norman Brownstein $5,000, BGR's Hoffmann $3,500, Brownstein's PAC $2,500, Aug.-Sept.
+2026). On the LD-203s alone (through June 30, 2026): Anthropic $7,000 (Crawford 6,000, Himes 500, Scott 500); Nvidia $39,123.31 (Mast
+13,625, Meeks 14,123.31, Crawford 1,500, Himes 2,000, Moolenaar 2,875, Scott 5,000). In doubt: $1,000 to Mast from Vogel's Matthew
+Keelen (LD-203 Dec. 31, 2025; his committee shows Keelen's $1,000 on Aug. 4, 2025, a day before Vogel's Nvidia registration). Shown
+apart: AnthroPAC's $2,500 to Meeks (June 29, 2026, on Anthropic's LD-203). Not counted (gifts.tsv, 57 rows): gifts before a firm's
+registration (e.g. Navigators' Keiser to Mast and Moolenaar 2023-25; BGR's Pfrang to Moolenaar Mar.-June 2025; Brownstein to Scott 2023-24).
+
+Complete for: all eight, both companies, gifts dated Jan. 2023 to June 30, 2026 on LD-203s (16 registrants: 10 for Anthropic incl.
+in-house and Tower 19, 6 for Nvidia incl. in-house; 92 named lobbyists; 2,210 LD-203 reports pulled from lda.gov by registrant,
+each also in the lake's copy for 2023-25; 2026 cross-checked by an honoree search on all eight names), and the committees' reports
+through Oct. 14, 2026 (Sept. 30 for Scott's and Warren's committees; Warren's joint committee, Fight and Win Fund, only to Dec. 31, 2025).
+Not yet public: LD-203s for July-Dec. 2026 (due Jan. 30, 2027); Q4 2026 LD-2s naming lobbyists (due Jan. 20, 2027; Oct.-Dec. gifts
+cannot yet be put "named" or not); the committees' post-general reports (due Dec. 3, 2026). Not read: 48-hour notices for lobbyists'
+gifts; gifts under $200 a committee need not itemise (only an LD-203 shows them, e.g. Steinmetz's $125 to Mast via WinRed).
+
+Sentences each set could print (true under every reading; "a lobbyist's gift is the lobbyist's own; the reports do not show whether a
+client asked for it" once per set):
+ - hfac: "Lobbyists and PACs of firms registered for Nvidia gave Mast $13,625 by their own reports through June 2026 ($12,625 if
+   one $1,000 gift whose date is in doubt is left out; $1,500 from lobbyists named on the firms' Nvidia filings) and Meeks $14,123, none from a lobbyist named for Nvidia; lobbyists at firms
+   registered for Anthropic gave Mast nothing and Meeks nothing by their reports, and Meeks's committee lists $1,500 from two Thorn Run
+   Partners lobbyists in Sept. 2026, neither named for Anthropic."
+ - hpsci: "Lobbyists at firms registered for Anthropic gave Crawford $6,000 ($3,500 from Andy Keiser, named for Anthropic) and Himes
+   $500; at firms registered for Nvidia, Crawford $1,500 and Himes $2,000 (with the Brownstein firm's PAC), none from a lobbyist named
+   for Nvidia (Jan. 2023 to June 2026, and their committees' reports to Oct. 14, 2026)."
+ - china: "No lobbyist at a firm registered for Anthropic gave either leader anything; lobbyists at Nvidia's firms gave Moolenaar
+   $2,875 ($2,625 from one named for Nvidia) and Khanna nothing (Jan. 2023 to June 2026, and their committees' reports to Oct. 14)."
+ - banking: "Lobbyists and PACs of firms registered for Nvidia gave Scott $5,000 by their reports through June 2026 ($2,500 from a
+   lobbyist named for Nvidia) and $28,000 counting $23,000 his committees list in Aug.-Sept. 2026; at Anthropic's firms, $500 and $1,500,
+   none named. Warren: nothing from either side."
+ - all: "Counted the same way for both companies, lobbyists and PACs of firms registered for Nvidia gave the eight $39,123 by their own
+   reports through June 2026 ($38,123 without the gift in doubt) ($64,123 with gifts the committees list to Oct. 14), $6,625 from lobbyists named for Nvidia; at Anthropic's
+   firms, $7,000 ($10,000), $3,500 named. Khanna and Warren: none from either."
+
+What the sets print today that this contradicts or leaves one-sided:
+ 1. china card 10: "Nvidia lobbyists' gifts to Khanna were not searched." Now searched: $0 (both companies, LD-203s and his committee).
+ 2. banking card 9: "Gifts from lobbyists for either company were not searched." Searched: Scott Nvidia $28,000 ($5,000 by LD-203),
+    Anthropic $1,500; Warren $0.
+ 3. hpsci cards 1-2, 7: only Anthropic's side is given ($3,500 to Crawford); Nvidia's ($1,500 Crawford, $2,000 Himes) and Himes's $500
+    from Anthropic's Thorn Run are not. Card 7 gives the repository's Tiber Creek $1,000 to Crawford; from 2023 it is $1,500 (Lindsey
+    Ledwin, $500, June 30, 2023; the repository reads from 2024).
+ 4. hfac: no lobbyist figure on either side, though Mast ($13,625-15,125) and Meeks ($14,123-14,623) are the largest Nvidia-side sums.
+ 5. all card 16 ("Anthropic's PAC and lobbyists are not added to the totals"): true, but nothing on the cards gives either side's figure.
+
+Controls: the repository's figures reproduced item by item (its 22 Anthropic/Nvidia rows, 2024 to June 2026): Crawford Anthropic $6,000
+($3,500 named), Nvidia $1,000; Mast Nvidia $13,625 ($1,500 named); Moolenaar $2,875 ($2,625 named); the one difference is Ledwin's 2023
+gift, outside its window. A planted LD-203 item is found; a second reading of the raw pages gives the same sums (it caught its own
+substring error on its first run); all 267 near-match honorees read (Miller-Meeks, Rick/Austin/Bobby Scott, Warren Davidson ...).
+CHECKS: work/checks_final{1,2,3}.out, 26 PASS, 0 FAIL, three runs.
+
+CORRECTION 2026-11-30 (session): the Anthropic-side total for the eight is $9,500 (sum of tables/by_member.tsv: $3,500 named + $6,000 other, 7 gifts); "$10,000" above is wrong. The tables are right.

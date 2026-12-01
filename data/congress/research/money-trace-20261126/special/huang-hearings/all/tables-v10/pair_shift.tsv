@@ -1,0 +1,5 @@
+pair	version	card	basis	max_shift_days
+hfac	v3	card 2	gift dots, cx vs X(date) from hfac-2.html	0.09
+hpsci	v3	card 4	gift dots: x = X(date) + 4 px per earlier gift that month, joint gifts only (tools/build_cards.py card4), recomputed from tables/gifts.tsv	7.19
+china	v3	card 2	gift dots: timeline_placed.tsv x vs X(date)	0.01
+banking	v4	card 2	gift rings: tools/build_cards.py card2 draws mark(ring, X(k), ...) at each gift own date, stacked vertically (read from code; the HTML carries no per-mark attributes)	0.0

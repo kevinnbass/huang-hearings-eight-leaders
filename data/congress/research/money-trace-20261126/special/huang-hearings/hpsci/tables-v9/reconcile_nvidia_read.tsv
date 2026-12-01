@@ -1,0 +1,4 @@
+item	this_set	nvidia_read	difference	reason
+Anthropic reports naming at least one of Crawford’s 4 chip bills	10	12	7d16065c-e4c6-465e-8b1b-1dc1e0bd3105 ba2fc44f-6b7a-42c0-abc8-a833ef824d69	this set counts a report that names the bill or its Senate companion by number; the nvidia read also counts a report naming the act by name only or as a Senate amendment (both GAIN AI Act, 2025 Q3-Q4); the card states those 2 apart
+Anthropic reports naming any bill of Crawford’s by any route (incl. S. 4615 for H.R. 9624)		12	7d16065c-e4c6-465e-8b1b-1dc1e0bd3105 ba2fc44f-6b7a-42c0-abc8-a833ef824d69	the nvidia read’s 12; S. 4615’s report (812e5787) is already among this set’s 10 through the chip bills
+reports naming all four bills	0	0		no report names all four (both reads); the card headline is worded so it cannot be read otherwise

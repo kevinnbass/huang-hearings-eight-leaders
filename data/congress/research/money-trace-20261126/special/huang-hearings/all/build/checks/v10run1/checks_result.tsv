@@ -1,0 +1,102 @@
+check	what	result	problems	control	detail
+C1	totals agree three ways and with rankings.tsv	PASS	0	caught	
+C2	every printed number registered and re-derived	PASS	0	caught	
+C3	quotations word for word in saved pages or posts	PASS	0	caught	
+C4	no street address, email or phone	PASS	0	caught	
+C5	card count <= 20; PNGs 1290 wide, <= 3300 tall, newer than HTML	PASS	0	caught	
+C6	headlines equal story.tsv	PASS	0	caught	
+C7	timeline dots: one per gift, sums equal totals, rings = joint; one mark per lobbying report	PASS	0	caught	
+C8	where-it-ended-up bars equal where.tsv and the totals	PASS	0	caught	
+C9	contact and landmark passages on their pages	PASS	0	caught	
+C10	the posts stance column is never read	PASS	0	caught	
+C11	every counted giver of $300+ named as filed; folded givers unnamed	PASS	0	caught	
+C12	bill report counts on the either-chamber rule	PASS	0	caught	
+C13	every full date printed is in the tables	PASS	0	caught	
+C14	no headline sets money beside a sequence word	PASS	0	caught	
+C15	"no ""hearings"" anywhere (header, labels, text); Dec. 1 is an interview, Dec. 3 a hearing"	PASS	0	caught	
+C16	nothing written outside the output folder	PASS	0	caught	
+C17	cut quotations open or close with an ellipsis (headlines too)	PASS	0	caught	
+C18	footer: built date and the repository line on every card; no version label, no audit claim (ruling 5; control: v6 build)	PASS	0	caught	
+C19	every drawn timeline mark within 7 days of its date (control: the v2 placement)	PASS	0	caught	
+C20	Nov. 4/5 letter is the chairmen’s first joint letter; the April 16, 2025 letter stated (control: v3 build)	PASS	0	caught	
+C21	card 5 Crawford note short and plainly not counted (audit F07; control: v4 build)	PASS	0	caught	
+C22	sibling statements X04/X05 absent; records.tsv passages on their pages	PASS	0	caught	
+C23	every printed rank equals rankings.tsv rank_counted and the rank recomputed from the counted totals; rank_text from it, never the printed-rank columns (ruling h; control: tables-v6)	PASS	0	caught	
+C24	employer wording true for every counted giver (audit F04)	PASS	0	caught	
+C25	card 5 headline read at once; Scott by the committee’s account and the transcript’s 1:01:36 line, the release passage on its page (ruling d; v9; control: v6)	PASS	0	caught	
+C27	Huang’s resignation and reinstatement from Nvidia’s filings, once, on card 1 (ruling g; control: v6, twice)	PASS	0	caught	
+C28	R200: the reattributed $7,000 counted for the person named, said on cards 7 and 16; the not-counted disclosures gone; Jandali note kept (control: v5)	PASS	0	caught	
+C29	the $50 gift dated by ActBlue’s report, said on cards 2 and 16 (audit N5, N6)	PASS	0	caught	
+C30	card 2: first year labelled, post counts beside the ticks, election flag clear of the Nov. 4 mark (audit F12; control: v4)	PASS	0	caught	
+C31	no internal labels on any card (audit F22; control: v4)	PASS	0	caught	
+C32	one name each: chair, the China committee, joint fundraising committee (audit F17-F19; control: v4, CCP unexplained)	PASS	0	caught	
+C33-F03	card 4: wording fix F03 (control: v4)	PASS	0	caught	
+C33-F08	card 14: wording fix F08 (control: v4)	PASS	0	caught	
+C33-F10	card 2: wording fix F10 (control: v4)	PASS	0	caught	
+C33-F11	card 2: wording fix F11 (control: v4)	PASS	0	caught	
+C33-F13	card 13: wording fix F13 (control: v4)	PASS	0	caught	
+C33-F13b	card 14: wording fix F13b (control: v4)	PASS	0	caught	
+C33-F14	card 14: wording fix F14 (control: v4)	PASS	0	caught	
+C33-F15	card 13: wording fix F15 (control: v4)	PASS	0	caught	
+C33-F16	card 13: wording fix F16 (control: v4)	PASS	0	caught	
+C33-F20	card 9: wording fix F20 (control: v4)	PASS	0	caught	
+C33-F21	card 1: wording fix F21 (control: v4)	PASS	0	caught	
+C33-F24	card 4: wording fix F24 (control: v4)	PASS	0	caught	
+C33-F27	card 6: wording fix F27 (control: v4)	PASS	0	caught	
+C33-F28	card 7: wording fix F28 (control: v4)	PASS	0	caught	
+C33-F29	card 10: wording fix F29 (control: v4)	PASS	0	caught	
+C33-F30	card 10: wording fix F30 (control: v4)	PASS	0	caught	
+C33-F33	card 5: wording fix F33 (control: v4)	PASS	0	caught	
+C34	scoped negatives N8, N9 measured, each with a control hit	PASS	0	caught	
+C35	the four planted faults absent, true text present (control: the audit copies)	PASS	0	caught	
+C36	statements shared with the sibling sets agree with their current versions (hfac v5 dec1_role, hpsci v5; control: v4 wording)	PASS	0	caught	
+C37	Khanna’s figures equal M/rankings.tsv on cards 1, 2, 7, 11, 12; the two reattributed lines drawn once as their own shape and summed once (control: v5 build)	PASS	0	caught	
+C38	one basis for the GAIN AI Act reports without a number, the same sentence on cards 4 and 16 (control: v5)	PASS	0	caught	
+C39	June 11 attribution by the committee’s release, on its page (control: v5)	PASS	0	caught	
+C41	Anthropic’s PAC: four gifts, $8,000, both sides read from saved filings, on card 11 with sent and received dates, on the timeline, out of the $347,050; the NRSC line moved off card 10 (ruling a; control: v6)	PASS	0	caught	
+C42	card 11 (committees compared) folded through cards_dropped.tsv; its fact on card 12; 20 cards or fewer (ruling b; v9 limit 16-20; control: v6)	PASS	0	caught	
+C43	card 2 headline is the computed bunching (fewest days holding more than half the dollars), no act beside it (ruling c; control: v6)	PASS	0	caught	
+C44	card 5: the Aug. 10 letter’s “incident” explained in its own words (audit-r3 s12; control: v6)	PASS	0	caught	
+C46	one fill or shape, one meaning: card 4 triangles, card 9 fills distinct, open diamond (ruling f, rule 8; control: v6)	PASS	0	caught	
+C48	Tao Lin’s two lines named as filed; the third-quarter reports dated by the last one filed, by script (ruling i; control: v6)	PASS	0	caught	
+C49	the one basis difference with the Foreign Affairs set stated on card 16; totals agree with the four pair sets as they stand (ruling j; control: v6)	PASS	0	caught	
+C50	plain words: terms defined at first use, chairs in one order (rule 6, audit-r3 s13, s18; control: v6)	PASS	0	caught	
+C51	the audit-r3 planted faults absent from the build, the true text present (control: the audit-r3 copies)	PASS	0	caught	
+C52	tables newer than every spec file and build_tables.py; cards newer than tables (design note: stale-table builds of rounds 6-7; control: a spec newer)	PASS	0	caught	
+C53	card 2: every gift, bill and post mark inside its own lane, each lane’s rule at its own height (control: a rule moved as v6 drew it)	PASS	0	caught	
+C54	card 1: Nvidia’s total in the headline, each leader’s Nvidia figure under the Anthropic one, the body sentence and the under-$200 limit, all equal to N/by_member.tsv (control: v7)	PASS	0	caught	
+C55	every Nvidia figure on cards 4, 6, 7, 8, 9, 12 equals N’s tables, read directly (control: Khanna’s figure in N planted one dollar off)	PASS	0	caught	
+C56	no claim that Nvidia has no PAC; card 11 states its registration (Aug. 27, 2026) and its one report with no gift, from the saved filings (control: v7)	PASS	0	caught	
+C57	card 11: the trade-group PAC gifts equal N/pac_gifts.tsv and are on the saved filings; labelled as trade groups whose members include Nvidia; TechNet lists both and gave none (control: v7)	PASS	0	caught	
+C58	cards 3, 4: Nvidia’s report counts for the same bills equal the China, Foreign Affairs and Intelligence sets’ tables, read fresh; both headlines state Nvidia’s side (control: v7)	PASS	0	caught	
+C59	the three largest Nvidia lines are read on the filings themselves (control: one confirmation removed)	PASS	0	caught	
+C60	v7 card 12 (all of Congress) folded through cards_dropped.tsv; Nvidia’s side in its place; 16 cards (control: v7)	PASS	0	caught	
+C61	no card says “independent audit” (launch point f; control: planted on card 16)	PASS	0	caught	
+C62	pair_compare re-run after the sibling sets’ current tables; every difference has its basis (control: an old run)	PASS	0	caught	
+C63	card 12: Khanna’s givers’ California addresses and his district’s county stated from saved records, no conclusion drawn (control: v7)	PASS	0	caught	
+C64	card 10: the NRSC’s lines filed with employer Nvidia stated, none from Scott’s two Nvidia givers (control: v7)	PASS	0	caught	
+C65	card 4: Warren’s $709.50 out of the headline, kept in the table (audit-r4 s3; control: v8)	PASS	0	caught	
+C66	card 3: “two named by both”, not “in common” (audit-r4 s4; control: v8)	PASS	0	caught	
+C67	card 5: the transcript’s own words at 1:01:36 cited for Scott, word for word on the saved page (audit-r4 n4; control: v8)	PASS	0	caught	
+C68	card 11: “$8,000 in all”; why NVPAC’s report starts Aug. 17 (its first transaction, a bank fee) though it registered Aug. 27, read on the filing (audit-r4 s5, s6; control: v8)	PASS	0	caught	
+C69	card 12: earlier years named as the 2020–2024 election cycles (the $8,250 holds a gift of Dec. 3, 2019) (audit-r4 n3; control: v8)	PASS	0	caught	
+C70	card 16 points to this set’s own card 9 for the split (audit-r4 s7; control: v8)	PASS	0	caught	
+C71	card 13: both companies’ lobbyists by one rule, every leader’s figure and bar equal to L/by_member.tsv read directly, both sides together, the limits and dates; card 16 states both (launch point 2; control: v8, no card)	PASS	0	caught	
+C72	the one small-gift sentence, word for word, on cards 1 and 12 and no other variant; its rule on the FEC’s saved pages (launch point C; control: v8)	PASS	0	caught	
+C73	the three largest lobbyist lines read on the committees’ filings; Anthropic’s side is the rows’ sum, $9,500, not the summary’s $10,000 (control: one confirmation removed)	PASS	0	caught	
+C74	all_summary.tsv (the table other sets read) carries the like-for-like Nvidia figures and both companies’ lobbyist figures (launch point D; control: tables-v8)	PASS	0	caught	
+C75	the audit-r4 planted faults absent from the build, the true text present (control: the audit-r4 copies)	PASS	0	caught	
+C76	every non-confirmed audit-r4 finding has exactly one disposition row with its check (control: one row removed)	PASS	0	caught	
+C77	the eight’s lobbyist totals, both sides and each part, equal the sum of L/by_member.tsv’s per-member cells and of its gift rows; card 13 prints that sum (coordinator; control: the summary text’s $10,000)	PASS	0	caught	
+C78	the audit-r5 planted faults absent from the build, the true text present (control: the audit-r5 copies)	PASS	0	caught	
+C79	every non-confirmed audit-r5 finding has exactly one disposition row with its check (control: one row removed)	PASS	0	caught	
+C80	headline rule: card 13’s headline and card 1’s pointer give each lobbyist figure on the basis they name, equal to L/by_member.tsv’s basis columns; no figure on no basis (brief B; control: v9, $64,123 on one basis)	PASS	0	caught	
+C81	coverage rule: the printed reading period is coverage.tsv’s (min to max by committee, Banking apart) and the zeros rest on the same filings (brief B5; control: v9, “through Oct. 14”)	PASS	0	caught	
+C82	card 13 on L v2: Keelen and the BGR item out, one plain line, kicker, “firm PAC” only for PACs, Mast $14,125 and Meeks $14,650 (brief B1, B2, B6; control: v9)	PASS	0	caught	
+C83	card 13’s “another lobbyist” fill differs from every fill on card 12 (r5 s5; control: v9, the same hatch)	PASS	0	caught	
+C85	card 5 headline reworded so it parses (r5 s6; control: v9)	PASS	0	caught	
+C86	card 2 says “up to about a week” and no mark sits more than 8 days from its date even against the month lines (r5 n5; control: v9 wording)	PASS	0	caught	
+C87	card 12: the gift of Oct. 19 on a 48-hour notice filed Oct. 21 (r5 n6; control: v9)	PASS	0	caught	
+C88	employer sources: every counted gift compared on both filings, both companies; the one rule (either filing names the company) stated on cards 6 and 12 with the table’s figures (brief C; controls: a planted platform employer, the v9 text)	PASS	0	caught	
+C89	pages/SOURCES.tsv cites L’s v2 files at their current sha256, not the v1 ones (brief B; control: v9 SOURCES)	PASS	0	caught	
+C90	all_summary.tsv carries L v2’s fields, including the lobbyists’-own-reports figures (brief; control: tables-v9)	PASS	0	caught	

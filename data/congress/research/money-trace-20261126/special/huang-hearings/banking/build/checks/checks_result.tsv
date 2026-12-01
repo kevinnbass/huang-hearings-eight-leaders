@@ -1,15 +1,15 @@
 check	status	detail	control
 card count within 10	PASS	10 PNG, 10 text	failed as it must
-banking-1.png 1290 wide, height within 3300	PASS	1290x3273	failed as it must
+banking-1.png 1290 wide, height within 3300	PASS	1290x3291	failed as it must
 banking-2.png 1290 wide, height within 3300	PASS	1290x3279	failed as it must
 banking-3.png 1290 wide, height within 3300	PASS	1290x3252	failed as it must
-banking-4.png 1290 wide, height within 3300	PASS	1290x2910	failed as it must
-banking-5.png 1290 wide, height within 3300	PASS	1290x2802	failed as it must
-banking-6.png 1290 wide, height within 3300	PASS	1290x3231	failed as it must
-banking-7.png 1290 wide, height within 3300	PASS	1290x2877	failed as it must
-banking-8.png 1290 wide, height within 3300	PASS	1290x2499	failed as it must
-banking-9.png 1290 wide, height within 3300	PASS	1290x3300	failed as it must
-banking-10.png 1290 wide, height within 3300	PASS	1290x3261	failed as it must
+banking-4.png 1290 wide, height within 3300	PASS	1290x2541	failed as it must
+banking-5.png 1290 wide, height within 3300	PASS	1290x2955	failed as it must
+banking-6.png 1290 wide, height within 3300	PASS	1290x2895	failed as it must
+banking-7.png 1290 wide, height within 3300	PASS	1290x3231	failed as it must
+banking-8.png 1290 wide, height within 3300	PASS	1290x2877	failed as it must
+banking-9.png 1290 wide, height within 3300	PASS	1290x3297	failed as it must
+banking-10.png 1290 wide, height within 3300	PASS	1290x3243	failed as it must
 Scott $75,000 from 9 lines in the filing	PASS	75000.00 9	
 Warren $0: whole-word test finds 0 in her filings and 9 in the control	PASS	22 filings	failed as it must
 22.4% share printed (cards 3)	PASS	22.4	failed as it must
@@ -40,23 +40,23 @@ every money figure and share on the cards is logged with its source	PASS	{}	fail
 logged numbers equal facts.tsv	PASS	[]	
 quotations word for word (20)	PASS	[]	failed as it must
 no street address, email or phone	PASS	{}	failed as it must
-card 1: at most 14 rows in a list or table	PASS	4	failed as it must
+card 1: at most 14 rows in a list or table	PASS	5	failed as it must
 card 1: fairness line and Built date	PASS		
 card 2: at most 14 rows in a list or table	PASS	0	failed as it must
 card 2: fairness line and Built date	PASS		
 card 3: at most 14 rows in a list or table	PASS	0	failed as it must
 card 3: fairness line and Built date	PASS		
-card 4: at most 14 rows in a list or table	PASS	6	failed as it must
+card 4: at most 14 rows in a list or table	PASS	9	failed as it must
 card 4: fairness line and Built date	PASS		
 card 5: at most 14 rows in a list or table	PASS	6	failed as it must
 card 5: fairness line and Built date	PASS		
-card 6: at most 14 rows in a list or table	PASS	0	failed as it must
+card 6: at most 14 rows in a list or table	PASS	6	failed as it must
 card 6: fairness line and Built date	PASS		
 card 7: at most 14 rows in a list or table	PASS	0	failed as it must
 card 7: fairness line and Built date	PASS		
-card 8: at most 14 rows in a list or table	PASS	9	failed as it must
+card 8: at most 14 rows in a list or table	PASS	0	failed as it must
 card 8: fairness line and Built date	PASS		
-card 9: at most 14 rows in a list or table	PASS	10	failed as it must
+card 9: at most 14 rows in a list or table	PASS	0	failed as it must
 card 9: fairness line and Built date	PASS		
 card 10: at most 14 rows in a list or table	PASS	0	failed as it must
 card 10: fairness line and Built date	PASS		
@@ -148,8 +148,8 @@ rule 6: no internal or version labels on any card	PASS		failed as it must
 rule 9: card 2 labels clear of the marks; both axis years labelled	PASS		failed as it must
 rule 7: card 7 lists only Warren’s own acts, none of them a row on card 2	PASS	['Feb. 10', 'March 23', 'Oct. 27', 'Nov. 18']	failed as it must
 R3 dispositions: one row per non-confirmed finding of both readers	PASS	28 rows	failed as it must
-v7 card 1: Anthropic and Nvidia side by side, counted the same way, earlier years apart (recomputed from N’s line table)	PASS	(Decimal('82.95'), 2, 3) (Decimal('709.50'), 5, 57) (Decimal('54.00'), 2, 9) (Decimal('655.50'), 5, 48)	failed as it must
-v7 Warren’s $54 on her campaign’s reports = this set’s own reading of her filings; Scott’s committees’ reports list none	PASS	54.00 vs 54.00	failed as it must
+v7 card 1: Anthropic and Nvidia side by side, counted the same way, earlier years apart (recomputed from N’s line table)	PASS	(Decimal('82.95'), 2, 3) (Decimal('1959.50'), 6, 59) (Decimal('1304.00'), 3, 11) (Decimal('655.50'), 5, 48)	failed as it must
+v7 Warren’s campaign-report part = this set’s own reading of her filings ($54 whole word in the versions in force) + the two first-filed lines ($1,250); Scott’s committees’ reports list none	PASS	1304.00 vs 54.00	failed as it must
 v7 the limit sentence stands beside the Nvidia figures (card 1)	PASS		failed as it must
 v7 the v6 statements the measurement contradicts are gone from every card	PASS		failed as it must
 v8 placement: Nvidia in headlines only where a like comparison (cards 2, 5, and the lobbyists card 9), no Nvidia dollar figure in any other headline	PASS	['bills', 'lobbyists', 'timeline']	failed as it must
@@ -175,7 +175,34 @@ v8 lobbyists’ dollars never added to the $75,000 (no summed figure printed; ca
 v8 no “not searched” statement on any card	PASS		failed as it must
 v8 one small-gift sentence on cards 1, 3, 10, no variant; FEC pages saved say: cycle (campaigns), calendar year (PACs), conduits list each earmarked gift	PASS		failed as it must
 v8 Nvidia report counts on the other sets’ basis (all on file): Chip Security Act 11, recomputed from the saved lists	PASS	11 of 36	failed as it must
-v8 facts and pair_summary carry the like-for-like Nvidia figures ($82.95, $709.50) and the lobbyists’ figures	PASS		failed as it must
+v8 facts and pair_summary carry the like-for-like Nvidia figures ($82.95, v10 $1,959.50; 2020-24 net) and the lobbyists’ figures	PASS		failed as it must
 v8 SOURCES.tsv lists the lobbyists’ files and the FEC rule pages with correct sha256	PASS		failed as it must
 v8 story.tsv has the ten cards and their headlines as built	PASS		failed as it must
 v8 R4 dispositions: one row per non-confirmed finding of both readers	PASS	7 rows	failed as it must
+v9 r5 planted controls: the build has the true text, not the planted	PASS	4 planted	failed as it must
+v9 headline rule: card 9 headline and card 1 lobbyist sentence true on every basis of by_member.tsv, each printed basis named (R5S-04, R5S-05)	PASS		failed as it must
+v9 headline says lobbyists and the PAC (a firm PAC is in the sum) (R5S-04)	PASS		failed as it must
+v9 coverage rule: Warren’s nothing from either rests on her committees’ coverage (Sept. 30 to Oct. 14, 2026), stated beside Scott’s (R5S-03)	PASS		failed as it must
+v9 card 9 firm PAC row dated by the PAC’s own report (Aug. 31, 2026), row order unchanged (R5N-03)	PASS	Aug. 31, 2026	failed as it must
+v9 card 9 column head explains named (R5S-07)	PASS		failed as it must
+v9 card 10: trade-group PACs searched, none to either member (R5S-08)	PASS	0 to them, 4 to others	failed as it must
+v9 employer source rule: gifts in both a platform’s and the committee’s report give the same employer (8 Anthropic side, 14 Nvidia side; 0 differ)	PASS	22 pairs	failed as it must
+v9 SOURCES.tsv cites the v2 measurement files with current sha256 and drops the old summary	PASS		failed as it must
+v9 pair_summary carries the v2 lobbyist fields (own reports alone, from 2024, coverage)	PASS		failed as it must
+v9 order: card 9 kept ninth with the card 1 pointer (R5S-09)	PASS		failed as it must
+v9 R5 dispositions: one row per non-confirmed finding of both readers	PASS	12 rows	failed as it must
+v10 r6 planted controls: the build has the true text, not the planted ($57,000; $5,500; refused; at his request)	PASS	4 planted	failed as it must
+v10 card 9 the $23,000 on no lobbyist’s report, split: three lobbyists on the fund’s report, the firm PAC on its own August report (R6N-06, R6S-03)	PASS	Of the $28,000, $23,000 (four gifts of Aug. 12–31, 2026) is on no lobbyist’s rep	failed as it must
+v10 card 9 no same-same comparison with the nine’s gifts (R6S-04)	PASS		failed as it must
+v10 card 9 limit and rule apart: each starts its own line (R6S-05)	PASS		failed as it must
+v10 B2 Warren 2025-26 Nvidia side: $1,959.50, the two first-filed lines read on the original and the amendment (R6N-03, R6N-04)	PASS	['15127189', '15151360']	failed as it must
+v10 B2 Warren 2020-24 net of refunds: $8,028 = $6,560 + $2,143 misspelt lines - $675 refund (R6N-05)	PASS		failed as it must
+v10 card 1 lobbyist bullet: its own bullet, the lobbyists’ own reports, most not named (R6N-07, R6S-07)	PASS	1 of 10 named	failed as it must
+v10 card 10 Not here excepts the lobbyists card (R6S-09)	PASS		failed as it must
+v10 order: who gave follows where it went; every printed cross-reference points to its card (R6S-08)	PASS	['lead', 'timeline', 'money', 'givers', 'nrsc', 'bills', 'posts', 'contact', 'lobbyists', 'method']	failed as it must
+v10 B1 card 6 note: every Senate chip-export measure sent to Banking and named in no Anthropic report (S. 1473, S.Res. 598 added); headline borne out by leaders.tsv	PASS	['S. 1473', 'S. 3374', 'S. 3519', 'S.Res. 598']	failed as it must
+v10 B3 R201: no gift of this set filed with different employers by committee and platform (0 rows; control: 2 Meeks rows found)	PASS	0 rows	failed as it must
+v10 wording rules (brief C): date ranges read through; the lobbyists’ own reports; no intensifier in a headline; nothing billed; no gift “for” a company	PASS	[]	failed as it must
+v10 pair_summary carries the spelling-v2 and split fields	PASS		failed as it must
+v10 SOURCES.tsv cites the three measurements and the two status files with correct sha256	PASS		failed as it must
+v10 R6 dispositions: one row per non-confirmed finding of both readers	PASS	17 rows	failed as it must

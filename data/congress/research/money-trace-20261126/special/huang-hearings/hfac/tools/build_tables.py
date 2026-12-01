@@ -30,7 +30,7 @@ def rd(p):
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 # ------------------------------------------------------------------ inputs fingerprint
-inputs = [M / 'members.sqlite', M / 'rankings.tsv', M / 'jfc_all' / 'jfc_member_shares.tsv', M / 'bills' / 'committee_approved_chip_bills.tsv',
+inputs = [M / 'special' / 'chip-bills-gap-20261130' / 'bills.tsv', M / 'special' / 'chip-bills-gap-20261130' / 'leaders.tsv', M / 'members.sqlite', M / 'rankings.tsv', M / 'jfc_all' / 'jfc_member_shares.tsv', M / 'bills' / 'committee_approved_chip_bills.tsv',
           M / 'bills' / 'member_named_bills.tsv', M / 'bills' / 'member_subject_bills.tsv', POSTS,
           M / 'lanes' / 'mt6-mast' / 'rows.tsv', M / 'lanes' / 'mt6-meeks' / 'rows.tsv', M / 'members.sqlite.buildinfo']
 w('inputs.tsv', ['path', 'sha256', 'bytes'], [(str(p), sha(p), p.stat().st_size) for p in inputs])
@@ -123,13 +123,45 @@ w('committee_posts.tsv', ['member', 'bioguide', 'thomas_id', 'committee', 'name_
 cab = rd(M / 'bills' / 'committee_approved_chip_bills.tsv')
 named = rd(M / 'bills' / 'member_named_bills.tsv'); subj = rd(M / 'bills' / 'member_subject_bills.tsv')
 for r in named: r['member_key'] = r['key']   # member_named_bills.tsv names the member 'key'
+# v11 (B1, special/chip-bills-gap-20261130): the committee approved seven chip-export bills, not four. The shared M/bills table lists four (its
+# reader a7_text_checks check 31 words counts only to six, and Mast's promoted card reads it): it is left as it is and reported to the session; this set's
+# own table tables/committee_approved_chip_bills.tsv carries all seven. The three added (approved April 22, 2026) are named in no report of either company
+# (chip-bills-gap bills.tsv family counts, companions included); votes, dates and roles read here from the saved bill status files (pages/, sha256 in SOURCES.tsv).
+GAP = M / 'special' / 'chip-bills-gap-20261130'
+gb = {r['bill']: r for r in rd(GAP / 'bills.tsv')}; gl = rd(GAP / 'leaders.tsv')
+ADDED = ('H.R. 6322', 'H.R. 6058', 'H.R. 8287')
+SHORT = {'H.R. 6322': 'Stop Stealing our Chips Act', 'H.R. 6058': 'STRIDE Act', 'H.R. 8287': 'Semiconductor Controls Effectiveness Act'}
+BIO = {'mast': 'M001199', 'meeks': 'M001137'}
+def role_xml(x, bg):
+    sp = re.search(r'<sponsors>.*?</sponsors>', x, re.S).group(0); co = re.search(r'<cosponsors>.*?</cosponsors>', x, re.S)
+    if bg in sp: return 'sponsor'
+    if co and re.search(r'<bioguideId>' + bg + r'</bioguideId>(?:(?!</item>).)*?<sponsorshipWithdrawnDate>', co.group(0), re.S): return ''
+    return 'cosponsor' if co and bg in co.group(0) else ''
+cabx = [dict(r, mast_role='', meeks_role='') for r in cab if r['key'] == 'mast']
+for r in cabx:
+    r['mast_role'] = next((x['role'] for x in subj + named if x['member_key'] == 'mast' and x['bill'] == r['bill']), '')
+    r['meeks_role'] = next((x['role'] for x in subj + named if x['member_key'] == 'meeks' and x['bill'] == r['bill']), '')
+for b in ADDED:
+    g = gb[b]; assert g['class'] == 'in', b
+    x = (PG / f'BILLSTATUS-119{g["code"]}.xml').read_text(encoding='utf-8')
+    t = re.search(r'<text>([^<]*Ordered to be Reported[^<]*Yeas and Nays: (\d+) - (\d+)[^<]*)</text>', x)
+    pre = x[:t.start()]; d = re.findall(r'<actionDate>([^<]+)</actionDate>', pre)[-1]
+    assert '<systemCode>hsfa00</systemCode>' in pre[pre.rfind('<actionDate>'):] or 'hsfa00' in x[t.start() - 600:t.start()], b   # House Foreign Affairs
+    roles = {m: role_xml(x, BIO[m]) for m in ('mast', 'meeks')}
+    for m in ('mast', 'meeks'):   # leaders.tsv (the measurement) and the bill status file agree
+        lr_ = next((y['role'] for y in gl if y['leader'] == m and y['bill'] == b), '')
+        assert lr_ == roles[m], (b, m, lr_, roles[m])
+    cabx.append({'key': 'mast', 'bill': b, 'name': SHORT[b], 'committee': 'House Foreign Affairs', 'action': 'ordered reported (amended)', 'date': d,
+                 'vote': t.group(2) + '-' + t.group(3), 'source': f'pages/BILLSTATUS-119{g["code"]}.xml ({t.group(1)})',
+                 'anthropic_reports': g['anthropic_reports_family'], 'nvidia_reports': g['nvidia_reports_family'],
+                 'note': 'added v11 (B1, chip-bills-gap-20261130 bills.tsv/leaders.tsv): named in no report of either company', 'mast_role': roles['mast'], 'meeks_role': roles['meeks']})
+CABH = ['key', 'bill', 'name', 'committee', 'action', 'date', 'vote', 'source', 'anthropic_reports', 'nvidia_reports', 'note', 'mast_role', 'meeks_role']
+w('committee_approved_chip_bills.tsv', CABH, [[r[k] for k in CABH] for r in cabx])
 bills = []
-for r in cab:
-    if r['key'] != 'mast': continue
+for r in cabx:
     b = r['bill']
     bills.append([b, r['name'], r['action'], r['date'], r['vote'], r['anthropic_reports'], r['nvidia_reports'],
-                  next((x['role'] for x in subj + named if x['member_key'] == 'mast' and x['bill'] == b), ''),
-                  next((x['role'] for x in subj + named if x['member_key'] == 'meeks' and x['bill'] == b), ''), 'committee approved', r['source']])
+                  r['mast_role'], r['meeks_role'], 'committee approved', r['source']])
 # Meeks's own chip bills that his subject table lists (sponsor), with their Anthropic report counts
 for x in subj:
     if x['member_key'] == 'meeks' and x['role'] == 'sponsor' and 'chip' in x['rules']:
@@ -180,7 +212,7 @@ print('pages', len(list(TX.iterdir())))
 
 # ------------------------------------------------------------------ committee votes, read from the saved BILLSTATUS files
 votes = []
-for b in ('hr6875', 'hr3447', 'hr8170', 'hr2683'):
+for b in ('hr6875', 'hr3447', 'hr8170', 'hr2683', 'hr6322', 'hr6058', 'hr8287'):   # v11: + the three approved April 22, 2026 (B1)
     x = (PG / f'BILLSTATUS-119{b}.xml').read_text(encoding='utf-8')
     for t in re.finditer(r'<text>([^<]*Ordered to be Reported[^<]*Yeas and Nays: (\d+) - (\d+)[^<]*)</text>', x):
         d = re.findall(r'<actionDate>([^<]+)</actionDate>', x[:t.start()])   # the nearest action date before the text
@@ -303,6 +335,18 @@ for r in ps:
     if r['key'] == 'mast':
         r['dec1_role'] = ('Chair: co-signed, with Moolenaar and Crawford, the joint letter of Nov. 4 (released Nov. 5) asking Huang for a closed-door briefing on Nov. 18, '
                           'and the joint letter of Nov. 12 requesting the Dec. 1 closed-door transcribed interview or a subpoena')
+# v11 (B1, B3): fields the combined set reads: each member's chip-export bills (chip-bills-gap leaders.tsv), the bills the committee approved, and the gift lines
+# whose two filings name different employers (employer_sources.tsv; ruling R201)
+esr = [x for x in rd(T / 'employer_sources.tsv') if x['sources_differ'] == 'yes'] if (T / 'employer_sources.tsv').exists() else []
+for h in ('chip_export_bills_n', 'chip_export_bills', 'committee_approved_chip_bills_n', 'committee_approved_chip_bills', 'employer_two_filings_lines', 'employer_two_filings_usd', 'employer_two_filings_note'):
+    if h not in hdr: hdr.append(h)
+for r in ps:
+    k = r['key']; mine = [x for x in gl if x['leader'] == k]
+    r['chip_export_bills_n'] = str(len(mine)); r['chip_export_bills'] = '; '.join(f"{x['bill']} {x['role']} {x['date']}" for x in mine)
+    r['committee_approved_chip_bills_n'] = str(len(cabx)); r['committee_approved_chip_bills'] = '; '.join(f"{x['bill']} {x['vote']} {x['date']}" for x in cabx)
+    e = [x for x in esr if x['member'] == k]
+    r['employer_two_filings_lines'] = str(len(e)); r['employer_two_filings_usd'] = f"{sum(float(x['usd']) for x in e):.2f}"
+    r['employer_two_filings_note'] = '; '.join(f"{x['giver']} {x['date']} {x['usd']}: committee {x['committee_employer']}, conduit {x['conduit_employers']}" for x in e)
 w('pair_summary.tsv', hdr, [[r[h] for h in hdr] for r in ps])
 
 # ------------------------------------------------------------------ v6 (re-read of card 6): the Google entry's zip codes against the Census Bureau's district-by-zip table (119th Congress)

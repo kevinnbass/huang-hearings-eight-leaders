@@ -1,0 +1,30 @@
+date	lane	kind	label	source	quote
+2025-11-06	warren	bill	Warren cosponsors S. 3150 (GAIN AI Act)	pages/BILLSTATUS-119s3150.xml	
+2025-12-09	warren	bill	Warren cosponsors S. 1748 (Kids Online Safety Act); outside Banking	pages/BILLSTATUS-119s1748.xml	
+2026-01-20	anthropic	report	Lobbying report(s) for Anthropic name (or name the House version of) S. 3150	tables/anthropic_reports.tsv	
+2026-02-10	warren	meeting	Warren meets Anthropic’s CEO; they discuss chip export limits (Axios)	pages/axios-amodei-meeting-rendered.txt	Warren's announcement followed a meeting with Anthropic CEO Dario Amodei on Tuesday.
+2026-02-12	warren	bill	Warren cosponsors S. 1705 (Chip Security Act)	pages/BILLSTATUS-119s1705.xml	
+2026-03-23	warren	letter_out	Warren writes to the defense secretary about the Pentagon’s “supply chain risk” label on Anthropic	pages/pentagon-anthropic-letters.pdf	what appears to be retaliation by the Department of Defense
+2026-04-19	anthropic	report	Lobbying report(s) for Anthropic name (or name the House version of) S. 4456	tables/anthropic_reports.tsv	
+2026-04-20	anthropic	report	Lobbying report(s) for Anthropic name (or name the House version of) S. 4456	tables/anthropic_reports.tsv	
+2026-04-30	warren	bill	Warren cosponsors S. 4456 (AI OVERWATCH Act)	pages/BILLSTATUS-119s4456.xml	
+2026-05-18	warren	bill	Warren cosponsors S. 4281 (Multilateral Alignment of Technology Controls on Hardware (MATCH) Act)	pages/BILLSTATUS-119s4281.xml	
+2026-06-10	anthropic	letter	Anthropic writes to Scott and Warren about Alibaba’s “distillation attack” on Claude	pages/anthropic_scott_letter_20260610.pdf	penalize PRC labs responsible for distillation attacks
+2026-06-11	scott	hearing	At his AI hearing, Scott cites Anthropic’s letter	pages/ai_hearing_transcript.html	we received a letter just recently today from Anthropic that Alibaba executed the largest known
+2026-07-13	scott	gift	Jacob Ehrlich: $8,500 to the Tim Scott Victory Fund	tables/gifts.tsv	
+2026-07-13	scott	gift	Scott Johnston: $8,500 to the Tim Scott Victory Fund	tables/gifts.tsv	
+2026-07-13	scott	gift	Tao Lin: $8,500 to the Tim Scott Victory Fund	tables/gifts.tsv	
+2026-07-13	scott	gift	Todor Markov: $8,500 to the Tim Scott Victory Fund	tables/gifts.tsv	
+2026-07-13	scott	gift	Daniel Ziegler: $8,500 to the Tim Scott Victory Fund	tables/gifts.tsv	
+2026-07-14	scott	gift	Brian Chen: $8,500 to the Tim Scott Victory Fund	tables/gifts.tsv	
+2026-07-17	scott	gift	Elizabeth Appell: $8,500 to the Tim Scott Victory Fund	tables/gifts.tsv	
+2026-07-19	anthropic	report	Lobbying report(s) for Anthropic name (or name the House version of) S. 4456	tables/anthropic_reports.tsv	
+2026-07-20	anthropic	report	Lobbying report(s) for Anthropic name (or name the House version of) S. 1705, S. 4281, S. 4456	tables/anthropic_reports.tsv	
+2026-08-04	scott	gift	Neerav Kingsland: $3,500 to the Tim Scott Victory Fund	tables/gifts.tsv	
+2026-08-05	scott	bill	Scott cosponsors S. 5252, the BLADE Act, on the day it is introduced	pages/BILLSTATUS-119s5252.xml	
+2026-08-10	scott	gift	Peter Lofgren: $12,000 to the Tim Scott Victory Fund	tables/gifts.tsv	
+2026-10-18	anthropic	report	Lobbying report(s) for Anthropic name (or name the House version of) S. 1705, S. 4281, S. 4456	tables/anthropic_reports.tsv	
+2026-10-20	anthropic	report	Lobbying report(s) for Anthropic name (or name the House version of) S. 1705, S. 4281, S. 4456, S. 5252	tables/anthropic_reports.tsv	
+2026-10-27	warren	letter_out	Warren writes to Anthropic’s CEO about its planned IPO	pages/warren-ipo-letter.pdf	I write with concern following your company’s disclosure
+2026-11-12	scott	request	Scott asks Huang to appear Dec. 3, and Lutnick Dec. 10	pages/scott_letters_20261112_p1.jpg; pages/scott_letters_20261112_p3.jpg	
+2026-12-03	both	hearing_next	Banking hearing with Jensen Huang	pages/banking_huang_scheduled.html	The witness will be: Mr. Jensen Huang

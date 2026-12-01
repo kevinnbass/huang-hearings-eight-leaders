@@ -11,7 +11,8 @@ Built 2026-11-29 by tools/build_tables.py, tools/landmarks.py, tools/facts.py (a
 | ranks.tsv | member's counted total and rank | M/rankings.tsv |
 | givers.tsv | one giver (13): to Mast, to Meeks, other hearing leaders given to | members.sqlite donor_member |
 | committee_posts.tsv | member's HFAC post | pages/cl-committee-membership-current.html |
-| bills.tsv | bill approved by HFAC or Meeks's own chip bill | M/bills/committee_approved_chip_bills.tsv, member_subject_bills.tsv |
+| bills.tsv | bill approved by HFAC or Meeks's own chip bill | tables/committee_approved_chip_bills.tsv, member_subject_bills.tsv |
+| committee_approved_chip_bills.tsv | v11: the seven chip-export bills HFAC approved (the shared M/bills table's four plus H.R. 6322, 6058, 8287 of April 22, 2026), report counts, Mast/Meeks roles | M/bills/committee_approved_chip_bills.tsv; special/chip-bills-gap-20261130 bills.tsv, leaders.tsv; pages/BILLSTATUS-119<code>.xml |
 | committee_votes.tsv | committee's recorded vote | pages/BILLSTATUS-119<code>.xml |
 | bill_reports.tsv | bill x company: lobbying reports listing it by own number | /home/kevin/nvidia/research/lobbying_bill_reports.csv |
 | hr6875_report_dates.tsv | Anthropic report naming H.R. 6875 (8) | M/bills/anthropic_report_bills.tsv |
@@ -53,3 +54,6 @@ Superseded (A089): reconcile_repo.tsv and pages/repo-employee_gifts.csv record t
 | lobbyists_confirm.tsv (v9) | every counted lobbyist gift re-read: the committee's FEC line (M/filings) and the lobbyist's LD-203 item (L raw/ld203) | M/filings; L raw/ld203 |
 | fec_rule.tsv (v9) | each part of the small-gift sentence, found on a saved FEC or eCFR page (sha256) | pages/fec-help-*.html, pages/ecfr-11cfr104.3.html |
 | window_house_candidates.tsv (v9) | House candidates (rankings.tsv is_candidate=yes) with gifts in Mast's 13 days, listed apart from the 433 | window_members.tsv; M/rankings.tsv |
+| lobbyists*.tsv (v10) | rebuilt from the corrected lobbyist measurement (L v2: gifts.tsv counted/bucket/gift_date by R199; by_member.tsv every basis); doubt columns are 0 in v2; firm dates are L's gift_date | L v2 tables |
+| employer_sources.tsv, employer_sources_summary.tsv (v10) | every counted Anthropic gift: employer on the committee's line vs. on each ActBlue/WinRed earmark of it; Nvidia lines by either source; rule R10/R36 applied to both companies | M/filings; nvidia-side raw conduit scan; conduit_giver_lines.tsv |
+| conduit_giver_lines.tsv (v10) | every ActBlue/WinRed earmark line (any employer) to Mast's or Meeks's committees from a counted giver's surname, in the conduit report versions in force for the gift dates | M/fec-efile-bulk (tools/conduit_scan_givers.py) |

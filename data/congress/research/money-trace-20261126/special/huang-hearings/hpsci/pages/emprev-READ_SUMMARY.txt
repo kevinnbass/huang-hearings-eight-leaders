@@ -1,0 +1,66 @@
+EMPLOYER AS FILED: THE RECEIVING COMMITTEE AGAINST THE CONDUIT THAT PASSED THE GIFT ON (2026-11-30)
+All 1424 counted lines (donor_gifts.tsv, $7,512,226.98, 535 sets, 124 givers) and the 710 Anthropic-listed earmarked lines of donor_other_federal.tsv, paired by script with the other filing of the same gift.
+Sources: FEC bulk file indiv26 of 2026-11-22 (committee and conduit lines; the latest ActBlue and WinRed reports in it cover to Oct. 14, 2026); lake 2022/2024 tables for pre-2025 lines; the committees' own e-filings on disk; raw e-filings of five smaller conduits. The lake's 2026 table was checked first and is older (loaded 2026-04-08, to Feb. 2026); it agrees on Markov.
+
+RULE (rulings R10, R11, R24, R36, R38, R58): a gift counts when a filing of that gift names Anthropic as employer (or occupation). Where the conduit's
+earmark names Anthropic and the committee names another employer, the gift stays counted, the earmark matched by name, day and amount being proof of the same
+gift (R10, R36); where the two filings differ, the card says what both show (R58, written for either direction). The first-filed line decides against later
+amendments (R11). A line in a set's own reports that names another employer for someone filed elsewhere with Anthropic is not counted (R24). No ruling speaks
+to the reverse case (committee Anthropic, conduit another employer) by name; read literally, R38 counts it and R58 asks for the two-filings sentence.
+
+COUNTED LINES BY CLASS                                   lines        dollars   | other-federal lines   dollars
+  same                                                   679  $3,527,814.58   |   538     $2,738,513
+  both Anthropic, spelling differs                        77       $375,550   |    52       $261,000
+  committee Anthropic / conduit other                     20        $83,750   |    17        $48,500
+  conduit Anthropic / committee other                     16        $74,887   |     2        $13,500
+  one side blank (committee blank)                         2         $3,700   |     0             $0
+  one side blank (conduit blank)                           0             $0   |     2         $7,000
+  committee line not found (conduit-only gift)            50     $36,703.67   |    34       $157,543
+  no conduit line found                                   61       $271,900   |    57        $91,802
+  not decidable yet (after the last conduit report)       63       $207,000   |     0             $0
+  committee employer not read (pack row, no committee      3        $19,000   |     0             $0
+  not through a conduit                                  453  $2,911,921.73   |     8     $16,051.29
+
+COMMITTEE SAYS ANTHROPIC, CONDUIT SAYS ANOTHER EMPLOYER (counted lines): 20 lines, $83,750, 5 givers, 15 sets; none is in complete/k2/employer_conflicts.tsv.
+  TEMPLETON,ADLY: conduit filed "FACEBOOK" on 8 lines, $41,500: ossoff 2026-05-15 $20,000, craig 2026-06-30 $3,500, jayapal 2026-08-02 $3,500, jayapal 2026-08-02 $500, casar 2026-08-21 $3,500, clark 2026-10-02 $3,500, horsford 2026-10-14 $3,500, pallone 2026-10-14 $3,500
+  MARKOV,TODOR: conduit filed "OPENAI" on 8 lines, $30,000: hickenlooper 2025-10-24 $5,000, hickenlooper 2025-10-24 $3,500, hickenlooper 2025-10-24 $3,500, meeks 2025-10-25 $3,500, meeks 2025-10-25 $3,500, schiff 2025-11-24 $5,000, jeffries 2025-12-12 $3,500, murray 2025-12-12 $2,500
+  EVANS,MONTY: conduit filed "NOT EMPLOYED" on 2 lines, $7,000: wiener 2026-05-27 $3,500, wiener 2026-05-27 $3,500
+  ZIEGLER,DANIEL: conduit filed "MIT" on 1 lines, $5,000: smith 2026-04-21 $5,000
+  SCHMIDT,LUDWIG: conduit filed "STANFORD UNIVERSITY" on 1 lines, $250: elsayed 2026-10-11 $250
+Other direction (conduit Anthropic, committee other): 16 lines, $74,887; of these 2 lines are not in the list: LAI,MICHAEL wiener 2026-09-05 $3,500 (committee "Tinycare"), SMITH,PAUL kelly 2025-12-03 $100 (committee "NOT EMPLOYED").
+
+MEMBERS WHOSE COUNTED TOTAL RESTS PARTLY ON A COMMITTEE-ONLY ANTHROPIC EMPLOYER (dollars, share of the set's counted total):
+  ossoff $20,000 (9.2%); hickenlooper $12,000 (13.2%); wiener $7,000 (3.2%); meeks $7,000 (13.2%); schiff $5,000 (5.0%); smith $5,000 (7.7%); jayapal $4,000 (18.6%); clark $3,500 (8.2%); pallone $3,500 (5.1%); horsford $3,500 (10.3%); casar $3,500 (11.1%); craig $3,500 (12.1%); jeffries $3,500 (100.0%); murray $2,500 (5.1%); elsayed $250 (0.2%)
+
+GIVERS WHOSE FILINGS NAME ANOTHER EMPLOYER IN 2025-26 (name + ZIP5 of their Anthropic lines; "other on" = which filings carry it):
+  #2 BILLS,STEVEN ($584,500 counted): overlap: Anthropic 2025-06-10..2026-10-22, other employer 2025-12-02..2026-02-16 [other on: committee, direct 2]
+  #3 ZIEGLER,DANIEL ($553,000 counted): overlap: Anthropic 2025-07-16..2026-10-26, other employer 2025-10-17..2026-04-21 [other on: committee, earmarked 21, conduit 14]
+  #4 MARKOV,TODOR ($461,000 counted): overlap: Anthropic 2025-02-04..2026-10-18, other employer 2025-01-27..2025-12-12 [other on: conduit 10, committee, earmarked 6]
+  #6 LIN,TAO ($286,074.12 counted): overlap: Anthropic 2025-07-26..2026-10-15, other employer 2025-03-18..2026-02-25 [other on: committee, direct 9, committee, earmarked 3]
+  #10 EDWARDSAPPELL,ELIZABETH ($209,013.22 counted): overlap: Anthropic 2025-12-31..2026-10-11, other employer 2025-10-20..2026-09-24 [other on: committee, earmarked 6, committee, direct 1, conduit 1]
+  #13 THOMPSON,MADELEINE ($186,500 counted): overlap: Anthropic 2025-10-20..2026-10-15, other employer 2025-12-31..2026-08-08 [other on: committee, earmarked 5]
+  #17 TEMPLETON,ADLY ($132,500 counted): overlap: Anthropic 2025-10-20..2026-10-26, other employer 2025-02-22..2026-10-14 [other on: conduit 19, committee, earmarked 6]
+  #31 EVANS,MONTY ($63,500 counted): overlap: Anthropic 2026-05-27..2026-07-27, other employer 2026-03-08..2026-06-21 [other on: conduit 12, committee, earmarked 4]
+  #36 GOLDMANWETZLER,JACOB ($54,000 counted): change: other employer filed to 2025-10-20, Anthropic from 2026-04-30 [other on: committee, earmarked 2, conduit 1]
+  #39 ORR,DAVID ($48,000 counted): overlap: Anthropic 2025-10-20..2026-10-25, other employer 2025-01-14..2026-07-30 [other on: committee, earmarked 6, conduit 4, committee, direct 3]
+  #44 MOHIUDDIN,SYED ($30,000 counted): change: other employer filed to 2025-08-24, Anthropic from 2026-09-15 [other on: committee, earmarked 2, conduit 1]
+  #85 POWERS,ROBERT ($1,000 counted): change: other employer filed to 2025-10-22, Anthropic from 2026-10-22 [other on: committee, earmarked 4]
+  #86 WEINBERG,GAVIN ($1,000 counted): overlap: Anthropic 2026-03-14..2026-08-21, other employer 2025-10-20..2026-03-14 [other on: committee, earmarked 4, conduit 2]
+  #99 WEEARBUS,EDWIN ($500 counted): change: other employer filed to 2025-12-15, Anthropic from 2026-09-10 [other on: conduit 1]
+  #101 GARDNERPRICE,DELIA ($360 counted): overlap: Anthropic 2025-01-29..2025-08-22, other employer 2025-08-18..2025-08-20 [other on: committee, earmarked 2]
+  #105 SCHMIDT,LUDWIG ($250 counted): overlap: Anthropic 2026-10-11..2026-10-11, other employer 2026-10-11..2026-10-11 [other on: conduit 5]
+  Counted lines dated inside a span when another employer was filed elsewhere: 175 lines, $748,337.34 (by_giver_switch_gifts.tsv).
+
+TODOR MARKOV (94 counted lines, $461,000): 8 lines ($30,000, 2025-10-24 to 2025-12-12) the committee files Anthropic and ActBlue files OpenAI; 63 lines ($309,000, from 2026-01-27) both file Anthropic; 20 lines ($106,500) were given directly and the committee files Anthropic; 1 line (warnock 2026-10-12 $5,000) ActBlue files Anthropic and the committee files "OpenAI".
+  ActBlue lines for him filing OpenAI: 10, 2025-01-27 to 2025-12-12; filing Anthropic: 109, 2026-01-27 to 2026-10-12. Direct gifts (no conduit)
+  filed with Anthropic by the committees: 46, from 2025-02-04. Committee lines filing OpenAI: 2023-04-17 Scott Wiener For Congress; 2025-01-27 Manny Rutinel For Congress; 2025-07-14 Manny Rutinel For Congress; 2025-10-14 Scott Wiener For Congress; 2025-10-20 Alex Bores For Ny.
+  (transaction types of those committee lines: 15E; direct gifts filed with another employer in the bulk file: 0).
+  Read from the filings alone: through 2025 the OpenAI string sits on ActBlue's lines and on committee lines of gifts that came through ActBlue, while
+  the direct gifts are filed with Anthropic; ActBlue's own string changes to Anthropic from Jan. 2026 (above); one Oct. 2026 committee line says OpenAI. The filings do
+  not show when, or whether, he changed employer. Both strings should be stated, neither asserted.
+
+WHAT THE RULE DECIDES: all 20 reverse-direction lines and all 16 other-direction lines stay counted, each with the two-filings sentence (R58).
+  Silent / asymmetric: R10 and R36 name only conduit-Anthropic. If the project instead let the conduit decide, the $83,750 would leave the totals; if it let the committee decide, $74,887 would. R24 is written for a set's own lines and does not reach the conduit's.
+  Proposed card sentence (card_sentences.tsv, one per line): "Meeks's campaign filed Anthropic PBC as Todor Markov's employer; ActBlue, the platform that passed the gift on, filed OPENAI. The gift is counted because the campaign's own filing names Anthropic."
+  Proposed check: tools/proposed_check.py fails while a counted conflict (either direction or a blank side) is not listed; today it fails with unlisted conflicts 24 ($91,050.00) (control with a complete list: passes).
+  Controls: PASS C1, PASS C2, PASS C3, PASS C4, PASS C5, PASS C6, PASS C7, PASS C8.

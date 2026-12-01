@@ -1,0 +1,3 @@
+mode	committee_id	covers	first_file	latest_file	versions	tran	line	giver	city	state	date	amount	employer_first	occupation_first	employer_latest	memo_code
+nvidia_v1	C00500843	20260701..20260930	2024347	2048590	2024347;2043267;2048590	15127189	SA11AI	McIntyre, Bruce	Los Gatos	CA	20260701	1000.00	Nvidia	Software Architect	Nuidiacarp	
+nvidia_v1	C00500843	20260701..20260930	2024347	2048590	2024347;2043267;2048590	15151360	SA11AI	McIntyre, Bruce	Los Gatos	CA	20260923	250.00	Nvidia	Software Architect	Nuidiacarp	

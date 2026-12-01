@@ -1,0 +1,80 @@
+NVIDIA SIDE, SPELLING AND REFUNDS (v2): misspelt employers and refunds, the eight Huang-hearing leaders (measured 2026-11-30)
+
+The instance, verified on the filings (Warren for Senate, Q3 2026, C00500843):
+  2026-07-01  $1,000.00  McIntyre, Bruce, Software Architect, Los Gatos, CA: report 2024347 files employer 'Nvidia'; amendments 2024347;2043267;2048590 (latest 2048590) file 'Nuidiacarp'
+  2026-09-23  $250.00  McIntyre, Bruce, Software Architect, Los Gatos, CA: report 2024347 files employer 'Nvidia'; amendments 2024347;2043267;2048590 (latest 2048590) file 'Nuidiacarp'
+  The same giver's 2020-21 lines to her (lake, FEC bulk 2020 and 2022 cycles; the bulk carries the latest version, amendments filed 2022):
+  2020-10-23  $520.00  employer as filed 'NUIDIA CORP', file 1557735
+  2021-03-22  $541.00  employer as filed 'NUIDIA CORP', file 1557765
+  2021-02-08  $541.00  employer as filed 'NUIDIA CORP', file 1557765
+  2021-05-03  $100.00  employer as filed 'NUIDIA CORP', file 1557773
+  2021-05-03  $441.00  employer as filed 'NUIDIA CORP', file 1557773
+  Positive tie: the same name, city, ZIP5 and occupation file NVIDIA CORP at Warren's campaign (Sept. 25, 2020; Dec. 6, 2023; Feb. 14 and
+  May 8, 2024) and NVIDIA CORP / NVIDIA CORPORATION at 40+ other committees in 2025-26 (FEC bulk indiv26 of Nov. 22, 2026).
+
+First-filed rule. R11: 'the employer on the first-filed line decides, later amendments do not remove a gift', for every committee of a set;
+R38 counts lines naming the company in employer or occupation, net of refunds; R58 and R201: where the committee's and the conduit's filings
+of one gift differ, it counts when either names the company. For a line first filed 'Nvidia' and amended to 'Nuidiacarp', R11 decides: it
+counts (the first-filed line names Nvidia). The measurement read only the latest version, so it missed both lines even before the spelling
+question. Scan of every 2025-26 report version of the 22 committees: 2 lines changed away from an old-list Nvidia spelling by amendment
+(these two); 0 under the new list; 0 for Anthropic.
+
+Corrected figures (new spelling list; every refund netted):
+                2025-26 (Jan 2025 - latest on file)              2020-24 cycles (FEC bulk via the lake)
+                printed      corrected     people gifts          printed     before refunds  refunds   corrected  people
+  mast                $0.00        $0.00      0     0              $0.00        $0.00      $0.00       $0.00     0
+  meeks               $0.00        $0.00      0     0              $0.00        $0.00      $0.00       $0.00     0
+  crawford            $0.00        $0.00      0     0              $0.00        $0.00      $0.00       $0.00     0
+  himes               $0.00        $0.00      0     0              $0.00        $0.00      $0.00       $0.00     0
+  moolenaar           $0.00        $0.00      0     0              $0.00        $0.00      $0.00       $0.00     0
+  khanna         $22,760.00   $22,760.00     22    74          $8,250.00    $8,250.00      $0.00   $8,250.00     8
+  scott              $82.95       $82.95      2     3             $50.00       $50.00      $0.00      $50.00     1
+  warren            $709.50    $1,959.50      6    59          $6,560.00    $8,703.00    $675.00   $8,028.00     7
+  the eight      $23,552.45   $24,802.45     30   136         $14,860.00   $17,003.00    $675.00  $16,328.00    16
+Warren 2025-26: $1,959.50 = $1,304.00 on her campaign's reports + $655.50 in ActBlue's earmarks;
+givers 3 of 6 (MA). Warren 2020-24: $6,560.00 + $2,143.00 misspelt lines - $675.00 refunded = $8,028.00.
+
+Refunds (refunds.tsv). Every refund the receiving committees report to a counted Nvidia giver, both periods, all eight:
+  2020-24 warren C00500843 MCINTYRE, BRUCE 2024-07-02 $675.00 file 1812571 22Y (contribution refund to an individual): netted (22Y refund of this gift) (gift 2024-05-08 675, NVIDIA CORP)
+  2025-26: none to any counted Nvidia giver (the 22 committees file 639 refund lines in all; CHECKS C7). Anthropic side: none on the eight's
+  committees in either period; control: Craig's seven refunds of Sept. 1, 2026 (file 2026751) are found, each already netted by the ledger code.
+
+Strings (candidates.tsv). Every distinct employer and occupation string on lines received by or earmarked to the 22 committees,
+2019-2026 (lake 2020/2022/2024 cycle tables, loaded 2026-04-10; every 2025-26 e-filing version of the 22 committees and every ActBlue/WinRed
+report version in force, daily archive to 2026-11-26), matched by edit distance and tokens, each hit read by eye:
+  'MELLANOX'             Mellanox, an Nvidia subsidiary since 2020: listed apart, not counted
+  'NOVIDA CONSULTING'    not Nvidia
+  'NEXIDIA'              not Nvidia
+  'NUIDIA CORP'          Nvidia (misspelt): count
+  'NUIDIACARP'           Nvidia (misspelt): count
+  'UCI & NVIDIA'         already matched by the old list (whole word NVIDIA): counted in 2020-24 as a conduit line
+  25 other hits read as other words or names (VIVIAN HEALTH, NORIDIAN, BUENA VIDA ...). Anthropic: no misspelling outside the
+  project's four spellings (ANTRHOPIC, already counted, is the one variant on these lines); the hearing sets' Anthropic lines need no change.
+Mellanox (Nvidia subsidiary), apart, not counted: Khanna $335.00 in 21 gifts from one person (mellanox_lines.tsv).
+
+By person (context_lines.tsv, not counted): 5 lines where a counted Nvidia giver (same name key and ZIP5, same cycle) files another employer:
+  2025-26 khanna Countouris, Cynthia 'Not Employed' / 'Not Employed' 2025-01-30 $250.00 (committee report (latest version))
+  2025-26 khanna COUNTOURIS, CYNTHIA 'NOT EMPLOYED' / 'NOT EMPLOYED' 2025-01-30 $250.00 (conduit ActBlue earmark)
+  2025-26 khanna COUNTOURIS, CYNTHIA 'NOT EMPLOYED' / 'NOT EMPLOYED' 2025-04-22 $20.00 (conduit ActBlue earmark)
+  2025-26 khanna QADRI, SYED 'SEELOZ' / 'VP ENGINEERING' 2026-07-16 $250.00 (conduit ActBlue earmark)
+  2020-24 (cycle 2024) khanna PRITCHARD, MIKE 'UC IRVINE' / 'PROFESSOR' 2024-09-11 $500.00 (lake FEC bulk own_2024)
+
+Cards affected (cards_affected.tsv; china, hfac, hpsci unchanged):
+  all card 1 (headline and lead): 'from people who list Nvidia, $23,552' -> 'from people who list Nvidia, $24,802'
+  all card 1 (Warren's box): 'From people listing Nvidia: $709.50' -> 'From people listing Nvidia: $1,959.50'
+  all card 1 (lead text): 'gave the eight $23,552 from 29 people' -> 'gave the eight $24,802 from 30 people'
+  all card 4 (bills table row 'From people listing Nvidia' (rounded)): '$23k $83 $710' -> '$23k $83 $2k'
+  all card 4 (bills table note (exact)): 'Warren $709.50)' -> 'Warren $1,959.50)'
+  all card 6 (givers note): 'none of the 29 people who list Nvidia' -> 'none of the 30 people who list Nvidia'
+  all card 8 (one-leader note): 'five to Warren only ($709.50)' -> 'six to Warren only ($1,959.50)'
+  all card 9 (where it ended up): 'Of the $23,552 from people who list Nvidia' -> 'Of the $24,802 from people who list Nvidia'
+  all card 12 (headline): 'gave the eight $23,552, $22,760 of it to Khanna' -> 'gave the eight $24,802, $22,760 of it to Khanna'
+  all card 12 (table): 'Anthropic $0 Nvidia $709.50' -> 'Anthropic $0 Nvidia $1,959.50'
+  all card 12 (text): 'Warren $709.50 from five people in 57 gifts ($54 on her campaign’s reports, $655.50 in ActBlue’s earmarks)' -> 'Warren $1,959.50 from six people in 59 gifts ($1,304 on her campaign’s reports, $655.50 in ActBlue’s earmarks)'
+  all card 12 (earlier years): 'Khanna $8,250, Warren $6,560 and Scott $50' -> 'Khanna $8,250, Warren $8,028 and Scott $50'
+  all card 13 (lobbyists card note): 'or the $23,552 from people' -> 'or the $24,802 from people'
+  banking card 1 (lead): 'Warren $709.50 (five people, 57 gifts: $54 on her campaign’s reports, $655.50 through ActBlue' -> 'Warren $1,959.50 (six people, 59 gifts: $1,304 on her campaign’s reports, $655.50 through ActBlue'
+  banking card 1 (earlier years): 'people who list Nvidia gave Warren $6,560 and Scott $50' -> 'people who list Nvidia gave Warren $8,028 and Scott $50'
+  banking card 7 (contact card note): 'gave her campaign $709.50 (card 1)' -> 'gave her campaign $1,959.50 (card 1)'
+
+Patch: spelling_patch.diff (the measurement's two pattern lines; not applied). checks: 0 FAIL

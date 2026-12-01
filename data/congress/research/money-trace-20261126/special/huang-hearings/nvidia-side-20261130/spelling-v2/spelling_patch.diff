@@ -1,0 +1,14 @@
+--- a/tools/count.py
++++ b/tools/count.py
+@@ -29,3 +29,3 @@
+     "anthropic": re.compile(r"\b(ANTHROPIC|ANTROPIC|ANTRHOPIC|ANTHROPICAI)\b"),       # = fmm.WORD as shipped (asserted below)
+-    "nvidia": re.compile(r"\b(NVIDIA|NVDIA|NIVIDIA|NVIDA|NIVIDA|NVIDEA|NVIDIACORP|NVIDIACORPORATION)\b"),
++    "nvidia": re.compile(r"\b(NVIDIA|NVDIA|NIVIDIA|NVIDA|NIVIDA|NVIDEA|NVIDIACORP|NVIDIACORPORATION|NUIDIA|NUIDIACORP|NUIDIACARP|NVIOIA|NVIPIA|NYIDIA|NVIDIO|NVIOIO|NVIOLA|NYIBLA|VNIOIA|NVIDIACOPORATION)\b"),
+ }
+--- a/tools/write_tables.py
++++ b/tools/write_tables.py
+@@ -18,3 +18,3 @@
+        "SARATOGA", "CAMPBELL", "MONTE SERENO", "MORGAN HILL", "GILROY", "SAN MARTIN"}
+-NV = re.compile(r"\b(NVIDIA|NVDIA|NIVIDIA|NVIDA|NIVIDA|NVIDEA|NVIDIACORP|NVIDIACORPORATION)\b")
++NV = re.compile(r"\b(NVIDIA|NVDIA|NIVIDIA|NVIDA|NIVIDA|NVIDEA|NVIDIACORP|NVIDIACORPORATION|NUIDIA|NUIDIACORP|NUIDIACARP|NVIOIA|NVIPIA|NYIDIA|NVIDIO|NVIOIO|NVIOLA|NYIBLA|VNIOIA|NVIDIACOPORATION)\b")
+ GCOLS = ["member", "committee_id", "committee", "committee_kind", "giver", "employer", "occupation", "city", "state", "zip5", "date", "amount", "election",

@@ -1,0 +1,10 @@
+control	result	detail
+C1 search finds Nov. 12 four + GAIN AI	pass	missing: 
+C2a planted GPU title found by broad search	pass	
+C2b planted stealth title found by broad search	pass	
+C2c current rule misses the stealth plant (reproduces the H.R. 6322 gap)	pass	
+C2d proposed rule finds the stealth plant	pass	P1 title+record
+C2e current rule finds the GPU plant (control that the copy works)	pass	short title
+C3a check FAILS on the real table	pass	reference bills 22; member-bill pairs missing 40 on 4 bills: hr2683 hr6322 hr9546 s3519; wrongly in 7
+C3b check PASSES on a planted-complete copy	pass	reference bills 22; member-bill pairs missing 0 on 0 bills: ; wrongly in 0
+C3c check FAILS again with Crawford's H.R. 6322 row removed	pass	reference bills 22; member-bill pairs missing 1 on 1 bills: hr6322; wrongly in 0

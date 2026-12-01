@@ -1,0 +1,3 @@
+company	counted_gift_lines	with_a_conduit_line	sources_differ	other_lines_naming_company	rule	source
+anthropic	11	6	0	2	R10/R36/R58 (conduit vs committee: counted with a note); R11 (first-filed committee line)	tables/indiv26_five_committees.tsv (indiv26.zip, 2026-11-22); tables/gifts_employer_as_filed.tsv
+nvidia	0	0	0	0	R10/R36/R58 (conduit vs committee: counted with a note); R11 (first-filed committee line)	tables/indiv26_five_committees.tsv (indiv26.zip, 2026-11-22); tables/gifts_employer_as_filed.tsv

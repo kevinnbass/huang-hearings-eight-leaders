@@ -77,7 +77,7 @@ tr.ctl td{background:#FAF9F5}
 .feed li.wa:before{border-color:#3D4F6B;background:#DCE2EA;border-radius:1px;transform:rotate(45deg)}
 .feed li.an:before{border-color:#9A3E20;background:#9A3E20}
 .feed .who3{font-weight:700}
-.src{font-size:10.4px;line-height:1.45;color:#4A4843;padding:6px 0;border-top:1px solid #EEEBE2}
+.src{font-size:10.4px;line-height:1.45;color:#4A4843;padding:4px 0;border-top:1px solid #EEEBE2}
 .src b{color:#141413}
 .tl{display:grid;grid-template-columns:16px 64px 1fr;gap:0 6px;align-items:baseline}
 .tl .i{padding-top:1px}
@@ -86,6 +86,9 @@ tr.ctl td{background:#FAF9F5}
 .arr.o:before{background:repeating-linear-gradient(180deg,#B8B2A6 0 4px,transparent 4px 8px)} .arr.o:after{border-top-color:#B8B2A6}
 .arr.o .amt{color:#77736A}
 .node.o{border-style:dashed}
+.pts.c1 li{padding:4px 0 4px 15px;font-size:12.4px}
+.pts.c1 li:before{top:10px}
+.gv.l{padding:2px 0;grid-template-columns:1fr 50px;gap:0 4px}
 """
 
 
@@ -141,12 +144,28 @@ FAIR = ('<b>A person’s gift is that person’s own money; employer and occupat
         'A lobbying report names a bill, not a position.</b>')
 
 
+def ref(key):
+    """v10: every printed cross-reference comes from the card order (KEYS), so a reorder cannot leave a stale number."""
+    return f'card {KEYS.index(key) + 1}'
+
+
+MONRX = r'(?:Jan\.|Feb\.|March|April|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.)'
+THRU = re.compile(r'((?:' + MONRX + r'(?: \d{1,2})?(?:, \d{4})?|\b20\d\d)) to (?=' + MONRX + r'|20\d\d\b)')
+
+
+def through(h):
+    """v10 (brief r6 C): a date range reads 'through <date>', never 'to <date>' (text only; tags and styles untouched)."""
+    def one(m):   # "through Sept. 30 to Oct. 14" (coverage ends that differ by committee) keeps its "to"
+        return m.group(0) if m.string[max(0, m.start() - 8):m.start()] == 'through ' else m.group(1) + ' through '
+    return re.sub(r'>([^<]*)<', lambda m: '>' + THRU.sub(one, m.group(1)) + '<', h)
+
+
 def page(i, kicker, head, body, srcs):
     h = f'<div class="ph"><div class="k">{esc(kicker)}</div><h2>{esc(head)}</h2></div>' if head else ''
     foot = f'{FAIR}<br>Sources: {srcs} Built {BUILT}. Records, checks and every correction: <span style="white-space:nowrap">github.com/kevinnbass/huang-hearings-eight-leaders</span>'   # v6: ruling 5
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{EXTRA_CSS}</style></head><body class="card">'
             f'<div class="mast"><span>Senate Banking · Huang hearing, Dec. 3</span><span class="pg">{CUR["pos"]} / {N}</span></div>'
-            f'{h}{body}<div class="foot">{foot}</div></body></html>')
+            f'{through(h)}{through(body)}<div class="foot">{through(foot)}</div></body></html>')
 
 
 # ---------------------------------------------------------------- shapes (identity never by colour alone)
@@ -190,6 +209,9 @@ KIND_POST = ('tri_d', MUT2, 'post on X')   # v5: used on the contact card only
 # ---------------------------------------------------------------- card 1: lead
 def card1():
     c = 1
+    _lg = [g for g in rd('lobbyist_gifts.tsv') if g['member'] == 'scott' and g['counted'] == 'yes']
+    assert 2 * sum(1 for g in _lg if g['named_for_client_that_quarter'] == 'yes') < len(_lg)   # v10: "most were not named for either company"
+    assert int(FX['nv7_scott_firstfiled_n']) == 0 and int(FX['nv7_scott_early_refund_n']) == 0 and int(FX['nv7_warren_early_refund_n']) == 1
     assert FX['anth_early_lines_sw'] == '0' and FX['nv7_scott_conduits'] == 'WinRed' and FX['nv7_warren_conduits'] == 'ActBlue' and FX['nv7_scott_recipients'] == 'TIM SCOTT FOR AMERICA'
     b = rd('bills.tsv')
     named = [x for x in b if int(x['reports_either']) > 0]
@@ -199,7 +221,7 @@ def card1():
             '<div class="duo">'
             f'<div class="m"><div class="who2">Sen. Tim Scott · chair</div><div class="big">{usd(FX["scott_usd"], c, "facts scott_usd")}</div>'
             f'<div class="l2">from {n_(FX["scott_givers"], c, "facts scott_givers")} <em>{EMP}</em></div>'
-            f'<div class="s2">{n_(FX["scott_gifts"], c, "facts scott_gifts")} gifts, all to one committee, the Tim Scott Victory Fund, in the {n_(FX["scott_reports"], c, "facts scott_reports")} reports '
+            f'<div class="s2">{n_(FX["scott_gifts"], c, "facts scott_gifts")} gifts, all to one committee, in the {n_(FX["scott_reports"], c, "facts scott_reports")} reports '
             f'his {n_(FX["scott_committees"], c, "facts scott_committees")} committees filed for {md(FX["scott_reports_from"])} to {md(FX["scott_reports_to"])} · '
             f'#{n_(FX["scott_rank"], c, "facts scott_rank")} of {n_(FX["senate_n"], c, "facts senate_n")} senators</div></div>'
             f'<div class="m z"><div class="who2">Sen. Elizabeth Warren · ranking member</div><div class="big">{usd(FX["warren_usd"], c, "facts warren_usd")}</div>'
@@ -207,23 +229,29 @@ def card1():
             f'<div class="s2">none in the {n_(FX["warren_filings"], c, "facts warren_filings")} reports her {n_(FX["warren_committees"], c, "facts warren_committees")} committees filed for {md(FX["warren_from"])} to {md(FX["warren_to"])}; '
             f'one of {n_(FX["senate_without"], c, "facts senate_without")} senators with none</div></div>'
             '</div>'
-            '<ul class="pts">'
+            '<ul class="pts c1">'
             f'<li><b>The hearing:</b> Thursday, Dec. 3, 2026, 10 a.m., in open session: “Protecting America’s AI Advantage: Oversight of U.S. Export Controls.” '
-            f'The witness is Jensen Huang, Nvidia’s president and chief executive (committee notice).</li>'   # v8: the Lutnick request stays on card 2 (height)
-            f'<li><b>Where the nine’s {usd(FX["scott_usd"], c, "facts scott_usd")} ended up:</b> all of it went to the Tim Scott Victory Fund, his joint fundraising committee (a committee that raises money for several committees at once and divides it among them by a set formula). '
+            f'Witness: Jensen Huang, Nvidia’s chief executive.</li>'   # v8: the Lutnick request stays on card 2 (height)
+            f'<li><b>Where the nine’s {usd(FX["scott_usd"], c, "facts scott_usd")} ended up:</b> all of it went to the Tim Scott Victory Fund, his joint fundraising committee (one that raises money for several committees at once and divides it by a set formula). '
             f'No report yet shows any of it reaching his campaign, his {NW[int(FX["scott_leadership_pacs"])]} leadership PACs (committees a member runs to give to other candidates) or a party committee.</li>'
-            f'<li>Lobbying reports filed for Anthropic name {n_(len(named), c, "bills.tsv reports_either>0")} bills sent to the Banking committee, or their House versions (the House bill of the same title); '
+            f'<li>Anthropic’s lobbying reports name {n_(len(named), c, "bills.tsv reports_either>0")} bills sent to Banking, or their House versions (the House bill of the same title); '
             f'Nvidia’s reports name {n_(FX["nv_bills_named_of5"], c, "facts nv_bills_named_of5")} of them. '
             f'Warren cosponsors {n_(FX["bills_named_warren"], c, "facts bills_named_warren")}; Scott, {n_(FX["bills_named_scott"], c, "facts bills_named_scott")}.</li>'
-            f'<li><b>Nvidia’s side, counted the same way:</b> people who list Anthropic as their employer gave Scott {usd(FX["scott_usd"], c, "facts scott_usd")} and Warren {usd(FX["warren_usd"], c, "facts warren_usd")}; '
+            f'<li><b>Nvidia’s side, counted the same way:</b> '
             f'people who list Nvidia as their employer gave Scott {usd(FX["nv7_scott_usd"], c, "facts nv7_scott_usd")} ({NW[int(FX["nv7_scott_people"])]} people, {NW[int(FX["nv7_scott_gifts"])]} gifts to his campaign through WinRed, '
-            f'a conduit that passes a gift on to the committee the giver names) and Warren {usd(FX["nv7_warren_usd"], c, "facts nv7_warren_usd")} ({NW[int(FX["nv7_warren_people"])]} people, '
+            f'a conduit that passes gifts on to the committee named) and Warren {usd(FX["nv7_warren_usd"], c, "facts nv7_warren_usd")} ({NW[int(FX["nv7_warren_people"])]} people, '
             f'{n_(FX["nv7_warren_gifts"], c, "facts nv7_warren_gifts")} gifts: {usd(FX["nv7_warren_own_usd"], c, "facts nv7_warren_own_usd")} on her campaign’s reports, '
-            f'{usd(FX["nv7_warren_conduit_usd"], c, "facts nv7_warren_conduit_usd")} through ActBlue, the Democrats’ counterpart to WinRed). '
-            f'Earlier, in 2020 to 2024, people who list Nvidia gave Warren {usd(FX["nv7_warren_early_usd"], c, "facts nv7_warren_early_usd")} and Scott {usd(FX["nv7_scott_early_usd"], c, "facts nv7_scott_early_usd")}; '
+            f'{usd(FX["nv7_warren_conduit_usd"], c, "facts nv7_warren_conduit_usd")} through ActBlue, the Democrats’ counterpart to WinRed; '
+            f'{NW[int(FX["nv7_warren_firstfiled_n"])]} lines, {usd(FX["nv7_warren_firstfiled_usd"], c, "facts nv7_warren_firstfiled_usd")}, filed as Nvidia in her campaign’s original report, misspelt in its amendments). '
+            f'In 2020 to 2024, people who list Nvidia gave Warren {usd(FX["nv7_warren_early_usd"], c, "facts nv7_warren_early_usd")} '
+            f'(net of {NW[int(FX["nv7_warren_early_refund_n"])]} {usd(FX["nv7_warren_early_refund_usd"], c, "facts nv7_warren_early_refund_usd")} refund) and Scott {usd(FX["nv7_scott_early_usd"], c, "facts nv7_scott_early_usd")}; '
             f'people who list Anthropic gave neither anything. {SMALL}</li>'
+            f'<li><b>Lobbyists, counted apart by one rule for both companies:</b> lobbyists and the PAC of firms registered for Nvidia gave Scott’s committees '
+            f'{usd(FX["lb_scott_nvidia_usd"], c, "facts lb_scott_nvidia_usd")}; those at firms registered for Anthropic, {usd(FX["lb_scott_anthropic_usd"], c, "facts lb_scott_anthropic_usd")} '
+            f'({usd(FX["lb_scott_nvidia_ld203_usd"], c, "facts lb_scott_nvidia_ld203_usd")} and {usd(FX["lb_scott_anthropic_ld203_usd"], c, "facts lb_scott_anthropic_ld203_usd")} by the lobbyists’ own reports alone); '
+            f'most were not named for either company. Warren: nothing from either ({ref("lobbyists")}).</li>'
             '</ul>')
-    return page(c, '', '', body, 'committee hearing notice; FEC reports of both members’ committees, Jan. 2025 to Oct. 2026, and ActBlue’s and WinRed’s; FEC bulk data, 2020 to 2024; Senate lobbying reports for Anthropic and Nvidia; bill status files.')
+    return page(c, '', '', body, 'committee hearing notice; FEC reports of both members’ committees and of ActBlue and WinRed; FEC bulk data for earlier years; Senate lobbying reports for Anthropic and Nvidia; bill status files.')
 
 
 # ---------------------------------------------------------------- card 2: dot timeline, both members on one axis
@@ -308,7 +336,7 @@ def card2():
     feed = '<div class="tl">' + ''.join(f'<span class="i">{icon(KIND[k][0], KIND[k][1])}</span><span class="d">{d}</span><span class="x">{x}</span>' for k, d, x in rows) + '</div>'
     body = (f'<div class="box chart"><div class="sec in">Gifts and landmarks, Oct. 2025 to Dec. 2026</div>{"".join(s)}{legend}</div>'
             f'<div class="box"><div class="sec">The record, by date (2026) · shapes as in the chart</div>{feed}'
-            f'<div class="note">BLADE: the {esc(FX["blade_title_full"])} (S. 5252); Nvidia’s {n_(FX["nv_reports_n"], c, "facts nv_reports_n")} lobbying reports on file ({FX["nv_reports_first_period"][:4]} to Sept. 2026) do not name it. Warren’s square of {md(FX["kosa_warren_date"])}: the Kids Online Safety Act (S. 1748), outside Banking, '
+            f'<div class="note">BLADE: the {esc(FX["blade_title_full"])} (S. 5252); Nvidia’s {n_(FX["nv_reports_n"], c, "facts nv_reports_n")} lobbying reports on file through Sept. 2026 do not name it. Warren’s square of {md(FX["kosa_warren_date"])}: the Kids Online Safety Act (S. 1748), outside Banking, '
             f'named in Anthropic’s Oct. 20 report. <b>A gift beside an act on this axis states no link between them.</b></div></div>')
     # v6 (reader S 2, the session's ruling): the point, not a dated chain; Nvidia's side stated (ruling 1)
     head = (f'Scott cosponsors {NW[int(FX["bills_named_scott"])]} bill that Anthropic’s lobbying reports name, and Nvidia’s do not: the BLADE Act, '
@@ -390,7 +418,7 @@ def card_nrsc():
     names = ', '.join(nm_[:-1]) + ' and ' + nm_[-1]
     sep = (f'<div class="sub" style="margin-top:8px">The NRSC is the Senate Republicans’ campaign committee, which Scott chairs. Its reports for {md(FX["nrsc_reports_from"])} to {md(FX["nrsc_reports_to"])} '
            f'list contributions to other candidates’ campaigns, {"none" if FX["nrsc_sb23_to_scott"] == "0" else FX["nrsc_sb23_to_scott"]} to his. '
-           'Some gifts below came through WinRed, a conduit that passes a gift on to the committee the giver names.</div>'
+           'Some gifts below came through WinRed, a conduit that passes gifts on to the committee named.</div>'
            f'<div class="box"><div class="sec">Given to the NRSC directly or through WinRed, by date (2026)</div>{drow}'
            f'<div class="note">In all, {n_(FX["nrsc_direct_nine_people"], c, "facts nrsc_direct_nine_people")} of the nine gave the NRSC '
            f'{usd(nine_tot, c, "facts nrsc_direct_nine_usd")} directly or through WinRed, '
@@ -458,8 +486,26 @@ def card4():
           '<tr><th>Bill in Banking</th><th>Cosponsor</th><th colspan="2" style="text-align:center">Reports naming it*</th><th>House version</th></tr>'
           f'<tr><th></th><th></th><th{TH2}>Anthropic</th><th{TH2}>Nvidia</th><th></th></tr>'
           + ''.join(row(x) for x in named) + '</table>')
-    ctl = '; '.join(f'{x["bill"]}, {SHORT[x["code"]]}' + (f' (Warren cosponsors)' if x['warren_role'] else '') + (f' (its House version passed the House {md(x["house_passed"])})' if x['house_passed'] else '')
-                    + (f' ({n_(NV[x["code"]]["nvidia_reports_either"], c, "nvidia_reports_bills " + x["code"])} Nvidia reports name it or its House version)' if int(NV[x['code']]['nvidia_reports_either']) else '') for x in rest)
+    # v10 (brief r6 B1): every Senate chip-export measure sent to Banking that no Anthropic report names (tables/chip_bills_banking.tsv, from the measurement)
+    cbx = rd('chip_bills_banking.tsv')
+    un = [x for x in cbx if int(x['anthropic_reports_family']) == 0]
+    un = sorted(un, key=lambda x: (x['in_this_set_v9'] != 'yes', x['bill'].startswith('S.Res'), x['bill']))
+    assert {x['code'] for x in rest} == {x['code'] for x in un if x['in_this_set_v9'] == 'yes'}
+    RB = {x['code']: x for x in rest}
+    SH2 = dict(SHORT, s1473='Stop Stealing our Chips Act', sres598='on chip exports to the UAE')
+    def paren(x):
+        p_ = []
+        if x['warren_role']:
+            p_.append(f'Warren {x["warren_role"]}s')
+        if x['code'] in RB and RB[x['code']]['house_passed']:
+            p_.append(f'its House version passed the House {md(RB[x["code"]]["house_passed"])}')
+        if x['passed_senate']:
+            p_.append(f'passed the Senate {md(x["passed_senate"])}')
+        if int(x['nvidia_reports_family']):
+            assert x['nvidia_reports_family'] == NV[x['code']]['nvidia_reports_either']
+            p_.append(f'{n_(x["nvidia_reports_family"], c, "chip_bills_banking nvidia " + x["code"])} Nvidia reports name it or its House version')
+        return f' ({"; ".join(p_)})' if p_ else ''
+    ctl = '; '.join(f'{x["bill"]}, {SH2[x["code"]]}{paren(x)}' for x in un)
     body = (f'<div class="box">{tb}'
             f'<div class="note">Each was introduced and sent to the Banking committee; the bill status files (govinfo, fetched {FETCHED}) show no action on any since. '
             f'*A report counts for a bill when it names the Senate bill or its House version by number. '
@@ -469,7 +515,7 @@ def card4():
             f'filed {md(FX["reports_either_first"])} to {md(FX["reports_either_last"])}. Nvidia: all {n_(FX["nv_reports_n"], c, "facts nv_reports_n")} of its reports on file, Jan. {FX["nv_reports_first_period"][:4]} to Sept. 2026, each counted once in its latest version, by the same rule. '
             f'“House version”: the House bill of the same title; the House Foreign Affairs Committee approved '
             f'{n_(FX["bills_named_house_moved"], c, "facts bills_named_house_moved")}.</div>'
-            f'<div class="note">Not named in any Anthropic report, also in Banking: {esc(ctl)}. Outside Banking, Warren cosponsors the Kids Online Safety Act (S. 1748), '
+            f'<div class="note">Not named in any Anthropic report, also sent to Banking: {esc(ctl)}. Outside Banking, Warren cosponsors the Kids Online Safety Act (S. 1748), '
             f'which Anthropic’s own report of Oct. 20, 2026 names.</div></div>')
     head = (f'Anthropic’s lobbying reports name {len(named)} bills before Banking, Nvidia’s {NW[int(FX["nv_bills_named_of5"])]} of them; '
             f'Warren cosponsors {FX["bills_named_warren"]}, Scott {FX["bills_named_scott"]}')   # v8 (r4 reader S polish): one point; Senate and House status in the note
@@ -507,8 +553,7 @@ def card5():
            f'<div class="c"><div class="sv">{n_(FX["posts_warren_own_huang_or_nvidia"], c, "facts posts_warren_own_huang_or_nvidia")} of {n_(FX["posts_warren_own_posts"], c, "facts posts_warren_own_posts")}</div>'
            f'<div class="st">Warren’s posts naming Nvidia or Huang</div></div></div>')   # v6: Scott first, as in the headline and quotes
     body = (f'{cnt}<div class="box">{qs}'
-            f'<div class="note">Posts on X, Oct. 27 to Nov. 26, 2026, from each member’s official and campaign accounts; reposts not counted. '
-            f'Quoted word for word.</div>'
+            f'<div class="note">Posts on X, Oct. 27 to Nov. 26, 2026, from each member’s official and campaign accounts; reposts not counted.</div>'
             f'<div class="note"><b>Resign, return:</b> Nvidia’s board accepted Huang’s resignation on {md(FX["huang_resigned"])}, '
             f'and reinstated him on {md(FX["huang_reinstated"], False)} (Nvidia’s Form 8-K reports to the Securities and Exchange Commission, the SEC).</div></div>')
     head = 'Scott: “The American people deserve answers.” Warren: “Huang and NVIDIA still owe Congress answers.”'   # v5: both in their own words
@@ -535,8 +580,8 @@ def card6():
             used.append(k)
     lg = '<div class="lg2" style="margin:8px 0 0">' + ''.join(f'<span>{icon(shp(k)[0], shp(k)[1])}{esc(shp(k)[2])}</span>' for k in used) + '</div>'
     body = (f'<div class="box"><div class="sec">Warren’s contact with Anthropic, 2026, by date</div>{feed}{lg}'
-            '<div class="note">Each line rests on a saved page: the senator’s own letter or post, or a news report. Anthropic’s June 10 letter to both leaders, and the chair’s citing of it at the June 11 hearing, are on card 2.</div>'
-            f'<div class="note">Warren’s committees’ reports show no gifts from {EMP}. People who list Nvidia as their employer gave her campaign {usd(FX["nv7_warren_usd"], c, "facts nv7_warren_usd")} (card 1).</div>'
+            '<div class="note">Each line rests on a saved page: the senator’s own letter or post, or a news report. Anthropic’s June 10 letter to both leaders, and the chair’s citing of it at the June 11 hearing, are on ' + ref('timeline') + '.</div>'
+            f'<div class="note">Warren’s committees’ reports show no gifts from {EMP}. People who list Nvidia as their employer gave her campaign {usd(FX["nv7_warren_usd"], c, "facts nv7_warren_usd")} ({ref("lead")}).</div>'
             '<div class="note"><b>A record of contact is not a record of what was agreed or done; no claim is made that it explains any gift or act.</b></div></div>')
     head = ('Warren met Anthropic’s chief executive, wrote to the defense secretary about the Pentagon’s “supply chain risk” label on Anthropic, '
             'then wrote to Anthropic about its planned IPO')   # v6 (reader S 12, the session's ruling): Warren's own contacts; the $0 is its own sentence below and on card 1
@@ -577,7 +622,7 @@ FIRM = {'BROWNSTEIN HYATT FARBER SCHRECK, LLP': 'Brownstein', 'BGR GOVERNMENT AF
 
 def filed_name(g):
     """The giver's name as the committee's report files it (SURNAME, FIRST [MIDDLE]), turned to reading order; a PAC by its filed name."""
-    if g['firm_pac'] == 'yes':
+    if g['item_class'] == 'firm PAC contribution':
         return 'BHFS-E, PC PAC' if g['giver'].startswith('BHFS-E') else g['giver'].title()
     af = g['as_filed'].split(' | ')[0].split(' ', 1)[1] if g['as_filed'] else re.search(r'C\d{8} ([^\[(]+)', g['pointer']).group(1).strip()
     sur, first = [x.strip() for x in af.split(',', 1)]
@@ -591,37 +636,53 @@ def card_lobby():
     lg = rd('lobbyist_gifts.tsv')
     cf = {(r['giver'], r['date'], r['amount']): r for r in rd('lobbyist_lines_confirmed.tsv')}
     rows = []
-    for g in sorted((g for g in lg if g['member'] == 'scott' and g['status'] == 'counted'), key=lambda g: g['committee_date']):
+    for g in sorted((g for g in lg if g['member'] == 'scott' and g['counted'] == 'yes'), key=lambda g: g['gift_date']):
         k = cf[(g['giver'], g['committee_date'], g['amount'])]
         g = dict(g, as_filed=k['as_filed'], pointer=g['fec_filing_and_line'])
         cid = re.search(r'(C\d{8})', g['fec_filing_and_line']).group(1)
         side = 'Nvidia' if g['client_side'] == 'nvidia' else 'Anthropic'
-        kind = 'firm’s PAC' if g['firm_pac'] == 'yes' else ('named' if g['named_for_client_that_quarter'] == 'yes' else 'not named')
-        rows.append(f'<div class="gv" style="grid-template-columns:1fr 58px">'
-                    f'<div class="gn">{esc(filed_name(g))}<i style="font-size:9.3px">{md(g["committee_date"], False)}, {g["committee_date"][:4]} · <b style="color:#141413">{side}</b>, {kind} · {esc(FIRM[g["firm"]])} · {CMTE[cid]}</i></div>'
+        fpac = g['item_class'] == 'firm PAC contribution'
+        kind = 'firm’s PAC' if fpac else ('named' if g['named_for_client_that_quarter'] == 'yes' else 'not named')
+        rows.append(f'<div class="gv l">'
+                    f'<div class="gn">{esc(filed_name(g))}<i style="font-size:9.3px">{md(g["gift_date"], False)}, {g["gift_date"][:4]} · <b style="color:#141413">{side}</b>, {kind} · {esc(FIRM[g["firm"]])} · {CMTE[cid]}</i></div>'
                     f'<div class="ga">{usd(g["amount"], c, "lobbyist_gifts " + g["giver"][:20])}</div></div>')
     sN, sA = FX['lb_scott_nvidia_usd'], FX['lb_scott_anthropic_usd']
-    body = (f'<div class="box"><div class="sec">Each gift counted for Scott: date · company · named or not · firm · his committee</div>{"".join(rows)}'
-            f'<div class="note">Names as the committees’ reports file them. Firms: Brownstein Hyatt Farber Schreck; BGR Government Affairs; Tiber Creek Group; The Nickles Group; Navigators Global; Kountoupes Denham Carr &amp; Reid.</div>'
+    sNl, sAl = FX['lb_scott_nvidia_ld203_usd'], FX['lb_scott_anthropic_ld203_usd']
+    cov = (f'Committee reports on file Nov. 30, 2026: Scott’s through {md(FX["lb_scott_cov_last"], False)}, '
+           f'Warren’s through {md(FX["lb_warren_cov_first"], False)} to {md(FX["lb_warren_cov_last"])}.')   # v10 (r6 reader S): the reader's plainer form, by script from coverage.tsv
+    assert FX['lb_scott_cov_first'] == FX['lb_scott_cov_last'] and FX['lb_scott_cov_last'][:4] == FX['lb_warren_cov_last'][:4]
+    basis = (f'<div class="sub" style="margin:0 0 6px">Gifts since Jan. {FX["lb_ld203_from"][:4]}, from the lobbyists’ own reports and his committees’ reports. '
+             f'Counting the lobbyists’ own reports alone: {usd(sNl, c, "facts lb_scott_nvidia_ld203_usd")} against {usd(sAl, c, "facts lb_scott_anthropic_ld203_usd")} '
+             f'({usd(FX["lb_scott_nvidia_from2024_ld203_usd"], c, "facts lb_scott_nvidia_from2024_ld203_usd")} against {usd(FX["lb_scott_anthropic_from2024_ld203_usd"], c, "facts lb_scott_anthropic_from2024_ld203_usd")} since 2024). '
+             f'{cov}</div>')
+    body = (f'{basis}<div class="box"><div class="sec">Each gift for Scott: date · company · named or not on the firm’s filing for it that quarter · firm · committee</div>{"".join(rows)}'
+            f'<div class="note">Names as filed; a PAC’s gift dated by its own report; firms by short name.</div>'   # v10 (height): full firm names in tables/lobbyist_gifts.tsv
             f'<div class="note"><b>Nvidia’s side, {usd(sN, c, "facts lb_scott_nvidia_usd")} in {n_(FX["lb_scott_nvidia_gifts"], c, "facts lb_scott_nvidia_gifts")} gifts:</b> '
-            f'{usd(FX["lb_scott_nvidia_named_usd"], c, "facts lb_scott_nvidia_named_usd")} from a lobbyist the firm’s filing names for Nvidia that quarter; '
-            f'{usd(FX["lb_scott_nvidia_other_usd"], c, "facts lb_scott_nvidia_other_usd")} from other lobbyists at the firms; '
+            f'{usd(FX["lb_scott_nvidia_named_usd"], c, "facts lb_scott_nvidia_named_usd")} from a lobbyist named for Nvidia that quarter, '
+            f'{usd(FX["lb_scott_nvidia_other_usd"], c, "facts lb_scott_nvidia_other_usd")} from other lobbyists at the firms, '
             f'{usd(FX["lb_scott_nvidia_firmpac_usd"], c, "facts lb_scott_nvidia_firmpac_usd")} from the Brownstein firm’s PAC. '
-            f'{usd(FX["lb_scott_nvidia_ld203_usd"], c, "facts lb_scott_nvidia_ld203_usd")} is on the lobbyists’ own contribution reports through June 2026; '
-            f'{usd(FX["lb_scott_nvidia_cmte_only_usd"], c, "facts lb_scott_nvidia_cmte_only_usd")} more on his committees’ reports for Aug.–Sept. 2026, '
-            f'{usd(FX["lb_scott_nvidia_on_fund_q3_usd"], c, "facts lb_scott_nvidia_on_fund_q3_usd")} of it on the same Victory Fund report as the nine’s {usd(FX["scott_usd"])}. '
-            f'<b>Anthropic’s side:</b> {usd(sA, c, "facts lb_scott_anthropic_usd")} in {NW[int(FX["lb_scott_anthropic_gifts"])]} gifts, neither lobbyist named for Anthropic.</div>'
-            f'<div class="note"><b>Never added</b> to the {usd(FX["scott_usd"])} from {EMP} (card 1): a different kind of giver, shown side by side. '
-            f'Firms lobby for many clients, and most of these lobbyists were not named on their firm’s filings for the company. <b>{LBQ}</b></div>'
-            f'<div class="note"><b>One rule for both companies:</b> a gift counts when the giver is a lobbyist at, or the PAC of, a firm registered to lobby for the company '
-            f'on the gift’s date, and it went to one of the member’s own committees. Read from the lobbyists’ own reports for Jan. {FX["lb_ld203_from"][:4]} to June {FX["lb_ld203_through"][:4]} '
-            f'(July–Dec. 2026 due Jan. 30, 2027) and, where none matches, the committees’ reports through Sept. 30, 2026; Warren’s joint fundraising committee, '
-            f'only through {md(FX["lb_warren_jfc_through"])}.</div></div>')
-    head = (f'Lobbyists at firms registered for Nvidia gave Scott’s committees {usd(sN)}; at Anthropic’s firms, {usd(sA)}. Warren: nothing from either')
+            f'Of the {usd(sN)}, {usd(FX["lb_scott_nvidia_cmte_only_usd"], c, "facts lb_scott_nvidia_cmte_only_usd")} '
+            f'({NW[int(FX["lb_scott_nvidia_cmte_only_n"])]} gifts of {md(FX["lb_scott_nvidia_cmte_only_first"], False)}–{md(FX["lb_scott_nvidia_cmte_only_last"]).replace("Aug. ", "")}) is on no lobbyist’s report yet '
+            f'(theirs for July–Dec. are due Jan. 30, 2027): {usd(FX["lb_scott_nvidia_cmte_only_lobbyist_usd"], c, "facts lb_scott_nvidia_cmte_only_lobbyist_usd")} '
+            f'from {NW[int(FX["lb_scott_nvidia_cmte_only_lobbyist_n"])]} lobbyists, on the Tim Scott Victory Fund’s July–Sept. report '
+            f'({md(FX["lb_scott_nvidia_on_fund_q3_first"], False)}–{md(FX["lb_scott_nvidia_on_fund_q3_last"], False).replace("Aug. ", "")}), '
+            f'and the firm PAC’s {usd(FX["lb_scott_nvidia_cmte_only_firmpac_usd"], c, "facts lb_scott_nvidia_cmte_only_firmpac_usd")}, on its own August report and his leadership PAC’s. '
+            f'<b>Anthropic’s side:</b> {usd(sA, c, "facts lb_scott_anthropic_usd")} in {NW[int(FX["lb_scott_anthropic_gifts"])]} gifts, neither lobbyist named.</div>'
+            f'<div class="note"><b>Never added</b> to the {usd(FX["scott_usd"])} from {EMP} ({ref("lead")}): a different kind of giver. '
+            f'Firms lobby for many clients, and most of these lobbyists were not named on their firm’s filings for the company.<br>'
+            f'<b>{LBQ}</b><br>'
+            f'<b>One rule for both companies:</b> the giver is a lobbyist at, or the PAC of, a firm registered for the company on the gift’s date, '
+            f'and the gift went to one of the member’s own committees; read from the lobbyists’ own reports (Jan. {FX["lb_ld203_from"][:4]} to June {FX["lb_ld203_through"][:4]}) and, where none matches, the committees’ reports and notices.</div></div>')
+    # v10: the four committee-only gifts are the three lobbyists' lines on the fund's July-Sept. report and the firm PAC's (its own report, filing 2012734, dated Aug. 31)
+    assert FX['lb_scott_nvidia_cmte_only_lobbyist_usd'] == FX['lb_scott_nvidia_on_fund_q3_usd'] and FX['lb_scott_nvidia_cmte_only_lobbyist_n'] == FX['lb_scott_nvidia_on_fund_q3_n']
+    assert FX['lb_scott_nvidia_cmte_only_firmpac_usd'] == FX['lb_scott_nvidia_firmpac_usd'] and FX['lb_scott_firmpac_date'] == FX['lb_scott_nvidia_cmte_only_last'] == '2026-08-31'
+    _fpg = [g for g in lg if g['member'] == 'scott' and g['counted'] == 'yes' and g['item_class'] == 'firm PAC contribution']
+    assert len(_fpg) == 1 and CMTE[_fpg[0]['committee'][:9]] == 'leadership PAC' and 'file 2012734 ' in _fpg[0]['pac_filing'] and 'M9 2026-08-01 to 2026-08-31' in _fpg[0]['pac_filing'], _fpg   # its own August report
+    head = (f'Lobbyists and the PAC of firms registered for Nvidia gave Scott’s committees {usd(sN)}; at Anthropic’s firms, {usd(sA)}. Warren: nothing from either')
     num(c, usd(sN), sN, 'facts lb_scott_nvidia_usd (headline)')
     num(c, usd(sA), sA, 'facts lb_scott_anthropic_usd (headline)')
     return page(c, 'Lobbyists’ gifts, both companies', head, body,
-                'lobbyists’ own contribution reports (Senate site), Jan. 2023 to June 2026; FEC reports of Scott’s and Warren’s committees; the firms’ lobbying filings for each company.')
+                'lobbyists’ own contribution reports (Senate site); FEC reports of both members’ committees; the firms’ lobbying filings.')
 
 
 # ---------------------------------------------------------------- card 8: sources and method
@@ -634,25 +695,27 @@ def card8():
                      f'Anthropic’s PAC paid neither member’s committees, by its own reports. All nine givers list {esc(FX["nine_employer_forms"].title().replace("Pbc", "PBC").replace("; ", " or "))} as employer; '
                      f'their occupations as filed are job titles, one abbreviated (MTS), and one a field (Technology); so the cards say “{EMP}”.'),
            ('Nvidia', f'The same rule with the word Nvidia (or a misspelling), over the same reports, 48-hour notices and '
-                      f'ActBlue’s and WinRed’s {FX["nv7_conduit_reports"]} reports to {md(FX["nv7_conduit_through"])}; run with the word Anthropic, it gives back both members’ Anthropic figures. '
+                      f'ActBlue’s and WinRed’s {FX["nv7_conduit_reports"]} reports through {md(FX["nv7_conduit_through"])}; run with the word Anthropic, it gives back both members’ Anthropic figures. '
                       f'2020 to 2024 from FEC bulk data, apart. Nvidia’s PAC: its registration and one report. '
                       f'Its lobbying reports: all {FX["nv_reports_n"]} on file for Jan. {FX["nv_reports_first_period"][:4]} to Sept. 2026 on the Senate’s site, each counted once in its latest version, by the bill or its House version by number '
-                      f'and, for the BLADE Act, also by its name or the word distillation. Lobbyists’ gifts, both companies: one rule, on card 9.'),
+                      f'and, for the BLADE Act, also by its name or the word distillation. '
+                      f'Trade groups with Nvidia as a member (Semiconductor Industry Association, ITI, TechNet): their PACs’ own reports, '
+                      f'{md(FX["tg_from"], False)}, {FX["tg_from"][:4]} to {md(FX["tg_through"])}, show {NW[int(FX["tg_scott_warren_gifts"])]} gift to either.'),
            ('Rank', f'Among the {FX["senate_n"]} serving senators by gifts on file from {EMP} ({FX["senate_with"]} received some).'),
-           ('Where it went', 'What each receiving committee’s own reports attribute to the gifts, by memo line or direct receipt; and the NRSC’s August 2026 report, whose memo lines for the fund’s Aug. 28 transfer name none of the nine.'),
-           ('To the NRSC (card 4)', f'Gifts by the nine and by AnthroPAC read from all {FX["nrsc_reports_n"]} NRSC reports for {md(FX["nrsc_reports_from"])} to {md(FX["nrsc_reports_to"])} and AnthroPAC’s report, filing 2013792; AnthroPAC dated by the day it sent the money, by its own report, the NRSC’s receipt date beside it; the nine’s gifts passed on by other joint committees counted from the NRSC’s memo lines, by name as filed.'),
+           ('Where it went', 'What each receiving committee’s reports attribute to the gifts, by memo line or direct receipt; and the NRSC’s Aug. 2026 report, whose memo lines for the fund’s Aug. 28 transfer name none of the nine.'),
+           (f'To the NRSC ({ref("nrsc")})', f'Gifts by the nine and by AnthroPAC read from all {FX["nrsc_reports_n"]} NRSC reports for {md(FX["nrsc_reports_from"])} to {md(FX["nrsc_reports_to"])} and AnthroPAC’s report, filing 2013792; AnthroPAC dated by the day it sent the money, by its own report, the NRSC’s receipt date beside it; the nine’s gifts passed on by other joint committees counted from the NRSC’s memo lines, by name as filed.'),
            ('The hearing', 'The committee’s own notice (banking.senate.gov) and Scott’s letters of Nov. 12, 2026 to Huang and to Lutnick.'),
            ('Bills', f'Senate bill status files from govinfo, fetched {FETCHED}; lobbying reports for Anthropic that name the Senate bill or its House version by number, filed by Anthropic or by a firm it hired.'),
            ('Words', 'Quotations checked word for word against the saved letter, transcript, release or post. The June 11 hearing words are from a machine-made third-party transcript of the hearing video (ScribeHawk); it has no speaker labels.'),   # v8: who led is on card 2 (height)
-           ('Not here', f'Gifts from other people to either member and gifts after the filings on file. The NRSC’s {FX["nrsc_reports_n"]} reports for 2026 also list '
+           ('Not here', f'Gifts from other people to either member (apart from the lobbyists on {ref("lobbyists")}) and gifts after the filings on file. The NRSC’s {FX["nrsc_reports_n"]} reports for 2026 also list '
                         f'{NW[int(FX["nrsc_pay_anthropic_n"])]} payments by the NRSC to Anthropic for subscriptions ({md(FX["nrsc_pay_first"], False)} to {md(FX["nrsc_pay_last"])}, '
                         f'{usd(FX["nrsc_pay_anthropic_usd"], c, "facts nrsc_pay_anthropic_usd")} in all): payments for a service, not gifts, and not counted.')]
     body = '<div class="box">' + ''.join(f'<div class="src"><b>{esc(k)}.</b> {esc(v)}</div>' for k, v in src) + '</div>'
     return page(c, 'Sources and method', 'How these cards were made', body, 'listed above; every cited source is saved with a fingerprint (sha256) and listed with the cards.')
 
 
-CARDS = [card1, card2, card3, card_nrsc, card4, card5, card6, card7, card_lobby, card8]
-KEYS = ['lead', 'timeline', 'money', 'nrsc', 'bills', 'posts', 'contact', 'givers', 'lobbyists', 'method']
+CARDS = [card1, card2, card3, card7, card_nrsc, card4, card5, card6, card_lobby, card8]   # v10 (r6 reader S): who gave follows where it went
+KEYS = ['lead', 'timeline', 'money', 'givers', 'nrsc', 'bills', 'posts', 'contact', 'lobbyists', 'method']
 
 
 def visible_text(h):

@@ -1,0 +1,48 @@
+name-only lines dropped as noise (employer as filed names no roster firm, no LD-203 item): 6055
+316 Counter({'not counted': 200, 'matched to an LD-203 item (gifts.tsv)': 99, 'candidate': 11, 'company PAC': 3, 'not counted again': 3})
+mast 2023-06-30 500.00 KEELEN, MATTHEW | VOGEL GROUP | THE VOGEL GROUP - | MATTHEW B. KEELEN  | not counted: firm not registered for nvidia on that day  
+mast 2025-08-04 1000.00 KEELEN, MATTHEW | VOGEL GROUP | THE VOGEL GROUP - | MATTHEW B. KEELEN  | not counted: firm not registered for nvidia on that day  SA11AI
+mast 2025-09-29 250.00 CARLYODER, SAMANTHA | BROWNSTEIN | BROWNSTEIN HYATT FAR nvidia |   | not counted: not a registered lobbyist (no LD-203 filed by t  SA11AI
+mast 2025-09-29 250.00 DIEKMAN, LAUREN | BROWNSTEIN | BROWNSTEIN HYATT FAR nvidia | LAUREN DIEKMAN no | candidate: on the committee's report, no LD-203 item matched  SA11AI
+mast 2025-11-15 500.00 CHUCK, EVAN | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR nvidia |   | not counted: not a registered lobbyist (no LD-203 filed by t  SA11AI
+mast 2025-12-22 250.00 MAIER, ELIZABETH | BHFS | BROWNSTEIN HYATT FAR nvidia | ELIZABETH ANNE MAIER no | candidate: on the committee's report, no LD-203 item matched  SA11AI
+mast 2026-09-30 1000.00 BHFS-E, PC PAC (BROWNSTE |  | BROWNSTEIN HYATT FAR nvidia |   | candidate: on the committee's report, no LD-203 item matched  SA11C
+meeks 2023-01-31 2000.00 ANDERSON, LAKEITHA | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR - | LAKEITHA ANDERSON  | not counted: firm not registered for nvidia on that day  
+meeks 2025-06-30 1500.00 BGR Government Affairs,  |  | BGR GOVERNMENT AFFAI - |   | not counted again: an LLC contribution attributed to its mem  SA11AI
+meeks 2025-09-09 500.00 Edwards, Yul | Thorn Run Parters | THORN RUN PARTNERS - | YUL EDWARDS  | not counted: firm not registered for anthropic on that day  SA11AI
+meeks 2025-12-15 500.00 Turner, Fred | BGR Group | BGR GOVERNMENT AFFAI nvidia | FRED TURNER no | candidate: on the committee's report, no LD-203 item matched  SA11AI
+meeks 2026-03-31 1000.00 BGR Government Affairs,  |  | BGR GOVERNMENT AFFAI nvidia |   | not counted again: an LLC contribution attributed to its mem  SA11AI
+meeks 2026-06-19 1000.00 BGR Government Affairs,  |  | BGR GOVERNMENT AFFAI nvidia |   | not counted again: an LLC contribution attributed to its mem  SA11AI
+meeks 2026-09-02 500.00 Edwards, Yul | Thorn Run Partners | THORN RUN PARTNERS anthropic | YUL EDWARDS no | candidate: on the committee's report, no LD-203 item matched  SA11AI
+meeks 2026-09-17 1000.00 Rosenstock, Jason | Thorn Run Partners | THORN RUN PARTNERS anthropic | JASON M ROSENSTOCK no | candidate: on the committee's report, no LD-203 item matched  SA11AI
+moolenaar 2024-04-10 500.00 MCKEMEY, GEORGE | BHFS | BROWNSTEIN HYATT FAR - |   | not counted: firm not registered for nvidia on that day  
+scott 2023-03-01 2500.00 INTERCONTINENTAL EXCHANG |  | CONTINENTAL STRATEGY - |   | not counted: firm not registered for anthropic on that day yes 
+scott 2023-03-12 2500.00 JARVIS, ALEIX | FIERCE GOVERNMENT RELA | FIERCE GOVERNMENT RE - | ALEIX JARVIS  | not counted: firm not registered for anthropic on that day yes 
+scott 2023-03-31 3300.00 NORTON, TRAVIS | BROWNSTEIN | BROWNSTEIN HYATT FAR - | TRAVIS J NORTON  | not counted: firm not registered for nvidia on that day yes 
+scott 2023-03-31 2500.00 WELLS, ERSKINE | BGR | BGR GOVERNMENT AFFAI - | ERSKINE W WELLS  | not counted: firm not registered for nvidia on that day yes 
+scott 2023-04-12 2500.00 INTERCONTINENTAL EXCHANG |  | CONTINENTAL STRATEGY - |   | not counted: firm not registered for anthropic on that day yes 
+scott 2023-04-12 2500.00 JARVIS, ALEIX | FIERCE GOVERNMENT RELA | FIERCE GOVERNMENT RE - | ALEIX JARVIS  | not counted: firm not registered for anthropic on that day yes 
+scott 2023-04-12 3300.00 NORTON, TRAVIS | BROWNSTEIN | BROWNSTEIN HYATT FAR - | TRAVIS J NORTON  | not counted: firm not registered for nvidia on that day yes 
+scott 2023-04-12 1500.00 SAVARY TAYLOR, MARY | THE NICKLES GROUP | THE NICKLES GROUP, L - | MARY BETH SAVARY TAY  | not counted: firm not registered for nvidia on that day yes 
+scott 2023-04-12 2500.00 WELLS, ERSKINE | BGR | BGR GOVERNMENT AFFAI - | ERSKINE W WELLS  | not counted: firm not registered for nvidia on that day yes 
+scott 2023-05-22 3300.00 BROWNSTEIN, NORMAN | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR - | NORMAN BROWNSTEIN  | not counted: firm not registered for nvidia on that day yes 
+scott 2023-05-22 1000.00 RZEPKA, JUSTIN | BGR GROUP | BGR GOVERNMENT AFFAI - | JUSTIN RZEPKA  | not counted: firm not registered for nvidia on that day  
+scott 2023-05-22 2500.00 WELLS, ERSKINE | BGR | BGR GOVERNMENT AFFAI - | ERSKINE W WELLS  | not counted: firm not registered for nvidia on that day yes 
+scott 2023-05-25 2500.00 BROWNSTEIN, NORMAN | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR - | NORMAN BROWNSTEIN  | not counted: firm not registered for nvidia on that day  
+scott 2023-05-31 1000.00 EARDENSOHN, TODD | BGR | BGR GOVERNMENT AFFAI - |   | not counted: firm not registered for nvidia on that day  
+scott 2023-06-20 1000.00 BENENSON, RICH | BROWNSTEIN LLP | BROWNSTEIN HYATT FAR - |   | not counted: firm not registered for nvidia on that day  
+scott 2023-06-26 3300.00 KUIPERS-BLAKE, MELISSA | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR - | MELISSA KUIPERS BLAK  | not counted: firm not registered for nvidia on that day yes 
+scott 2023-09-20 2500.00 BROWNSTEIN, NORMAN | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR - | NORMAN BROWNSTEIN  | not counted: firm not registered for nvidia on that day yes SA12
+scott 2023-09-20 7500.00 BROWNSTEIN, NORMAN | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR - | NORMAN BROWNSTEIN  | not counted: firm not registered for nvidia on that day  
+scott 2023-10-24 1.00 RZEPKA, JUSTIN | BGR GROUP | BGR GOVERNMENT AFFAI - | JUSTIN RZEPKA  | not counted: firm not registered for nvidia on that day  
+scott 2023-10-25 104.00 KUIPERS-BLAKE, MELISSA | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR - | MELISSA KUIPERS BLAK  | not counted: firm not registered for nvidia on that day  
+scott 2024-06-05 1000.00 SAYFIE, JUSTIN | BALLARD PARTNERS | BALLARD PARTNERS - | JUSTIN J. SAYFIE  | not counted: firm not registered for anthropic on that day  
+scott 2025-08-11 3500.00 HOFFMANN, MATTHEW | BGR | BGR GOVERNMENT AFFAI - | MATT HOFFMANN  | not counted: firm not registered for nvidia on that day yes SA12
+scott 2025-08-11 3500.00 HOFFMANN, MATTHEW | BGR | BGR GOVERNMENT AFFAI - | MATT HOFFMANN  | not counted: firm not registered for nvidia on that day  SA11AI
+scott 2026-08-12 5000.00 BROWNSTEIN, NORMAN | BROWNSTEIN | BROWNSTEIN HYATT FAR nvidia | NORMAN BROWNSTEIN no | candidate: on the committee's report, no LD-203 item matched  SA11AI
+scott 2026-08-15 12000.00 KUIPERS BLAKE, MELISSA | BROWNSTEIN | BROWNSTEIN HYATT FAR nvidia | MELISSA KUIPERS BLAK no | candidate: on the committee's report, no LD-203 item matched  SA11AI
+scott 2026-08-17 3500.00 HOFFMANN, MATTHEW | BGR | BGR GOVERNMENT AFFAI nvidia | MATT HOFFMANN no | candidate: on the committee's report, no LD-203 item matched  SA11AI
+scott 2026-09-16 2500.00 BHFS-E, PC PAC (BROWNSTE |  | BROWNSTEIN HYATT FAR nvidia |   | candidate: on the committee's report, no LD-203 item matched  SA11C
+scott 2026-09-21 1000.00 REID, RANDI | KOUNTOUPES DENHAM CARR | KOUNTOUPES DENHAM CA anthropic | MARY R "RANDI" REID no | candidate: on the committee's report, no LD-203 item matched  SA11AI
+warren 2023-07-14 100.00 PETROVICH, SUSAN | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR - |   | not counted: firm not registered for nvidia on that day  
+warren 2023-08-03 100.00 PETROVICH, SUSAN | BROWNSTEIN HYATT FARBE | BROWNSTEIN HYATT FAR - |   | not counted: firm not registered for nvidia on that day  

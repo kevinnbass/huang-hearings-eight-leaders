@@ -176,3 +176,52 @@
 - Not printed: lobbyists' limit sentence on card 1 itself (card 1 points to card 2, where the limits stand beside the figures).
 - Next round must check first: a fresh read of card 2's lobbyist table and note, card 5's new marks and legend, card 1's shortened Nvidia sentence; Q3/Q4 LD-203s
   (due Jan. 30, 2027) and post-general reports (due Dec. 3) for both sides.
+
+## Round 10 (2026-11-30, hpsci pair set v10; audit-r5 fixes, lobbyist measurement v2, employer source rule)
+- Set out to: disposition the audit-r5 readers (read_n 3, read_s 10 non-confirmed; 4 planted controls), change as little as possible; take every lobbyist figure
+  and date from the corrected measurement (lobbyists-both v2); measure the employer source rule for both companies (brief C); carry v2 fields in pair_summary.
+- Records opened: v2 READ_SUMMARY, CHANGES_v2, by_member, gifts, coverage, checks2.py; BHFS-E PC PAC report 1947386 line 120 ($1,000 to Himes for Congress,
+  2026-01-29; was drawn at the committee's Feb. 9 receipt); Nov. 12 Foreign Affairs release (four bills) and Heck's Nov. 22 post page + embed (three); rulings
+  R10/R11/R36/R58 (employer conflict: conduit vs committee); FEC bulk indiv26.zip (2026-11-22), one pass, five committees (tables/indiv26_five_committees.tsv).
+- Lobbyist figures unchanged on every basis (Crawford $6,000 / $1,500, $1,000 from 2024; Himes $500 / $2,000); own-reports basis = with committees' reports for both.
+- Planted controls (r5-planted.tsv, 4): all caught; none in the build (C106).
+- Changed: card 1 lobbyist line (members on both sides, "their own money; most not named for the company; firms lobby for many clients"), "gifts passed on
+  through ActBlue and WinRed" (cards 1, 7); card 2 box title "Lobbyists and firm PACs", coverage "committees' reports and 48-hour notices through Oct. 14-30,
+  2026"; card 3 headline (subjects apart, own dates, no "the same"), kicker "The bills they urged"; card 4 headline without parenthesis, table label "the three
+  Heck named, and the GAIN AI Act"; card 5 lobbyist marks at gift_date (PAC by its report), stacked upward, acts rows 6 px lower, marks enlarged (4.6/4.3/3.4/4.4),
+  "$60,500 shaded" moved above the totals baseline, legend "naming Crawford's bills", note on the 2023 Tiber Creek gift before the axis; card 7 method (coverage,
+  PAC dating). Height by spacing only (.pts, .cb, .hero, .q, .dl, .lgd, .mini, .src; totals area 8 px, strip 6 px); no type size cut.
+  tools: collect.py (v2 files, fec-1947386), lobby_confirm.py (v2 columns; PAC report date confirmed), build_tables.py (v2 lobbyists_both with bases; lobbyist_coverage.tsv),
+  indiv26_extract.py + employer_sources.py (new), build_cards.py, checks.py (110: C94-C106 new; C3, C18, C29, C39, C56, C68, C72, C81, C85, C86, C88 to v10 wording).
+  v9 kept: build-v9/, tools-v9/, tables-v9/, story-v9.tsv, pages/SOURCES_v9.tsv.txt. Dispositions: audit-r5/dispositions.tsv (13 rows).
+- Employer source rule: 11 counted gift lines; 6 have a conduit (ActBlue) line; sources differ 0; Nvidia: 0 lines on either source; control (planted conduit
+  employer) found 1 (C103). The not-counted METR gifts have no conduit line (direct gifts).
+- Checks: checks: 110, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 7eebb668...). Heights 3300, 3294, 3300, 3198, 3297, 3216, 3282 (width 1290).
+- Failed in round and fixed (defect): cards 1/2/3/5/7 at 3435/3342/3324/3465/3315 -> spacing trims; enlarged landmarks overlapped (C61) -> 4.4; C94 read QD
+  (rebound later to rows) -> local quote map.
+- Not done: the Anthropic-report glyph stays on the axis (project bills directive), so the legend runs 6 lines.
+- Next round must check first: a fresh read of card 5 (stacking, sizes at 390 px), cards 3-4 headlines, card 1 lobbyist line; post-general reports (due Dec. 3);
+  Q3/Q4 LD-203s (Jan. 30, 2027).
+
+## Round 11 (2026-11-30, hpsci pair set v11; audit-r6 fixes, chip-export bills B1, Nvidia spelling v2 B2, employer on two filings B3)
+- Set out to: disposition the audit-r6 readers (read_n 4, read_s 9 non-confirmed; 4 planted controls) and apply the three measurements; change only what a finding requires.
+- Records opened: BILLSTATUS-119hr6322.xml (Crawford C001087 cosponsor 2026-04-21, with H.R. 8170 and H.R. 8283 the same day); chip-bills-gap leaders.tsv (Crawford five, Himes none),
+  contradictions.tsv (hpsci card 4 headline, table head, foot); the saved LDA listings searched for H.R. 6322 / S. 1473 / the title: 0 Anthropic, 0 Nvidia (control H.R. 6875: 8);
+  spelling-v2 by_member_v2 + cards_affected (hpsci unchanged: $0 both periods); employer-conflicts-reverse conflicts.tsv (no Crawford/Himes row; Meeks rows as control) and pairs.tsv
+  (11 of 11 counted lines: 6 same, 5 not through a conduit); r6-planted.tsv (4 rows, all caught; true text in the build).
+- Changed: card 4 headline "name four of the five chip-export bills Crawford cosponsors, 10 reports in all; Nvidia's name three; ...", H.R. 6322 a fifth table row (0/0, "in no report"),
+  label "... the GAIN AI Act, and one no report names", total "none names all five"; card 3 headline "urged passage of ... on Nov. 12", "its lobbying reports", "by" (264 -> 244 chars, 7 lines);
+  card 1 lobbyist line (own money of lobbyists only; "firms registered for Nvidia and one firm's PAC"), "through Oct. 14"; card 2 Tiber cell "$500 in 2023, $1,000 since 2024";
+  card 5 Nov. row "17 release that Huang will appear" ("(card 6)" dropped), second April 21 triangle (H.R. 6322), legend "chip-export bill cosponsored; H.R. 9624 introduced";
+  card 7 "The report", "(through Sept. 30)", "(Jan. 2023–June 2026)". Height: card 4 rows "by its firms · for ...", Himes sentence shortened (69 count only on cards 3 and 7);
+  card 5 .dl padding 1.1 -> 0.4 px, November strip 4 px shorter. No type size cut.
+  tools: collect.py (15 v11 sources), build_tables.py (bills.tsv gains the measurement's bills with zero counts, asserts the others match leaders.tsv), build_cards.py,
+  checks.py (121: C107-C117 new; C11, C18, C29, C39, C56, C65, C68, C73, C80, C81, C85, C93, C94, C95, C96, C100, C104 to v11 wording). pair_summary.tsv gains chip_export_bills_n/list/
+  named_by_nvidia_n/source; bills_named_cosponsored stays bills a report names (4). story.tsv cards 3, 4. v10 kept: build-v10/, tools-v10/, tables-v10/, story-v10.tsv, pages/SOURCES_v10.tsv.txt.
+- Outside change seen: bills/member_subject_bills.tsv now holds H.R. 6322 for Crawford (the general fix landed); card 4's "AI bills no report names" excludes table rows so it is not listed twice.
+- Dispositions: audit-r6/dispositions.tsv (13 rows): 4 planted caught; 8 applied; 1 not applied (read_s-009 footer repository name: ruling 5, owner's repository).
+- B2: no change for this set (C114). B3: 0 conflicts among the 11 counted lines (C114; Nvidia side has no lines).
+- Checks: checks: 121, FAIL 0, three runs in a row on the final bytes (cards_text.tsv 9d2b4159...). Heights 3300, 3294, 3228, 3285, 3300, 3216, 3282 (width 1290).
+- Failed in round and fixed (defect): card 4 3498 px and card 5 3336 px after the additions -> cuts above; qm() crashed on a bill with no quarters.
+- Delivered: <owner's machine>/huang-hearing-hpsci-cards-v11 (7 PNGs + cards_text.tsv).
+- Next round must check first: card 4 (new row, shortened row lines "by its firms", Himes sentence), card 3 headline, card 5 April 21 marks; post-general reports (due Dec. 3); Q3/Q4 LD-203s (Jan. 30, 2027).

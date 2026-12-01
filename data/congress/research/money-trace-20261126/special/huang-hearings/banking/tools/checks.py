@@ -237,8 +237,8 @@ V1 = {int(r['card']): r for r in rd(HERE / 'build-v1/cards_text.tsv')}
 HL = {n: BYKEY[k]['headline'] for n, k in OLD.items()}
 # BK1-05: period of Warren's reports printed
 zc_from, zc_to = min(z['covers_from'] for z in zc if z['role'] == 'test'), max(z['covers_to'] for z in zc if z['role'] == 'test')
-check('BK1-05 card 1 prints the period of Warren’s 22 reports', (zc_from, zc_to) == ('2025-01-01', '2026-10-14') and 'Jan. 1, 2025 to Oct. 14, 2026' in TXT[1],
-      control_ok=('Jan. 1, 2025 to Oct. 14, 2026' in V1[1]['text']))
+check('BK1-05 card 1 prints the period of Warren’s 22 reports', (zc_from, zc_to) == ('2025-01-01', '2026-10-14') and 'Jan. 1, 2025 through Oct. 14, 2026' in TXT[1],
+      control_ok=('Jan. 1, 2025 through Oct. 14, 2026' in V1[1]['text']))
 # BK1-12: card 2 headline does not bracket the bill between gifts; the four original sponsors of both parties are named
 bo = ET.parse(P / 'BILLSTATUS-119s5252.xml').getroot().find('bill')
 orig = [bo.find('sponsors/item').findtext('lastName')] + [c_.findtext('lastName') for c_ in bo.findall('cosponsors/item') if c_.findtext('sponsorshipDate') == bo.findtext('introducedDate')]
@@ -357,7 +357,7 @@ check(f'NRSC card: the nine’s direct total ${tot9:,.0f} from 3 people, every l
 hn = BYKEY['nrsc']['headline']
 check('NRSC card cannot be read as the $75,000: “Separately” in the headline, “Separate from the $75,000” kicker, “None of it is part of the $75,000”; money headline unchanged',
       'of their own' in hn and 'Separate from the $75,000' in TN and 'None of it is part of the $75,000' in TN and 'no report yet' in TXT[3] and '$75,000 in no report yet' in TXT[3]
-      and POS['nrsc'] == POS['money'] + 1, hn, control_ok=('of their own' in {r['key']: r for r in rd(HERE / 'build-v5/cards_text.tsv')}['nrsc']['headline']))
+      and POS['nrsc'] == POS['givers'] + 1 and POS['givers'] == POS['money'] + 1, hn, control_ok=('of their own' in {r['key']: r for r in rd(HERE / 'build-v5/cards_text.tsv')}['nrsc']['headline']))
 ag = rd(T / 'nrsc_direct_agreement.tsv')
 check('NRSC lines agree with donor_other_federal.tsv and network/anthropac_gifts.tsv (both directions)', len(ag) == 6 and all(a['agree'] == 'yes' for a in ag),
       control_ok=all(a['agree'] == 'yes' for a in ag + [{'agree': 'NO (missing from ours)'}]))
@@ -510,21 +510,21 @@ n9 = 'Elizabeth Edwards Appell (filed by the NRSC as Edwards-Appell)'
 check('R2S-09 card 4: names in card 8 form', n9 in TN4 and 'EDWARDS-APPELL, ELIZABETH' not in TN4 and 'Elizabeth Edwards Appell' in TXT[7], control_ok=(n9 in V4K['nrsc']['text']))
 # R2S-10
 w10 = 'WinRed, a conduit that passes gifts on'
-w10 = 'WinRed, a conduit that passes a gift on to the committee the giver names'
+w10 = 'WinRed, a conduit that passes gifts on to the committee named'   # v10 (height): one shorter definition on both cards
 fw = lambda t: t.find('WinRed') == t.find(w10) >= 0
 check('R2S-10 (v7) WinRed explained at its first use in the set (card 1) and on card 4, never in a headline', fw(K5['nrsc']['text']) and 'WinRed' not in K5['nrsc']['headline'] and fw(TXT_ALL[min(i for i in TXT_ALL if 'WinRed' in TXT_ALL[i])]),
       control_ok=fw(V4K['nrsc']['text']))
 # R2S-11
 def terms_ok(t):
     i = t.find('joint fundraising committee')
-    return 'ranking member, the senior senator of the minority party' in t and i >= 0 and t[i:i + 40].startswith('joint fundraising committee (a committee')
+    return 'ranking member, the senior senator of the minority party' in t and i >= 0 and (t[i:i + 40].startswith('joint fundraising committee (a committee') or t[i:i + 80].startswith('joint fundraising committee (one that raises money for several committees'))   # v9: shorter definition (height), same meaning
 check('R2S-11 card 1: terms defined at first use', terms_ok(TXT[1]), control_ok=terms_ok(V4K['lead']['text']))
 # R2S-12
 cmr = rd(P / 'fec_cm26_scott_committees.tsv')
 check('R2S-12 two leadership PACs', sum(1 for r in cmr if r['cmte_dsgn'] == 'D') == 2 and 'his two leadership PACs' in TXT[1] and 'his campaign or leadership PACs' in TXT[3]
       and 'his PAC ' not in TXT[1], control_ok=('his two leadership PACs' in V4K['lead']['text']))
 # R2S-13
-w13 = lambda t: 'filed for Jan. 1, 2025 to Sept. 30, 2026' in t and 'filed for Jan. 1, 2025 to Oct. 14, 2026' in t
+w13 = lambda t: 'filed for Jan. 1, 2025 through Sept. 30, 2026' in t and 'filed for Jan. 1, 2025 through Oct. 14, 2026' in t
 check('R2S-13 card 1: both filing windows', w13(TXT[1]) and (FX['scott_reports_from'], FX['scott_reports_to']) == ('2025-01-01', '2026-09-30'), control_ok=w13(V4K['lead']['text']))
 # R2S-14
 o14 = lambda h, all_: ';' not in h and 'itemised' not in all_
@@ -544,9 +544,9 @@ check('R2S-20 card 8: one-day line and MTS as filed', c20(TXT[7]), control_ok=c2
 # R2S-21
 check('R2S-21 card 2 kicker', 'The record by date' in TXT[2] and 'On one axis' not in TXT[2], control_ok=('On one axis' not in V4K['timeline']['text']))
 # RULING-01: employer wording, true of every counted giver as filed
-emp_ok = lambda tx: not any(re.search(r'Anthropic employees|Anthropic’s employees', t) for t in tx) and all('people who list Anthropic as their employer' in tx[i - 1] for i in (1, 3, 7, 8, 9))
-check('RULING-01 no “Anthropic employees” on any card', emp_ok([TXT_ALL[i] for i in sorted(TXT_ALL)]) and {g['employer_as_filed'] for g in gifts} <= {'ANTHROPIC', 'ANTHROPIC PBC'},
-      control_ok=emp_ok([V4K[k]['text'] for k in ('lead', 'timeline', 'money', 'nrsc', 'bills', 'posts', 'contact', 'givers', 'method')]))
+emp_ok = lambda tx: not any(re.search(r'Anthropic employees|Anthropic’s employees', t) for t in tx.values()) and all('people who list Anthropic as their employer' in tx[k] for k in ('lead', 'money', 'contact', 'givers', 'method'))   # v10: by key
+check('RULING-01 no “Anthropic employees” on any card', emp_ok({k: r['text'] for k, r in BYKEY.items()}) and {g['employer_as_filed'] for g in gifts} <= {'ANTHROPIC', 'ANTHROPIC PBC'},
+      control_ok=emp_ok({k: V4K[k]['text'] for k in ('lead', 'timeline', 'money', 'nrsc', 'bills', 'posts', 'contact', 'givers', 'method')}))
 # every non-confirmed finding of both readers has exactly one disposition row (the footer's "Independently audited; v5." rests on this)
 def disp_ok(drows):
     want = []
@@ -567,8 +567,8 @@ H6 = lambda k: (B / f"banking-{POS[k]}.html").read_text(encoding='utf-8')
 # planted controls (r3-planted.tsv): the real build has the true text; each copy has the planted text
 pl3 = [r for r in rd(HERE.parent / 'audit-r3-controls' / 'r3-planted.tsv') if r['set'] == 'banking']
 for r in pl3:
-    key = {k for k, v in POS.items() if f"banking-{v}.html" == r['page']}
-    real = vis(B / r['page'])
+    key = {int(x['card']): x['key'] for x in rd(HERE / 'build-v5/cards_text.tsv')}[int(r['page'].split('-')[1].split('.')[0])]   # v10: the page as numbered in the build the reader read
+    real = vis(B / f"banking-{POS[key]}.html")
     real_ok = lambda t, r=r: r['planted'] not in t and (r['original'] in t or r['original'] == 'five gave on July 13' and 'five of them on July 13' in t)
     check(f"R3 planted ({r['copy']} {r['page']}): “{r['planted']}” not in the build, the true text is", real_ok(real), real[:0], control_ok=real_ok(vis(A3 / r['copy'] / r['page'])))
 # R3N-02: the 14 other-people lines split 12 memo / 2 direct, recomputed from the NRSC filings (not from tables/)
@@ -674,7 +674,7 @@ th = lambda h: [re.sub(r'<[^>]+>', '', x) for x in re.findall(r'<th[^>]*>(.*?)</
 c15 = lambda h: th(h) == ['Bill in Banking', 'Cosponsor', 'Reports naming it*', 'House version', '', '', 'Anthropic', 'Nvidia', '']
 check('R3S-11 card 5 table: one cosponsor column; Anthropic’s and Nvidia’s reports side by side', c15(H6('bills')), str(th(H6('bills'))), control_ok=c15(V5H('bills')))
 # R3S-12/13/23: plain words on card 5 (and card 1)
-c16 = lambda ts: not any(re.search(r'read twice|their committee|LD-2|LD-203', t) for t in ts) and 'sent to the Banking committee' in ts[0]
+c16 = lambda ts: not any(re.search(r'read twice|their committee|LD-2|LD-203', t) for t in ts) and 'bills sent to Banking' in ts[0]
 check('R3S-12/13/23 plain words: no “read twice”, “their committee”, form numbers', c16([TXT_ALL[i] for i in sorted(TXT_ALL)]), control_ok=c16([V5K[k]['text'] for k in OLD.values()]))
 # R3S-14 (card 6): one order, Scott first
 c17 = lambda h: (lambda i, j: 0 <= i < j)(h.find('Scott’s posts naming'), h.find('Warren’s posts naming')) or (lambda i, j: 0 <= i < j)(h.find('Scott’s own posts'), h.find('Warren’s own posts'))
@@ -685,7 +685,7 @@ def first_def(t, term, defn):
     i = t.find(term)
     return i >= 0 and defn in t[i:i + 160]
 c18 = lambda t: first_def(t, 'leadership PAC', 'committees a member runs') and first_def(t, 'itemized', 'gifts reported by name') and first_def(t, 'House version', 'the House bill of the same title') \
-    and first_def(t, 'WinRed', 'a conduit that passes a gift on') and first_def(t, 'NRSC', 'Senate Republicans’ campaign committee') and 'Securities and Exchange Commission' in t[max(0, t.find('SEC') - 45):t.find('SEC')]
+    and first_def(t, 'WinRed', 'a conduit that passes gifts on') and first_def(t, 'NRSC', 'Senate Republicans’ campaign committee') and 'Securities and Exchange Commission' in t[max(0, t.find('SEC') - 45):t.find('SEC')]
 check('R3S-21 terms defined at first use (leadership PAC, itemized, House version, WinRed, NRSC, SEC)', c18(ALLT), control_ok=c18(' '.join(V5K[k]['text'] for k in OLD.values())))
 # R3S-24
 c20 = lambda t: '(the word Anthropic in the employer field)' in t and 'whole-word' not in t
@@ -718,7 +718,7 @@ rd_v6k = lambda: {r['key']: r for r in rd(HERE / 'build-v6/cards_text.tsv')}
 nv_heads = lambda hs: 'Nvidia’s do not' in hs['timeline'] and re.search(r'Nvidia’s (name )?three', hs['bills']) and 'Nvidia' not in hs['nrsc'] and 'Nvidia' not in hs['givers']   # v7: the small figures moved to the body (session ruling)
 check('ruling 1 (v7): Nvidia’s side in the lobbying headlines (cards 2, 5), small figures in the bodies (cards 4, 8); numbers recomputed from the saved pages',
       nv_heads({k: K6[k]['headline'] for k in K6}) and blade_hits == 0 and chip_hits > 0 and of5 == 3 and nv_fec == {'scott': Decimal('0'), 'warren': Decimal('54.00'), 'nrsc': Decimal('226.82')}
-      and '$709.50' in TXT_ALL[POS['lead']] and '$82.95' in TXT_ALL[POS['lead']] and 'Lobbyists’ gifts, both companies: one rule, on card 9.' in TXT_ALL[POS['method']],   # v8: was 'not searched'
+      and '$1,959.50' in TXT_ALL[POS['lead']] and '$82.95' in TXT_ALL[POS['lead']] and 'Warren: nothing from either (card 9)' in TXT_ALL[POS['lead']],   # v10: spelling-v2; the lobbyist bullet (r6); nv_fec is the latest-version whole-word reading, kept as a cross-check   # v8: was 'not searched'; v9: the pointer to the lobbyists card is on card 1 (R5S-05)
       f'blade {blade_hits}, S.1705 control {chip_hits}, of5 {of5}, fec {nv_fec}', control_ok=nv_heads({k: r['headline'] for k, r in rd_v6k().items()}))
 # ruling 2: AnthroPAC's gift dated the day it sent it; the body gives the NRSC's receipt date and how many gifts the PAC's report lists that day (recomputed)
 apl = [l.split('\x1c') for f_ in (FD / 'C00946111').glob('*.fec') for l in f_.read_text(encoding='latin-1').split('\n') if l.startswith('SB')]
@@ -767,25 +767,31 @@ NSD = HERE.parent / 'nvidia-side-20261130'
 V6K = {r['key']: r for r in rd(HERE / 'build-v6/cards_text.tsv')}
 K7 = BYKEY
 gN = rd(NSD / 'tables/gifts_nvidia.tsv')
+SV2 = HERE.parent / 'nvidia-side-20261130/spelling-v2'
+_nl2 = rd(SV2 / 'new_lines.tsv')
+gN2 = gN + [{'member': r['member'], 'kind': r['kind'], 'amount': r['amount'], 'giver': r['giver']} for r in _nl2 if r['period'] == '2025-26']
 def nsum(who, kinds):
-    rr = [g for g in gN if g['member'] == who and g['kind'] in kinds]
+    rr = [g for g in gN2 if g['member'] == who and g['kind'] in kinds]
     return sum(Decimal(g['amount']) for g in rr), len({re.sub(r'\s+', ' ', g['giver'].upper()) for g in rr}), len(rr)
 CNT = ('counted', 'counted (conduit)', 'counted (notice)')
 sN, wN = nsum('scott', CNT), nsum('warren', CNT)
 wOwn, wCnd = nsum('warren', ('counted',)), nsum('warren', ('counted (conduit)',))
 eN = rd(NSD / 'tables/gifts_nvidia_2020_2024.tsv')
-esum = lambda who: sum(Decimal(g['amount']) for g in eN if g['member'] == who and g['kind'].startswith('counted'))
+esum = lambda who: (sum(Decimal(g['amount']) for g in eN if g['member'] == who and g['kind'].startswith('counted'))
+                    + sum(Decimal(r['amount']) for r in _nl2 if r['member'] == who and r['period'] != '2025-26')
+                    - sum(Decimal(r['refund_amount']) for r in rd(SV2 / 'refunds.tsv') if r['member'] == who and r['company'] == 'nvidia'))   # v10: misspelt lines added, refunds netted
 fm = lambda d: f'${d:,.2f}' if d != d.to_integral_value() else f'${d:,.0f}'
-s1 = (f'people who list Anthropic as their employer gave Scott $75,000 and Warren $0; people who list Nvidia as their employer gave Scott {fm(sN[0])} '
+s1 = (f'Nvidia’s side, counted the same way: people who list Nvidia as their employer gave Scott {fm(sN[0])} '   # v9: the Anthropic figures stand in the two columns above, not repeated (height)
       f'({NW7[sN[1]]} people, {NW7[sN[2]]} gifts to his campaign through WinRed')
 s1b = (f'and Warren {fm(wN[0])} ({NW7[wN[1]]} people, {wN[2]} gifts: {fm(wOwn[0])} on her campaign’s reports, {fm(wCnd[0])} through ActBlue')
-s1c = f'in 2020 to 2024, people who list Nvidia gave Warren {fm(esum("warren"))} and Scott {fm(esum("scott"))}; people who list Anthropic gave neither anything'
-c1 = lambda t: s1 in t and s1b in t and s1c in t
+s1c = f'In 2020 through 2024, people who list Nvidia gave Warren {fm(esum("warren"))} (net of one $675 refund) and Scott {fm(esum("scott"))}; people who list Anthropic gave neither anything'
+c1 = lambda t: s1 in t and s1b in t and s1c in t and '$75,000 from 9 people' in t and '$0 from people who list Anthropic' in t
 check('v7 card 1: Anthropic and Nvidia side by side, counted the same way, earlier years apart (recomputed from N’s line table)',
-      c1(K7['lead']['text']) and (sN[0], wN[0], wOwn[0] + wCnd[0]) == (Decimal('82.95'), Decimal('709.50'), Decimal('709.50')) and esum('warren') == Decimal('6560') and esum('scott') == Decimal('50'),
+      c1(K7['lead']['text']) and (sN[0], wN[0], wOwn[0] + wCnd[0], wN[1], wN[2]) == (Decimal('82.95'), Decimal('1959.50'), Decimal('1959.50'), 6, 59) and esum('warren') == Decimal('8028') and esum('scott') == Decimal('50'),
       f'{sN} {wN} {wOwn} {wCnd}', control_ok=c1(V6K['lead']['text']))
 # the own-report part equals this set's own reading of the filings (nv_fec, recomputed above from the FEC files): Warren $54, Scott $0
-check('v7 Warren’s $54 on her campaign’s reports = this set’s own reading of her filings; Scott’s committees’ reports list none', wOwn[0] == nv_fec['warren'] and nv_fec['scott'] == 0 and nsum('scott', ('counted',))[0] == 0,
+_ff2 = sum(Decimal(r['amount']) for r in _nl2 if r['period'] == '2025-26' and r['member'] == 'warren')   # v10: the first-filed lines (original 'Nvidia', amendment in force misspelt), read on the filings in the v10 B2 check
+check('v7 Warren’s campaign-report part = this set’s own reading of her filings ($54 whole word in the versions in force) + the two first-filed lines ($1,250); Scott’s committees’ reports list none', wOwn[0] == nv_fec['warren'] + _ff2 and _ff2 == Decimal('1250') and nv_fec['scott'] == 0 and nsum('scott', ('counted',))[0] == 0,
       f'{wOwn[0]} vs {nv_fec["warren"]}', control_ok=(Decimal('54.00') + Decimal('1') == nv_fec['warren']))
 LIM = ('A committee must list a giver by name only once that person’s gifts to it pass $200; smaller givers that neither the committee nor an online giving platform '
        '(ActBlue, WinRed) lists carry no employer in the record and are counted for neither company.')   # v8 (brief C)
@@ -805,7 +811,7 @@ q3_ = [l.split('\x1c') for l in (P / 'nvpac-q3-2022059.fec').read_text(encoding=
 nvpac_gifts = sum(1 for q in q3_ if q[0].startswith('SB') and not q[0].startswith('SB21'))
 from datetime import date as _d
 regd = _d(int(f1_[14][:4]), int(f1_[14][4:6]), int(f1_[14][6:]))
-s4 = f'NVIDIA Corporation Employees Federal PAC, registered with the FEC on Aug. {regd.day}, 2026; its one report on file, Aug. 17 to Sept. 30, 2026, lists no gift to any candidate or committee'
+s4 = f'NVIDIA Corporation Employees Federal PAC, registered with the FEC on Aug. {regd.day}, 2026; its one report on file, Aug. 17 through Sept. 30, 2026, lists no gift to any candidate or committee'
 c4 = lambda r: s4 in r['text'] and 'gave the NRSC $226.82 in four gifts' in r['text'] and '226.82' not in r['headline'] and 'Nvidia' not in r['headline']
 check('v7 card 4: Nvidia figure in the body, not the headline; Nvidia’s PAC beside AnthroPAC (date and zero from its own filings)',
       c4(K7['nrsc']) and regd == _d(2026, 8, 27) and nvpac_gifts == 0 and sum(1 for q in q3_ if q[0].startswith('SB')) > 0, f'{regd} {nvpac_gifts}', control_ok=c4(V6K['nrsc']))
@@ -816,7 +822,7 @@ check('v7 no card claims Nvidia has no PAC or connected committee', not any(NOPA
 CF = rd(HERE / 'audit-nvside/confirm/confirmed_lines.tsv')
 cfs = sorted((r['file'], r['tran_id'], Decimal(r['usd'])) for r in CF if r['who'] == 'scott' and re.search(r'\bNVIDIA\b', r['employer'], re.I) and 'C00540302' in r['earmark_text'])
 nscott = sorted((g['filing'], g['tran'], Decimal(g['amount'])) for g in gN if g['member'] == 'scott' and g['kind'].startswith('counted'))
-s8 = f'two people who list Nvidia as their employer gave Tim Scott for America, his campaign, {fm(sN[0])} in three gifts through WinRed (Sept. 5 to Oct. 6, 2026)'
+s8 = f'two people who list Nvidia as their employer gave Tim Scott for America, his campaign, {fm(sN[0])} in three gifts through WinRed (Sept. 5 through Oct. 6, 2026)'
 c8 = lambda r: s8 in r['text'] and 'Nvidia' not in r['headline']
 check('v7 card 8: Nvidia out of the headline; body gives Scott’s $82.95, every line confirmed on the WinRed e-filings', c8(K7['givers']) and cfs == nscott and len(cfs) == 3,
       f'{cfs}', control_ok=c8(V6K['givers']) or (cfs[:2] + [(cfs[2][0], cfs[2][1], cfs[2][2] + 1)] == nscott))
@@ -826,10 +832,10 @@ check('v7 Warren’s largest Nvidia lines ($100 x3) and two campaign-report line
       str(sorted(cfw.items())), control_ok=(len(cfw) == 5 and any(v != nw_.get(k) for k, v in {**cfw, list(cfw)[0]: Decimal(1)}.items())) is False)
 check('v7 confirmation control: the same archive reading finds the nine’s lines in the fund’s report', sum(1 for r in CF if r['who'] == 'control') == 9,
       control_ok=(sum(1 for r in CF if r['who'] == 'control') == 0))
-c7 = lambda t: 'People who list Nvidia as their employer gave her campaign $709.50' in t
+c7 = lambda t: 'People who list Nvidia as their employer gave her campaign $1,959.50 (card 1)' in t   # v10: spelling-v2
 check('v7 card 7: Nvidia’s side beside Warren’s Anthropic $0', c7(K7['contact']['text']), control_ok=c7(V6K['contact']['text']))
 ctlA = {r['member']: r for r in rd(NSD / 'tables/control_anthropic.tsv')}
-c9 = lambda t: 'run with the word Anthropic, it gives back both members’ Anthropic figures' in t and 'ActBlue’s and WinRed’s 21 reports to Oct. 14, 2026' in t and 'Nvidia’s PAC: its registration and one report' in t
+c9 = lambda t: 'run with the word Anthropic, it gives back both members’ Anthropic figures' in t and 'ActBlue’s and WinRed’s 21 reports through Oct. 14, 2026' in t and 'Nvidia’s PAC: its registration and one report' in t
 check('v7 card 9: method states conduits, notices and the Anthropic control (N control PASS for both)', c9(K7['method']['text']) and ctlA['scott']['result'] == ctlA['warren']['result'] == 'PASS'
       and Decimal(ctlA['scott']['recomputed_usd']) == Decimal(75000), control_ok=c9(V6K['method']['text']))
 NCITE = ['tables/by_member.tsv', 'tables/gifts_nvidia.tsv', 'tables/gifts_nvidia_2020_2024.tsv', 'tables/control_anthropic.tsv', 'READ_SUMMARY.txt', 'CHECKS.txt']
@@ -847,9 +853,11 @@ K8 = BYKEY
 H8 = lambda k: (B / f"banking-{POS[k]}.html").read_text(encoding='utf-8')
 # r4 planted controls: each planted text is in its copy and not in the real build; the true text is in the build
 PL4 = [r for r in rd(HERE.parent / 'audit-r4-controls' / 'r4-planted.tsv') if r['set'] == 'banking']
+ORIG10 = {'$709.50': '$1,959.50'}   # v10: Warren's Nvidia figure corrected by spelling-v2 (B2); the planted $790.50 must still be absent
 def pl_ok(get):
-    return all((r['planted'] not in get(r['page'])) and (r['original'] in get(r['page'])) for r in PL4)
-real_page = lambda pg: vis(B / pg) if pg != 'banking-9.html' else ''
+    return all((r['planted'] not in get(r['page'])) and (ORIG10.get(r['original'], r['original']) in get(r['page'])) for r in PL4)
+_v7k = {int(x['card']): x['key'] for x in rd(HERE / 'build-v7/cards_text.tsv')}   # v10: r4 read build v7; its page numbers mapped to today's by key
+real_page = lambda pg: vis(B / f"banking-{POS[_v7k[int(pg.split('-')[1].split('.')[0])]]}.html") if pg != 'banking-9.html' else ''
 copy_page = lambda r_: vis(A4 / r_['copy'] / r_['page'])
 check('v8 r4 planted controls: the build has the true text, not the planted', len(PL4) == 3 and pl_ok(real_page) and all(r['planted'] in copy_page(r) for r in PL4),
       f'{len(PL4)} planted', control_ok=pl_ok(lambda pg: vis(A4 / [r['copy'] for r in PL4 if r['page'] == pg][0] / pg)))
@@ -873,20 +881,21 @@ check('v8 card 2 ring stack clear of Warren’s row (R4S-04)', g8 >= 15, f'gap {
 LBD = HERE.parent / 'lobbyists-both-20261130'
 LG = rd(LBD / 'tables/gifts.tsv')
 def lsum(who, side, fn=lambda g: True, rows=None):
-    rr = [g for g in (rows or LG) if g['member'] == who and g['client_side'] == side and g['status'] == 'counted' and fn(g)]
+    rr = [g for g in (rows or LG) if g['member'] == who and g['client_side'] == side and g['counted'] == 'yes' and fn(g)]
     return sum(Decimal(g['amount']) for g in rr), len(rr)
 ls = {(w, sd): lsum(w, sd) for w in ('scott', 'warren') for sd in ('anthropic', 'nvidia')}
 want = {('scott', 'nvidia'): (Decimal(28000), 8), ('scott', 'anthropic'): (Decimal(1500), 2), ('warren', 'nvidia'): (Decimal(0), 0), ('warren', 'anthropic'): (Decimal(0), 0)}
-hl = 'Lobbyists at firms registered for Nvidia gave Scott’s committees $28,000; at Anthropic’s firms, $1,500. Warren: nothing from either'
+hl = 'Lobbyists and the PAC of firms registered for Nvidia gave Scott’s committees $28,000; at Anthropic’s firms, $1,500. Warren: nothing from either'   # v9 (R5S-04)
+V8K = {r['key']: r for r in rd(HERE / 'build-v8/cards_text.tsv')}
 check('v8 card 9 headline and totals recomputed from the measurement’s line table (Scott $28,000 / $1,500; Warren $0 / $0)',
-      ls == want and K8.get('lobbyists', {}).get('headline') == hl, str(ls), control_ok=(V7K.get('lobbyists', {}).get('headline') == hl))
-parts = (lsum('scott', 'nvidia', lambda g: g['named_for_client_that_quarter'] == 'yes')[0], lsum('scott', 'nvidia', lambda g: g['firm_pac'] == 'yes')[0],
-         lsum('scott', 'nvidia', lambda g: g['source'] == 'committee report only')[0], lsum('scott', 'nvidia', lambda g: g['fec_filing_and_line'].startswith('file 2026545 '))[0])
-p9 = lambda t: all(x in t for x in ('$2,500 from a lobbyist the firm’s filing names for Nvidia that quarter', '$23,000 from other lobbyists at the firms', '$2,500 from the Brownstein firm’s PAC',
-                                     '$5,000 is on the lobbyists’ own contribution reports through June 2026', '$23,000 more on his committees’ reports for Aug.–Sept. 2026',
-                                     '$20,500 of it on the same Victory Fund report as the nine’s $75,000', '$1,500 in two gifts, neither lobbyist named for Anthropic'))
+      ls == want and K8.get('lobbyists', {}).get('headline') == hl, str(ls), control_ok=(V8K['lobbyists']['headline'] == hl))
+parts = (lsum('scott', 'nvidia', lambda g: g['named_for_client_that_quarter'] == 'yes')[0], lsum('scott', 'nvidia', lambda g: g['item_class'] == 'firm PAC contribution')[0],
+         lsum('scott', 'nvidia', lambda g: g['on_lobbyist_report'] != 'yes')[0], lsum('scott', 'nvidia', lambda g: g['fec_filing_and_line'].startswith('file 2026545 '))[0])
+p9 = lambda t: all(x in t for x in ('$2,500 from a lobbyist named for Nvidia that quarter', '$23,000 from other lobbyists at the firms', '$2,500 from the Brownstein firm’s PAC',
+                                     'Counting the lobbyists’ own reports alone: $5,000 against $500', 'Of the $28,000, $23,000 (four gifts of Aug. 12–31, 2026) is on no lobbyist’s report yet',
+                                     '$20,500 from three lobbyists, on the Tim Scott Victory Fund’s July–Sept. report (Aug. 12–17)', '$1,500 in two gifts, neither lobbyist named'))   # v10 wording (r6)
 check('v8 card 9 parts: named, other, firm PAC, by source, same report (recomputed)', parts == (Decimal(2500), Decimal(2500), Decimal(23000), Decimal(20500)) and p9(K8['lobbyists']['text']),
-      str(parts), control_ok=p9(V7K['method']['text']))
+      str(parts), control_ok=p9(V8K['lobbyists']['text']))
 # the counted lines re-read here on the committees' own e-filings (independent of build_tables): name, date, amount; the three largest must be among them
 FD8 = Path((_RC + '/research/money-trace-20261126/filings'))
 def reread(g):
@@ -895,7 +904,7 @@ def reread(g):
     f_ = FD8 / cid / f'{m_.group(1)}.fec'
     q = f_.read_text(encoding='latin-1').split('\n')[int(m_.group(2)) - 1].split('\x1c')
     return q[0] == m_.group(3) and Decimal(q[20]) == Decimal(g['amount']) and q[19] == g['committee_date'].replace('-', '')
-sc = sorted((g for g in LG if g['member'] == 'scott' and g['status'] == 'counted' and g['fec_filing_and_line'].startswith('file ')), key=lambda g: -Decimal(g['amount']))
+sc = sorted((g for g in LG if g['member'] == 'scott' and g['counted'] == 'yes' and g['fec_filing_and_line'].startswith('file ')), key=lambda g: -Decimal(g['amount']))
 rr8 = [reread(g) for g in sc]
 bad = dict(sc[0], amount=str(Decimal(sc[0]['amount']) + 1))
 check('v8 lobbyists: every counted Scott line with an e-filing re-read on the committee’s report (three largest: $12,000, $5,000, $3,500)',
@@ -916,10 +925,10 @@ def nm_ok(names):
 check('v8 card 9 names as the committees’ reports file them', nm_ok(nm9), str(nm9[:3]), control_ok=nm_ok([n_.replace('Kuipers Blake', 'Blake') for n_ in nm9]))
 # limits beside the figures; dates covered; never added
 L9 = ('A lobbyist’s gift is the lobbyist’s own money; the reports do not show whether a client asked for it.', 'Firms lobby for many clients',
-      'most of these lobbyists were not named on their firm’s filings for the company', 'Jan. 2023 to June 2026', 'due Jan. 30, 2027', 'through Sept. 30, 2026',
-      'Warren’s joint fundraising committee, only through Dec. 31, 2025', 'Never added to the $75,000')
+      'most of these lobbyists were not named on their firm’s filings for the company', 'Jan. 2023 through June 2026', 'due Jan. 30, 2027', 'Scott’s through Sept. 30,',
+      'Warren’s through Sept. 30 to Oct. 14, 2026', 'Never added to the $75,000')   # v10: the reader's plainer coverage form   # v9: coverage one rule for all (measurement v2)
 l9 = lambda t: all(x in t for x in L9)
-check('v8 card 9 limits and dates covered stated beside the figures', l9(K8['lobbyists']['text']), control_ok=l9(V7K['method']['text']))
+check('v8 card 9 limits and dates covered stated beside the figures', l9(K8['lobbyists']['text']), control_ok=l9(V8K['lobbyists']['text']))
 NEVER = re.compile(r'\$(103,000|76,500|101,500|78,000)')
 check('v8 lobbyists’ dollars never added to the $75,000 (no summed figure printed; card 1 still $75,000)', not any(NEVER.search(t) for t in TXT_ALL.values()) and '$75,000 from 9 people' in K8['lead']['text'],
       control_ok=not NEVER.search(K8['lobbyists']['text'] + ' $103,000'))
@@ -943,9 +952,9 @@ for pth in ('lda-api-nvidia-2025.json', 'lda-api-nvidia-2026.json'):
         if x['filing_period'] in ('first_quarter', 'second_quarter', 'third_quarter', 'fourth_quarter') and (k_ not in nvall or x['dt_posted'] > nvall[k_]['dt_posted']):
             nvall[k_] = x
 chip_all = sum(1 for x in nvall.values() if re.search(r'(?<![A-Za-z.])S\.?\s?1705\b|H\.?\s?R\.?\s?3447\b', ' '.join(a.get('description') or '' for a in x['lobbying_activities'])))
-b5 = lambda t, n: f'S. 1705 Chip Security Act standards for chip security mechanisms Warren Feb. 12, 2026 5 2 own, 3 firm {n} ' in t and f'all {len(nvall)} of its reports on file, Jan. 2025 to Sept. 2026' in t
+b5 = lambda t, n: f'S. 1705 Chip Security Act standards for chip security mechanisms Warren Feb. 12, 2026 5 2 own, 3 firm {n} ' in t and f'all {len(nvall)} of its reports on file, Jan. 2025 through Sept. 2026' in t
 check('v8 Nvidia report counts on the other sets’ basis (all on file): Chip Security Act 11, recomputed from the saved lists', chip_all == 11 and b5(K8['bills']['text'], chip_all)
-      and 'reports on file (2025 to Sept. 2026) do not name it' in K8['timeline']['text'], f'{chip_all} of {len(nvall)}', control_ok=b5(V7K['bills']['text'], 8))
+      and 'reports on file through Sept. 2026 do not name it' in K8['timeline']['text'], f'{chip_all} of {len(nvall)}', control_ok=b5(V7K['bills']['text'], 8))
 # stale fields (brief D): the shared keys carry the like-for-like Nvidia figures; pair_summary carries them and the lobbyists' figures, equal to the measurements
 F8 = {r['key']: r['value'] for r in rd(T / 'facts.tsv')}
 PS8 = {r['key']: r for r in rd(T / 'pair_summary.tsv')}
@@ -953,11 +962,13 @@ LBM = {r['member']: r for r in rd(LBD / 'tables/by_member.tsv')}
 NBM = {r['member']: r for r in rd(HERE.parent / 'nvidia-side-20261130/tables/by_member.tsv')}
 def stale_ok(F, PS):
     try:
-        return (F['nv_scott_usd'] == '82.95' and F['nv_warren_usd'] == '709.50' and all(PS[k]['nvidia_employer_usd'] == NBM[k]['nvidia_counted_usd'] for k in ('scott', 'warren'))
+        NB2 = {r['member']: r for r in rd(SV2 / 'by_member_v2.tsv')}   # v10: spelling-v2 corrected figures
+        return (F['nv_scott_usd'] == '82.95' and F['nv_warren_usd'] == '1959.50' and all(PS[k]['nvidia_employer_usd'] == NB2[k]['p2526_corrected'] for k in ('scott', 'warren'))
+                and all(PS[k]['nvidia_employer_2020_2024_usd'] == NB2[k]['p2020_24_corrected'] for k in ('scott', 'warren'))
                 and all(PS[k][f'lobbyists_{sd}_firms_usd'] == LBM[k][f'{sd}_total_usd'] for k in ('scott', 'warren') for sd in ('anthropic', 'nvidia')))
     except KeyError:
         return False
-check('v8 facts and pair_summary carry the like-for-like Nvidia figures ($82.95, $709.50) and the lobbyists’ figures', stale_ok(F8, PS8),
+check('v8 facts and pair_summary carry the like-for-like Nvidia figures ($82.95, v10 $1,959.50; 2020-24 net) and the lobbyists’ figures', stale_ok(F8, PS8),
       control_ok=stale_ok({r['key']: r['value'] for r in rd(HERE / 'tables-v7/facts.tsv')}, {r['key']: r for r in rd(HERE / 'tables-v7/pair_summary.tsv')}))
 # SOURCES: the measurement files cited and the FEC pages, each with a correct sha256
 import hashlib
@@ -971,7 +982,7 @@ check('v8 SOURCES.tsv lists the lobbyists’ files and the FEC rule pages with c
 # story: ten rows, the headlines as built
 ST8 = rd(HERE / 'story.tsv')
 st_ok = lambda st: len(st) == len(cards) == 10 and all(st[i]['headline'] == cards[i]['headline'] or (cards[i]['key'] == 'lead' and st[i]['headline'].startswith('Huang comes before')) for i in range(10))
-check('v8 story.tsv has the ten cards and their headlines as built', st_ok(ST8), control_ok=st_ok(rd(HERE / 'story-v7.tsv')))
+check('v8 story.tsv has the ten cards and their headlines as built', st_ok(ST8), control_ok=st_ok(rd(HERE / 'story-v8.tsv')))
 # r4 dispositions: one row per non-confirmed finding of both readers
 def disp4_ok(drows):
     want = []
@@ -982,6 +993,220 @@ def disp4_ok(drows):
     return sorted(got) == sorted(want) and all(d['what_was_done'] and d['check'] for d in drows)
 DR4 = rd(A4 / 'dispositions.tsv') if (A4 / 'dispositions.tsv').exists() else []
 check('v8 R4 dispositions: one row per non-confirmed finding of both readers', disp4_ok(DR4), f'{len(DR4)} rows', control_ok=disp4_ok(DR4[1:]))
+
+# ------------------------------------------------ v9: reader round 5 and the corrected lobbyist measurement (v2); controls on build-v8, tables-v8 or planted copies
+A5 = HERE / 'audit-r5'
+H8v = lambda k: (HERE / 'build-v8' / f'banking-{POS[k]}.html').read_text(encoding='utf-8')
+PL5 = [r for r in rd(HERE.parent / 'audit-r5-controls' / 'r5-planted.tsv') if r['set'] == 'banking']
+def pl5_ok(get):
+    return all((r['planted'] not in get(r)) and (r['original'] in get(r)) for r in PL5)
+_v8k = {int(x['card']): x['key'] for x in rd(HERE / 'build-v8/cards_text.tsv')}   # v10: r5 read build v8; mapped to today's numbering by key
+_cur = lambda pg: B / f"banking-{POS[_v8k[int(pg.split('-')[1].split('.')[0])]]}.html"
+check('v9 r5 planted controls: the build has the true text, not the planted', len(PL5) == 4 and pl5_ok(lambda r_: vis(_cur(r_['page']))) and all(r['planted'] in vis(A5 / r['copy'] / r['page']) for r in PL5),
+      f'{len(PL5)} planted', control_ok=pl5_ok(lambda r_: vis(A5 / r_['copy'] / r_['page'])))
+# HEADLINE RULE: every lobbyist figure in a headline or lead sentence true on every basis column of the measurement's by_member.tsv; each basis the card prints is printed as its pair
+LBM2 = {r['member']: r for r in rd(LBD / 'tables/by_member.tsv')}
+BASES = ('total_usd', 'lobbyist_reports_basis_usd', 'from2024_total_usd', 'from2024_lobbyist_reports_basis_usd')
+fmd = lambda v: f'${Decimal(v):,.0f}'
+def hrule(t9, h9, t1, M):
+    s_, w_ = M['scott'], M['warren']
+    order = all(Decimal(s_[f'nvidia_{b}']) > Decimal(s_[f'anthropic_{b}']) for b in BASES)          # Nvidia's side larger on every basis
+    wzero = all(Decimal(w_[f'{sd}_{b}']) == 0 for sd in ('nvidia', 'anthropic') for b in BASES)      # Warren: nothing from either, on every basis
+    head = (f"gave Scott’s committees {fmd(s_['nvidia_total_usd'])}; at Anthropic’s firms, {fmd(s_['anthropic_total_usd'])}. Warren: nothing from either" in h9)
+    sub = (f"Counting the lobbyists’ own reports alone: {fmd(s_['nvidia_lobbyist_reports_basis_usd'])} against {fmd(s_['anthropic_lobbyist_reports_basis_usd'])} "
+           f"({fmd(s_['nvidia_from2024_lobbyist_reports_basis_usd'])} against {fmd(s_['anthropic_from2024_lobbyist_reports_basis_usd'])} since 2024)" in t9
+           and 'Gifts since Jan. 2023, from the lobbyists’ own reports and his committees’ reports.' in t9)   # v10: the reader's plainer form (r6)
+    lead = (f"gave Scott’s committees {fmd(s_['nvidia_total_usd'])}; those at firms registered for Anthropic, {fmd(s_['anthropic_total_usd'])} ({fmd(s_['nvidia_lobbyist_reports_basis_usd'])} and "
+            f"{fmd(s_['anthropic_lobbyist_reports_basis_usd'])} by the lobbyists’ own reports alone); most were not named for either company. Warren: nothing from either (card 9)" in t1)
+    return order and wzero and head and sub and lead
+check('v9 headline rule: card 9 headline and card 1 lobbyist sentence true on every basis of by_member.tsv, each printed basis named (R5S-04, R5S-05)',
+      hrule(K8['lobbyists']['text'], K8['lobbyists']['headline'], K8['lead']['text'], LBM2),
+      control_ok=hrule(V8K['lobbyists']['text'], V8K['lobbyists']['headline'], V8K['lead']['text'], LBM2) or hrule(K8['lobbyists']['text'], K8['lobbyists']['headline'], K8['lead']['text'],
+                                                                                                                   dict(LBM2, warren=dict(LBM2['warren'], nvidia_from2024_total_usd='500.00'))))
+check('v9 headline says lobbyists and the PAC (a firm PAC is in the sum) (R5S-04)', 'Lobbyists and the PAC of firms' in K8['lobbyists']['headline'] and Decimal(LBM2['scott']['nvidia_firmpac_usd']) > 0,
+      control_ok=('Lobbyists and the PAC of firms' in V8K['lobbyists']['headline']))
+# COVERAGE RULE: Warren's "nothing" rests on her committees' coverage from coverage.tsv, which reaches at least Scott's; the card prints both coverages as the table gives them
+COV = [r for r in rd(LBD / 'tables/coverage.tsv') if r['member'] in ('scott', 'warren')]
+def covt(t, cov):
+    md_ = lambda d: f"{['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'][int(d[5:7]) - 1]} {int(d[8:])}"
+    sc_ = sorted(r['coverage_end'] for r in cov if r['member'] == 'scott'); wa_ = sorted(r['coverage_end'] for r in cov if r['member'] == 'warren')
+    same = wa_[0] >= sc_[0] and all(r['files_missing'] in ('-', '0', '') for r in cov)
+    txt = (f"Committee reports on file Nov. 30, 2026: Scott’s through {md_(sc_[-1])}, Warren’s through {md_(wa_[0])} to {md_(wa_[-1])}, {wa_[-1][:4]}" in t and sc_[-1][:4] == wa_[-1][:4]
+           and len(sc_) == 4 and len(wa_) == 3 and sc_[0] == sc_[-1])   # v10: the reader's plainer form (r6), by script from coverage.tsv
+    return same and txt and 'only through Dec. 31, 2025' not in t
+check('v9 coverage rule: Warren’s nothing from either rests on her committees’ coverage (Sept. 30 to Oct. 14, 2026), stated beside Scott’s (R5S-03)', covt(K8['lobbyists']['text'], COV),
+      control_ok=covt(V8K['lobbyists']['text'], COV))
+# the firm PAC's gift dated by the PAC's own report (R5N-03), read here from the PAC's own filing line
+q211 = (P / 'fec-C00390583-2012734.fec').read_text(encoding='latin-1').split('\n')[210].split('\x1c')
+pacd = f"{['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'][int(q211[19][4:6]) - 1]} {int(q211[19][6:])}, {q211[19][:4]}"
+fp_row = lambda h: re.search(r'BHFS-E, PC PAC<i[^>]*>([^<]+?) · ', h)
+check('v9 card 9 firm PAC row dated by the PAC’s own report (Aug. 31, 2026), row order unchanged (R5N-03)',
+      q211[0] == 'SB23' and q211[24] == 'C00495887' and Decimal(q211[20]) == 2500 and fp_row(H8('lobbyists')).group(1) == pacd == 'Aug. 31, 2026'
+      and nm_ok(nm9), f'{pacd}', control_ok=(fp_row(H8v('lobbyists')).group(1) == pacd))
+check('v9 card 9 column head explains named (R5S-07)', 'named or not on the firm’s filing for it that quarter' in K8['lobbyists']['text'],
+      control_ok=('named or not on the firm’s filing for it that quarter' in V8K['lobbyists']['text']))
+# card 10: trade-group PACs searched, recomputed here from N's line table by committee id (control: the same table holds gifts to the other leaders)
+TGP = rd(NSD / 'tables/pac_gifts.tsv')
+OWN_SW = {'C00540302', 'C00776526', 'C00827519', 'C00495887', 'C00500843', 'C00916700', 'C00912543'}
+tgsw = [g for g in TGP if g['pac_id'] in ('C00613521', 'C00419036', 'C00328369') and g['to_committee_id'] in OWN_SW]
+tgx = [g for g in TGP if g['pac_id'] in ('C00613521', 'C00419036', 'C00328369') and g['to_committee_id'] not in OWN_SW]
+tg10 = lambda t: 'Trade groups with Nvidia as a member (Semiconductor Industry Association, ITI, TechNet): their PACs’ own reports, Nov. 26, 2024 through Oct. 14, 2026, show no gift to either.' in t
+check('v9 card 10: trade-group PACs searched, none to either member (R5S-08)', tg10(K8['method']['text']) and not tgsw and len(tgx) == 4, f'{len(tgsw)} to them, {len(tgx)} to others',
+      control_ok=tg10(V8K['method']['text']))
+# employer source rule (brief C): every gift in both a platform's and the committee's report compared; 0 differ; the comparison can flag a difference
+ESP = rd(T / 'employer_source_pairs.tsv')
+co = lambda e: 'ANTHROPIC' if 'ANTHROP' in e.upper() else ('NVIDIA' if 'NVID' in e.upper() else e.upper().strip())
+es_ok = lambda rows: (all(co(r['committee_employer']) == co(r['conduit_employer']) for r in rows)
+                      and sum(1 for r in rows if r['side'] == 'anthropic' and r['member'] == 'scott') == sum(1 for g in gifts if g['earmarked_via']) == 7
+                      and sum(1 for r in rows if r['side'] == 'nvidia' and r['years'] == '2026') == sum(1 for x in rd(T / 'nvidia_side_gifts.tsv') if x['kind'] == 'counted' and 'first-filed rule' not in x['note']))   # v10: the two first-filed lines were given straight to the campaign (no platform line)
+check('v9 employer source rule: gifts in both a platform’s and the committee’s report give the same employer (8 Anthropic side, 14 Nvidia side; 0 differ)',
+      es_ok(ESP) and len(ESP) == 22, f'{len(ESP)} pairs', control_ok=es_ok([dict(ESP[0], conduit_employer='GOOGLE')] + ESP[1:]))
+# SOURCES: v2 measurement files with their current sha256; the old summary's hash gone
+SRC9 = list(csv.reader(open(P / 'SOURCES.tsv', encoding='utf-8'), delimiter='\t'))
+need9 = [str(LBD / x) for x in ('READ_SUMMARY.txt', 'CHANGES_v2.tsv', 'tables/gifts.tsv', 'tables/by_member.tsv', 'tables/coverage.tsv', 'tools/checks2.py')] + ['pages/fec-C00390583-2012734.fec']
+def src9_ok(rows):
+    d = {k: r[1] for r in rows[1:] for k in (r[0], __import__('os').path.normpath(str(HERE / r[0])))}
+    return (all(n in d and d[n] == hashlib.sha256((Path(n) if n.startswith('/') else HERE / n).read_bytes()).hexdigest() for n in need9)
+            and not any(r[1] == 'b7a5e0cae76428f0bc707b1ea3d7e377966c64509454a70b37eb6d68ebebc686' for r in rows) and not any(r[0].endswith('lobbyists-both-20261130/tools/checks.py') for r in rows))
+check('v9 SOURCES.tsv cites the v2 measurement files with current sha256 and drops the old summary', src9_ok(SRC9),
+      control_ok=src9_ok(SRC9 + [[str(LBD / 'READ_SUMMARY.txt'), 'b7a5e0cae76428f0bc707b1ea3d7e377966c64509454a70b37eb6d68ebebc686', '', '', 'v8']]))
+# shared tables carry the v2 lobbyist fields, the own-reports-only figures included
+def ps9_ok(PS):
+    try:
+        return all(PS[k][f'lobbyists_{sd}_firms_{a}'] == LBM2[k][f'{sd}_{b}'] for k in ('scott', 'warren') for sd in ('anthropic', 'nvidia')
+                   for a, b in (('usd', 'total_usd'), ('ld203_usd', 'lobbyist_reports_basis_usd'), ('from2024_usd', 'from2024_total_usd'), ('from2024_ld203_usd', 'from2024_lobbyist_reports_basis_usd'),
+                                ('firmpac_usd', 'firmpac_usd'), ('named_usd', 'named_usd'))) and all(PS[k]['lobbyists_coverage'] for k in ('scott', 'warren'))
+    except KeyError:
+        return False
+check('v9 pair_summary carries the v2 lobbyist fields (own reports alone, from 2024, coverage)', ps9_ok(PS8),
+      control_ok=ps9_ok({r['key']: r for r in rd(HERE / 'tables-v8/pair_summary.tsv')}))
+check('v9 order: card 9 kept ninth with the card 1 pointer (R5S-09)', POS['lobbyists'] == 9 and '(card 9)' in K8['lead']['text'], control_ok=('(card 9)' in V8K['lead']['text']))
+def disp5_ok(drows):
+    want = []
+    for rdr, pre in (('read_n', 'R5N'), ('read_s', 'R5S')):
+        nc = [r for r in rd(A5 / rdr / 'findings.tsv') if r['verdict'] != 'confirmed' and r['key'] != 'key']
+        want += [(f'{pre}-{i:02d}', rdr) for i, r in enumerate(nc, 1)]
+    got = [(d['finding_key'], d['reader']) for d in drows]
+    return sorted(got) == sorted(want) and all(d['what_was_done'] and d['check'] for d in drows)
+DR5 = rd(A5 / 'dispositions.tsv')
+check('v9 R5 dispositions: one row per non-confirmed finding of both readers', disp5_ok(DR5), f'{len(DR5)} rows', control_ok=disp5_ok(DR5[1:]))
+
+# ------------------------------------------------ v10: reader round 6 and measurements B1-B3; one check per fix, controls on build-v9, tables-v9 or the planted copies
+A6 = HERE / 'audit-r6'
+V9K = {r['key']: r for r in rd(HERE / 'build-v9/cards_text.tsv')}
+V9H = lambda k: (HERE / 'build-v9' / f"banking-{ {r['key']: int(r['card']) for r in rd(HERE / 'build-v9/cards_text.tsv')}[k] }.html").read_text(encoding='utf-8')
+H10 = lambda k: (B / f"banking-{POS[k]}.html").read_text(encoding='utf-8')
+K10 = BYKEY
+_v9k = {int(x['card']): x['key'] for x in rd(HERE / 'build-v9/cards_text.tsv')}
+PL6 = [r for r in rd(HERE.parent / 'audit-r6-controls' / 'r6-planted.tsv') if r['set'] == 'banking']
+pg6 = lambda pg: B / f"banking-{POS[_v9k[int(pg.split('-')[1].split('.')[0])]]}.html"   # r6 read build v9; mapped by key
+def pl6_ok(get):
+    return all((r['planted'] not in get(r)) and (r['original'] in get(r)) for r in PL6)
+check('v10 r6 planted controls: the build has the true text, not the planted ($57,000; $5,500; refused; at his request)', len(PL6) == 4 and pl6_ok(lambda r_: vis(pg6(r_['page'])))
+      and all(r['planted'] in vis(A6 / r['copy'] / r['page']) for r in PL6), f'{len(PL6)} planted', control_ok=pl6_ok(lambda r_: vis(A6 / r_['copy'] / r_['page'])))
+# R6N-06 / R6S-03: the $23,000 on no lobbyist's report, named by its gifts; recomputed from the measurement's line table and the PAC's own filing line
+LG6 = [g for g in rd(LBD / 'tables/gifts.tsv') if g['member'] == 'scott' and g['client_side'] == 'nvidia' and g['counted'] == 'yes']
+cmo6 = [g for g in LG6 if g['on_lobbyist_report'] != 'yes']
+lob6 = [g for g in cmo6 if g['item_class'] != 'firm PAC contribution']
+fp6 = [g for g in cmo6 if g['item_class'] == 'firm PAC contribution']
+_l211 = [x.strip('"') for x in (P / 'fec-C00390583-2012734.fec').read_text(encoding='latin-1').split('\n')[210].split('\x1c')]
+_hdr = [x.strip('"') for x in (P / 'fec-C00390583-2012734.fec').read_text(encoding='latin-1').split('\n')[1].split('\x1c')]
+fm6 = lambda d: f'${Decimal(d):,.0f}'
+s23 = (f"Of the $28,000, {fm6(sum(Decimal(g['amount']) for g in cmo6))} (four gifts of Aug. 12–31, 2026) is on no lobbyist’s report yet (theirs for July–Dec. are due Jan. 30, 2027): "
+       f"{fm6(sum(Decimal(g['amount']) for g in lob6))} from three lobbyists, on the Tim Scott Victory Fund’s July–Sept. report (Aug. 12–17), and the firm PAC’s "
+       f"{fm6(sum(Decimal(g['amount']) for g in fp6))}, on its own August report and his leadership PAC’s.")
+c23 = lambda t: s23 in t and 'is only on his committees’' not in t
+check('v10 card 9 the $23,000 on no lobbyist’s report, split: three lobbyists on the fund’s report, the firm PAC on its own August report (R6N-06, R6S-03)',
+      c23(K10['lobbyists']['text']) and len(cmo6) == 4 and len(lob6) == 3 and all(g['fec_filing_and_line'].startswith('file 2026545 ') for g in lob6)
+      and _l211[0] == 'SB23' and Decimal(_l211[20]) == 2500 and _l211[19] == '20260831' and _hdr[0].startswith('F3X') and 'M9' in _hdr, s23[:80],
+      control_ok=c23(V9K['lobbyists']['text']))
+nss = lambda t: 'same Victory Fund in the same quarter' not in t and 'as the nine’s $75,000, on its' not in t
+check('v10 card 9 no same-same comparison with the nine’s gifts (R6S-04)', nss(K10['lobbyists']['text']), control_ok=nss(V9K['lobbyists']['text']))
+apart = lambda h: '<br><b>A lobbyist’s gift is the lobbyist’s own money' in h and '<br><b>One rule for both companies:</b>' in h
+check('v10 card 9 limit and rule apart: each starts its own line (R6S-05)', apart(H10('lobbyists')), control_ok=apart(V9H('lobbyists')))
+# R6N-03/04/05: Warren's Nvidia side, read here on the filings themselves: the original report files Nvidia, the amendment in force misspells it; refund netted
+SVR = SV2 / 'raw/2024347.tsv'
+orig = {l.split('|')[2]: l.split('|') for l in SVR.read_text(encoding='latin-1').split('\n') if l.startswith('SA11AI|C00500843|151') and '|McIntyre|Bruce|' in l}
+amend = {q[2]: q for q in ([x.strip('"') for x in l.split('\x1c')] for l in (FD / 'C00500843/2048590.fec').read_text(encoding='latin-1').split('\n')) if len(q) > 24 and q[2] in ('15127189', '15151360')}
+ff_ok = (sorted(orig) == sorted(amend) == ['15127189', '15151360'] and all(orig[k][23] == 'Nvidia' and amend[k][23] == 'Nuidiacarp' for k in orig)
+         and sum(Decimal(orig[k][20]) for k in orig) == Decimal('1250'))
+w25 = lambda t: ('Warren $1,959.50 (six people, 59 gifts: $1,304 on her campaign’s reports, $655.50 through ActBlue' in t
+                 and 'two lines, $1,250, filed as Nvidia in her campaign’s original report, misspelt in its amendments' in t)
+check('v10 B2 Warren 2025-26 Nvidia side: $1,959.50, the two first-filed lines read on the original and the amendment (R6N-03, R6N-04)', w25(K10['lead']['text']) and ff_ok and wN[0] == Decimal('1959.50')
+      and '$1,959.50 (card 1)' in K10['contact']['text'], f'{sorted(orig)}', control_ok=w25(V9K['lead']['text']))
+_own24 = [l.split('\t') for l in (SV2 / 'lake/own_2024.tsv').read_text(encoding='utf-8').split('\n') if '\t22Y\t' in l and 'MCINTYRE' in l]
+w20 = lambda t: 'gave Warren $8,028 (net of one $675 refund)' in t
+check('v10 B2 Warren 2020-24 net of refunds: $8,028 = $6,560 + $2,143 misspelt lines - $675 refund (R6N-05)', w20(K10['lead']['text']) and esum('warren') == Decimal('8028')
+      and len(_own24) == 1 and '675' in _own24[0], control_ok=w20(V9K['lead']['text']))
+# R6N-07 / R6S-07: card 1's lobbyist bullet
+lb1 = lambda h, t: '<li><b>Lobbyists, counted apart by one rule for both companies:</b>' in h and 'by the lobbyists’ own reports alone' in t and 'most were not named for either company' in t and 'by their own reports alone' not in t
+_nm = sum(1 for g in rd(LBD / 'tables/gifts.tsv') if g['member'] == 'scott' and g['counted'] == 'yes' and g['named_for_client_that_quarter'] == 'yes')
+_al = sum(1 for g in rd(LBD / 'tables/gifts.tsv') if g['member'] == 'scott' and g['counted'] == 'yes')
+check('v10 card 1 lobbyist bullet: its own bullet, the lobbyists’ own reports, most not named (R6N-07, R6S-07)', lb1(H10('lead'), K10['lead']['text']) and 2 * _nm < _al, f'{_nm} of {_al} named',
+      control_ok=lb1(V9H('lead'), V9K['lead']['text']))
+nh = lambda t, n: f'Gifts from other people to either member (apart from the lobbyists on card {n}) and gifts after the filings on file.' in t
+check('v10 card 10 Not here excepts the lobbyists card (R6S-09)', nh(K10['method']['text'], POS['lobbyists']), control_ok=nh(V9K['method']['text'], POS['lobbyists']))
+# R6S-08: order and every printed cross-reference
+XR = {'lead': [('(apart from the lobbyists on card {})', 'lobbyists', 'method'), ('Warren: nothing from either (card {})', 'lobbyists', 'lead'), ('gave her campaign $1,959.50 (card {})', 'lead', 'contact'),
+               ('are on card {}.', 'timeline', 'contact'), ('To the NRSC (card {})', 'nrsc', 'method'), ('employer (card {}): a different kind', 'lead', 'lobbyists')]}
+def xr_ok(K, P_):
+    refs_ok = all(pat.format(P_[tgt]) in K[on]['text'] for pat, tgt, on in XR['lead'])
+    allrefs = sum(len(re.findall(r'\bcards? \d+', K[k]['text'])) for k in K)
+    return refs_ok and allrefs == len(XR['lead'])
+check('v10 order: who gave follows where it went; every printed cross-reference points to its card (R6S-08)', [c['key'] for c in cards] == ['lead', 'timeline', 'money', 'givers', 'nrsc', 'bills', 'posts', 'contact', 'lobbyists', 'method']
+      and xr_ok(K10, POS), str([c['key'] for c in cards]), control_ok=xr_ok(V9K, POS))
+# B1: the "also sent to Banking" note equals the measurement's Senate chip-export measures sent to Banking that no Anthropic report names, read here from the status files
+CBD = HERE.parents[1] / 'chip-bills-gap-20261130'
+_cb = [r for r in rd(CBD / 'bills.tsv') if r['class'] == 'in' and r['bill'].startswith('S')]
+def _bank(r):
+    x = ET.parse(Path(_RC) / r['status_source']).getroot().find('bill')
+    return any('Banking, Housing' in (a.findtext('text') or '') for a in x.findall('actions/item'))
+unn = sorted(r['bill'] for r in _cb if _bank(r) and int(r['anthropic_reports_family']) == 0)
+x1473 = ET.parse(P / 'BILLSTATUS-119s1473.xml').getroot().find('bill')
+pass1473 = min(a.findtext('actionDate') for a in x1473.findall('actions/item') if (a.findtext('text') or '').startswith('Passed Senate'))
+x598 = ET.parse(P / 'BILLSTATUS-119sres598.xml').getroot().find('bill')
+sp598 = x598.find('sponsors/item').findtext('bioguideId')
+LDW = [r for r in rd(CBD / 'leaders.tsv') if r['leader'] in ('scott', 'warren')]
+b1n = lambda t: ('also sent to Banking: S. 3374, SAFE Chips Act (Warren cosponsors); S. 3519, Remote Access Security Act (its House version passed the House Jan. 12, 2026; 5 Nvidia reports name it or its House version); '
+                 'S. 1473, Stop Stealing our Chips Act (passed the Senate May 20, 2026); S.Res. 598, on chip exports to the UAE (Warren sponsors).') in t
+check('v10 B1 card 6 note: every Senate chip-export measure sent to Banking and named in no Anthropic report (S. 1473, S.Res. 598 added); headline borne out by leaders.tsv',
+      b1n(K10['bills']['text']) and unn == ['S. 1473', 'S. 3374', 'S. 3519', 'S.Res. 598'] and pass1473 == '2026-05-20' and sp598 == 'W000817'
+      and sum(1 for r in LDW if r['leader'] == 'warren' and int(r['anthropic_reports_naming_family']) > 0) == 4 and not [r for r in LDW if r['leader'] == 'scott']
+      and 'Warren cosponsors 4, Scott 1' in K10['bills']['headline'], str(unn), control_ok=b1n(V9K['bills']['text']))
+# B3: ruling R201 (employer on two filings): no conflict row for either member's committees or the NRSC; the same reading finds rows for other members
+ERC = rd(HERE.parents[1] / 'employer-conflicts-reverse-20261130/conflicts.tsv')
+SWN = {'C00540302', 'C00776526', 'C00827519', 'C00495887', 'C00500843', 'C00916700', 'C00912543', 'C00027466'}
+mine = [r for r in ERC if r['recipient_id'] in SWN or r['member_key'] in ('scott', 'warren', 'tim_scott')]
+check('v10 B3 R201: no gift of this set filed with different employers by committee and platform (0 rows; control: 2 Meeks rows found)', not mine and sum(1 for r in ERC if r['member_key'] == 'meeks') == 2,
+      f'{len(mine)} rows', control_ok=(not [r for r in ERC + [dict(ERC[0], recipient_id='C00776526')] if r['recipient_id'] in SWN]))
+# brief C wording, set-wide by search
+RNG = re.compile(r'(?<!through )(?:(?:Jan\.|Feb\.|March|April|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.)(?: \d{1,2})?(?:, \d{4})?|\b20\d\d) to (?:Jan\.|Feb\.|March|April|May|June|July|Aug\.|Sept\.|Oct\.|Nov\.|Dec\.|20\d\d)')
+def wc(K):
+    t = ' '.join(r['text'] for r in K.values()); hs = ' '.join(r['headline'] for r in K.values())
+    return (not RNG.search(t) and 'by their own reports' not in t and not re.search(r'\bjust\b', hs) and 'billed' not in t and not re.search(r'gifts? for (Nvidia|Anthropic)', t)
+            and not re.search(r'reports (to|through) Oct\. 14, 2026', t.replace('reports through Oct. 14, 2026', '')))
+check('v10 wording rules (brief C): date ranges read through; the lobbyists’ own reports; no intensifier in a headline; nothing billed; no gift “for” a company', wc(K10),
+      str(RNG.findall(' '.join(r['text'] for r in K10.values()))[:3]), control_ok=wc(V9K))
+# tables other sets read carry the new fields
+_ps10 = {r['key']: r for r in rd(T / 'pair_summary.tsv')}
+ps10 = lambda PS: all(f in PS['warren'] for f in ('nvidia_employer_2020_2024_usd', 'nvidia_employer_first_filed_lines', 'lobbyists_nvidia_firms_cmte_only_lobbyist_usd')) and PS['warren'].get('nvidia_employer_2020_2024_usd') == '8028.00' and PS['scott'].get('lobbyists_nvidia_firms_cmte_only_firmpac_usd') == '2500.00'
+check('v10 pair_summary carries the spelling-v2 and split fields', ps10(_ps10), control_ok=ps10({r['key']: r for r in rd(HERE / 'tables-v9/pair_summary.tsv')}))
+# SOURCES: B1-B3 files with correct sha256
+need10 = [str(CBD / 'leaders.tsv'), str(CBD / 'bills.tsv'), str(CBD / 'contradictions.tsv'), str(SV2 / 'by_member_v2.tsv'), str(SV2 / 'new_lines.tsv'), str(SV2 / 'refunds.tsv'),
+          str(HERE.parents[1] / 'employer-conflicts-reverse-20261130/conflicts.tsv'), 'pages/BILLSTATUS-119s1473.xml', 'pages/BILLSTATUS-119sres598.xml']
+def src10(rows):
+    d = {k: r[1] for r in rows[1:] for k in (r[0], __import__('os').path.normpath(str(HERE / r[0])))}
+    return all(n in d and d[n] == hashlib.sha256((Path(n) if n.startswith('/') else HERE / n).read_bytes()).hexdigest() for n in need10)
+check('v10 SOURCES.tsv cites the three measurements and the two status files with correct sha256', src10(SRC8), control_ok=src10(SRC8[:153]))
+def disp6_ok(drows):
+    want = []
+    for rdr, pre in (('read_n', 'R6N'), ('read_s', 'R6S')):
+        nc = [r for r in rd(A6 / rdr / 'findings.tsv') if r['verdict'] != 'confirmed']
+        want += [(f'{pre}-{i:02d}', rdr) for i, r in enumerate(nc, 1)]
+    got = [(d['finding_key'], d['reader']) for d in drows]
+    return sorted(got) == sorted(want) and all(d['what_was_done'] and d['check'] for d in drows)
+DR6 = rd(A6 / 'dispositions.tsv')
+check('v10 R6 dispositions: one row per non-confirmed finding of both readers', disp6_ok(DR6), f'{len(DR6)} rows', control_ok=disp6_ok(DR6[1:]))
 
 # ------------------------------------------------ write
 with open(OUTD / 'checks_result.tsv', 'w', newline='', encoding='utf-8') as f:

@@ -1,4 +1,5 @@
-"""v9 (round 4 fix): both companies' lobbyists, by one rule, for Mast and Meeks, by script from the lobbyist measurement (L) and the reports themselves.
+"""v10 (round 5): the corrected lobbyist measurement (L v2: gifts.tsv counted yes/no, bucket named/other/firmpac, gift_date by rule R199; by_member.tsv bases).
+v9 (round 4 fix): both companies' lobbyists, by one rule, for Mast and Meeks, by script from the lobbyist measurement (L) and the reports themselves.
 Run: python3 -I tools/lobbyists.py      (after build_tables.py and nvidia_side.py; read-only on L, the project's filings and the FEC pages fetched this round)
 Writes tables/lobbyists.tsv (L's by_member rows for the two and for the eight), lobbyists_rows.tsv (L's gifts.tsv rows for the two, every status, with pointers),
 lobbyists_firms.tsv (counted rows by member, company and firm), lobbyists_confirm.tsv (every counted line re-read on the committee's FEC report line and on
@@ -27,36 +28,37 @@ def main():
     out = []
     for m in MEM: out.append(dict(bm[m], scope=m))
     eight = {k: f"{sum(float(r[k]) for r in bm.values()):.2f}" if k.endswith('_usd') else str(sum(int(r[k]) for r in bm.values()))
-             for k in bm['mast'] if k not in ('member', 'name')}
+             for k in bm['mast'] if k not in ('member', 'name', 'coverage_end_by_committee')}
+    eight['coverage_end_by_committee'] = 'see lobbyists-both-20261130/tables/coverage.tsv'
     out.append(dict(member='eight', name='the eight leaders', scope='eight', **eight))
     wr('lobbyists.tsv', out, ['scope'] + [k for k in out[0] if k != 'scope'])
     mine = [dict(r) for r in rows if r['member'] in MEM]
     wr('lobbyists_rows.tsv', mine)
     for m in MEM:
         for side in ('anthropic', 'nvidia'):
-            c = [r for r in mine if r['member'] == m and r['client_side'] == side and r['status'] == 'counted']
+            c = [r for r in mine if r['member'] == m and r['client_side'] == side and r['counted'] == 'yes']
             s = sum(float(r['amount']) for r in c)
             assert abs(s - float(bm[m][f'{side}_total_usd'])) < .01 and len(c) == int(bm[m][f'{side}_total_gifts']), (m, side, s)
-            named = sum(float(r['amount']) for r in c if r['named_for_client_that_quarter'] == 'yes')
-            pac = sum(float(r['amount']) for r in c if r['firm_pac'] == 'yes')
+            named = sum(float(r['amount']) for r in c if r['bucket'] == 'named')
+            pac = sum(float(r['amount']) for r in c if r['bucket'] == 'firmpac')
             assert abs(named - float(bm[m][f'{side}_named_usd'])) < .01 and abs(pac - float(bm[m][f'{side}_firmpac_usd'])) < .01, (m, side)
-            ld = sum(float(r['amount']) for r in c if r['ld203_filing_uuid'])
-            assert abs(ld - float(bm[m][f'{side}_ld203_through_2026_06_30_usd'])) < .01, (m, side, ld)
-            doubt = sum(float(r['amount']) for r in c if r['note'].startswith('DOUBT'))
-            assert abs(doubt - float(bm[m][f'{side}_doubt_usd'])) < .01, (m, side, doubt)
+            ld = sum(float(r['amount']) for r in c if r['on_lobbyist_report'] == 'yes')
+            assert abs(ld - float(bm[m][f'{side}_lobbyist_reports_basis_usd'])) < .01, (m, side, ld)
+            f24 = sum(float(r['amount']) for r in c if r['from_2024'] == 'yes'); f24l = sum(float(r['amount']) for r in c if r['from_2024'] == 'yes' and r['on_lobbyist_report'] == 'yes')
+            assert abs(f24 - float(bm[m][f'{side}_from2024_total_usd'])) < .01 and abs(f24l - float(bm[m][f'{side}_from2024_lobbyist_reports_basis_usd'])) < .01, (m, side, f24, f24l)
+            assert float(bm[m][f'{side}_in_doubt_usd']) == 0, (m, side, 'v2: no gift in doubt')
     # 2. firms: counted rows by member, company and firm
     fr = {}
     for r in mine:
-        if r['status'] != 'counted': continue
+        if r['counted'] != 'yes': continue
         k = (r['member'], r['client_side'], r['firm']); f = fr.setdefault(k, dict(member=k[0], side=k[1], firm=k[2], gifts=0, usd=0.0, named_usd=0.0, other_usd=0.0,
                                                                                        firm_pac_usd=0.0, givers=set(), first='9999', last='0000', ld203_usd=0.0, doubt_usd=0.0))
-        a = float(r['amount']); d = r['committee_date'] or r['ld203_date']
+        a = float(r['amount']); d = r['gift_date']   # v10: the date by rule R199 (L v2 gift_date)
         f['gifts'] += 1; f['usd'] += a; f['first'] = min(f['first'], d); f['last'] = max(f['last'], d)
-        if r['firm_pac'] == 'yes': f['firm_pac_usd'] += a
-        elif r['named_for_client_that_quarter'] == 'yes': f['named_usd'] += a; f['givers'].add(r['giver'])
+        if r['bucket'] == 'firmpac': f['firm_pac_usd'] += a
+        elif r['bucket'] == 'named': f['named_usd'] += a; f['givers'].add(r['giver'])
         else: f['other_usd'] += a; f['givers'].add(r['giver'])
-        if r['ld203_filing_uuid']: f['ld203_usd'] += a
-        if r['note'].startswith('DOUBT'): f['doubt_usd'] += a
+        if r['on_lobbyist_report'] == 'yes': f['ld203_usd'] += a
     fo = []
     for k in sorted(fr, key=lambda k: (k[0], k[1], -fr[k]['usd'])):
         f = fr[k]; f['lobbyists'] = len(f['givers']); del f['givers']
@@ -75,19 +77,20 @@ def main():
         for r in json.load(open(fp))['results']: ld.setdefault(r['filing_uuid'], (fp, r))
     cf = []
     for r in mine:
-        if r['status'] != 'counted': continue
+        if r['counted'] != 'yes': continue
         fec_ok = ld_ok = ''
         m = re.match(r'file (\d+) line (\d+) .*?(C00\d{6})', r['fec_filing_and_line'])
         if m:
             fp = M / 'filings' / m.group(3) / f'{m.group(1)}.fec'
+            if not fp.exists(): fp = L / 'fec' / 'files' / m.group(3) / f'{m.group(1)}.fec'   # v10: a 48-hour notice only L saved (file 2042448)
             line = fp.read_text(encoding='utf-8', errors='replace').split('\n')[int(m.group(2)) - 1]
             x = [v.strip('"') for v in line.split('\x1c')]
-            amt_ok = any(re.fullmatch(r'\d+\.\d\d', v) and abs(float(v) - float(r['amount'])) < .01 for v in x[18:22])
+            amt_ok = any(re.fullmatch(r'\d+\.\d\d', v) and abs(float(v) - float(r['amount'])) < .01 for v in x[17:22])   # v10: a 48-hour notice (F65) carries the amount at field 17
             toks = [t for t in re.findall(r'[A-Z]{3,}', r['giver'].upper())] if 'organization report' not in r['giver'] else []   # surname as filed may be any of the giver's names (Brim / Mason)
             name_ok = any(re.search(r'\b' + t + r'\b', line.upper()) for t in toks) if toks else ('PAC' in line.upper() or 'BHFS' in line.upper() or 'BGR' in line.upper())
             date_ok = r['committee_date'].replace('-', '') in x
             fec_ok = 'yes' if (amt_ok and name_ok and date_ok) else 'NO'
-            SRC.append(dict(file=f'(not copied) filings/{m.group(3)}/{m.group(1)}.fec', sha256=sha(fp), copied_from=str(fp),
+            SRC.append(dict(file=f'(not copied) {fp.relative_to(M / "special" / "huang-hearings") if "lobbyists-both" in str(fp) else "filings/" + m.group(3) + "/" + m.group(1) + ".fec"}', sha256=sha(fp), copied_from=str(fp),
                             url_or_note='FEC electronic filing cited for a lobbyist\'s gift (lobbyists_rows.tsv); v9, cited by path'))
         if r['ld203_filing_uuid']:
             fp, rep = ld[r['ld203_filing_uuid']]
@@ -137,29 +140,47 @@ def main():
     PS = T / 'pair_summary.tsv'; ps = rd(PS); hdr = list(ps[0].keys())
     new = ['nvidia_employer_usd', 'nvidia_employer_people', 'nvidia_employer_basis', 'nvpac_usd', 'trade_pacs_listing_nvidia_usd',
            'anthropic_lobbyists_usd', 'anthropic_lobbyists_named_usd', 'anthropic_lobbyists_ld203_usd', 'nvidia_lobbyists_usd', 'nvidia_lobbyists_named_usd',
-           'nvidia_lobbyists_ld203_usd', 'nvidia_lobbyists_doubt_usd', 'lobbyists_basis']
+           'nvidia_lobbyists_ld203_usd', 'nvidia_lobbyists_doubt_usd', 'lobbyists_basis',
+           # v10: the v2 measurement's other bases and parts, so the combined set compares like with like
+           'anthropic_lobbyists_gifts', 'anthropic_lobbyists_firmpac_usd', 'anthropic_lobbyists_from2024_usd', 'anthropic_lobbyists_from2024_ld203_usd',
+           'nvidia_lobbyists_gifts', 'nvidia_lobbyists_other_usd', 'nvidia_lobbyists_firmpac_usd', 'nvidia_lobbyists_from2024_usd', 'nvidia_lobbyists_from2024_ld203_usd',
+           'lobbyists_not_counted_before_registration_usd', 'lobbyists_coverage_end_by_committee', 'lobbyists_measurement_version']
     hdr = [h for h in hdr if h not in new] + new
     for r in ps:
         k = r['key']; b = bm[k]
+        nb = [x for x in rows if x['member'] == k and x['counted'] == 'no' and x['reason'].startswith('not counted: dated before the firm')]
         r.update(nvidia_employer_usd=ns[k]['nvidia_usd'], nvidia_employer_people=ns[k]['nvidia_people'],
                  nvidia_employer_basis='people who list Nvidia as employer, counted by the Anthropic rule (nvidia-side-20261130 by_member.tsv), committees\' reports and conduits through Oct. 14, 2026',
                  nvpac_usd=ns[k]['nvpac_usd'], trade_pacs_listing_nvidia_usd=f"{sum(float(x['usd']) for x in tp if x['member'] == k):.2f}",
-                 anthropic_lobbyists_usd=b['anthropic_total_usd'], anthropic_lobbyists_named_usd=b['anthropic_named_usd'], anthropic_lobbyists_ld203_usd=b['anthropic_ld203_through_2026_06_30_usd'],
-                 nvidia_lobbyists_usd=b['nvidia_total_usd'], nvidia_lobbyists_named_usd=b['nvidia_named_usd'], nvidia_lobbyists_ld203_usd=b['nvidia_ld203_through_2026_06_30_usd'],
-                 nvidia_lobbyists_doubt_usd=b['nvidia_doubt_usd'],
-                 lobbyists_basis='lobbyists and PACs of firms registered for the company on the gift\'s date, to the member\'s own committees; LD-203s Jan. 2023 to June 2026 and the committees\' reports to Oct. 14, 2026 (lobbyists-both-20261130 by_member.tsv); not added to the employer totals')
+                 anthropic_lobbyists_usd=b['anthropic_total_usd'], anthropic_lobbyists_named_usd=b['anthropic_named_usd'], anthropic_lobbyists_ld203_usd=b['anthropic_lobbyist_reports_basis_usd'],
+                 nvidia_lobbyists_usd=b['nvidia_total_usd'], nvidia_lobbyists_named_usd=b['nvidia_named_usd'], nvidia_lobbyists_ld203_usd=b['nvidia_lobbyist_reports_basis_usd'],
+                 nvidia_lobbyists_doubt_usd=b['nvidia_in_doubt_usd'],
+                 lobbyists_basis='lobbyists and PACs of firms registered for the company on the gift\'s date (dated by rule R199), to the member\'s own committees; the lobbyists\' own reports (LD-203, Jan. 2023 to June 2026) and every committee report and 48-hour notice on file Nov. 30, 2026 (coverage by committee in lobbyists_coverage_end_by_committee); *_ld203_usd = by the lobbyists\' own reports alone; not added to the employer totals',
+                 anthropic_lobbyists_gifts=b['anthropic_total_gifts'], anthropic_lobbyists_firmpac_usd=b['anthropic_firmpac_usd'],
+                 anthropic_lobbyists_from2024_usd=b['anthropic_from2024_total_usd'], anthropic_lobbyists_from2024_ld203_usd=b['anthropic_from2024_lobbyist_reports_basis_usd'],
+                 nvidia_lobbyists_gifts=b['nvidia_total_gifts'], nvidia_lobbyists_other_usd=b['nvidia_other_usd'], nvidia_lobbyists_firmpac_usd=b['nvidia_firmpac_usd'],
+                 nvidia_lobbyists_from2024_usd=b['nvidia_from2024_total_usd'], nvidia_lobbyists_from2024_ld203_usd=b['nvidia_from2024_lobbyist_reports_basis_usd'],
+                 lobbyists_not_counted_before_registration_usd=f"{sum(float(x['amount']) for x in nb):.2f}", lobbyists_coverage_end_by_committee=b['coverage_end_by_committee'],
+                 lobbyists_measurement_version='lobbyists-both-20261130 v2')
     wr('pair_summary.tsv', ps, hdr)
-    # 6. L's files cited, with sha256
-    for fn in ('READ_SUMMARY.txt', 'tables/by_member.tsv', 'tables/gifts.tsv', 'raw/MANIFEST.tsv', 'tools/checks.py'):
+    # 6. L's files cited, with sha256 (v10: the v2 files; the v1 summary and checks are no longer cited)
+    for fn in ('READ_SUMMARY.txt', 'CHANGES_v2.tsv', 'tables/by_member.tsv', 'tables/gifts.tsv', 'tables/coverage.tsv', 'tools/checks2.py', 'raw/MANIFEST.tsv'):
         SRC.append(dict(file=f'(not copied) lobbyists-both-20261130/{fn}', sha256=sha(L / fn), copied_from=str(L / fn),
-                        url_or_note='the lobbyist measurement (both companies, one rule); v9, cited by path'))
-    sp = PG / 'SOURCES.tsv'; have = {r['file']: r for r in rd(sp)}; seen = set(); add = []
+                        url_or_note='the lobbyist measurement v2 (both companies, one rule; written by its tools/summary2.py); v10, cited by path'))
+    sp = PG / 'SOURCES.tsv'; allrows = rd(sp)
+    drop = {'(not copied) lobbyists-both-20261130/tools/checks.py'}
+    new_by = {r['file']: r for r in SRC}
+    kept = []
+    for r in allrows:
+        if r['file'] in drop: continue
+        if r['file'] in new_by and r['file'].startswith('(not copied) lobbyists-both-20261130/') and r['sha256'] != new_by[r['file']]['sha256']: continue   # the v1 citation, replaced below
+        kept.append(r)
+    have = {r['file']: r for r in kept}; seen = set(); add = []
     for r in SRC:
         if r['file'] in have: assert have[r['file']]['sha256'] == r['sha256'], ('SOURCES sha256 changed', r['file'])
         elif r['file'] not in seen: add.append(r); seen.add(r['file'])
-    if add:
-        with open(sp, 'a', newline='', encoding='utf-8') as f:
-            w = csv.DictWriter(f, fieldnames=['file', 'sha256', 'copied_from', 'url_or_note'], delimiter='\t', lineterminator='\n'); w.writerows(add)
+    with open(sp, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=['file', 'sha256', 'copied_from', 'url_or_note'], delimiter='\t', lineterminator='\n'); w.writeheader(); w.writerows(kept + add)
     for t in ('lobbyists.tsv', 'lobbyists_firms.tsv', 'lobbyists_confirm.tsv', 'fec_rule.tsv'):
         print('==', t); print(open(T / t).read()[:3000])
 

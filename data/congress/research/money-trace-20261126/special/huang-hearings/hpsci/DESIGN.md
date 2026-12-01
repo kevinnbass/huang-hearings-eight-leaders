@@ -1,0 +1,7 @@
+# DESIGN (hpsci), what keeps failing and why (written round 11, 2026-11-30, after six reader rounds)
+1. Counts copied from one list into prose ("all four") break when the list is incomplete: the card builder's chip-bill list came from a narrower table than the project's rule. Redesign: every "all N / N of M" is computed from the measurement table (leaders.tsv) and checked against it (C107), never from the set's own table alone.
+2. Each reader round finds wording that implies more than the record (since/by, "own money" of a PAC, "published" draft, "agrees"). Cause: sentences written for brevity carry implicit claims. Redesign: rule-C search check over all cards (C113), extended as each new pattern appears.
+3. Height at 3,300 px is the binding constraint: every added row forces cuts elsewhere, and cuts drop context readers later ask back for. Redesign: cut repeated pointers and counts said on another card first; never shrink type; spacing trims only in a card's own classes.
+4. Checks pinned to exact wording must be re-pinned every round (17 this round). Accepted cost: each re-pin keeps its older-build control, so wording cannot drift silently.
+5. Outside tables shift under the set (member_subject_bills gained H.R. 6322 mid-round). Redesign: build_tables diff against tables-vN every round; any unexpected diff is read before cards change.
+Attacked by: audit-r6 read_n (H.R. 6322), read_s (wording); next reader should attack card 4 and the rule-C list.

@@ -1,0 +1,81 @@
+code	class	family	reason
+hr6875	in	AI OVERWATCH Act	official title: a license for the export, reexport or in-country transfer of certain integrated circuits
+s4456	in	AI OVERWATCH Act	official title: a license for the export, reexport or in-country transfer of certain integrated circuits
+hr3447	in	Chip Security Act	chip security mechanisms (location verification) for export-controlled integrated circuits; CRS summary names diversion
+s1705	in	Chip Security Act	chip security mechanisms (location verification) for export-controlled integrated circuits; CRS summary names diversion
+hr8170	in	MATCH Act	official title: export restrictions on semiconductor manufacturing equipment
+s4281	in	MATCH Act	official title: export restrictions on semiconductor manufacturing equipment
+hr2683	in	Remote Access Security Act	export controls (ECRA) extended to remote access of controlled items through a network or cloud service; the project's own hearing sets and the Nov. 12 release list it as a chip-export bill; no chip word in the status record
+s3519	in	Remote Access Security Act	export controls (ECRA) extended to remote access of controlled items; Senate companion of H.R. 2683; no chip word in the status record
+hr5885	in	GAIN AI Act	official title: license to export advanced AI chips to countries of concern conditioned on U.S. buyers' priority
+s3150	in	GAIN AI Act	official title: license to export advanced AI chips to countries of concern conditioned on U.S. buyers' priority
+hr6322	in	Stop Stealing our Chips Act	title names chips; CRS summary: whistleblower program at BIS for violations of export control laws (ECRA); sponsors' releases: to prevent smuggling of AI chips to China
+s1473	in	Stop Stealing our Chips Act	title names chips; CRS summary: whistleblower program at BIS for violations of export control laws; passed Senate; related bill H.R. 6322
+s3374	in	SAFE Chips Act	official title: no licenses for export of advanced integrated circuits to foreign adversaries (ECRA)
+hr6879	in	RESTRICT Act	official title: prohibit sales of the most advanced AI chips to countries of concern
+hr5022	in	No Advanced Chips for the CCP Act	official title: congressional approval for the export of advanced AI semiconductors to the PRC
+hr3303	in	America-Israel AI Cooperation Act	official title: a license exception for the export of certain advanced integrated circuits to Israel (export controls loosened for one country)
+hr8306	in	SCALE Act	official title: a rolling annual standard for the sale of certain integrated circuits to certain countries (Semiconductor Controls Adjusted to Limit Exports)
+hr6058	in	STRIDE Act	CRS summary: align partner countries' export controls on semiconductor manufacturing equipment and expand restrictions to keep critical semiconductor technology from the CCP
+s5400	in	STRIDE Act	CRS summary as H.R. 6058 (multilateral semiconductor technology controls)
+hr8287	in	Semiconductor Controls Effectiveness Act	official title: report on the impact and effectiveness of U.S. semiconductor export controls on the PRC
+sres598	in	S.Res. 598 (UAE chip exports)	resolution: condemns and calls for reversal of the decision to allow export of advanced AI chips to the UAE
+hr9546	in	Cloud Security Act	status record silent (official title: exceptions for notifications relating to specified foreign entities; no summary); sponsor's release (saved): closes a loophole in advanced AI chip export controls (cloud access); counted in on the release, flagged
+s4214	borderline	AI Data Center Moratorium Act	CRS summary: restricts export of AI-related computing hardware to countries without similar laws, a secondary provision of a data-center moratorium
+hr9442	borderline	AI Data Center Moratorium Act	House companion of S. 4214 (related bill); no CRS summary yet; referred also to Foreign Affairs
+hr6996	borderline	Full AI Stack Export Promotion Act	export promotion of the AI stack (compute, data centers) with security measures against illicit foreign-adversary access; promotion, not control (the project rule counts it in)
+hr6207	borderline	Chip EQUIP Act	CHIPS-funded firms may not buy semiconductor manufacturing equipment from foreign entities of concern: a procurement rule on imports, not an export control
+s3301	borderline	Chip EQUIP Act	Senate version of H.R. 6207: procurement of chipmaking equipment, not an export control
+hr5287	borderline	China Advanced Technology Monitoring Act	annual report on the PRC's advanced semiconductor manufacturing capabilities; no export-control term in the record
+hr6275	borderline	China AI Power Report Act	annual report on PRC AI capabilities; legislative subject Trade restrictions; no chip or export word in title (no summary)
+s5382	borderline	China AI Power Report Act	Senate version of H.R. 6275
+s321	borderline	Decoupling America's AI Capabilities from China Act	bars U.S. persons from advancing AI capabilities in the PRC (subjects include Trade restrictions, Technology transfer); AI technology generally, chips not named in title
+hr1122	borderline	China Technology Transfer Control Act	export controls on national-interest technology to China generally; chips not named
+s3555	borderline	COINS Act (outbound investment)	outbound investment restrictions on countries of concern (covers semiconductors among sectors); investment, not export control
+hr8284	borderline	BIS License Administration Enhancement Act	export-control licensing process generally ('is informed' letters); chips not named
+s4835	borderline	BIS License Administration Enhancement Act	Senate version of H.R. 8284
+hr8285	borderline	Protecting American Competition Act	export license review generally; chips not named
+s3200	borderline	License Monopoly Prevention Act	export licenses for emerging and foundational technologies; chips not named
+hr6331	borderline	ADVERSARIES Act	ECRA definitions; chips not named
+s5381	borderline	ADVERSARIES Act	foreign adversary access to controlled items within the U.S.; chips not named
+sjres112	borderline	S.J.Res. 112 (BIS affiliates rule)	disapproval of BIS rule suspending end-user controls for affiliates of listed entities; export controls generally
+hr4530	borderline	STOP Shells Act	licensing requirements for subsidiaries of Entity List entities; export controls generally
+hr1316	borderline	Export Control Transparency Act	ECRA licensing transparency; chips not named
+s744	borderline	Export Control Transparency Act	ECRA licensing transparency; chips not named
+hr4505	borderline	Export Controls Enforcement Act	more BIS export control officers abroad; chips not named
+hr5853	borderline	ECRA civil penalties	ECRA civil penalties raised; chips not named
+s4883	borderline	ECRA civil penalties	ECRA civil penalties raised; chips not named
+hr8169	borderline	Export Control Enforcement and Enhancement Act	expedited Entity List proposals; chips not named
+s4840	borderline	Export Control Enforcement and Enhancement Act	expedited Entity List proposals; chips not named
+hr8202	borderline	ECRA statute of limitations	ten-year statute of limitations for export control violations; chips not named
+s5380	borderline	ECRA statute of limitations	ten-year statute of limitations for export control violations; chips not named
+hr8288	borderline	Strengthening Export Controls Compliance Act	ECRA compliance assistance; chips not named
+hr8289	borderline	BIS Licensing Efficiency Act	ECRA license processing; chips not named
+hr8036	borderline	Interagency Coordination in Export Controls Act	ECRA rulemaking and PRC military-civil fusion evaluation; chips not named
+hr7003	borderline	BIS STRENGTH Act	BIS hiring authority; chips not named
+s5379	borderline	BIS STRENGTH Act	BIS hiring authority; chips not named
+hr4920	borderline	BIS IT Modernization Act	BIS IT systems; chips not named
+hr5955	borderline	BIS License Fee Prohibition Act	export license fees; chips not named
+s1896	borderline	AUKUS export licenses	expedited export licenses for advanced technologies to Australia, UK, Canada; chips not named
+s4882	borderline	ICTS Supply Chain Security Act	ECRA amendment on ICT supply chains; chips not named
+hr3264	borderline	Hong Kong export-control violations report	report on violations of export controls and sanctions in Hong Kong; chips not named
+hr8689	borderline	Strategic Export Controls and Border Security Enhancement Act	State Department export control office; chips not named
+hr7962	borderline	Export Dispute Resolution Act	ECRA interagency dispute process; chips not named
+hr1615	out	Strengthening Exports Against China Act	Export-Import Bank financing (default-rate cap); the project rule matched it on 'export' + 'artificial intelligence' + 'China' in one summary sentence: a false positive
+s753	out	Strengthening Exports Against China Act	Export-Import Bank financing; project rule false positive (as H.R. 1615)
+s5254	out	Civil Nuclear Export Act	Export-Import Bank and civil nuclear exports; project rule false positive on the same EXIM sentence
+hr6302	out	Whistleblowers Aiding National Security Act	whistleblower program for defense-article (ITAR/AECA) export enforcement at State, not chips
+s5252	out	BLADE Act	extraction of features of closed U.S. AI models (distillation), not chips
+hr8283	out	Deterring American AI Model Theft Act	House counterpart of BLADE: model distillation, not chips
+hr4142	out	No Adversarial AI Act	federal procurement of foreign-adversary AI
+s2177	out	No Adversarial AI Act	federal procurement of foreign-adversary AI
+s1638	out	Protection Against Foreign Adversarial AI Act	foreign-adversary AI applications
+hr10670	out	China FIREWALL Act	Chinese AI models on government devices
+hr2503	out	Undersea Cable Control Act	export controls on undersea-cable goods, not chips
+s4251	out	Mined in America Act	replacing foreign-adversary crypto-mining hardware; no export control
+hr5289	out	Semiconductor Sovereignty Act	reports on semiconductor manufacturing strategy; no export term
+hr6909	out	China AI Threat Assessment Act	NIE on PRC AI systems
+hr10170	out	Memory Chip Competitiveness Assessment Act	memory chip market study
+hr8959	out	Semiconductor Superiority Act	tax credit for semiconductor fabs in space
+s4750	out	Semiconductor Superiority Act	tax credit for semiconductor fabs in space
+hr1	out	One Big Beautiful Bill Act	reconciliation omnibus (semiconductor tax credit among many provisions)

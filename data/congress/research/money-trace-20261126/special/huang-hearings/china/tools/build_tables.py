@@ -390,9 +390,38 @@ def main():
             titles[cd] = bill_xml(M / 'lanes' / lane / 'pages' / f'bill-{cd}.xml')['title']
     other = []
     for r in rd(M / 'bills/member_subject_bills.tsv'):
-        if r['member_key'] in KEYS and r['named_own'] == 'no' and r['named_companion'] == 'no':
+        if r['member_key'] in KEYS and r['named_own'] == 'no' and r['named_companion'] == 'no' and r['code'] not in BILLS:   # v11: a bill on cards 5-6 is not "more"
             other.append({'member_key': r['member_key'], 'bill': r['bill'], 'code': r['code'], 'role': r['role'], 'date': r['date'],
-                          'introduced': r['introduced'], 'title': titles.get(r['code'], ''), 'rule': r['rules']})
+                          'introduced': r['introduced'], 'title': titles.get(r['code'], '') or r.get('short_title', ''), 'rule': r['rules']})
+    # v11 (B1, M/special/chip-bills-gap-20261130/leaders.tsv): every chip-export bill of the pair that is neither on cards 5-6 nor in the list
+    # above and that no Anthropic report names is added to the list (Moolenaar: H.R. 6322); the rest must already be on a card.
+    CB = M / 'special/chip-bills-gap-20261130/leaders.tsv'
+    have = {(o['member_key'], o['code']) for o in other}
+    added = []
+    for r in rd(CB):
+        if r['leader'] not in KEYS:
+            continue
+        cd = r['bill'].lower().replace('.', '').replace(' ', '')
+        if cd in BILLS or (r['leader'], cd) in have:
+            continue
+        if int(r['anthropic_reports_naming_family'] or 0) != 0:
+            print('FAIL chip-export bill named in an Anthropic report but on no card', r['leader'], r['bill']); ok = False; continue
+        role = 'sponsor' if r['role'] == 'sponsor' else 'cosponsor'
+        other.append({'member_key': r['leader'], 'bill': r['bill'], 'code': cd, 'role': role, 'date': r['date'], 'introduced': '',
+                      'title': r['title'], 'rule': 'chip export (chip-bills-gap-20261130 leaders.tsv)'})
+        added.append((r['leader'], r['bill']))
+    # the shared table took the chip-bills fix on 2026-11-30 (H.R. 6322 now listed there); additions here cover any lag
+    if not any(o['member_key'] == 'moolenaar' and o['code'] == 'hr6322' for o in other) or any(o['member_key'] == 'khanna' and 'chip export' in o['rule'] for o in other):
+        print('FAIL chip-export list', added); ok = False
+    for o in other:
+        o['chip_export'] = 'yes' if any(r['leader'] == o['member_key'] and r['bill'] == o['bill'] for r in rd(CB)) else 'no'
+    for k in KEYS:   # every chip-export bill of the member is now on card 5, card 6's table or card 6's list
+        lc = {r['bill'].lower().replace('.', '').replace(' ', '') for r in rd(CB) if r['leader'] == k}
+        on = set(BILLS) | {o['code'] for o in other if o['member_key'] == k}
+        if not lc <= on:
+            print('FAIL chip-export bills missing', k, lc - on); ok = False
+    print('chip-export bills (leaders.tsv): moolenaar', sum(1 for r in rd(CB) if r['leader'] == 'moolenaar'), 'khanna',
+          sum(1 for r in rd(CB) if r['leader'] == 'khanna'), '; added to the list:', added)
     for o in other:
         if not o['title']:
             print('FAIL no title', o['bill']); ok = False
@@ -453,9 +482,27 @@ def main():
         s['nvidia_lobbyists_usd'] = lb['nvidia_total_usd']
         s['nvidia_lobbyists_named_usd'] = lb['nvidia_named_usd']
         s['nvidia_lobbyists_searched'] = 'yes'
-        s['lobbyists_basis'] = ('lobbyist at, or PAC of, a firm registered for the company on the gift date, to the member\'s own committees; LD-203s Jan. 2023-June 2026, '
-                                'committee reports to Oct. 14, 2026; never added to counted_usd (../lobbyists-both-20261130)')
+        # v10 (lobbyist measurement v2): every basis column, so a set reading this row can state each basis
+        for side in ('anthropic', 'nvidia'):
+            for f in ('firmpac_usd', 'lobbyist_reports_basis_usd', 'lobbyist_reports_basis_named_usd', 'with_committee_reports_usd',
+                      'committee_reports_only_usd', 'from2024_total_usd', 'from2024_named_usd', 'from2024_lobbyist_reports_basis_usd'):
+                s[f'{side}_lobbyists_{f}'] = lb[f'{side}_{f}']
+        s['lobbyists_coverage_end_by_committee'] = lb['coverage_end_by_committee']
+        s['lobbyists_basis'] = ('lobbyist at, or PAC of, a firm registered for the company on the gift date (individual: committee\'s date; PAC: its own report), to the '
+                                'member\'s own committees; LD-203s Jan. 2023-June 2026; every committee report and 48-hour notice on file Nov. 30, 2026 (coverage_end_by_committee); '
+                                'never added to counted_usd (../lobbyists-both-20261130 v2)')
         s['anthropic_lobbyist_rows_read_not_counted'] = sum(1 for r in rd(T / 'anthropic_lobbyist_rows.tsv') if r['member_key'] == k)
+        # v11: fields other sets read (B1 chip-export bills; B3 gifts whose two filings differ on employer, R201)
+        es = [r for r in rd(T / 'employer_source.tsv') if r['member_key'] == k and r['employers_differ'] == 'yes'] if (T / 'employer_source.tsv').exists() else []
+        for sd in ('anthropic', 'nvidia'):
+            e1 = [r for r in es if r['side'] == sd]
+            s[f'{sd}_employer_two_filings_gifts'] = len(e1)
+            s[f'{sd}_employer_two_filings_usd'] = f'{sum(float(r["usd"]) for r in e1):.2f}'
+            s[f'{sd}_employer_two_filings_list'] = '; '.join(f'{r["giver_as_filed"]} {r["date"]} {r["usd"]} ({r["employer_counted_line"]} / {r["other_source_employers"]})' for r in e1)
+        cbl = [r for r in rd(M / 'special/chip-bills-gap-20261130/leaders.tsv') if r['leader'] == k]
+        s['chip_export_bills'] = len(cbl)
+        s['chip_export_bills_list'] = '; '.join(f'{r["bill"]} {r["role"]} {r["date"]}' for r in cbl)
+        s['other_subject_bills_not_named'] = sum(1 for o in other if o['member_key'] == k)
         out.append(s)
     wr('pair_summary.tsv', out)
     print('tables written' if ok else 'tables written WITH FAILS')

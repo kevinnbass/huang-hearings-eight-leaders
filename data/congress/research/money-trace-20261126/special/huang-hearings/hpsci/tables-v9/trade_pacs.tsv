@@ -1,0 +1,4 @@
+pac_id	pac	reports_read	gifts_to_crawford	gifts_to_himes	gifts_to_others_of_the_eight	source
+C00328369	TechNet PAC	24	0	0	0	pages/nvidia-side-pac_reports_read.tsv; nvidia-side-pac_gifts.tsv
+C00419036	Information Technology Industry Council PAC (ITI)	9	0	0	1	pages/nvidia-side-pac_reports_read.tsv; nvidia-side-pac_gifts.tsv
+C00613521	Semiconductor Industry Association PAC (SIA)	23	0	0	3	pages/nvidia-side-pac_reports_read.tsv; nvidia-side-pac_gifts.tsv

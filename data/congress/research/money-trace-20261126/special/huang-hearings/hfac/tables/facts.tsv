@@ -81,8 +81,8 @@ hr6879_nvidia_inhouse	0	bill_reports.tsv
 hr6879_nvidia_outside	0	bill_reports.tsv
 three_anthropic	8	distinct reports naming any of H.R. 6875, 3447, 8170
 three_nvidia	11	distinct reports naming any of H.R. 6875, 3447, 8170
-approved_n	4	committee_votes.tsv rows
-approved_named_n	3	approved bills named, companion rule
+approved_n	7	committee_votes.tsv rows
+approved_named_n	3	approved bills (all seven) Anthropic reports name, companion rule
 hr6875_vote	42–2	committee_votes.tsv
 hr6875_date	2026-01-21	committee_votes.tsv
 hr3447_vote	42–0	committee_votes.tsv
@@ -91,6 +91,12 @@ hr8170_vote	36–8	committee_votes.tsv
 hr8170_date	2026-04-22	committee_votes.tsv
 hr2683_vote	51–0	committee_votes.tsv
 hr2683_date	2025-04-09	committee_votes.tsv
+hr6322_vote	43–1	committee_votes.tsv
+hr6322_date	2026-04-22	committee_votes.tsv
+hr6058_vote	44–0	committee_votes.tsv
+hr6058_date	2026-04-22	committee_votes.tsv
+hr8287_vote	43–0	committee_votes.tsv
+hr8287_date	2026-04-22	committee_votes.tsv
 mast_posts_huang	2	posts_huang.tsv counted=yes
 meeks_posts_huang	3	posts_huang.tsv counted=yes
 posts_first	2026-10-27	posts_span.tsv
@@ -160,8 +166,17 @@ hr8170_n_either	0	nvidia_bill_reports.tsv either
 hr2683_n_either	5	nvidia_bill_reports.tsv either
 hr6879_n_either	0	nvidia_bill_reports.tsv either
 three_n_either	11	distinct Nvidia reports naming any of the first three or its companion
-nv_approved_named_n	3	approved bills Nvidia reports name
-both_approved_named_n	2	approved bills both companies' reports name
+nv_approved_named_n	3	approved bills (all seven) Nvidia reports name
+both_approved_named_n	2	approved bills (all seven) both companies' reports name
+hr6322_a_either	0	committee_approved_chip_bills.tsv anthropic_reports (chip-bills-gap family count)
+hr6322_n_either	0	committee_approved_chip_bills.tsv nvidia_reports (chip-bills-gap family count)
+hr6058_a_either	0	committee_approved_chip_bills.tsv anthropic_reports (chip-bills-gap family count)
+hr6058_n_either	0	committee_approved_chip_bills.tsv nvidia_reports (chip-bills-gap family count)
+hr8287_a_either	0	committee_approved_chip_bills.tsv anthropic_reports (chip-bills-gap family count)
+hr8287_n_either	0	committee_approved_chip_bills.tsv nvidia_reports (chip-bills-gap family count)
+approved_all_n	7	committee_approved_chip_bills.tsv rows (chip-export bills the committee approved)
+approved_added_n	3	rows added in v11 (B1)
+approved_added_date	2026-04-22	committee_approved_chip_bills.tsv date of the added rows
 nv_mast_usd	0.0	nvidia_side.tsv nvidia_usd (N by_member.tsv)
 nv_mast_people	0	nvidia_side.tsv
 nv_meeks_usd	0.0	nvidia_side.tsv nvidia_usd (N by_member.tsv)
@@ -186,56 +201,71 @@ lob_mast_a_total	0.0	lobbyists.tsv mast anthropic_total_usd
 lob_mast_a_named	0.0	lobbyists.tsv mast anthropic_named_usd
 lob_mast_a_other	0.0	lobbyists.tsv mast anthropic_other_usd
 lob_mast_a_firmpac	0.0	lobbyists.tsv mast anthropic_firmpac_usd
-lob_mast_a_ld203	0.0	lobbyists.tsv mast anthropic_ld203_through_2026_06_30_usd
-lob_mast_a_doubt	0.0	lobbyists.tsv mast anthropic_doubt_usd
-lob_mast_a_committee	0.0	lobbyists.tsv mast anthropic_committee_report_only_usd
+lob_mast_a_ld203	0.0	lobbyists.tsv mast anthropic_lobbyist_reports_basis_usd
+lob_mast_a_committee	0.0	lobbyists.tsv mast anthropic_committee_reports_only_usd
+lob_mast_a_f24	0.0	lobbyists.tsv mast anthropic_from2024_total_usd
+lob_mast_a_f24ld203	0.0	lobbyists.tsv mast anthropic_from2024_lobbyist_reports_basis_usd
+lob_mast_a_withcomm	0.0	lobbyists.tsv mast anthropic_with_committee_reports_usd
 lob_mast_a_gifts	0	lobbyists.tsv mast anthropic_total_gifts
-lob_mast_a_nodoubt	0.0	total less the gift whose date is in doubt
-lob_mast_a_ld203nd	0.0	lobbyists' own reports less the gift in doubt
+lob_mast_a_min	0.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
 lob_mast_a_people	0	distinct lobbyists counted (firm PACs apart)
 lob_mast_a_named_people	0	distinct lobbyists named for the company that quarter
-lob_mast_n_total	15125.0	lobbyists.tsv mast nvidia_total_usd
+lob_mast_n_total	14125.0	lobbyists.tsv mast nvidia_total_usd
 lob_mast_n_named	1500.0	lobbyists.tsv mast nvidia_named_usd
-lob_mast_n_other	9125.0	lobbyists.tsv mast nvidia_other_usd
+lob_mast_n_other	8125.0	lobbyists.tsv mast nvidia_other_usd
 lob_mast_n_firmpac	4500.0	lobbyists.tsv mast nvidia_firmpac_usd
-lob_mast_n_ld203	13625.0	lobbyists.tsv mast nvidia_ld203_through_2026_06_30_usd
-lob_mast_n_doubt	1000.0	lobbyists.tsv mast nvidia_doubt_usd
-lob_mast_n_committee	1500.0	lobbyists.tsv mast nvidia_committee_report_only_usd
-lob_mast_n_gifts	19	lobbyists.tsv mast nvidia_total_gifts
-lob_mast_n_nodoubt	14125.0	total less the gift whose date is in doubt
-lob_mast_n_ld203nd	12625.0	lobbyists' own reports less the gift in doubt
-lob_mast_n_people	16	distinct lobbyists counted (firm PACs apart)
+lob_mast_n_ld203	12625.0	lobbyists.tsv mast nvidia_lobbyist_reports_basis_usd
+lob_mast_n_committee	1500.0	lobbyists.tsv mast nvidia_committee_reports_only_usd
+lob_mast_n_f24	14125.0	lobbyists.tsv mast nvidia_from2024_total_usd
+lob_mast_n_f24ld203	12625.0	lobbyists.tsv mast nvidia_from2024_lobbyist_reports_basis_usd
+lob_mast_n_withcomm	14125.0	lobbyists.tsv mast nvidia_with_committee_reports_usd
+lob_mast_n_gifts	18	lobbyists.tsv mast nvidia_total_gifts
+lob_mast_n_min	12625.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
+lob_mast_n_people	15	distinct lobbyists counted (firm PACs apart)
 lob_mast_n_named_people	3	distinct lobbyists named for the company that quarter
 lob_meeks_a_total	1500.0	lobbyists.tsv meeks anthropic_total_usd
 lob_meeks_a_named	0.0	lobbyists.tsv meeks anthropic_named_usd
 lob_meeks_a_other	1500.0	lobbyists.tsv meeks anthropic_other_usd
 lob_meeks_a_firmpac	0.0	lobbyists.tsv meeks anthropic_firmpac_usd
-lob_meeks_a_ld203	0.0	lobbyists.tsv meeks anthropic_ld203_through_2026_06_30_usd
-lob_meeks_a_doubt	0.0	lobbyists.tsv meeks anthropic_doubt_usd
-lob_meeks_a_committee	1500.0	lobbyists.tsv meeks anthropic_committee_report_only_usd
+lob_meeks_a_ld203	0.0	lobbyists.tsv meeks anthropic_lobbyist_reports_basis_usd
+lob_meeks_a_committee	1500.0	lobbyists.tsv meeks anthropic_committee_reports_only_usd
+lob_meeks_a_f24	1500.0	lobbyists.tsv meeks anthropic_from2024_total_usd
+lob_meeks_a_f24ld203	0.0	lobbyists.tsv meeks anthropic_from2024_lobbyist_reports_basis_usd
+lob_meeks_a_withcomm	1500.0	lobbyists.tsv meeks anthropic_with_committee_reports_usd
 lob_meeks_a_gifts	2	lobbyists.tsv meeks anthropic_total_gifts
-lob_meeks_a_nodoubt	1500.0	total less the gift whose date is in doubt
-lob_meeks_a_ld203nd	0.0	lobbyists' own reports less the gift in doubt
+lob_meeks_a_min	0.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
 lob_meeks_a_people	2	distinct lobbyists counted (firm PACs apart)
 lob_meeks_a_named_people	0	distinct lobbyists named for the company that quarter
-lob_meeks_n_total	14623.31	lobbyists.tsv meeks nvidia_total_usd
+lob_meeks_n_total	14650.0	lobbyists.tsv meeks nvidia_total_usd
 lob_meeks_n_named	0.0	lobbyists.tsv meeks nvidia_named_usd
 lob_meeks_n_other	13650.0	lobbyists.tsv meeks nvidia_other_usd
-lob_meeks_n_firmpac	973.31	lobbyists.tsv meeks nvidia_firmpac_usd
-lob_meeks_n_ld203	14123.31	lobbyists.tsv meeks nvidia_ld203_through_2026_06_30_usd
-lob_meeks_n_doubt	0.0	lobbyists.tsv meeks nvidia_doubt_usd
-lob_meeks_n_committee	500.0	lobbyists.tsv meeks nvidia_committee_report_only_usd
+lob_meeks_n_firmpac	1000.0	lobbyists.tsv meeks nvidia_firmpac_usd
+lob_meeks_n_ld203	13150.0	lobbyists.tsv meeks nvidia_lobbyist_reports_basis_usd
+lob_meeks_n_committee	1500.0	lobbyists.tsv meeks nvidia_committee_reports_only_usd
+lob_meeks_n_f24	14650.0	lobbyists.tsv meeks nvidia_from2024_total_usd
+lob_meeks_n_f24ld203	13150.0	lobbyists.tsv meeks nvidia_from2024_lobbyist_reports_basis_usd
+lob_meeks_n_withcomm	14650.0	lobbyists.tsv meeks nvidia_with_committee_reports_usd
 lob_meeks_n_gifts	18	lobbyists.tsv meeks nvidia_total_gifts
-lob_meeks_n_nodoubt	14623.31	total less the gift whose date is in doubt
-lob_meeks_n_ld203nd	14123.31	lobbyists' own reports less the gift in doubt
+lob_meeks_n_min	13150.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
 lob_meeks_n_people	13	distinct lobbyists counted (firm PACs apart)
 lob_meeks_n_named_people	0	distinct lobbyists named for the company that quarter
-lob_nv_floor	14000.0	thousands below the smaller Nvidia-side sum, gift in doubt left out
-lob_people_all	31	lobbyists counted for either company, both members
+lob_nv_floor	12500.0	largest multiple of 500 below the smaller Nvidia-side sum on every basis (by_member.tsv)
+lob_people_all	30	lobbyists counted for either company, both members
 lob_named_all	3	of them, named for that company
-lob_doubt_ld203_date	2025-12-31	lobbyists_rows.tsv: the LD-203 date of the gift in doubt
-lob_doubt_fec_date	2025-08-04	lobbyists_rows.tsv note: the committee's line (file 1920222 line 1209), confirmed in tools/lobbyists.py
-lob_vogel_from	2025-08-05	lobbyists_firm_reg.tsv (L roster.tsv): Vogel Group registered for Nvidia from
-comm_cover_max	2026-10-14	nvidia_side.tsv: the latest coverage date of the six committees' reports on file
-lob_confirm_n	39	lobbyists_confirm.tsv rows (every counted line re-read)
+lob_before_reg_usd	1000.0	lobbyists_rows.tsv: the one gift dated before its firm's registration (by the committee's date, rule R199), not counted
+cov_mast_rep_min	2026-10-14	L coverage.tsv: earliest report coverage end of the member's committees
+cov_mast_rep_max	2026-10-14	L coverage.tsv: latest report coverage end
+cov_mast_notice	2026-10-29	L coverage.tsv: last 48-hour notice line date
+cov_meeks_rep_min	2026-09-30	L coverage.tsv: earliest report coverage end of the member's committees
+cov_meeks_rep_max	2026-10-14	L coverage.tsv: latest report coverage end
+cov_meeks_notice	2026-10-30	L coverage.tsv: last 48-hour notice line date
+empdiff_gifts	1	employer_sources.tsv: counted gifts (one conduit earmark each) whose sources differ
+empdiff_usd	7000.0	employer_sources.tsv: the committee lines of that gift
+empdiff_date	2025-10-25	employer_sources.tsv date
+empdiff_conduit_emp	OPENAI	employer_sources.tsv conduit_employers
+empdiff_member	meeks	employer_sources.tsv member
+empdiff_giver	MARKOV,TODOR	employer_sources.tsv giver
+empdiff_lines	2	employer_sources.tsv: committee lines of that gift
+empdiff_line_usd	3500.0	employer_sources.tsv: each committee line
+lob_confirm_n	38	lobbyists_confirm.tsv rows (every counted line re-read)
 meeks_letter_date	2025-07-28	quotes.tsv row 7 date (Meeks-Krishnamoorthi letter)

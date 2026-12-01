@@ -1,24 +1,25 @@
-member_key	bill	code	role	date	introduced	title	rule
-khanna	H.Res. 286	hres286	cosponsor	2025-04-01	2025-04-01	Of inquiry requesting the President to transmit certain documents relating to the dangerous, unaccountable use of AI by the United States DOGE Service to jeopardize the private information and essential services of the American people.	AI
-khanna	H.R. 3514	hr3514	cosponsor	2026-02-24	2025-05-20	Improving Seniors’ Timely Access to Care Act of 2025	AI (summary mention)
-khanna	H.R. 3562	hr3562	cosponsor	2026-01-22	2025-05-21	DEFIANCE Act of 2025	AI (summary mention)
-khanna	H.R. 4640	hr4640	cosponsor	2026-09-21	2025-07-23	Stop AI Price Gouging and Wage Fixing Act of 2025	AI
-khanna	H.R. 7907	hr7907	sponsor	2026-03-12	2026-03-12	AI-Ready Bio-Data Standards Act	AI
-khanna	H.R. 8031	hr8031	cosponsor	2026-03-20	2026-03-20	GUARDRAILS Act	AI
-khanna	H.R. 8730	hr8730	cosponsor	2026-05-13	2026-05-11	Connected Vehicle Security Act of 2026	AI (summary mention)
-khanna	H.R. 9323	hr9323	cosponsor	2026-09-24	2026-06-15	To establish the Department of Advanced Technology and Artificial Intelligence, and for other purposes.	AI
-khanna	H.R. 9985	hr9985	sponsor	2026-07-30	2026-07-30	AI Ads Act	AI
-khanna	H.Res. 1471	hres1471	sponsor	2026-08-03	2026-08-03	Expressing the sense of the House of Representatives that every American and community impacted by the construction or operation of an artificial intelligence data center should have the right to transparency and local autonomy.	AI
-khanna	H.R. 10044	hr10044	cosponsor	2026-08-20	2026-08-06	AI Tax and Work Protection Act	AI
-khanna	H.R. 10538	hr10538	cosponsor	2026-09-24	2026-09-24	Ban Artificial Superintelligence Act of 2026	AI
-moolenaar	H.R. 1121	hr1121	cosponsor	2025-02-07	2025-02-07	No DeepSeek on Government Devices Act	AI (summary mention)
-moolenaar	H.R. 3460	hr3460	cosponsor	2025-06-05	2025-05-15	AI Whistleblower Protection Act	AI
-moolenaar	H.R. 3514	hr3514	cosponsor	2025-06-03	2025-05-20	Improving Seniors’ Timely Access to Care Act of 2025	AI (summary mention)
-moolenaar	H.R. 3562	hr3562	cosponsor	2026-11-17	2025-05-21	DEFIANCE Act of 2025	AI (summary mention)
-moolenaar	H.R. 3919	hr3919	cosponsor	2025-06-11	2025-06-11	Advanced AI Security Readiness Act	AI
-moolenaar	H.R. 4142	hr4142	sponsor	2025-06-25	2025-06-25	No Adversarial AI Act	AI
-moolenaar	H.R. 8283	hr8283	cosponsor	2026-04-15	2026-04-15	Deterring American AI Model Theft Act of 2026	AI
-moolenaar	H.R. 8306	hr8306	sponsor	2026-04-15	2026-04-15	SCALE Act	chip exports
-moolenaar	H.R. 8730	hr8730	sponsor	2026-05-11	2026-05-11	Connected Vehicle Security Act of 2026	AI (summary mention)
-moolenaar	H.R. 9546	hr9546	cosponsor	2026-06-30	2026-06-30	Cloud Security Act	AI
-moolenaar	H.R. 11048	hr11048	sponsor	2026-11-17	2026-11-17	GITS Act of 2026	AI
+member_key	bill	code	role	date	introduced	title	rule	chip_export
+khanna	H.Res. 286	hres286	cosponsor	2025-04-01	2025-04-01	Of inquiry requesting the President to transmit certain documents relating to the dangerous, unaccountable use of AI by the United States DOGE Service to jeopardize the private information and essential services of the American people.	AI	no
+khanna	H.R. 3514	hr3514	cosponsor	2026-02-24	2025-05-20	Improving Seniors’ Timely Access to Care Act of 2025	AI (summary mention)	no
+khanna	H.R. 3562	hr3562	cosponsor	2026-01-22	2025-05-21	DEFIANCE Act of 2025	AI (summary mention)	no
+khanna	H.R. 4640	hr4640	cosponsor	2026-09-21	2025-07-23	Stop AI Price Gouging and Wage Fixing Act of 2025	AI	no
+khanna	H.R. 7907	hr7907	sponsor	2026-03-12	2026-03-12	AI-Ready Bio-Data Standards Act	AI	no
+khanna	H.R. 8031	hr8031	cosponsor	2026-03-20	2026-03-20	GUARDRAILS Act	AI	no
+khanna	H.R. 8730	hr8730	cosponsor	2026-05-13	2026-05-11	Connected Vehicle Security Act of 2026	AI (summary mention)	no
+khanna	H.R. 9323	hr9323	cosponsor	2026-09-24	2026-06-15	To establish the Department of Advanced Technology and Artificial Intelligence, and for other purposes.	AI	no
+khanna	H.R. 9985	hr9985	sponsor	2026-07-30	2026-07-30	AI Ads Act	AI	no
+khanna	H.Res. 1471	hres1471	sponsor	2026-08-03	2026-08-03	Expressing the sense of the House of Representatives that every American and community impacted by the construction or operation of an artificial intelligence data center should have the right to transparency and local autonomy.	AI	no
+khanna	H.R. 10044	hr10044	cosponsor	2026-08-20	2026-08-06	AI Tax and Work Protection Act	AI	no
+khanna	H.R. 10538	hr10538	cosponsor	2026-09-24	2026-09-24	Ban Artificial Superintelligence Act of 2026	AI	no
+moolenaar	H.R. 1121	hr1121	cosponsor	2025-02-07	2025-02-07	No DeepSeek on Government Devices Act	AI (summary mention)	no
+moolenaar	H.R. 3460	hr3460	cosponsor	2025-06-05	2025-05-15	AI Whistleblower Protection Act	AI	no
+moolenaar	H.R. 3514	hr3514	cosponsor	2025-06-03	2025-05-20	Improving Seniors’ Timely Access to Care Act of 2025	AI (summary mention)	no
+moolenaar	H.R. 3562	hr3562	cosponsor	2026-11-17	2025-05-21	DEFIANCE Act of 2025	AI (summary mention)	no
+moolenaar	H.R. 3919	hr3919	cosponsor	2025-06-11	2025-06-11	Advanced AI Security Readiness Act	AI	no
+moolenaar	H.R. 4142	hr4142	sponsor	2025-06-25	2025-06-25	No Adversarial AI Act	AI	no
+moolenaar	H.R. 6322	hr6322	cosponsor	2025-12-01	2025-11-28	Stop Stealing our Chips Act	chip exports	yes
+moolenaar	H.R. 8283	hr8283	cosponsor	2026-04-15	2026-04-15	Deterring American AI Model Theft Act of 2026	AI	no
+moolenaar	H.R. 8306	hr8306	sponsor	2026-04-15	2026-04-15	SCALE Act	chip exports	yes
+moolenaar	H.R. 8730	hr8730	sponsor	2026-05-11	2026-05-11	Connected Vehicle Security Act of 2026	AI (summary mention)	no
+moolenaar	H.R. 9546	hr9546	cosponsor	2026-06-30	2026-06-30	Cloud Security Act	AI; chip exports	yes
+moolenaar	H.R. 11048	hr11048	sponsor	2026-11-17	2026-11-17	GITS Act of 2026	AI	no

@@ -56,7 +56,11 @@ def skip_set_file(rel):
     return False
 
 
-IN_PROGRESS = ('audit-r5',)            # reader rounds still running: their copies hold planted faults and they have no dispositions yet
+SPELLING_V2_READ = {'spelling-v2/raw/2024347.tsv', 'spelling-v2/lake/own_2024.tsv'}
+# a file of a measurement kept only in part: the lines a set reads (Banking's check reads the 2022-cycle lines naming McIntyre from this
+# 45 MB extract; nothing records its sha256)
+SIBLING_LINES = {('nvidia-side-20261130', 'spelling-v2/lake/own_2024.tsv'): 'MCINTYRE'}
+IN_PROGRESS = ('audit-r7',)            # reader rounds still running: their copies hold planted faults and they have no dispositions yet
 # a control file a check reads, moved under the audit folder it belongs to (its name says it holds planted faults); the check's path follows
 RELOCATE = {'audit-v4-planted.tsv': 'audit-v4/audit-v4-planted.tsv'}
 CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-planted.tsv'"),
@@ -64,15 +68,20 @@ CODE_PATCH = [("HERE / 'audit-v4-planted.tsv'", "HERE / 'audit-v4' / 'audit-v4-p
               ("HERE.parent / 'r3-planted.tsv'", "HERE.parent / 'audit-r3-controls' / 'r3-planted.tsv'"),
               ("HERE.parent / 'r4-planted.tsv'", "HERE.parent / 'audit-r4-controls' / 'r4-planted.tsv'"),
               ("HERE.parents[0] / 'r4-planted.tsv'", "HERE.parents[0] / 'audit-r4-controls' / 'r4-planted.tsv'"),
+              ("HERE.parent / 'r5-planted.tsv'", "HERE.parent / 'audit-r5-controls' / 'r5-planted.tsv'"),
+              ("HERE.parents[0] / 'r5-planted.tsv'", "HERE.parents[0] / 'audit-r5-controls' / 'r5-planted.tsv'"),
+              ("HERE.parent / 'r6-planted.tsv'", "HERE.parent / 'audit-r6-controls' / 'r6-planted.tsv'"),
+              ("HERE.parents[0] / 'r6-planted.tsv'", "HERE.parents[0] / 'audit-r6-controls' / 'r6-planted.tsv'"),
               # SOURCES.tsv rows that named a file by its absolute project path name the repository's copy relative to the set
               # (localize_sources): the check that looks for the absolute path also accepts the relative row it became
               ("srcs7 = lambda pth: {r['file'] for r in rd(pth)}",
                "srcs7 = lambda pth: {v for r in rd(pth) for v in (r['file'], __import__('os').path.normpath(str(HERE / r['file'])))}"),
-              ("    d = {r[0]: r[1] for r in rows[1:]}\n    return all(n in d and d[n] == hashlib.sha256(",
-               "    d = {k: r[1] for r in rows[1:] for k in (r[0], __import__('os').path.normpath(str(HERE / r[0])))}\n    return all(n in d and d[n] == hashlib.sha256(")]
+              ("d = {r[0]: r[1] for r in rows[1:]}",
+               "d = {k: r[1] for r in rows[1:] for k in (r[0], __import__('os').path.normpath(str(HERE / r[0])))}")]
 # control tables at the top of the sets' folder that a check reads: imported into a labelled audit folder (the check's path follows)
 ROOT_CONTROLS = {'r2-planted.tsv': 'audit-r2-controls/r2-planted.tsv', 'r3-planted.tsv': 'audit-r3-controls/r3-planted.tsv',
-                 'r4-planted.tsv': 'audit-r4-controls/r4-planted.tsv'}
+                 'r4-planted.tsv': 'audit-r4-controls/r4-planted.tsv', 'r5-planted.tsv': 'audit-r5-controls/r5-planted.tsv',
+                 'r6-planted.tsv': 'audit-r6-controls/r6-planted.tsv'}
 ROOT_CONTROL_LABEL = ('CONTROL TABLE, NOT CARD CONTENT. The table in this folder lists the faults planted on purpose in a reader round\'s\n'
                       'copies of the cards (each set\'s audit-rN/copy_n and copy_s), so that a check can test that the readers caught them.\n')
 CONTROL_LABEL = ('CONTROL COPIES, NOT THE CARDS. The pages in this folder are an independent reader\'s copy of this set\'s cards with\n'
@@ -122,6 +131,12 @@ def make_excerpts(project):
     hh = Path(project) / HHREL
     lanes = sorted((Path(project) / 'research/money-trace-20261126/lanes').glob('mt6-*/rows.tsv'))
     cands = EX.candidates([hh / s for s in SETS], lanes)
+    # passages a set's checks read that no card quotes (a post's byline and date), named by hand in scripts/excerpt_extra.tsv
+    EXTRA = {}
+    xp = REPO / 'scripts' / 'excerpt_extra.tsv'
+    if xp.exists():
+        for x in csv.DictReader(open(xp, encoding='utf-8'), delimiter='\t'):
+            EXTRA.setdefault((x['set'], x['file']), []).append(x['passage'])
     urls = {}
     for s in SETS:
         sp = hh / s / 'pages' / 'SOURCES.tsv'
@@ -149,7 +164,8 @@ def make_excerpts(project):
         if twin and twin[1]['full_sha256'] == sha(fb):     # the combined set's copy of a pair set's page: the same excerpt, byte for byte
             out[(s, f)] = (twin[0], dict(twin[1], file=f, kind=r['kind']))
             continue
-        b, n = EX.excerpt(full, cands, EX.header_for(url, read, sha(fb), len(fb)))
+        extra = [EX.fold(x) for (es, ef), xs in EXTRA.items() if (es, ef) == (r['set'], r['file']) for x in xs]
+        b, n = EX.excerpt(full, list(cands) + extra, EX.header_for(url, read, sha(fb), len(fb)))
         out[(s, f)] = (b, {'file': f, 'kind': r['kind'], 'url': url, 'read_utc': read, 'full_sha256': sha(fb), 'full_bytes': len(fb),
                             'excerpt_sha256': sha(b), 'excerpt_bytes': len(b), 'passages': n})
     return out
@@ -175,6 +191,12 @@ def import_sets(project, excerpts):
         ex_files = {r['file'] for r in ex_rows}
         src, dst = hh / s, DATA / 'congress' / HHREL / s
         want = set()
+        cited = set()
+        if (src / 'pages' / 'SOURCES.tsv').exists():
+            cited = set(re.findall(r'\b[0-9a-f]{64}\b', (src / 'pages' / 'SOURCES.tsv').read_text(encoding='utf-8', errors='replace')))
+        if s in SIBLINGS:                     # a measurement's file that a set cites by sha256: kept byte for byte (its tools are never run here)
+            cited = set().union(*[set(re.findall(r'\b[0-9a-f]{64}\b', (hh / x / 'pages' / 'SOURCES.tsv').read_text(encoding='utf-8', errors='replace')))
+                                  for x in SETS if (hh / x / 'pages' / 'SOURCES.tsv').exists()])
         for dp, dn, fn in os.walk(src):
             dn.sort()
             for f in sorted(fn):
@@ -182,10 +204,13 @@ def import_sets(project, excerpts):
                 rel = p.relative_to(src).as_posix()
                 if skip_set_file(rel):
                     continue
-                if s in ('nvidia-side-20261130', 'lobbyists-both-20261130') and rel.startswith('work/') and not (
-                        rel == 'work/SHA256SUMS.txt' or re.fullmatch(r'work/checks_final\d+\.out', rel)):
-                    continue                  # a measurement's intermediate files (a pickle, a 264 MB cache of FEC lines, logs): not needed;
-                                              # its hashes and its final check runs are kept
+                if s in ('nvidia-side-20261130', 'lobbyists-both-20261130') and re.match(r'(?:spelling-v2/)?work/', rel) and \
+                        p.stat().st_size > 1_000_000:
+                    continue                  # a measurement's large intermediate files (caches of FEC lines of 276 and 395 MB): not needed;
+                                              # its small work files (hashes, check runs the sets cite, logs) are kept
+                if s == 'nvidia-side-20261130' and re.match(r'spelling-v2/(?:raw|lake|bulk)/', rel) and rel not in SPELLING_V2_READ:
+                    continue                  # the spelling re-scan's raw byte scans and bulk/lake extracts (780 MB, files up to 82 MB): only the
+                                              # files the sets read are kept; the rest are listed in the measurement's own manifests
                 if rel.startswith('pages/txt/') and rel[len('pages/txt/'):-4] in ex_files:
                     old_txt = dst / rel          # the text copy of an excerpted page: never the project's (whole) one; the build
                     if old_txt.exists():         # writes it again, from the current excerpt (one set writes it only when absent)
@@ -193,6 +218,11 @@ def import_sets(project, excerpts):
                         changed += 1
                     continue
                 b = p.read_bytes()
+                if (s, rel) in SIBLING_LINES:
+                    w_ = SIBLING_LINES[(s, rel)]
+                    ls_ = b.split(b'\n')
+                    b = b'\n'.join([ls_[0]] + [l for l in ls_[1:] if w_.encode() in l.upper()]) + b'\n'
+                    LOCAL_LOG.append((s, rel + f' (kept only the header and the lines naming {w_})', 0))
                 if s == 'lobbyists-both-20261130' and rel == 'READ_SUMMARY.txt' and b'\nCORRECTION ' in b:
                     # the sets cite (sha256 in their SOURCES.tsv) the summary as it stood before a correction was appended to it: the
                     # repository keeps that version under the name they cite, and the appended correction beside it
@@ -205,14 +235,17 @@ def import_sets(project, excerpts):
                     b = excerpts[(s, rel[len('pages/'):])][0]
                 if rel == 'pages/SOURCES.tsv' and ex_rows:
                     b = patch_sources(b, ex_rows)
-                if rel.startswith('tools/') and rel.endswith('.py'):
+                if rel.startswith('tools/') and rel.endswith('.py') and not (s in SIBLINGS and sha(b) in cited):
                     t = b.decode('utf-8')
                     for a_, b_ in CODE_PATCH:
                         t = t.replace(a_, b_)
                     b = RP.rewrite(t, depth_to_root=6).encode('utf-8')
                 rel = RELOCATE.get(rel, rel)
-                b = scrub_scratch(b)
-                b, nloc = scrub_local_bytes(b, rel)
+                if sha(b) in cited:
+                    pass                      # a saved page the set cites by sha256 (pages/SOURCES.tsv): kept byte for byte, paths and all
+                else:
+                    b = scrub_scratch(b)
+                b, nloc = (b, 0) if sha(b) in cited else scrub_local_bytes(b, rel)
                 if nloc:
                     LOCAL_LOG.append((s, rel, nloc))
                 changed += write_if_changed(dst / rel, b)
@@ -261,7 +294,7 @@ def set_version(src):
             for h in reversed(heads):
                 m = re.findall(r'\bv(\d+(?:\.\d+)?)\b', h)
                 if m:
-                    v = 'v' + m[-1]
+                    v = 'v' + m[0]            # the first: a heading may also name another measurement's version ("spelling v2")
                     break
         _VER[src] = v
     return _VER[src]
@@ -388,6 +421,14 @@ def vendor_inputs(project_ok=True):
             write_if_changed(dst, b)
         elif mode == 'fec_lines':
             b, note = fec_lines(ob)
+            write_if_changed(dst, b)
+        elif mode.startswith('rows:'):
+            # a table's header and the rows whose first field is one of the ids named
+            ids = set(mode.split(':', 1)[1].split(','))
+            ls = ob.decode('utf-8', errors='surrogateescape').splitlines(keepends=True)
+            keep = [ls[0]] + [l for l in ls[1:] if l.split('\t', 1)[0] in ids]
+            b = ''.join(keep).encode('utf-8', errors='surrogateescape')
+            note = f'header + the rows {", ".join(sorted(ids))} ({len(keep) - 1} of {len(ls) - 1})'
             write_if_changed(dst, b)
         elif mode.startswith('grep:'):
             b, note = grep_lines(ob, mode.split(':', 1)[1])
@@ -682,17 +723,18 @@ def localize_sources(rows):
         out = [lines[0]]
         for ln in lines[1:]:
             c = ln.split('\t')
-            if len(c) > fi:
+            for ci in range(len(c)):         # every column that names a file by its absolute path (file, copied_from, source_path ...)
                 for k, (root, dst) in ROOTS.items():
-                    if c[fi].startswith(root + '/'):
-                        q = dst / c[fi][len(root) + 1:]
+                    if c[ci].startswith(root + '/'):
+                        q = dst / c[ci][len(root) + 1:]
                         if q.exists():
-                            c[fi] = os.path.relpath(q, p.parent.parent)
-                            b = q.read_bytes()
-                            if si is not None and len(c) > si:
-                                c[si] = sha(b)
-                            if bi is not None and len(c) > bi:
-                                c[bi] = str(len(b))
+                            c[ci] = os.path.relpath(q, p.parent.parent)   # the set's tools run from the set's folder
+                            if ci == fi:
+                                b = q.read_bytes()
+                                if si is not None and len(c) > si:
+                                    c[si] = sha(b)
+                                if bi is not None and len(c) > bi:
+                                    c[bi] = str(len(b))
                             n += 1
                         break
             out.append('\t'.join(c))

@@ -1,0 +1,22 @@
+member	committee_id	giver	employer	occupation	city	state	date	amount	kind	filing	line_no	tran	source
+khanna	C00503185	Huff, Thomas	Mellanox	Software Developer	San Jose	CA	2026-04-18	15.00	counted	1978561	1504	14316044	committee report
+khanna	C00503185	Huff, Thomas	Mellanox	Software Developer	San Jose	CA	2026-05-16	25.00	counted	2016366	1976	14388594	committee report
+khanna	C00503185	Huff, Thomas	Mellanox	Software Developer	San Jose	CA	2026-05-18	15.00	counted	2016366	1978	14408027	committee report
+khanna	C00503185	Huff, Thomas	Mellanox	Software Developer	San Jose	CA	2026-06-18	15.00	counted	2016366	1980	14580185	committee report
+khanna	C00503185	Huff, Thomas	Mellanox	Software Developer	San Jose	CA	2026-07-18	15.00	counted	2025567	3710	14684221	committee report
+khanna	C00503185	Huff, Thomas	Mellanox	Software Developer	San Jose	CA	2026-08-18	15.00	counted	2025567	3712	14782451	committee report
+khanna	C00503185	Huff, Thomas	Mellanox	Software Developer	San Jose	CA	2026-09-18	15.00	counted	2025567	3714	14899549	committee report
+khanna	C00503185	Huff, Thomas	Mellanox	Software Developer	San Jose	CA	2026-10-11	25.00	counted	2036910	514	15008861	committee report
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-02-19	15.00	counted (conduit)	1909062		SA11AI_692060087	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-04-18	15.00	counted (conduit)	1909062		SA11AI_707339552	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-05-08	15.00	counted (conduit)	1909062		SA11AI_711754191	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-05-18	15.00	counted (conduit)	1909062		SA11AI_713477607	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-06-18	15.00	counted (conduit)	1909062		SA11AI_719933764	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2026-01-18	15.00	counted (conduit)	1949164		SA11AI_769706766	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-07-18	15.00	counted (conduit)	1953256		SA11AI_726429836	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-08-18	15.00	counted (conduit)	1953256		SA11AI_733252773	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-09-18	15.00	counted (conduit)	1953256		SA11AI_740618644	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-10-18	15.00	counted (conduit)	1953256		SA11AI_749309765	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2025-11-18	15.00	counted (conduit)	1953256		SA11AI_756370049	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2026-02-18	15.00	counted (conduit)	1955709		SA11AI_778011965	conduit ActBlue (C00401224) earmark
+khanna	C00503185	HUFF, THOMAS	MELLANOX	SOFTWARE DEVELOPER	SAN JOSE	CA	2026-03-18	15.00	counted (conduit)	2034257		SA11AI_785470420	conduit ActBlue (C00401224) earmark

@@ -1,0 +1,25 @@
+UNLISTED committee Anthropic / conduit other wiener EVANS,MONTY 2026-05-27 3500.00 committee: Anthropic Pbc conduit: NOT EMPLOYED
+UNLISTED committee Anthropic / conduit other wiener EVANS,MONTY 2026-05-27 3500.00 committee: Anthropic Pbc conduit: NOT EMPLOYED
+UNLISTED one side blank (committee blank) wiener KRIEGER,MICHEL 2025-10-22 3500.00 committee: N/A conduit: ANTHROPIC
+UNLISTED one side blank (committee blank) wiener KRIEGER,MICHEL 2025-10-22 200.00 committee: N/A conduit: ANTHROPIC
+UNLISTED conduit Anthropic / committee other wiener LAI,MICHAEL 2026-09-05 3500.00 committee: Tinycare conduit: ANTHROPIC
+UNLISTED committee Anthropic / conduit other hickenlooper MARKOV,TODOR 2025-10-24 5000.00 committee: Anthropic conduit: OPENAI
+UNLISTED committee Anthropic / conduit other hickenlooper MARKOV,TODOR 2025-10-24 3500.00 committee: Anthropic conduit: OPENAI
+UNLISTED committee Anthropic / conduit other hickenlooper MARKOV,TODOR 2025-10-24 3500.00 committee: Anthropic conduit: OPENAI
+UNLISTED committee Anthropic / conduit other meeks MARKOV,TODOR 2025-10-25 3500.00 committee: Anthropic PBC conduit: OPENAI
+UNLISTED committee Anthropic / conduit other meeks MARKOV,TODOR 2025-10-25 3500.00 committee: Anthropic PBC conduit: OPENAI
+UNLISTED committee Anthropic / conduit other schiff MARKOV,TODOR 2025-11-24 5000.00 committee: Anthropic conduit: OPENAI
+UNLISTED committee Anthropic / conduit other jeffries MARKOV,TODOR 2025-12-12 3500.00 committee: Anthropic conduit: OPENAI
+UNLISTED committee Anthropic / conduit other murray MARKOV,TODOR 2025-12-12 2500.00 committee: Anthropic conduit: OPENAI
+UNLISTED committee Anthropic / conduit other elsayed SCHMIDT,LUDWIG 2026-10-11 250.00 committee: Anthropic conduit: STANFORD UNIVERSITY
+UNLISTED conduit Anthropic / committee other kelly SMITH,PAUL 2025-12-03 100.00 committee: NOT EMPLOYED conduit: ANTHROPIC
+UNLISTED committee Anthropic / conduit other ossoff TEMPLETON,ADLY 2026-05-15 20000.00 committee: Anthropic conduit: FACEBOOK
+UNLISTED committee Anthropic / conduit other craig TEMPLETON,ADLY 2026-06-30 3500.00 committee: Anthropic conduit: FACEBOOK
+UNLISTED committee Anthropic / conduit other jayapal TEMPLETON,ADLY 2026-08-02 3500.00 committee: Anthropic conduit: FACEBOOK
+UNLISTED committee Anthropic / conduit other jayapal TEMPLETON,ADLY 2026-08-02 500.00 committee: Anthropic conduit: FACEBOOK
+UNLISTED committee Anthropic / conduit other casar TEMPLETON,ADLY 2026-08-21 3500.00 committee: Anthropic conduit: FACEBOOK
+UNLISTED committee Anthropic / conduit other clark TEMPLETON,ADLY 2026-10-02 3500.00 committee: Anthropic, PBC conduit: FACEBOOK
+UNLISTED committee Anthropic / conduit other horsford TEMPLETON,ADLY 2026-10-14 3500.00 committee: Anthropic PBC conduit: FACEBOOK
+UNLISTED committee Anthropic / conduit other pallone TEMPLETON,ADLY 2026-10-14 3500.00 committee: Anthropic conduit: FACEBOOK
+UNLISTED committee Anthropic / conduit other smith ZIEGLER,DANIEL 2026-04-21 5000.00 committee: Anthropic conduit: MIT
+unlisted conflicts 24 ($91,050.00); listing /mnt/data/projects/anthropic/congress/research/money-trace-20261126/complete/k2/employer_conflicts.tsv

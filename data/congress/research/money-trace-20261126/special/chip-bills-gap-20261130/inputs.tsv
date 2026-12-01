@@ -1,0 +1,29 @@
+input	sha256	note
+research/money-trace-20261126/lanes/mt6-allen/pages/BILLSTATUS-119-hconres.zip	5f16b78c6cc36bc7575814b818c77670fee0d60ea76462c250490a17f1f58f74	govinfo BILLSTATUS bulk zip saved by lane mt6-allen 2026-11-27 (newest member file dated 2026-11-26); read in place
+research/money-trace-20261126/lanes/mt6-allen/pages/BILLSTATUS-119-hjres.zip	d54748e9796b7f7d08b130db0f4b021483d6a9c6d94c6dba35224098e61106da	govinfo BILLSTATUS bulk zip saved by lane mt6-allen 2026-11-27 (newest member file dated 2026-11-26); read in place
+research/money-trace-20261126/lanes/mt6-allen/pages/BILLSTATUS-119-hres.zip	10bccc726fd362e7a78e24816acf7aff678f6c69867451dea7e5d9ad6b6b9c56	govinfo BILLSTATUS bulk zip saved by lane mt6-allen 2026-11-27 (newest member file dated 2026-11-26); read in place
+research/money-trace-20261126/lanes/mt6-allen/pages/BILLSTATUS-119-hr.zip	5fe89013382850d85735ff938f521ee42e015fd4c0dee8d6524a9dfa90ac763d	govinfo BILLSTATUS bulk zip saved by lane mt6-allen 2026-11-27 (newest member file dated 2026-11-26); read in place
+research/money-trace-20261126/lanes/mt6-allen/pages/BILLSTATUS-119-sconres.zip	cf2dcb26d845ffe741c80d27907837778bb4d64bc52f61121eea3578e82424d6	govinfo BILLSTATUS bulk zip saved by lane mt6-allen 2026-11-27 (newest member file dated 2026-11-26); read in place
+research/money-trace-20261126/lanes/mt6-allen/pages/BILLSTATUS-119-sjres.zip	baab2e7bd4244d6d9e1b6a4074ec230eca541aa20be0d629e9ac26e23f85e786	govinfo BILLSTATUS bulk zip saved by lane mt6-allen 2026-11-27 (newest member file dated 2026-11-26); read in place
+research/money-trace-20261126/lanes/mt6-allen/pages/BILLSTATUS-119-sres.zip	d8ece8ad5ada9bf8c1a260f6f363f9bbfa5b080e63965ec79ae027d9da048db3	govinfo BILLSTATUS bulk zip saved by lane mt6-allen 2026-11-27 (newest member file dated 2026-11-26); read in place
+research/money-trace-20261126/lanes/mt6-allen/pages/BILLSTATUS-119-s.zip	855e2bba6d66c10afaa906660eb39aa2ec1bceca8bdd0ec7c1defbba39f87233	govinfo BILLSTATUS bulk zip saved by lane mt6-allen 2026-11-27 (newest member file dated 2026-11-26); read in place
+research/money-trace-20261126/bills/member_subject_bills.tsv	95f570a8c3d571c265dbe69445dc43e5c82142b813d62c14a38593505063a932	read-only input
+research/money-trace-20261126/bills/backers_supplement.csv	34112fb4db757838d7a888df35addd3d383b54322c6b6eafb3c02dc5b1164d21	read-only input
+/home/kevin/nvidia/research/chip_bill_backers.csv	c7a2df26a5d3ee839c59a5cd8fc6d6807fd9c0b73bd0f6c39f634a68310b5917	read-only input
+research/money-trace-20261126/special/huang-hearings/all/tables/bills.tsv	830b89b08dd62d82dd183275ca8e074891a5b6593f5e9d415226d385efeec479	read-only input
+research/money-trace-20261126/special/huang-hearings/china/tables/bills.tsv	d0943260c7e81c1cbf88086009eea4a878d17b21c3dc876b016dfbd333878c04	read-only input
+research/money-trace-20261126/special/huang-hearings/hfac/tables/bills.tsv	cde4723c0cd42281042503ac1839e3a51df5cdaaa2d82367d4e6d6170cc1368c	read-only input
+research/money-trace-20261126/special/huang-hearings/hpsci/tables/bills.tsv	2c207726977db9bf65b718875ec6e72e2b3763d0824befb98830794074cd3e8e	read-only input
+research/money-trace-20261126/special/huang-hearings/banking/tables/bills.tsv	d52a58595f7206ef969f233fc6b9ac9ad7d6aef1fe3c3de9a7bae8278878e24b	read-only input
+research/money-trace-20261126/special/huang-hearings/all/build/cards_text.tsv	5b7bd468d4be81ac88e5cd0230a193a70608cb9ea78f4f919588c16369d44c72	read-only input
+research/money-trace-20261126/special/huang-hearings/china/build/cards_text.tsv	4f078b299b9cd369875c84cdf211bc96e958e30ad127a03c253c6611c927fa91	read-only input
+research/money-trace-20261126/special/huang-hearings/hfac/build/cards_text.tsv	c136ce09ed19671576cc104bae85790093f43d17380bcd0c9f88fe1557317c00	read-only input
+research/money-trace-20261126/special/huang-hearings/hpsci/build/cards_text.tsv	7eebb66889bfe7b674e2b9819b1a42b094d062738bd226e725f14b871675d020	read-only input
+research/money-trace-20261126/special/huang-hearings/banking/build/cards_text.tsv	6e8deb31363342d5de883ad28582ad25ef7bdf13d48cae22c399e20a85b9c134	read-only input
+/home/kevin/nvidia/research/nv13_v4_20261130/lobbying/raw/lda/anthropic-2024.json	b20c1020c316061ba09c87fc1653f17863345429c5f8c0faf367209a4d604857	read-only input
+/home/kevin/nvidia/research/nv13_v4_20261130/lobbying/raw/lda/anthropic-2025.json	b6c4b2e2eeed64b9b46f538fa27983c6a80daf26fe78030e1e64ac430036dcf8	read-only input
+/home/kevin/nvidia/research/nv13_v4_20261130/lobbying/raw/lda/anthropic-2026.json	998ab088c1e1c548a66a1342265c3ddb41cf9c41a60d30b1317e1a90cf01d033	read-only input
+/home/kevin/nvidia/research/nv13_v4_20261130/lobbying/raw/lda/anthropic-2026-p2.json	3d705866150a9f9eb983c213970a991e69a34481aae6c8963604a58774b5aa0a	read-only input
+/home/kevin/nvidia/research/nv13_v4_20261130/lobbying/raw/lda/nvidia-2024.json	e8b6db7a7bbfd76efaa4582bff005aab442068584af7078744b058f3d400d934	read-only input
+/home/kevin/nvidia/research/nv13_v4_20261130/lobbying/raw/lda/nvidia-2025.json	f739f50dc4d3332e059e092a1ed0c294e80427d087c03040a25e86a391fbcba8	read-only input
+/home/kevin/nvidia/research/nv13_v4_20261130/lobbying/raw/lda/nvidia-2026.json	5554e334c6daf88956f20c5133b422e4f117cc7164aa0584752a5e3572a461db	read-only input

@@ -1,0 +1,23 @@
+59 Counter({('coverage.tsv', 'coverage end'): 22, ('gifts.tsv', 'gift date'): 11, ('gifts.tsv', 'item_class (new column)'): 8, ('gifts.tsv', 'row'): 5, ('gifts.tsv', 'counted'): 2, ('gifts.tsv', 'committee_date'): 2, ('by_member.tsv', 'nvidia_total_usd'): 2, ('gifts.tsv', 'client_side'): 1, ('gifts.tsv', 'class'): 1, ('by_member.tsv', 'nvidia_other_usd'): 1, ('by_member.tsv', 'nvidia_other_gifts'): 1, ('by_member.tsv', 'nvidia_total_gifts'): 1, ('by_member.tsv', 'nvidia_firmpac_usd'): 1, ('READ_SUMMARY.txt', 'printed total'): 1})
+crawford | ANTHROPICPBCPOLITI | 1000.00 | file 2025883 line 66 | row | (none) => anthropic company PAC contribution; 1000.00; counted no
+himes | ANTHROPICPBCPOLITI | 2000.00 | file 2023953 line 460 | row | (none) => anthropic company PAC contribution; 2000.00; counted no
+himes | BHFSEPCPACBROWNSTE | 1000.00 | not on the receiving committee' | row | (none) => nvidia firm PAC contribution; 1000.00; counted no
+himes | BROWNSTEINHYATTFAR | 1000.00 | 36315876-2ade-4a2e-bac1-e5172e6 | gift date | 2026-02-09 (v1: committee date, else LD-203 date) => 2026-01-29 (PAC's own report date (R199))
+mast | ANTHROPICPBCPOLITI | 2500.00 | file 2004593 line 956 | row | (none) => anthropic company PAC contribution; 2500.00; counted no
+mast | BHFSEPCPACBROWNSTE | 1000.00 | file 2025503 line 2574 | gift date | 2026-09-30 (v1: committee date, else LD-203 date) => 2026-08-31 (PAC's own report date (R199))
+mast | BROWNSTEINHYATTFAR | 3000.00 | 84866d36-3c9c-4b10-976c-b779f443 | gift date | 2026-01-28 (v1: committee date, else LD-203 date) => 2025-12-01 (PAC's own report date (R199))
+mast | BROWNSTEINHYATTFAR | 500.00 | 84866d36-3c9c-4b10-976c-b779f443e | gift date | 2025-11-21 (v1: committee date, else LD-203 date) => 2025-09-18 (PAC's own report date (R199))
+mast | MATTHEWBKEELEN | 1000.00 | c6933b47-c560-4f55-b603-911275927306 | counted | yes (counted; lobbyist at a firm registered for the client,  => no (not counted: dated before the firm's registration by the committee
+mast | MATTHEWBKEELEN | 1000.00 | c6933b47-c560-4f55-b603-911275927306 | client_side | nvidia => -
+mast | MATTHEWBKEELEN | 1000.00 | c6933b47-c560-4f55-b603-911275927306 | gift date | 2025-12-31 (v1: committee date, else LD-203 date) => 2025-08-04 (receiving committee's date (individual))
+mast | MATTHEWBKEELEN | 1000.00 | c6933b47-c560-4f55-b603-911275927306 | committee_date |  => 2025-08-04
+meeks | ANTHROPICORGANIZAT | 2500.00 | 377e1f48-d989-43f0-9b9d-61c72a7 | gift date | 2026-07-14 (v1: committee date, else LD-203 date) => 2026-06-29 (PAC's own report date (R199))
+meeks | BGRGOVERNMENTAFFAI | 973.31 | 92ab9d22-dc3c-4ea8-85ea-3fe712fb | counted | yes (counted; firm PAC (outside firm registered for the clie => no (paid back (reimbursed): the committee paid BGR PAC $973.00 on 2026
+meeks | BGRGOVERNMENTAFFAI | 973.31 | 92ab9d22-dc3c-4ea8-85ea-3fe712fb | gift date | 2026-03-26 (v1: committee date, else LD-203 date) => 2026-04-17 (PAC's own report date (R199))
+meeks | BGRGOVERNMENTAFFAI | 973.31 | 92ab9d22-dc3c-4ea8-85ea-3fe712fb | class | firm PAC => item on the firm's own LD-203 (the firm as giver, not its PAC); on the
+meeks | BHFSEPCPACBROWNSTE | 1000.00 | file 2042448 line 7 | row | (none) => nvidia firm PAC contribution; 1000.00; counted yes
+meeks | BROWNSTEINHYATTFAR | 1000.00 | 647e6964-c5b0-4628-9bcd-701b539 | gift date | 2025-06-30 (v1: committee date, else LD-203 date) => 2025-06-12 (PAC's own report date (R199))
+meeks | BROWNSTEINHYATTFAR | 2500.00 | 647e6964-c5b0-4628-9bcd-701b539 | gift date | 2025-05-16 (v1: committee date, else LD-203 date) => 2025-04-29 (PAC's own report date (R199))
+scott | BHFSEPCPACBROWNSTE | 2500.00 | file 2026478 line 36 | gift date | 2026-09-16 (v1: committee date, else LD-203 date) => 2026-08-31 (PAC's own report date (R199))
+scott | BROWNSTEINHYATTFAR | 2500.00 | 8be9de63-98e3-4b70-b984-895c588 | gift date | 2024-11-04 (v1: committee date, else LD-203 date) => 2024-10-22 (PAC's own report date (R199))
+scott | NORMANBROWNSTEIN | 7500.00 | e9688b50-3253-43f3-a5b1-2b296580f | committee_date |  => 2023-09-20

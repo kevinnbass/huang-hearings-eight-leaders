@@ -1,0 +1,20 @@
+set	card	where	old	new	old_found_in_cards_text	occurrences
+all	1	headline and lead	from people who list Nvidia, $23,552	from people who list Nvidia, $24,802	1	2
+all	1	Warren's box	From people listing Nvidia: $709.50	From people listing Nvidia: $1,959.50	1	1
+all	1	lead text	gave the eight $23,552 from 29 people	gave the eight $24,802 from 30 people	1	1
+all	4	bills table row 'From people listing Nvidia' (rounded)	$23k $83 $710	$23k $83 $2k	1	1
+all	4	bills table note (exact)	Warren $709.50)	Warren $1,959.50)	1	1
+all	6	givers note	none of the 29 people who list Nvidia	none of the 30 people who list Nvidia	1	1
+all	8	one-leader note	five to Warren only ($709.50)	six to Warren only ($1,959.50)	1	1
+all	9	where it ended up	Of the $23,552 from people who list Nvidia	Of the $24,802 from people who list Nvidia	1	1
+all	12	headline	gave the eight $23,552, $22,760 of it to Khanna	gave the eight $24,802, $22,760 of it to Khanna	1	2
+all	12	table	Anthropic $0 Nvidia $709.50	Anthropic $0 Nvidia $1,959.50	1	1
+all	12	text	Warren $709.50 from five people in 57 gifts ($54 on her campaign’s reports, $655.50 in ActBlue’s earmarks)	Warren $1,959.50 from six people in 59 gifts ($1,304 on her campaign’s reports, $655.50 in ActBlue’s earmarks)	1	1
+all	12	earlier years	Khanna $8,250, Warren $6,560 and Scott $50	Khanna $8,250, Warren $8,028 and Scott $50	1	1
+all	13	lobbyists card note	or the $23,552 from people	or the $24,802 from people	1	1
+banking	1	lead	Warren $709.50 (five people, 57 gifts: $54 on her campaign’s reports, $655.50 through ActBlue	Warren $1,959.50 (six people, 59 gifts: $1,304 on her campaign’s reports, $655.50 through ActBlue	1	1
+banking	1	earlier years	people who list Nvidia gave Warren $6,560 and Scott $50	people who list Nvidia gave Warren $8,028 and Scott $50	1	1
+banking	7	contact card note	gave her campaign $709.50 (card 1)	gave her campaign $1,959.50 (card 1)	1	1
+china	-	every Nvidia figure	(Khanna $22,760 / 22 people; Mast, Meeks, Crawford, Himes, Moolenaar $0)	unchanged		
+hfac	-	every Nvidia figure	(Khanna $22,760 / 22 people; Mast, Meeks, Crawford, Himes, Moolenaar $0)	unchanged		
+hpsci	-	every Nvidia figure	(Khanna $22,760 / 22 people; Mast, Meeks, Crawford, Himes, Moolenaar $0)	unchanged		

@@ -1,0 +1,9 @@
+company	period	member	committee_id	payee	refund_date	refund_amount	filing	line_no	line	tran	nets	gift_date	gift_amount	gift_employer	gift_source
+nvidia	2020-24	warren	C00500843	MCINTYRE, BRUCE	2024-07-02	675.00	1812571		22Y (contribution refund to an individual)	500129402	netted (22Y refund of this gift)	2024-05-08	675	NVIDIA CORP	
+anthropic (control)	2025-26	craig	C00903690	Bills, Steven	2026-09-01	3500.0	2026751	10987	SB20A	500193571	already netted by the ledger code (lines_for)	2026-07-01	3500.0	Anthropic	committee report
+anthropic (control)	2025-26	craig	C00903690	Bowman, Samuel	2026-09-01	3500.0	2026751	11001	SB20A	500193671	already netted by the ledger code (lines_for)	2026-07-02	3500.0	Anthropic	committee report
+anthropic (control)	2025-26	craig	C00903690	Ehrlich, Jacob	2026-09-01	3500.0	2026751	11124	SB20A	500193664	already netted by the ledger code (lines_for)	2026-07-01	3500.0	Anthropic	committee report
+anthropic (control)	2025-26	craig	C00903690	Hurlimann, Sylvia	2026-09-01	3500.0	2026751	11247	SB20A	500193659	already netted by the ledger code (lines_for)	2026-06-30	3500.0	Anthropic PBC	committee report
+anthropic (control)	2025-26	craig	C00903690	Lofgren, Peter	2026-09-01	3500.0	2026751	11346	SB20A	500193675	already netted by the ledger code (lines_for)	2026-07-10	3500.0	Anthropic	committee report
+anthropic (control)	2025-26	craig	C00903690	Nordby, Ross	2026-09-01	3500.0	2026751	11411	SB20A	500193657	already netted by the ledger code (lines_for)	2026-06-30	3500.0	Anthropic PBC	committee report
+anthropic (control)	2025-26	craig	C00903690	Templeton, Adly	2026-09-01	3500.0	2026751	11644	SB20A	500193660	already netted by the ledger code (lines_for)	2026-06-30	3500.0	Anthropic	committee report

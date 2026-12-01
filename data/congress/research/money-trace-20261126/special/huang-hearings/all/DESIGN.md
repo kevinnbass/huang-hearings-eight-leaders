@@ -23,3 +23,18 @@ and of the gift rows (build_tables.py lobbyist block; checks C77 with the summar
 cards under their v8 numbers (page 13 -> key L), so a new card does not silently re-point older checks at the wrong page; (3) height:
 cards 1, 2, 4, 5, 7, 11 and 17 sit within 40 px of 3,300; the next addition to any of them must take a line out or move to its own card.
 Who attacked it: reader round 4 (two readers, planted controls all caught); the coordinator's correction on the $9,500.
+
+# DESIGN note, extended (round 11, v10): height overflow, same cause twice in a row
+Rounds 10 and 11 both overflowed cards 1, 12, 13, 17 (and 2) on additions. Redesign this round: each addition took a line out of the same card
+(card 13 dropped its duplicate own-reports sentence and per-member line; card 1 shortened its callout; card 12 folded its new sentence into an existing
+paragraph). Next: cards 1 (3,300), 7 (3,291), 12 (3,297) and 4 (3,288) are at the limit; the next addition to any of them must move to its own card or
+fold a card through cards_dropped.tsv. Attacked by: reader round 5 (planted controls all caught).
+
+# DESIGN note, extended (round 12, v11): height overflow a third time; text owed to two places
+What keeps failing: every round that adds required text (rounds 10-12) pushes cards 4, 12, 13, 17 past 3,300 px (defect, same cause three rounds running),
+and each fix cuts wording that an older check pinned exactly (C28, C63, F03, F24 had to be re-pinned this round).
+Why: these cards carry both the finding and its method; each new rule (R200, R201, first-filed, refunds) adds a method clause to the card that prints the figure.
+Redesign (applied in part): a method clause lives once, on card 17, and the figure's card points to it (done: Census/SEC sources, the FEC reattribution rule,
+the ActBlue/WinRed gloss now on card 1 only). Next addition to cards 4, 12 or 17 must take a whole card's method paragraph to card 17 or split the card
+(card 12: Khanna detail vs. Warren/earlier years) through story.tsv; checks should pin the facts (figures, which filing says what), not whole sentences.
+Attacked by: reader round 6 (planted controls all caught); the three measurements B1-B3.

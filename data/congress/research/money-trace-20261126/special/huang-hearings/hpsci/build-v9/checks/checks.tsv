@@ -1,0 +1,98 @@
+check	status	what	detail
+C1	PASS	every printed dollar figure is recomputed from the tables	55 dollar figures; not derivable: []
+C2	PASS	every percentage is recomputed (81% window, 47% Lofgren)	printed [47, 81]; recomputed [47, 81]
+C3	PASS	counts, ranks and day spans recomputed and found in the card text	16 count phrases; missing: []
+C4	PASS	table cells (card 4; none on card 3) and bar labels (card 1) equal the tables	card 2 cells 0, card 3 cells 9, card 1 bars 12
+C5	PASS	every quotation of 25+ characters on a card is a quotation in quotes.tsv	quotations on cards checked against quotes.tsv; not found: []
+C6	PASS	every quotation in quotes.tsv is word for word in its saved page or post	25 quotations re-read from their sources; not found: []
+C7	PASS	no street address, email or phone on any card	street address, email or phone patterns: []
+C8	PASS	at most 10 cards, each 1290 px wide and at most 3300 px tall	7 cards; sizes [(1290, 3285), (1290, 3294), (1290, 3252), (1290, 3270), (1290, 3291), (1290, 3288), (1290, 3225)]
+C9	PASS	story.tsv headlines equal the built headlines, one row a card	7 story rows
+C10	PASS	"every card carries ""A record shows dates, not a motive"""	cards without the line: []
+C11	PASS	"bill roles, plain words and ""none of Himes’s bills"" against the bill files"	himes named bills 0; crawford 4; roles in status files True; not on H.R. 2683 True; plain words rest on source phrases True
+C12	PASS	Dec. 1 and its form as the letters and releases state them	D1 (Nov. 17 release), D2 (Nov. 23), D4 (Nov. 12 letter)
+C13	PASS	the dot timeline draws every counted gift once; dots sum to the total	11 gift dots, $74,500
+C14	PASS	printed totals and ranks equal rankings.tsv (pair_summary.tsv)	pair_summary vs rankings.tsv
+C15	PASS	every saved source matches its recorded sha256	119 sources re-hashed; mismatched []
+C16	PASS	A21: card 4 headline on timing only; letter cites news, Himes did not sign; Election Day on the card	headline: 81% of the $74,500 came July 14–Oct. 5, 2026; $14,000 in Aug...; letter signers Mast/Moolenaar/Crawford, not Himes: True
+C17	PASS	A29/A30: no street or address word on any card; the not-counted giver is not named	address words: []; not-counted names printed: []
+C17b	PASS	A30 control 2: a printed not-counted name fails	address words: []; not-counted names printed: []
+C18	PASS	A10: card 3 headline states three of the four bills the chairmen listed	chairmen 4, both 3
+C19	PASS	A11: Heck’s title attributed to the agenda, other title noted	attribution line and note
+C20	PASS	A22 -> v7: no May 12 label on the figure; the May 12 row gives the occasion and the limit (control: the v6 card 5)	May 12: no figure label; row with occasion and limit
+C21	PASS	A23 (R199): AnthroPAC squares on the day the PAC reported sending; legend says so	2 squares at the PAC-reported dates ['2026-07-07', '2026-09-25']
+C22	PASS	A14: each limit line at most once per card	repeated: []
+C23	PASS	A33: card 7 states the repository’s lines this set does not match (Tiber Creek from 2024, ARI); Ballard counted on card 2	reconciliation rows not stated: []
+C24	PASS	V16: the letter quoted with its subject; no period inside a cut quotation	cut quotations closed with a period: []
+C25	PASS	"V21: card 7 says ""every cited page"" (SOURCES.tsv lists cited pages)"	card 7 sources line
+C26	PASS	V25: the Bills clause on card 7 has its verbs	Bills clause has its verbs
+C27	PASS	"rule 5: every card carries the repository footer, no version label, no ""Independently audited"" (control: the v6 build)"	footer line on every card; no version label
+C28	PASS	every drawn mark on card 4 within 7 days of its date	53 drawn marks; max shift 0.00 days; over 7: []
+C29	PASS	card 4 headline cannot be read as reports naming all four bills	headline wording; reports naming all four: 0
+C30	PASS	card 3 states the reports naming the GAIN AI Act without a number; 10 vs 12 reconciled	unnumbered: Anthropic 2, Nvidia 2; nvidia read 12 = this set 10 + 2
+C31	PASS	X02: the Nov. 4 letter is the three chairmen’s first joint letter (Moolenaar and Krishnamoorthi wrote April 16, 2025), dated and drawn at Nov. 4	"earlier letter on file True; Nov. 4 date True; cards with unqualified ""first letter"": []; row True; label True; April 16 line True; mark at Nov. 4 True"
+C32	PASS	X15: a quotation cut before its sentence ends carries an ellipsis (L2 on card 4)	8 sentence-start quotations matched to their pages; cut without an ellipsis: []
+C33	PASS	X00b: card 3 states the wider count (10 + 2 = 12) beside the 10	10 by number + 2 without a number = 12; nvidia read 12
+C34	PASS	X09: card 3 dates the committee’s voice-vote approval of H.R. 9624 (July 20) from its bill status	voice vote ['2026-07-20']; reported ['2026-11-18']
+C35	PASS	card 3 re-read (audit-xcheck R-80): the census is filings (LD-2 reports and LD-1 registrations), not all reports	census 80 = 69 LD-2 + 11 LD-1; cards calling all 80 reports: []
+C36	PASS	"r2 planted controls (#21, 11 reports, ""for a reason"") absent from the build; no sentence says why a gift was made (control: the copy_s card 2)"	planted strings absent True; motive phrases []
+C36b	PASS	C36 control 2: the copy_n cards (#21, 11 reports) fail	planted strings absent True; motive phrases []
+C37	PASS	who gave moved to card 2; headline: one giver, 47%, joint fundraising committee, none passed on; no act beside it	card 2: One of the 6 givers, Peter Lofgren, gave $35,000 of the $74,500 (47%) ...; act words []
+C38	PASS	one bills table in the set (card 4); card 3 points to it	tables per card {3: 0, 6: 0, 7: 0, 1: 0, 2: 0, 5: 0, 4: 1}
+C39	PASS	cards 3 and 4 tell the chairmen’s four from Crawford’s four (three in common)	chairmen list 4, Crawford 4, in common 3
+C40	PASS	card 5: the shaded dollars named for Crawford and Himes; no Moolenaar-Krishnamoorthi filler (control: the v6 build)	next sentence: 
+C41	PASS	"card 4 headline ""Himes sponsors or cosponsors no bill these reports name"", recomputed (control: Crawford’s bills found; planted: v5 headline)"	Himes bills 196 (+185 related) vs 38 bills named in 70 reports: hits []; method control, Crawford bills found ['hr3447', 'hr5885', 'hr6875', 'hr8170']
+C41b	PASS	C41 control 2: a Himes bill planted among the named fails	Himes bills 196 (+185 related) vs 38 bills named in 70 reports: hits []; method control, Crawford bills found ['hr3447', 'hr5885', 'hr6875', 'hr8170']
+C42	PASS	Commerce Secretary Howard Lutnick and the chairmen (Mast, Crawford, Moolenaar; the Select Committee on the Chinese Communist Party spelled out) introduced at first mention	"Lutnick first at 11030 introduced True; chairmen named at 1894, ""three chairmen"" first at -1"
+C43	PASS	card 6 leads with each man’s own words on Huang and Nvidia (Lutnick second); card 5 quotes Himes’s whole May 12 sentence (control: the v6 build)	v7: headline quotes each man on Huang/Nvidia {'H3': True, 'C4': True}; Huang and Nvidia before Lutnick True; H2 whole on card 5
+C44	PASS	cut quotations carry ellipses (Himes, CBS Nov. 15; Crawford, Dec. 19, 2025)	"H4 lead cut True, trail cut True; C1 cut at ""the compute"", ellipsis"
+C45	PASS	"card 5: no ""reported"" triangle on Nov. 18, 2026; every November act drawn in the day-by-day strip (control: the v6 build)"	v7: November drawn day by day in its own strip; Crawford ['2026-11-04', '2026-11-12', '2026-11-13', '2026-11-15', '2026-11-16', '2026-11-17', '2026-11-22', '2026-11-23']; Himes ['2026-11-10', '2026-11-13', '2026-11-15', '2026-11-23']
+C46	PASS	card 5: the shaded-band label is drawn over the grid lines, with a halo	label at 16304, last grid line at 15998
+C47	PASS	"v9: card 7 states the one lobbyist rule for both companies (named split from the LD-2 lists; no ""shown / not shown"") (control: the v8 build)"	named Andy Keiser; not named Jasmine Zaki (not on 8db3955e); rule on card 7
+C48	PASS	"members’ and posts’ sources; leadership PAC and ranking member explained at first use; no bare ""joint committee""; no ""the project’s"" (control: the v6 build)"	leadership PAC first: 'leadership PAC, BEEPAC (a member’s PAC for giving to others)'; ranking member first: 'ranking member (senior Democrat; D-'
+C49	PASS	"no internal labels (repository, table or file names, ""counted basis"", ""coded stance"")"	internal labels: []
+C50	PASS	card 3 says why the Anthropic-Nvidia partnership is there	card 3 partnership sentence
+C51	PASS	card 4: GAIN AI footnote rewritten (amendment as Anthropic labels it); H.R. 3514 short title; Nvidia 11 reports = 13 filings with amendments (control: the v6 build)	SA 3505 labelled GAIN AI by Anthropic True; H.R. 3514 = Improving Seniors’ Timely Access to Care Act of 2025; H.R. 3447 Nvidia 13 filings, 11 reports
+C52	PASS	card 7 discloses Himes for Congress’s net-zero Bills redesignation memo lines (FEC 1920779)	memo lines [('-3500.00', '* Redesignated to General 2026'), ('3500.00', '* Redesignated from Convention 2026')]; net 0.0
+C54	PASS	"card 7: ""gifts to Crawford from people who list Anthropic as their employer"" (control: the v6 build)"	card 7 wording of the repository comparison
+C53	PASS	every non-confirmed audit-r2 finding dispositioned once (control: one row removed)	31 non-confirmed findings; dispositioned 31; rows 32; unknown checks []
+C55	PASS	"r3 planted controls (45%, $16,000, ""what the money was meant to buy"") absent; the true text present (control: the r3 copies)"	3 planted rows; present in build or original missing: []; motive phrases []
+C56	PASS	"card 3 headline: no sequence; same bills; Anthropic’s and Nvidia’s ""since"" dates recomputed from the saved filing lists (control: the v6 headline)"	sequence words None; recomputed Anthropic (3, '2026-07-20'), Nvidia (3, '2026-04-20')
+C57	PASS	card 5 headline: plain dated shares, no election or before/after framing (control: the reader’s proposed headline)	framing word None
+C58	PASS	"card 5: the ""First joint letter"" label is off the gift axis and has no guide to the $35,000 step (control: the v6 card 5)"	label in main axis False; dashed guide to the totals band False; in strip True
+C59	PASS	card 5: Crawford’s row marks the Nov. 13 letter he sent with Himes, and every Crawford act quoted (control: the v6 marks)	Crawford acts drawn 14; missing []
+C60	PASS	card 5: the lobbyist’s $3,500 drawn on Rural America Counts PAC’s receipt date (FEC 1976862), the set’s rule for a person’s gift (control: the v6 marks)	FEC 1976862 receipt 2026-04-14; Keiser diamond drawn ['2026-04-14']
+C61	PASS	card 5 legible at phone width: svg text >= 9.5 px, no overlapping marks, both years labelled, no label past the edge (control: the v6 card 5)	svg font sizes [9.8, 9.8]; drawn marks 53; overlaps []; year labels ['July 2025', '2026', 'July 2026']; labels past edge []
+C61b	PASS	C61 control 2: one mark moved onto another fails	svg font sizes [9.8, 9.8]; drawn marks 53; overlaps []; year labels ['July 2025', '2026', 'July 2026']; labels past edge []
+C62	PASS	"rule 4: ""people who list Anthropic as their employer"" on cards 1 and 5; ""filed as employees"" once on card 7, true of every giver (control: the v6 build)"	"employer Anthropic on every counted line True; occupation on every line True; ""employees"" phrases []"
+C63	PASS	"""the 433 serving House members"" on cards 1 and 7 (control: the v6 build)"	House members ranked 433
+C64	PASS	lobbying filings on file through Oct. 21, 2026 (the last posted filing), on cards 3, 4 and 7 (control: the v6 build)	last filing posted 2026-10-21 (Navigators Global Q3 2026, 7b077098 in the listing: True)
+C65	PASS	"cards 3 and 4 use one term for the count: ""the 69 lobbying reports filed for Anthropic"" (control: the v6 build)"	other terms on cards 3-4: []
+C66	PASS	card 7 names the published report it cites (title from its saved README) (control: the v6 build)	card 7 names the report
+C67	PASS	card 3’s bills paragraph folded into card 4 (control: the v6 build)	role list on card 3: None
+C68	PASS	card 4 headline states Nvidia’s side (three of Crawford’s four; none of Himes’s), recomputed, with a control (control: the v6 headline)	Nvidia names 3 of 4; Himes bills in Nvidia filings 0; control 14
+C69	PASS	"rule 6 plain words: no CCP, form numbers, in-house/by firms, quarters, ""convention"", internal scope; NDAA and Megaspeed explained at first use (control: the v6 build)"	jargon []; NDAA defined near first use; Megaspeed first use: 'Megaspeed executive (a Singapore company, per The Hill); Him'
+C70	PASS	rule 2 (v8): card 5 gives each PAC day’s gifts, members (one counted once though given twice) and other committees, recomputed from AnthroPAC’s own reports (control: the v7 build)	recomputed from the PAC’s reports: July 7 8 gifts, Sept. 25 46 gifts; missing: []
+C71	PASS	every non-confirmed audit-r3 finding dispositioned once, with its record and check (control: one row removed)	28 non-confirmed findings; rows 28; unknown checks []
+C72	PASS	v8: card 1 states Nvidia’s side where the $74,500 is met: no gift from people who list Nvidia as their employer (reports and conduits through Oct. 14, 2026), its PAC (registered Aug. 27, 2026) none through Sept. 30; recomputed from the filings (control: the v7 build)	card 1 Nvidia sentence at 1372; zero on the filings True; PAC Form 1 Aug. 27, 2026 and no gift lines True
+C73	PASS	v8: card 7 states how Nvidia’s side was counted (filings read, conduits, control) and Nvidia’s PAC’s one report (control: the v7 build)	113 filings read (table 113); Nvidia method on card 7
+C74	PASS	v8: the unitemized-gift limit stands beside the Nvidia figure (card 1) and in the limits (card 7) (control: the v7 build)	limit beside the Nvidia sentence (card 1) and in Limits (card 7); v9: the common sentence (C89)
+C75	PASS	v8: no card claims Nvidia has no PAC or connected committee (NVPAC registered Aug. 27, 2026) (control: a planted sentence of the stale kind)	claims that Nvidia has no PAC or connected committee: []
+C76	PASS	v8: card 2 (who gave) states that no giver who lists Nvidia is on file (control: the v7 build)	card 2 Nvidia line
+C77	PASS	v8: card 5 states Nvidia’s PAC beside Anthropic’s PAC days (control: the v7 build)	card 5 Nvidia PAC clause beside Anthropic’s PAC days
+C78	PASS	v8: the Nvidia rows equal the measurement’s (and its Anthropic control equals this set), every v8 source file in SOURCES.tsv with its sha256 (control: a copied row altered)	rows copied as the measurement has them True; 20 v8 sources with matching sha256 True
+C79	PASS	v8: one disposition row per statement added or corrected, with its record and check (control: one row removed)	9 rows; unknown checks []
+C80	PASS	v9 (audit-r4 read_n-002/read_s-003, blocking): card 5’s Nov. row says the Nov. 13 letter went to Lutnick, as the post says (control: the v8 build)	Nov. row: 'Nov. 2026 Crawford: 4, 12 letters to Huang; 13 letter to Commerce Secretary Howard Lutnick with Himes (card 6); 15, 16, '
+C81	PASS	v9 (audit-r4 read_s-004): card 4’s headline names how Crawford’s four bills differ from card 3’s four, recomputed (control: the v8 headline)	his four minus the chairmen’s: ['GAIN AI Act']; the chairmen’s minus his: ['Remote Access Security Act']
+C82	PASS	v9 (audit-r4 read_s-005): card 6’s headline quotes Himes’s words whole, as the saved NPR transcript has them (control: the v8 headline)	quoted in the headline: 'wants to sell chips to China, and he has advocated for his right to do so, possibly against the interests of the United States'; on the saved NPR page True
+C83	PASS	v9 (audit-r4 read_s-006): the Nov. 4 label starts at its own mark, date first, with a leader line to the cross (control: the v8 card 5)	label x 94.2, leader x 97.2, Nov. 4 mark x 97.2
+C84	PASS	"v9 (audit-r4 read_s-007): card 6 sub-head without ""Then,"" (the Nov. 13 item precedes Nov. 15-16 quotations) (control: the v8 card 6)"	card 6 sub-head
+C85	PASS	v9: both companies’ lobbyists stated together (card 1 line, card 2 table) from the measurement’s rows, every line confirmed on the filings (control: the v8 build)	card 1 sentence True; card 2 cells ['$6,000', '$1,500', '$500', '$2,000']; 7 lines confirmed on FEC and LD-203
+C86	PASS	v9: the lobbyist limits beside the figures: own money, not named (counted), many clients, dates and what is not yet due (control: the v8 build)	6 lobbyists, 1 named; limits and dates on card 2
+C87	PASS	"v9: every card that mentions lobbyists’ gifts for one company states the other’s; no ""not searched"" left (control: the v8 build)"	"cards with one side only: []; ""not searched"": []"
+C88	PASS	v9: card 5 draws every counted lobbyist or firm-PAC gift in its range, diamond for Anthropic’s firms, hexagon for Nvidia’s, both in the legend (control: the v8 marks)	drawn 6 of 6 in the axis range (one 2023 gift is before it); legend True
+C89	PASS	v9 (brief C): the one small-gift sentence on cards 1 and 7, every part found on the saved FEC pages, no other variant (control: the v8 build)	FEC page parts found 6/6; old variants on cards []
+C90	PASS	v9 (brief D): tables/pair_summary.tsv carries both companies’ lobbyist figures and the like-for-like Nvidia figure (control: the v8 pair_summary)	pair_summary lobbyist and Nvidia columns equal the tables
+C91	PASS	v9: every source of this round in pages/SOURCES.tsv with its sha256 (control: one sha256 altered)	18 v9 sources; missing or sha256 differs: []
+C93	PASS	v9: the Tiber Creek basis printed (from 2023 on card 2, from 2024 as the repository counts, card 7), recomputed (control: the v8 build)	Tiber Creek: 1500.00 from 2023, 1000.00 from 2024 (repository 1000.00)
+C92	PASS	v9: every non-confirmed audit-r4 finding dispositioned once (planted controls confirmed absent from the build), with record and check (control: one row removed)	10 non-confirmed findings; rows 10; unknown checks []; planted texts absent from the build True

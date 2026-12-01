@@ -61,7 +61,7 @@ def status_line():
     short = {'all': 'combined', 'hfac': 'Foreign Affairs', 'hpsci': 'Intelligence', 'china': 'China', 'banking': 'Banking'}
     rs = {s: RR.rounds(s) for s in order}
     nread = {s: sum(1 for r in rs[s] if r['kind'] == 'reader round') for s in order}
-    words = {1: 'one', 2: 'two', 3: 'three', 4: 'four'}
+    words = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'}
     xc = collections.Counter(x.strip() for r in rd(HH / 'xcheck-20261130' / 'xcheck.tsv') for x in r['set'].split(';'))
     r200 = [s for s in order if any(r['round'] == 'audit-r200' for r in rs[s])]
     nv = [s for s in order if any(r['kind'] == 'nvidia side' for r in rs[s])]
@@ -73,15 +73,18 @@ def status_line():
             + ' what people who list Nvidia as their employer gave, beside Anthropic\'s.**')
     ip = rd(REPO / 'docs' / 'IN_PROGRESS.tsv') if (REPO / 'docs' / 'IN_PROGRESS.tsv').exists() else []
     out = [lead]
-    # the last reader round every set has had: its blocking findings (planted faults excepted) and its planted faults
+    # the last two reader rounds every set has had: blocking findings the dispositions class as such (planted faults excepted), all fixed
+    # in these versions, and the planted faults caught and missed
     num = lambda r: int(re.sub(r'\D', '', r['round']) or 0) if re.fullmatch(r'audit-r\d+', r['round']) else -1
-    last = max((num(r) for s in order for r in rs[s] if r['kind'] == 'reader round'), default=-1)
-    lr = {s: next((r for r in rs[s] if r['kind'] == 'reader round' and num(r) == last), None) for s in order}
-    if last > 0 and all(lr.values()):
+    done_rounds = sorted({num(r) for s in order for r in rs[s] if r['kind'] == 'reader round' and num(r) > 0
+                          and all(any(num(x) == num(r) for x in rs[t] if x['kind'] == 'reader round') for t in order)})
+    for last in done_rounds[-2:]:
+        lr = {s: next(r for r in rs[s] if r['kind'] == 'reader round' and num(r) == last) for s in order}
         bl = ', '.join(f'{short[s]} {lr[s]["blocking_real"]}' for s in order)
         pl, mi = sum(lr[s]['planted'] for s in order), sum(lr[s]['missed'] for s in order)
-        out.append(f'In reader round {last}, the readers\' blocking findings that were not planted faults: {bl}, each fixed in these versions; '
-                   + (f'every planted fault was caught ({pl - mi} of {pl}).' if not mi else f'{pl - mi} of {pl} planted faults were caught.'))
+        ms = '; '.join(f'{short[s]} {lr[s]["missed"]}' for s in order if lr[s]['missed'])
+        out.append(f'Reader round {last}: blocking findings, planted faults excepted, {bl}, each fixed in these versions; '
+                   + (f'every planted fault caught ({pl} of {pl}).' if not mi else f'{pl - mi} of {pl} planted faults caught (missed: {ms}).'))
     if ip:
         folders = sorted({r['folder'] for r in ip})
         sets = [s for s in order if any(r['set'] == s for r in ip)]
@@ -133,9 +136,10 @@ def main():
         vals[f'CARDS:{s}'] = grid(s)
     vals['N_ALL'] = str(len(headlines('all')))
     # the leaders
-    NVT = HH / 'nvidia-side-20261130' / 'tables'
-    nvm = {r['member']: r for r in rd(NVT / 'by_member.tsv')}
-    nvg = rd(NVT / 'by_giver.tsv')
+    # Nvidia-employer figures: the corrected measurement (spelling-v2: misspelt employers added, refunds netted), 2025-26
+    NV2 = HH / 'nvidia-side-20261130' / 'spelling-v2'
+    nv_all = {r['member']: r for r in rd(NV2 / 'by_member_v2.tsv')}
+    nvm = {k: v for k, v in nv_all.items() if k != 'the eight'}
 
     def cents(x):
         x = float(x)
@@ -143,24 +147,46 @@ def main():
 
     def nvcell(k):
         r = nvm[k]
-        return cents(r['nvidia_counted_usd']) + (f" from {r['nvidia_people']} people" if int(r['nvidia_people']) else '')
+        return cents(r['p2526_corrected']) + (f" from {r['p2526_people']} people" if int(r['p2526_people']) else '')
     lines = ['| Committee | Post | Leader | From people who list Anthropic as employer | People | From people who list Nvidia as employer | Rank in chamber | Their bills named in Anthropic’s lobbying reports |',
              '|---|---|---|---|---|---|---|---|']
     for r in mem:
         lines.append(f"| {r['committee']} | {r['title_as_listed']} | {r['name']} ({r['party']}-{r['state']}) | {usd(r['counted_usd'])} | {r['people']} | "
                      f"{nvcell(r['key'])} | {rank_of(r)} | {F.get('bills_' + r['key'], '–')} |")
-    nv_total = sum(float(r['nvidia_counted_usd']) for r in nvm.values())
+    nv_total = sum(float(r['p2526_corrected']) for r in nvm.values())
+    assert abs(nv_total - float(nv_all['the eight']['p2526_corrected'])) < .01, 'the eight row disagrees with the member rows'
     LB = HH / 'lobbyists-both-20261130' / 'tables' / 'by_member.tsv'
     lb = {r['member']: r for r in rd(LB)}
-    lt = ['| Leader | From lobbyists and PACs of Anthropic\'s firms | From lobbyists and PACs of Nvidia\'s firms |', '|---|---|---|']
-    tot_a = tot_n = 0.0
+    lt = ['| Leader | Anthropic\'s firms: with the committees\' reports | by the lobbyists\' own reports alone | Nvidia\'s firms: with the committees\' reports | by the lobbyists\' own reports alone |',
+          '|---|---|---|---|---|']
+    tot = [0.0] * 4
     for r in mem:
         x = lb[r['key']]
-        tot_a += float(x['anthropic_total_usd']); tot_n += float(x['nvidia_total_usd'])
-        cell = lambda u, g: cents(u) + (f' ({g} gift{"s" if int(g) != 1 else ""})' if int(g) else '')
-        lt.append(f"| {r['name']} | {cell(x['anthropic_total_usd'], x['anthropic_total_gifts'])} | {cell(x['nvidia_total_usd'], x['nvidia_total_gifts'])} |")
-    lt.append(f'| **The eight** | **{cents(round(tot_a, 2))}** | **{cents(round(tot_n, 2))}** |')
+        v = [x['anthropic_total_usd'], x['anthropic_lobbyist_reports_basis_usd'], x['nvidia_total_usd'], x['nvidia_lobbyist_reports_basis_usd']]
+        tot = [a + float(b) for a, b in zip(tot, v)]
+        g = lambda u, n: cents(u) + (f' ({n} gift{"s" if int(n) != 1 else ""})' if int(n) else '')
+        lt.append(f"| {r['name']} | {g(v[0], x['anthropic_total_gifts'])} | {cents(v[1])} | {g(v[2], x['nvidia_total_gifts'])} | {cents(v[3])} |")
+    lt.append('| **The eight** | ' + ' | '.join(f'**{cents(round(t, 2))}**' for t in tot) + ' |')
     vals['LOBBYISTS'] = '\n'.join(lt)
+    # chip-export bills each leader sponsors or cosponsors, and how many lobbying reports of each company name each (its bill or companion)
+    CB = REPO / 'data/congress/research/money-trace-20261126/special/chip-bills-gap-20261130/leaders.tsv'
+    cb = rd(CB)
+    ct = ['| Leader | Chip-export bills (role) | Named in Anthropic\'s reports | Named in Nvidia\'s reports |', '|---|---|---|---|']
+    for r in mem:
+        rows = [x for x in cb if x['leader'] == r['key']]
+        if not rows:
+            ct.append(f"| {r['name']} | none | – | – |")
+            continue
+        def bname(x):
+            n = x['title'] if len(x['title']) < 60 else x['family']
+            n = n[len(x['bill']):].strip() if n.startswith(x['bill']) else n
+            role = 'original cosponsor' if x['role'] == 'cosponsor (original)' else x['role']
+            return f"{x['bill']} {n} ({role})"
+        bills = '; '.join(bname(x) for x in rows)
+        ct.append(f"| {r['name']} | {bills} | " + '; '.join(x['anthropic_reports_naming_family'] for x in rows) + ' | '
+                  + '; '.join(x['nvidia_reports_naming_family'] for x in rows) + ' |')
+    vals['CHIP_BILLS'] = '\n'.join(ct)
+    vals['CHIP_N'] = str(len({x['bill'] for x in cb}))
     # known faults in these versions (docs/KNOWN_ISSUES.tsv, kept by hand): a section under the status paragraph, and a pointer under
     # the lobbyist table to the rows that touch lobbyist figures; both omitted when the file is absent or empty
     kp = REPO / 'docs' / 'KNOWN_ISSUES.tsv'
@@ -176,8 +202,8 @@ def main():
         return False
     if ki:
         kt = ['', '## Known faults in these versions', '',
-              f'Faults that a reader round still running has found so far in the versions in this copy ({len(ki)}; from '
-              '[`docs/KNOWN_ISSUES.tsv`](docs/KNOWN_ISSUES.tsv)). Each will be fixed in the set\'s next version; until then, read the card with it.', '',
+              f'What is known and not yet fixed in the versions in this copy ({len(ki)}; from [`docs/KNOWN_ISSUES.tsv`](docs/KNOWN_ISSUES.tsv)): '
+              'faults found by a reader round, and limits that only later filings can lift. Read a card with the rows that touch it.', '',
               '| Set | Version | Card | Fault | Status | Found by |', '|---|---|---|---|---|---|']
         for i, r in enumerate(ki, 1):
             cell = lambda v: (v or '').replace('|', '\\|').replace('\n', ' ').strip()
@@ -185,7 +211,7 @@ def main():
         vals['KNOWN_FAULTS'] = '\n'.join(kt) + '\n'
         lob = [i for i, r in enumerate(ki, 1) if touches_lobbyists(r)]
         vals['LOB_FAULTS'] = (f'\n\n**Known faults touching these figures:** {len(lob)} of the {len(ki)} rows in '
-                              '[Known faults in these versions](#known-faults-in-these-versions) (rows ' + ', '.join(map(str, lob)) + ' of that table).') if lob else ''
+                              '[Known faults in these versions](#known-faults-in-these-versions) (rows ' + ', '.join(map(str, lob)) + ' of that table).').replace('(rows ' + str(lob[0]) + ' of', '(row ' + str(lob[0]) + ' of') if lob else ''
     else:
         vals['KNOWN_FAULTS'] = ''
         vals['LOB_FAULTS'] = ''
@@ -197,8 +223,8 @@ def main():
         raise SystemExit(f'build_readme: the five sets do not print one common small-gift sentence ({len(common or [])} in common)')
     vals['SMALL_GIFT'] = next(iter(common))
     vals['NV_TOTAL'] = f'${nv_total:,.0f}'
-    vals['NV_PEOPLE'] = str(len({r['person_key'] for r in nvg}))
-    vals['NV_WITH'] = str(sum(1 for r in nvm.values() if float(r['nvidia_counted_usd'])))
+    vals['NV_PEOPLE'] = nv_all['the eight']['p2526_people']
+    vals['NV_WITH'] = str(sum(1 for r in nvm.values() if float(r['p2526_corrected'])))
     vals['LEADERS'] = '\n'.join(lines)
     vals['TOTAL'] = usd(F['all_usd']); vals['N_GIFTS'] = F['gifts_n']; vals['N_PEOPLE'] = F['people_n']
     words = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight'}

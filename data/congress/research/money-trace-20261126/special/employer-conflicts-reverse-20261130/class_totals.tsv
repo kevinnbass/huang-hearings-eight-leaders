@@ -1,0 +1,19 @@
+source_table	klass	rows	usd
+donor_gifts	both Anthropic, spelling differs	77	375550.00
+donor_gifts	committee Anthropic / conduit other	20	83750.00
+donor_gifts	committee employer not read (pack row, no committee line located)	3	19000.00
+donor_gifts	committee line not found (conduit-only gift)	50	36703.67
+donor_gifts	conduit Anthropic / committee other	16	74887.00
+donor_gifts	no conduit line found	61	271900.00
+donor_gifts	not decidable yet (after the last conduit report)	63	207000.00
+donor_gifts	not through a conduit	453	2911921.73
+donor_gifts	one side blank (committee blank)	2	3700.00
+donor_gifts	same	679	3527814.58
+donor_other_federal	both Anthropic, spelling differs	52	261000.00
+donor_other_federal	committee Anthropic / conduit other	17	48500.00
+donor_other_federal	committee line not found (conduit-only gift)	34	157543.00
+donor_other_federal	conduit Anthropic / committee other	2	13500.00
+donor_other_federal	no conduit line found	57	91802.00
+donor_other_federal	not through a conduit	8	16051.29
+donor_other_federal	one side blank (conduit blank)	2	7000.00
+donor_other_federal	same	538	2738513.00

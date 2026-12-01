@@ -88,3 +88,29 @@ C74	all_summary.tsv (the table other sets read) carries the like-for-like Nvidia
 C75	the audit-r4 planted faults absent from the build, the true text present (control: the audit-r4 copies)	PASS	0	caught	
 C76	every non-confirmed audit-r4 finding has exactly one disposition row with its check (control: one row removed)	PASS	0	caught	
 C77	the eight’s lobbyist totals, both sides and each part, equal the sum of L/by_member.tsv’s per-member cells and of its gift rows; card 13 prints that sum (coordinator; control: the summary text’s $10,000)	PASS	0	caught	
+C78	the audit-r5 planted faults absent from the build, the true text present (control: the audit-r5 copies)	PASS	0	caught	
+C79	every non-confirmed audit-r5 finding has exactly one disposition row with its check (control: one row removed)	PASS	0	caught	
+C80	headline rule: card 13’s headline and card 1’s pointer give each lobbyist figure on the basis they name, equal to L/by_member.tsv’s basis columns; no figure on no basis (brief B; control: v9, $64,123 on one basis)	PASS	0	caught	
+C81	coverage rule: the printed reading period is coverage.tsv’s (min to max by committee, Banking apart) and the zeros rest on the same filings (brief B5; control: v9, “through Oct. 14”)	PASS	0	caught	
+C82	card 13 on L v2: Keelen and the BGR item out, one plain line, kicker, “firm PAC” only for PACs, Mast $14,125 and Meeks $14,650 (brief B1, B2, B6; control: v9)	PASS	0	caught	
+C83	card 13’s “another lobbyist” fill differs from every fill on card 12 (r5 s5; control: v9, the same hatch)	PASS	0	caught	
+C85	card 5 headline reworded so it parses (r5 s6; control: v9)	PASS	0	caught	
+C86	card 2 says “up to about a week” and no mark sits more than 8 days from its date even against the month lines (r5 n5; control: v9 wording)	PASS	0	caught	
+C87	card 12: the gift of Oct. 19 on a 48-hour notice filed Oct. 21 (r5 n6; control: v9)	PASS	0	caught	
+C88	employer sources: every counted gift compared on both filings, both companies; the one rule (either filing names the company) stated on cards 6 and 12 with the table’s figures (brief C; controls: a planted platform employer, the v9 text)	PASS	0	caught	
+C89	pages/SOURCES.tsv cites L’s v2 files at their current sha256, not the v1 ones (brief B; control: v9 SOURCES)	PASS	0	caught	
+C90	all_summary.tsv carries L v2’s fields, including the lobbyists’-own-reports figures (brief; control: tables-v9)	PASS	0	caught	
+C91	"card 1: lobbyists ""at firms registered for"" each company, no gift ""for <company>"" anywhere, ""the lobbyists’ own reports"" (r6 s3; rule C; control: v10)"	PASS	0	caught	
+C92	card 13: headline with one basis and one verb, the own-reports basis as the bold first body line (r6 s5; control: v10)	PASS	0	caught	
+C93	card 13: the one $1,000 gift described as dated on either side of the registration, not as the only gift out by date (r6 n6; control: v10)	PASS	0	caught	
+C94	Warren’s corrected Nvidia figures (N spelling-v2) in every place cards_affected.tsv lists, the old wording nowhere (B2; control: v10)	PASS	0	caught	
+C95	card 12: Warren’s two first-filed lines said in one clause, the earlier years net of the $675 refund, the two lines in nvidia_gifts.tsv (B2; control: v10)	PASS	0	caught	
+C96	R201: each differing-filings gift printed where it counts, with what each filing shows and the total it is in; two lines called two gift lines (B3; r6 s4, s6; control: v10)	PASS	0	caught	
+C97	card 4: every chip-export bill the eight back that no Anthropic report names, each backer and role, from the chip-bill measurement’s leaders.tsv; cards 3-4 counts agree with it (B1; control: v10, two bills)	PASS	0	caught	
+C98	"no intensifier in any headline (r6 s7; control: v10, ""just"")"	PASS	0	caught	
+C99	card 15: the Stanford event stated as having taken place only with the saved report of it (r6 n5; rule C; control: v10)	PASS	0	caught	
+C100	"card 17: memo entries not counted ""other than the reattribution above"" (r6 n7; control: v10)"	PASS	0	caught	
+C101	the r6 planted faults are absent from the build and the true text present (control: the audit copies)	PASS	0	caught	
+C102	every non-confirmed r6 finding of both readers has exactly one disposition row with its check (control: one row removed)	PASS	0	caught	
+C103	pages/SOURCES.tsv cites the three measurements’ files and the Heck title record at their current sha256 (B; r6 n8; control: v10 SOURCES)	PASS	0	caught	
+C104	all_summary.tsv carries N v2’s Nvidia fields (2025-26 and the earlier years net) for the sets that read it (control: tables-v10)	PASS	0	caught	

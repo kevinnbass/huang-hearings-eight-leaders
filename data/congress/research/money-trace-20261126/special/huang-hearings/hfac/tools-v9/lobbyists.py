@@ -1,0 +1,166 @@
+"""v9 (round 4 fix): both companies' lobbyists, by one rule, for Mast and Meeks, by script from the lobbyist measurement (L) and the reports themselves.
+Run: python3 -I tools/lobbyists.py      (after build_tables.py and nvidia_side.py; read-only on L, the project's filings and the FEC pages fetched this round)
+Writes tables/lobbyists.tsv (L's by_member rows for the two and for the eight), lobbyists_rows.tsv (L's gifts.tsv rows for the two, every status, with pointers),
+lobbyists_firms.tsv (counted rows by member, company and firm), lobbyists_confirm.tsv (every counted line re-read on the committee's FEC report line and on
+the lobbyist's own LD-203 item where L cites one), fec_rule.tsv (the small-gift sentence's parts, each found on a saved FEC/eCFR page), refreshes the
+Nvidia and lobbyist columns of pair_summary.tsv, and appends pages/SOURCES.tsv rows (L's files and the filings cited, sha256; the FEC pages copied)."""
+import csv, glob, hashlib, json, re, shutil, html
+from pathlib import Path
+HERE = Path(__file__).resolve().parents[1]; T = HERE / 'tables'; PG = HERE / 'pages'
+M = HERE.parents[2]
+L = M / 'special' / 'huang-hearings' / 'lobbyists-both-20261130'
+FECP = Path('/tmp/claude-1000/-mnt-data-projects-anthropic-congress/d18de85a-4026-43ed-866b-9265eca7519f/scratchpad/fec_hfac')
+MEM = ('mast', 'meeks')
+def rd(p): return list(csv.DictReader(open(p, newline='', encoding='utf-8'), delimiter='\t'))
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def wr(name, rows, cols=None):
+    cols = cols or list(rows[0])
+    with open(T / name, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=cols, delimiter='\t', lineterminator='\n'); w.writeheader(); w.writerows(rows)
+SRC = []
+
+def main():
+    bm = {r['member']: r for r in rd(L / 'tables' / 'by_member.tsv')}
+    rows = rd(L / 'tables' / 'gifts.tsv')
+    # 1. by_member for the two, and the eight summed (the combined set's figure); a second sum from the rows must agree
+    out = []
+    for m in MEM: out.append(dict(bm[m], scope=m))
+    eight = {k: f"{sum(float(r[k]) for r in bm.values()):.2f}" if k.endswith('_usd') else str(sum(int(r[k]) for r in bm.values()))
+             for k in bm['mast'] if k not in ('member', 'name')}
+    out.append(dict(member='eight', name='the eight leaders', scope='eight', **eight))
+    wr('lobbyists.tsv', out, ['scope'] + [k for k in out[0] if k != 'scope'])
+    mine = [dict(r) for r in rows if r['member'] in MEM]
+    wr('lobbyists_rows.tsv', mine)
+    for m in MEM:
+        for side in ('anthropic', 'nvidia'):
+            c = [r for r in mine if r['member'] == m and r['client_side'] == side and r['status'] == 'counted']
+            s = sum(float(r['amount']) for r in c)
+            assert abs(s - float(bm[m][f'{side}_total_usd'])) < .01 and len(c) == int(bm[m][f'{side}_total_gifts']), (m, side, s)
+            named = sum(float(r['amount']) for r in c if r['named_for_client_that_quarter'] == 'yes')
+            pac = sum(float(r['amount']) for r in c if r['firm_pac'] == 'yes')
+            assert abs(named - float(bm[m][f'{side}_named_usd'])) < .01 and abs(pac - float(bm[m][f'{side}_firmpac_usd'])) < .01, (m, side)
+            ld = sum(float(r['amount']) for r in c if r['ld203_filing_uuid'])
+            assert abs(ld - float(bm[m][f'{side}_ld203_through_2026_06_30_usd'])) < .01, (m, side, ld)
+            doubt = sum(float(r['amount']) for r in c if r['note'].startswith('DOUBT'))
+            assert abs(doubt - float(bm[m][f'{side}_doubt_usd'])) < .01, (m, side, doubt)
+    # 2. firms: counted rows by member, company and firm
+    fr = {}
+    for r in mine:
+        if r['status'] != 'counted': continue
+        k = (r['member'], r['client_side'], r['firm']); f = fr.setdefault(k, dict(member=k[0], side=k[1], firm=k[2], gifts=0, usd=0.0, named_usd=0.0, other_usd=0.0,
+                                                                                       firm_pac_usd=0.0, givers=set(), first='9999', last='0000', ld203_usd=0.0, doubt_usd=0.0))
+        a = float(r['amount']); d = r['committee_date'] or r['ld203_date']
+        f['gifts'] += 1; f['usd'] += a; f['first'] = min(f['first'], d); f['last'] = max(f['last'], d)
+        if r['firm_pac'] == 'yes': f['firm_pac_usd'] += a
+        elif r['named_for_client_that_quarter'] == 'yes': f['named_usd'] += a; f['givers'].add(r['giver'])
+        else: f['other_usd'] += a; f['givers'].add(r['giver'])
+        if r['ld203_filing_uuid']: f['ld203_usd'] += a
+        if r['note'].startswith('DOUBT'): f['doubt_usd'] += a
+    fo = []
+    for k in sorted(fr, key=lambda k: (k[0], k[1], -fr[k]['usd'])):
+        f = fr[k]; f['lobbyists'] = len(f['givers']); del f['givers']
+        for x in ('usd', 'named_usd', 'other_usd', 'firm_pac_usd', 'ld203_usd', 'doubt_usd'): f[x] = f'{f[x]:.2f}'
+        fo.append(f)
+    wr('lobbyists_firms.tsv', fo)
+    # the firms' registrations for the company (L roster.tsv: the client's effective date on the firm's filings, and any termination)
+    ro = rd(L / 'tables' / 'roster.tsv'); fs = {(f['side'], f['firm']) for f in fo}
+    reg = sorted({(r['side'], r['registrant'], r['registered_from'], r['registration_ended']) for r in ro if (r['side'], r['registrant']) in fs})
+    wr('lobbyists_firm_reg.tsv', [dict(side=a, firm=b, registered_from=c, registration_ended=d, source='lobbyists-both-20261130/tables/roster.tsv') for a, b, c, d in reg])
+    SRC.append(dict(file='(not copied) lobbyists-both-20261130/tables/roster.tsv', sha256=sha(L / 'tables' / 'roster.tsv'), copied_from=str(L / 'tables' / 'roster.tsv'),
+                    url_or_note='the lobbyist measurement: firms registered for each company, lobbyists named by quarter; v9, cited by path'))
+    # 3. every counted line re-read: the committee's FEC line (file and 1-based line as L cites them) and the lobbyist's LD-203 item
+    ld = {}
+    for fp in sorted(glob.glob(str(L / 'raw' / 'ld203' / '*.json'))):
+        for r in json.load(open(fp))['results']: ld.setdefault(r['filing_uuid'], (fp, r))
+    cf = []
+    for r in mine:
+        if r['status'] != 'counted': continue
+        fec_ok = ld_ok = ''
+        m = re.match(r'file (\d+) line (\d+) .*?(C00\d{6})', r['fec_filing_and_line'])
+        if m:
+            fp = M / 'filings' / m.group(3) / f'{m.group(1)}.fec'
+            line = fp.read_text(encoding='utf-8', errors='replace').split('\n')[int(m.group(2)) - 1]
+            x = [v.strip('"') for v in line.split('\x1c')]
+            amt_ok = any(re.fullmatch(r'\d+\.\d\d', v) and abs(float(v) - float(r['amount'])) < .01 for v in x[18:22])
+            toks = [t for t in re.findall(r'[A-Z]{3,}', r['giver'].upper())] if 'organization report' not in r['giver'] else []   # surname as filed may be any of the giver's names (Brim / Mason)
+            name_ok = any(re.search(r'\b' + t + r'\b', line.upper()) for t in toks) if toks else ('PAC' in line.upper() or 'BHFS' in line.upper() or 'BGR' in line.upper())
+            date_ok = r['committee_date'].replace('-', '') in x
+            fec_ok = 'yes' if (amt_ok and name_ok and date_ok) else 'NO'
+            SRC.append(dict(file=f'(not copied) filings/{m.group(3)}/{m.group(1)}.fec', sha256=sha(fp), copied_from=str(fp),
+                            url_or_note='FEC electronic filing cited for a lobbyist\'s gift (lobbyists_rows.tsv); v9, cited by path'))
+        if r['ld203_filing_uuid']:
+            fp, rep = ld[r['ld203_filing_uuid']]
+            hits = [it for it in rep.get('contribution_items') or [] if abs(float(it['amount']) - float(r['amount'])) < .01 and it['date'] == r['ld203_date']
+                    and re.search(r['member'], (it.get('honoree_name') or '') + ' ' + (it.get('payee_name') or ''), re.I)]
+            ld_ok = 'yes' if hits else 'NO'
+            SRC.append(dict(file=f'(not copied) lobbyists-both-20261130/{Path(fp).relative_to(L)}', sha256=sha(fp), copied_from=fp,
+                            url_or_note='LD-203 contribution reports as pulled from lda.gov by the lobbyist measurement; v9, cited by path'))
+        cf.append(dict(member=r['member'], side=r['client_side'], giver=r['giver'], firm=r['firm'], amount=r['amount'], committee_date=r['committee_date'],
+                       ld203_date=r['ld203_date'], fec_pointer=r['fec_filing_and_line'][:60], fec_line_confirmed=fec_ok or 'no FEC line (L: none on the committee\'s reports)',
+                       ld203_item_confirmed=ld_ok or 'no LD-203 item (L: none filed or not yet due)'))
+    assert all(c['fec_line_confirmed'] != 'NO' and c['ld203_item_confirmed'] != 'NO' for c in cf), [c for c in cf if 'NO' in (c['fec_line_confirmed'], c['ld203_item_confirmed'])]
+    cf.sort(key=lambda c: (c['member'], -float(c['amount'])))
+    wr('lobbyists_confirm.tsv', cf)
+    # Keelen: the Aug. 4, 2025 line on Mast for Congress's report (file 1920222 line 1209), the day before Vogel's Nvidia registration
+    kl = (M / 'filings' / 'C00632257' / '1920222.fec').read_text(encoding='utf-8', errors='replace').split('\n')[1208]
+    assert 'KEELEN' in kl and '20250804' in kl and '1000.00' in kl
+    # 4. the FEC's small-gift rule: each part of the sentence found on a saved page (copied here with sha256)
+    pages = [('fec-help-cand-individual-contributions.html', 'help-candidates-and-committees_filing-reports_individual-contributions_.html',
+              'https://www.fec.gov/help-candidates-and-committees/filing-reports/individual-contributions/'),
+             ('fec-help-pac-earmarked-contributions.html', 'help-candidates-and-committees_filing-pac-reports_earmarked-contributions_.html',
+              'https://www.fec.gov/help-candidates-and-committees/filing-pac-reports/earmarked-contributions/'),
+             ('ecfr-11cfr104.3.html', 'ecfr-104-3.html', 'https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-11?part=104&section=104.3 (the FEC\'s regulation, 11 CFR 104.3)')]
+    for name, src, url in pages:
+        dst = PG / name
+        if not dst.exists(): shutil.copyfile(FECP / src, dst)
+        SRC.append(dict(file=name, sha256=sha(dst), copied_from=str(FECP / src), url_or_note=f'{url}; fetched 2026-11-30 (hfac v9 round)'))
+    def txt(n):
+        t = (PG / n).read_text(encoding='utf-8', errors='replace'); t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', t, flags=re.S | re.I)
+        return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
+    parts = [('campaign committees: a giver is itemized once gifts exceed $200 in the election cycle', 'fec-help-cand-individual-contributions.html',
+              'Aggregates over $200 when added to other contributions received from the same source during the election cycle'),
+             ('itemized givers are listed with employer', 'fec-help-cand-individual-contributions.html', 'Employer (if from an individual)'),
+             ('other committees (PACs, party committees): over $200 in a calendar year', 'ecfr-11cfr104.3.html',
+              'whose contribution or contributions aggregate in excess of $200 per calendar year (or per election cycle in the case of an authorized committee)'),
+             ('conduits list each earmarked gift they pass on, $200 or less included', 'fec-help-pac-earmarked-contributions.html',
+              'The name and mailing address of each person making an earmarked contribution, including earmarked contributions of $200 or less'),
+             ('conduits must give employer only above $200', 'fec-help-pac-earmarked-contributions.html',
+              'The occupation and employer of each individual making an earmarked contribution exceeding $200')]
+    fr_ = []
+    for what, page, words in parts:
+        fr_.append(dict(part=what, page=page, words=words, found='yes' if words in txt(page) else 'NO', sha256=sha(PG / page)))
+    assert all(p['found'] == 'yes' for p in fr_), fr_
+    wr('fec_rule.tsv', fr_)
+    # 5. pair_summary.tsv: the Nvidia like-for-like figures and both companies' lobbyists (read by the combined set)
+    ns = {r['member']: r for r in rd(T / 'nvidia_side.tsv')}; tp = rd(T / 'trade_pac_gifts.tsv')
+    PS = T / 'pair_summary.tsv'; ps = rd(PS); hdr = list(ps[0].keys())
+    new = ['nvidia_employer_usd', 'nvidia_employer_people', 'nvidia_employer_basis', 'nvpac_usd', 'trade_pacs_listing_nvidia_usd',
+           'anthropic_lobbyists_usd', 'anthropic_lobbyists_named_usd', 'anthropic_lobbyists_ld203_usd', 'nvidia_lobbyists_usd', 'nvidia_lobbyists_named_usd',
+           'nvidia_lobbyists_ld203_usd', 'nvidia_lobbyists_doubt_usd', 'lobbyists_basis']
+    hdr = [h for h in hdr if h not in new] + new
+    for r in ps:
+        k = r['key']; b = bm[k]
+        r.update(nvidia_employer_usd=ns[k]['nvidia_usd'], nvidia_employer_people=ns[k]['nvidia_people'],
+                 nvidia_employer_basis='people who list Nvidia as employer, counted by the Anthropic rule (nvidia-side-20261130 by_member.tsv), committees\' reports and conduits through Oct. 14, 2026',
+                 nvpac_usd=ns[k]['nvpac_usd'], trade_pacs_listing_nvidia_usd=f"{sum(float(x['usd']) for x in tp if x['member'] == k):.2f}",
+                 anthropic_lobbyists_usd=b['anthropic_total_usd'], anthropic_lobbyists_named_usd=b['anthropic_named_usd'], anthropic_lobbyists_ld203_usd=b['anthropic_ld203_through_2026_06_30_usd'],
+                 nvidia_lobbyists_usd=b['nvidia_total_usd'], nvidia_lobbyists_named_usd=b['nvidia_named_usd'], nvidia_lobbyists_ld203_usd=b['nvidia_ld203_through_2026_06_30_usd'],
+                 nvidia_lobbyists_doubt_usd=b['nvidia_doubt_usd'],
+                 lobbyists_basis='lobbyists and PACs of firms registered for the company on the gift\'s date, to the member\'s own committees; LD-203s Jan. 2023 to June 2026 and the committees\' reports to Oct. 14, 2026 (lobbyists-both-20261130 by_member.tsv); not added to the employer totals')
+    wr('pair_summary.tsv', ps, hdr)
+    # 6. L's files cited, with sha256
+    for fn in ('READ_SUMMARY.txt', 'tables/by_member.tsv', 'tables/gifts.tsv', 'raw/MANIFEST.tsv', 'tools/checks.py'):
+        SRC.append(dict(file=f'(not copied) lobbyists-both-20261130/{fn}', sha256=sha(L / fn), copied_from=str(L / fn),
+                        url_or_note='the lobbyist measurement (both companies, one rule); v9, cited by path'))
+    sp = PG / 'SOURCES.tsv'; have = {r['file']: r for r in rd(sp)}; seen = set(); add = []
+    for r in SRC:
+        if r['file'] in have: assert have[r['file']]['sha256'] == r['sha256'], ('SOURCES sha256 changed', r['file'])
+        elif r['file'] not in seen: add.append(r); seen.add(r['file'])
+    if add:
+        with open(sp, 'a', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, fieldnames=['file', 'sha256', 'copied_from', 'url_or_note'], delimiter='\t', lineterminator='\n'); w.writerows(add)
+    for t in ('lobbyists.tsv', 'lobbyists_firms.tsv', 'lobbyists_confirm.tsv', 'fec_rule.tsv'):
+        print('==', t); print(open(T / t).read()[:3000])
+
+if __name__ == '__main__':
+    main()

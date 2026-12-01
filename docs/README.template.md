@@ -61,6 +61,12 @@ A lobbyist's gift is the lobbyist's own money; most of these lobbyists were not 
 lobbies for many clients; these sums are never added to the employer-listed totals above; and the lobbyists' reports for July to
 December 2026 are due Jan. 30, 2027.{{LOB_FAULTS}}
 
+Chip-export bills the eight sponsor or cosponsor ({{CHIP_N}} measures), and how many lobbying reports filed for each company name each
+(the bill, its companion in the other chamber, or its title; counts in the order of the bills; from
+`data/congress/research/money-trace-20261126/special/chip-bills-gap-20261130/leaders.tsv`). A lobbying report names a bill, not a position.
+
+{{CHIP_BILLS}}
+
 - Anthropic's lobbying reports, through the {{LOBBY_THROUGH}}, name {{N_BILLS}} bills that one or more of the eight sponsor or
   cosponsor, in {{N_REPORTS}} reports.
 - "Rank" is the member's place among every serving member of the same chamber, by the same count, members with nothing included.

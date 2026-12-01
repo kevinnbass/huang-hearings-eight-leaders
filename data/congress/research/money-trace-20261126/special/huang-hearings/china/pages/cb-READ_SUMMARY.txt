@@ -1,0 +1,68 @@
+CHIP-EXPORT BILLS: WHAT THE PROJECT'S LISTS MISS (chip-bills-gap-20261130, read-only measure)
+
+What a chip-export bill is (the project's own rule text, scripts/ai_bills.py, Ricketts v13): a bill whose official title, summary, subjects or
+the member's release concerns exports, export controls, diversion, sales or access to advanced chips / semiconductors (or AI systems by foreign
+adversaries). Read broadly, as the brief asks: export controls on advanced chips or computing hardware, chip smuggling or diversion, remote access
+to controlled chips, chip security or location verification, controls on chipmaking equipment.
+
+Data. Every bill and resolution of the 119th Congress: 20,220 status records in the govinfo bulk zips the lanes saved (newest record 2026-11-26),
+with the 27 key records fetched again from govinfo on 2026-11-30 at 22:53-22:54 UTC (no change in sponsors, cosponsors or summaries). The lake's
+bill tables stop earlier: lake.congress_bills (18,369 rows for the 119th) and lake.congress_bill_cosponsors both end on 2026-06-18 (latest
+introduced date, latest action date and latest cosponsor date are all 2026-06-18); the lake agrees on Crawford's and Moolenaar's H.R. 6322 rows.
+Lobbying: every report filed for Anthropic (60 in their latest version, last posted 2026-10-21) and Nvidia (44, last posted 2026-10-20), read by
+number, companion and title.
+
+The list. 22 bills and resolutions are chip-export measures (bills.tsv, class "in"): the AI OVERWATCH, Chip Security, MATCH, Remote Access
+Security and GAIN AI Acts (both chambers each), the Stop Stealing our Chips Act (H.R. 6322, S. 1473), the SAFE Chips Act (S. 3374), RESTRICT Act
+(H.R. 6879), No Advanced Chips for the CCP Act (H.R. 5022), America-Israel AI Cooperation Act (H.R. 3303), SCALE Act (H.R. 8306), STRIDE Act
+(H.R. 6058, S. 5400), Semiconductor Controls Effectiveness Act (H.R. 8287), S.Res. 598 (chip exports to the UAE) and the Cloud Security Act
+(H.R. 9546, in on its sponsor's release only). 40 more are borderline (export controls in general, data-center moratorium, AI-stack export
+promotion, chipmaking-equipment procurement, China AI reports), each with its reason; the rest of the 177 read are out.
+
+What the project misses.
+ - The general table (bills/member_subject_bills.tsv) misses four: H.R. 6322 (for all 13 backers, Crawford among them), H.R. 2683 and S. 3519
+   (Remote Access Security Act, for all 26 backers, although the hearing sets call it a chip bill) and H.R. 9546 for Moolenaar. It wrongly
+   counts three Export-Import Bank bills (H.R. 1615, S. 753, S. 5254; 7 member rows). Why: the rule needs act and chips in one sentence; H.R.
+   6322's title says "Stealing our Chips", its summary says "export control laws" in other sentences.
+ - The card builder uses a second, narrower list (11 bills from the nvidia project's backers table plus a supplement), so per-member cards
+   also miss H.R. 5022, H.R. 6879, H.R. 3303, H.R. 8306, H.R. 6058, S. 5400, H.R. 8287 and S.Res. 598.
+ - None of the added bills is named in any lobbying report filed for Anthropic or for Nvidia (control: the same search finds the 8 Anthropic
+   reports naming the AI OVERWATCH Act, the 5 naming the Remote Access Security Act for Nvidia). So every count of "bills Anthropic's reports
+   name" stays true; what changes are the denominators and the lists of a member's chip bills.
+
+The eight leaders (leaders.tsv, roles through 2026-11-30 govinfo; bills with Anthropic / Nvidia report counts):
+ Mast: H.R. 6875 sponsor 2025-12-18 (8 / 6).
+ Meeks: H.R. 6879 RESTRICT Act sponsor 2025-12-18 (0 / 0); H.R. 6875 cosponsor 2026-01-21 (8 / 6); H.R. 8287 cosponsor 2026-04-20 (0 / 0).
+ Crawford: H.R. 3447 orig. cosponsor 2025-05-15 (5 / 11); H.R. 5885 cosponsor 2025-11-18 (4 incl. 2 by name / 1); H.R. 6875 orig. cosponsor
+   2025-12-18 (8 / 6); H.R. 8170 cosponsor 2026-04-21 (5 / 0); H.R. 6322 cosponsor 2026-04-21 (0 / 0). Five, not four.
+ Himes: none. Tim Scott: none (borderline only: S. 4882 sponsor, S. 3555 cosponsor).
+ Moolenaar: H.R. 2683 orig. cosponsor 2025-04-07 (0 / 5); H.R. 3447 orig. cosponsor 2025-05-15 (5 / 11); H.R. 5885 sponsor 2025-10-31
+   (4 / 1); H.R. 6322 cosponsor 2025-12-01 (0 / 0); H.R. 6875 orig. cosponsor 2025-12-18 (8 / 6); H.R. 8170 orig. cosponsor 2026-04-02 (5 / 0);
+   H.R. 8306 SCALE Act sponsor 2026-04-15 (0 / 0); H.R. 9546 orig. cosponsor 2026-06-30 (0 / 0). Eight.
+ Khanna: H.R. 8170 cosponsor 2026-10-01 (5 / 0).
+ Warren: S. 3150 orig. cosponsor 2025-11-06 (4 / 1); S. 3374 cosponsor 2025-12-11 (0 / 0); S.Res. 598 sponsor 2026-02-05 (0 / 0); S. 1705
+   cosponsor 2026-02-12 (5 / 11); S. 4456 orig. cosponsor 2026-04-30 (8 / 6); S. 4281 cosponsor 2026-05-18 (5 / 0).
+
+What it contradicts in the five hearing sets (contradictions.tsv): false: House Intelligence card 4 ("all four chip-export bills Crawford
+cosponsors": four of five) and its table head; China card 6 (Moolenaar "11 more": 12, add H.R. 6322) and, as applied, its method line;
+all-leaders card 4's "also on file" list (add six bills and S.Res. 598); Banking card 5's "also in Banking" list (add S. 1473 and S.Res. 598);
+Foreign Affairs card 6's table of chip bills before the committee (add H.R. 6322, H.R. 6058, H.R. 8287, approved April 22, 2026) and the table
+committee_approved_chip_bills.tsv ("four bills": seven). True and unchanged: "six of the eight leaders back at least one", "three of the four",
+"seven bills these leaders sponsor or cosponsor", "5 bills before Banking; Warren 4, Scott 1", "Crawford cosponsors the three Heck named",
+"Himes none of the four", Warren's "three of the chip bills the House chairs named".
+
+All members. 60 serving members hold a chip-export bill one of the project's two lists misses: 36 against the general table, 42 against the card
+builder's list (38 leaving out S.Res. 598, a resolution). Promoted card sets in figures-alt/cards that print a chip-bill count or list that
+would change: 20 members (amo, carson, castro, crawford, curtis, gottheimer, harder, huizenga, kamlagerdove, kean, krishnamoorthi, lahood,
+lawler, magaziner, meeks, moolenaar, moran, sherman, shreve, tokuda); build final9: 19 of them; 41 build folders under /mnt/work/congress/builds print at least one such count
+(cards_printed_counts.tsv). Warren's promoted card already prints "Four chip bills" against five (S. 3374 missing: an older build, not this
+gap). 19 members print no chip card today and would gain one (members_affected.tsv, card_builder_list_n 0), among them Warner and Rounds
+(S. 1473); Warner's set is posted (posted_sets.tsv): listed for Kevin, not to be changed.
+
+Limits. 13,808 of the 20,220 status records have no CRS summary yet; for those, a bill is found only by its titles, subjects or a saved
+release (H.R. 9546 was found by its sponsor's release). Controls (controls.tsv, all pass): the search finds the four Nov. 12 bills and the GAIN
+AI Act in both chambers; two bills planted in a copy are found, and the stealth one is missed by the current rule and found by the proposed one;
+the proposed check fails on today's table and passes on a planted-complete copy.
+
+The fix: PROPOSED_FIX.txt (rule P1 title+record, P2 remote access, P3 companions, N1 drop EXIM sentences, bill-level release verdicts, one
+source for the cards; check tools/check_chip_bills.py).

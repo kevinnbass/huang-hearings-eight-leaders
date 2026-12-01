@@ -5,8 +5,9 @@ the evidence table to walk any number back to its record, then (with network acc
 sites and compare them with the copies here.
 
 **Before relying on any figure, read [`docs/KNOWN_ISSUES.tsv`](docs/KNOWN_ISSUES.tsv)** (set, version, card, issue, status, found_by):
-faults that a reader round still running has found in the versions in this copy. Read it before relying on a lobbyist figure in
-particular: several rows touch them (Meeks's Nvidia-side $973.31, the coverage window, the eight's Nvidia-side total). The README
+what is known and not yet fixed in the versions in this copy: faults a reader round has found, and limits only later filings can lift
+(the post-general reports due Dec. 3, 2026; the lobbyists' reports due Jan. 30, 2027). Read it before relying on a lobbyist figure in
+particular. The README
 renders it as "Known faults in these versions" under the status paragraph, and the lobbyist table points to the rows that touch it
 (`scripts/build_readme.py`; `build_all.py --check` fails while the README and the file differ). The file is kept by hand by whoever
 runs the reader rounds; when it is absent or empty the README section is left out.
@@ -98,7 +99,7 @@ extract written by the import (their headers say which); `data/congress/scripts/
 - FEC filings that the build reads only in part (mode `fec_lines` in `data/MANIFEST.tsv`: the NRSC's reports, AnthroPAC's and one more committee's): the lines read.
 - Two receipt tables of the China committee's leaders: the header and the lines naming Nvidia.
 - The owner's scratch paths are replaced by `<scratch>` in the posts collection and in the Intelligence set's member records.
-- A reader round still in progress (`audit-r5/` and `r5-planted.tsv` now; `scripts/import_from_project.py` IN_PROGRESS): left out until
+- A reader round still in progress (`audit-r7/` and `r7-planted.tsv` now; `scripts/import_from_project.py` IN_PROGRESS): left out until
   it has dispositions; `docs/IN_PROGRESS.tsv` lists them and the README's status line names them.
 - Paths of the owner's machine that no rebuild needs (a Downloads folder in a style comment, a rendering venv, other projects):
   rewritten to `<owner's machine>/<file name>` by the import, and by `build_all.py` in every rebuilt file (one rule,
@@ -107,7 +108,8 @@ extract written by the import (their headers say which); `data/congress/scripts/
   faults, except the control files a set's checks read: the readers' fault-planted copies of the cards (`audit-v4/copy_n|copy_s`,
   `audit-r2/` and `audit-r3/copy_n|copy_s`, each with a `CONTROL_COPIES_README.txt`) and the tables of planted faults
   (`all/audit-v4/audit-v4-planted.tsv`, `audit-r2-controls/r2-planted.tsv`, `audit-r3-controls/r3-planted.tsv`, each folder with a
-  `CONTROL_README.txt`; `audit-r4-controls/r4-planted.tsv` likewise), moved under audit folders, the checks' paths following.
+  `CONTROL_README.txt`; `audit-r4-controls/`, `audit-r5-controls/` and `audit-r6-controls/` likewise), moved under audit folders, the
+  checks' paths following.
 - News reports and organisations' pages (anything under copyright that is not an official record) are NOT kept whole. The list is
   `scripts/excerpt_pages.tsv`; for each, the set's `EXCERPTS.tsv` gives `url`, `read_utc`, `full_sha256`, `full_bytes`,
   `excerpt_sha256`, `excerpt_bytes`, `passages`. The file under the page's own name in `pages/` is a plain-text excerpt (it begins
@@ -157,6 +159,9 @@ found), `CHECKS.txt` (its checks, each with a control), `ROUNDS.md`, `tables/` (
   5. `python3 -I tools/write_tables.py` - the tables.
   6. `python3 -I tools/checks.py` - writes `CHECKS.txt`; exits 1 on any FAIL. Its K3 must reproduce every Anthropic figure.
   Then re-import (section 7): the sets read the new tables, and `--check` shows every card that changes.
+- **Saved pages the sets cite by sha256** (in their `pages/SOURCES.tsv`) are kept byte for byte, local paths and all: the import's path
+  rewrite skips them, so the checks that re-hash them pass. A few short passages a check reads and no card quotes (a post's byline and
+  date) are added to excerpts by hand in `scripts/excerpt_extra.tsv`.
 - **The limit, the same sentence on every set's cards** (the README quotes it by script and fails if the sets differ): "A committee
   must list a giver by name only once that person's gifts to it pass $200; smaller givers that neither the committee nor an online
   giving platform (ActBlue, WinRed) lists carry no employer in the record and are counted for neither company." Each set saved the
@@ -164,26 +169,48 @@ found), `CHECKS.txt` (its checks, each with a control), `ROUNDS.md`, `tables/` (
 - **Due next:** the committees' post-general reports (due Dec. 3, 2026), NVPAC's next report, and ActBlue's and WinRed's reports after
   Oct. 14, 2026 (the measurement's `ROUNDS.md`, "Next round must check first").
 
-## 6b. Rerunning the lobbyist count (both companies' firms)
+## 6b. Rerunning the lobbyist count (both companies' firms), v2
 
 The sets' lobbyist figures come from `data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/`:
-`READ_SUMMARY.txt` (the summary as the sets cite it, by sha256) and `READ_SUMMARY_CORRECTION.txt` (the correction appended to it
-later: Anthropic's side for the eight is $9,500, the sum of `tables/by_member.tsv`, not the $10,000 the summary prints), `tables/`
-(`by_member.tsv` is the source of every figure; `gifts.tsv` the counted and not-counted lines; `roster.tsv` the firms and named
-lobbyists), `raw/` (every lda.gov API response read, with `raw/MANIFEST.tsv`: path, sha256, time read, address, bytes), `lake/`, and
-`tools/`. Its 264 MB cache of FEC lines (`work/fec_lines.json`) is not copied; `work/SHA256SUMS.txt` and the three final check runs
-(`work/checks_final{1,2,3}.out`) are.
+`READ_SUMMARY.txt` (written by `tools/summary2.py`; every figure summed from `tables/`), `tables/by_member.tsv` (the source of every
+figure the README prints: `*_total_usd` with the committees' reports, `*_lobbyist_reports_basis_usd` by the lobbyists' own reports
+alone), `tables/gifts.tsv` (every item, with its class and whether it is counted), `tables/coverage.tsv` (one window: every report and
+48-hour notice of the 22 committees on file on Nov. 30, 2026), `CHANGES_v2.tsv` (every cell v2 changed from v1, with why; v1's tables in
+`tables-v1/`), `raw/` (the lda.gov responses with `raw/MANIFEST.tsv`), `fec/`, `lake/`, `tools/`. Its FEC-line caches (`work/fec_lines*.json`,
+276 and 395 MB) are not copied; its small work files are.
 
-- **What this repository reruns:** `build_all.py --check` rebuilds the sets from those tables; the combined set's checks C73 and C77
-  hold its printed totals to the sum of `by_member.tsv` (the summary's $10,000 is their control).
-- **Recounting it** needs the owner's project (the committees' e-filings on disk and the project's database for 2023-2024). In the
-  project, from the measurement's folder (each reads its parser first; none takes `--help`):
-  1. `python3 -I tools/fetch.py <outdir> <slug> <url>` - lda.gov API pages, 2.1 s apart, skipping pages already saved (refetch any page
-     from its address in `raw/MANIFEST.tsv`; compare sha256).
-  2. `python3 -I tools/roster.py`, then `tools/gifts.py`, `tools/fec_lines.py`, `tools/recipient.py`, `tools/combine.py`.
-  3. `python3 -I tools/checks.py` - exits 1 on any FAIL (it runs `gifts.py --plant` itself, writing only to `work/plant/`).
-- **Due next:** lobbyists' LD-203 reports for July to December 2026 (Jan. 30, 2027), fourth-quarter LD-2s (Jan. 20, 2027), the
-  committees' post-general reports (Dec. 3, 2026).
+- **What this repository reruns:** `build_all.py --check` rebuilds the sets from those tables; the combined set's checks C73 and C77 hold
+  its printed totals to the sums of `by_member.tsv`.
+- **Recounting it** needs the owner's project (the committees' e-filings, the FEC API, the project's database for 2023-2024). In the
+  project, from the measurement's folder (read each tool's parser first; none takes `--help`): `tools/fec_fetch2.py` and
+  `tools/fec_pacfiles2.py` (move `fec/api/*-filings-*` aside first to refresh), `tools/fec_lines2.py`, `tools/gifts2.py`,
+  `tools/recipient2.py`, `tools/combine2.py`, `tools/changes2.py`, `tools/summary2.py`, then `tools/checks2.py` three times (exit 1 on any
+  FAIL). New LD-203s: `tools/fetch.py <outdir> <slug> <url>` first (2.1 s apart; skips pages already saved), then `tools/roster.py`.
+- **Due next:** the committees' post-general reports (Dec. 3, 2026), LD-2s for the fourth quarter (Jan. 20, 2027), LD-203s for July to
+  December 2026 (Jan. 30, 2027), senators' year-end reports (Jan. 31, 2027).
+
+## 6c. The three measurements of the round-6 versions
+
+Each is kept here with its summary, tables, checks and tools; rerunning any of them needs the owner's project (the data each scans is far
+larger than this repository). In each case read the measurement's own `ROUNDS.md`, "Next round must check first", before a rerun.
+
+- **Chip-export bills** (`data/congress/research/money-trace-20261126/special/chip-bills-gap-20261130/`; read by the sets: `leaders.tsv`,
+  `bills.tsv`, `contradictions.tsv`, `READ_SUMMARY.txt`, `pages/`). `bills.tsv` classes every bill and resolution of the 119th Congress
+  that might be a chip-export measure (`in`: 22; `borderline`; `out`); `leaders.tsv` gives each of the eight's chip-export bills with the
+  number of Anthropic's and Nvidia's lobbying reports naming it (the README's table). Rerun in the project: `tools/scan_bulk.py <zip_dir>
+  <out.jsonl>` over govinfo's bill-status zips, then `tools/candidates.py`, `tools/project_rule.py`, `tools/analyze.py`, `tools/cards_scan.py`,
+  `tools/controls.py` (each prints its usage in its docstring; read it first).
+- **Nvidia spellings and refunds** (`.../huang-hearings/nvidia-side-20261130/spelling-v2/`; read by the sets: `by_member_v2.tsv`,
+  `by_giver_v2.tsv`, `new_lines.tsv`, `refunds.tsv`, `first_filed.tsv`, `cards_affected.tsv`, `READ_SUMMARY.txt`, `CHECKS.txt`,
+  `raw/2024347.tsv`, and the 2022-cycle lines naming McIntyre from `lake/own_2024.tsv`). Corrects Nvidia-employer figures for misspelt
+  employers ("Nuidiacarp", "NUIDIA CORP"), first-filed lines later amended (ruling R11) and refunds; the README's Nvidia column reads
+  `by_member_v2.tsv` (`p2526_corrected`, `p2526_people`; its row "the eight" for the totals). Its raw byte scans and bulk and database
+  extracts (780 MB) are not copied, except the two files above. Rerun in the project: `tools/scan_raw.py <out_dir> [--jobs N]` (skips files
+  done), `tools/recount.py`, `tools/recount.py --plant`, `tools/tables.py`, `tools/checks.py` (exit 1 on any FAIL), `tools/summary.py`.
+- **Employers on two filings** (`data/congress/research/money-trace-20261126/special/employer-conflicts-reverse-20261130/`; read by the sets:
+  `conflicts.tsv`, `card_sentences.tsv`; ruling R201 in `data/congress/research/money-trace-20261126/rulings.tsv`). Pairs every counted gift
+  with the other filing of the same gift and compares the employers, in both directions. Rerun in the project: `tools/raw_conduits.py`
+  (resumable), `tools/measure.py`, `tools/checks.py`, `tools/summary.py`.
 
 ## 7. Updating from the owner's project
 

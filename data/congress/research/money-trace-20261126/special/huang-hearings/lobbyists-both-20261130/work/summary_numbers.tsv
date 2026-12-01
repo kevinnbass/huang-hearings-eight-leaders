@@ -1,0 +1,230 @@
+text	value	recipe
+$0	0.00	S|mast|anthropic|named|ld=0|y24=0
+$0	0.00	S|mast|anthropic|other|ld=0|y24=0
+$0	0.00	S|mast|anthropic|firmpac|ld=0|y24=0
+$0	0.00	S|mast|anthropic|all|ld=0|y24=0
+$0	0.00	S|mast|anthropic|all|ld=1|y24=0
+$0	0.00	S|mast|anthropic|all|ld=0|y24=1
+$0	0.00	S|mast|anthropic|all|ld=1|y24=1
+$0	0.00	A|mast|anthropic|in-kind or reimbursed
+$0	0.00	A|mast|anthropic|uncashed+refunded
+$2,500	2500.00	A|mast|anthropic|company PAC
+$0	0.00	S|meeks|anthropic|named|ld=0|y24=0
+$1,500	1500.00	S|meeks|anthropic|other|ld=0|y24=0
+$0	0.00	S|meeks|anthropic|firmpac|ld=0|y24=0
+$1,500	1500.00	S|meeks|anthropic|all|ld=0|y24=0
+$0	0.00	S|meeks|anthropic|all|ld=1|y24=0
+$1,500	1500.00	S|meeks|anthropic|all|ld=0|y24=1
+$0	0.00	S|meeks|anthropic|all|ld=1|y24=1
+$0	0.00	A|meeks|anthropic|in-kind or reimbursed
+$0	0.00	A|meeks|anthropic|uncashed+refunded
+$2,500	2500.00	A|meeks|anthropic|company PAC
+$3,500	3500.00	S|crawford|anthropic|named|ld=0|y24=0
+$2,500	2500.00	S|crawford|anthropic|other|ld=0|y24=0
+$0	0.00	S|crawford|anthropic|firmpac|ld=0|y24=0
+$6,000	6000.00	S|crawford|anthropic|all|ld=0|y24=0
+$6,000	6000.00	S|crawford|anthropic|all|ld=1|y24=0
+$6,000	6000.00	S|crawford|anthropic|all|ld=0|y24=1
+$6,000	6000.00	S|crawford|anthropic|all|ld=1|y24=1
+$0	0.00	A|crawford|anthropic|in-kind or reimbursed
+$0	0.00	A|crawford|anthropic|uncashed+refunded
+$1,000	1000.00	A|crawford|anthropic|company PAC
+$0	0.00	S|himes|anthropic|named|ld=0|y24=0
+$500	500.00	S|himes|anthropic|other|ld=0|y24=0
+$0	0.00	S|himes|anthropic|firmpac|ld=0|y24=0
+$500	500.00	S|himes|anthropic|all|ld=0|y24=0
+$500	500.00	S|himes|anthropic|all|ld=1|y24=0
+$500	500.00	S|himes|anthropic|all|ld=0|y24=1
+$500	500.00	S|himes|anthropic|all|ld=1|y24=1
+$0	0.00	A|himes|anthropic|in-kind or reimbursed
+$0	0.00	A|himes|anthropic|uncashed+refunded
+$2,000	2000.00	A|himes|anthropic|company PAC
+$0	0.00	S|moolenaar|anthropic|named|ld=0|y24=0
+$0	0.00	S|moolenaar|anthropic|other|ld=0|y24=0
+$0	0.00	S|moolenaar|anthropic|firmpac|ld=0|y24=0
+$0	0.00	S|moolenaar|anthropic|all|ld=0|y24=0
+$0	0.00	S|moolenaar|anthropic|all|ld=1|y24=0
+$0	0.00	S|moolenaar|anthropic|all|ld=0|y24=1
+$0	0.00	S|moolenaar|anthropic|all|ld=1|y24=1
+$0	0.00	A|moolenaar|anthropic|in-kind or reimbursed
+$0	0.00	A|moolenaar|anthropic|uncashed+refunded
+$0	0.00	A|moolenaar|anthropic|company PAC
+$0	0.00	S|khanna|anthropic|named|ld=0|y24=0
+$0	0.00	S|khanna|anthropic|other|ld=0|y24=0
+$0	0.00	S|khanna|anthropic|firmpac|ld=0|y24=0
+$0	0.00	S|khanna|anthropic|all|ld=0|y24=0
+$0	0.00	S|khanna|anthropic|all|ld=1|y24=0
+$0	0.00	S|khanna|anthropic|all|ld=0|y24=1
+$0	0.00	S|khanna|anthropic|all|ld=1|y24=1
+$0	0.00	A|khanna|anthropic|in-kind or reimbursed
+$0	0.00	A|khanna|anthropic|uncashed+refunded
+$0	0.00	A|khanna|anthropic|company PAC
+$0	0.00	S|scott|anthropic|named|ld=0|y24=0
+$1,500	1500.00	S|scott|anthropic|other|ld=0|y24=0
+$0	0.00	S|scott|anthropic|firmpac|ld=0|y24=0
+$1,500	1500.00	S|scott|anthropic|all|ld=0|y24=0
+$500	500.00	S|scott|anthropic|all|ld=1|y24=0
+$1,500	1500.00	S|scott|anthropic|all|ld=0|y24=1
+$500	500.00	S|scott|anthropic|all|ld=1|y24=1
+$0	0.00	A|scott|anthropic|in-kind or reimbursed
+$0	0.00	A|scott|anthropic|uncashed+refunded
+$0	0.00	A|scott|anthropic|company PAC
+$0	0.00	S|warren|anthropic|named|ld=0|y24=0
+$0	0.00	S|warren|anthropic|other|ld=0|y24=0
+$0	0.00	S|warren|anthropic|firmpac|ld=0|y24=0
+$0	0.00	S|warren|anthropic|all|ld=0|y24=0
+$0	0.00	S|warren|anthropic|all|ld=1|y24=0
+$0	0.00	S|warren|anthropic|all|ld=0|y24=1
+$0	0.00	S|warren|anthropic|all|ld=1|y24=1
+$0	0.00	A|warren|anthropic|in-kind or reimbursed
+$0	0.00	A|warren|anthropic|uncashed+refunded
+$0	0.00	A|warren|anthropic|company PAC
+$3,500	3500.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|named|ld=0|y24=0
+$6,000	6000.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|other|ld=0|y24=0
+$0	0.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|firmpac|ld=0|y24=0
+$9,500	9500.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|all|ld=0|y24=0
+$7,000	7000.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|all|ld=1|y24=0
+$9,500	9500.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|all|ld=0|y24=1
+$7,000	7000.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|all|ld=1|y24=1
+$0	0.00	A|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|in-kind or reimbursed
+$0	0.00	A|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|uncashed+refunded
+$8,000	8000.00	A|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|company PAC
+$1,500	1500.00	S|mast|nvidia|named|ld=0|y24=0
+$8,125	8125.00	S|mast|nvidia|other|ld=0|y24=0
+$4,500	4500.00	S|mast|nvidia|firmpac|ld=0|y24=0
+$14,125	14125.00	S|mast|nvidia|all|ld=0|y24=0
+$12,625	12625.00	S|mast|nvidia|all|ld=1|y24=0
+$14,125	14125.00	S|mast|nvidia|all|ld=0|y24=1
+$12,625	12625.00	S|mast|nvidia|all|ld=1|y24=1
+$0	0.00	A|mast|nvidia|in-kind or reimbursed
+$0	0.00	A|mast|nvidia|uncashed+refunded
+$0	0.00	A|mast|nvidia|company PAC
+$0	0.00	S|meeks|nvidia|named|ld=0|y24=0
+$13,650	13650.00	S|meeks|nvidia|other|ld=0|y24=0
+$1,000	1000.00	S|meeks|nvidia|firmpac|ld=0|y24=0
+$14,650	14650.00	S|meeks|nvidia|all|ld=0|y24=0
+$13,150	13150.00	S|meeks|nvidia|all|ld=1|y24=0
+$14,650	14650.00	S|meeks|nvidia|all|ld=0|y24=1
+$13,150	13150.00	S|meeks|nvidia|all|ld=1|y24=1
+$973.31	973.31	A|meeks|nvidia|in-kind or reimbursed
+$0	0.00	A|meeks|nvidia|uncashed+refunded
+$0	0.00	A|meeks|nvidia|company PAC
+$0	0.00	S|crawford|nvidia|named|ld=0|y24=0
+$1,500	1500.00	S|crawford|nvidia|other|ld=0|y24=0
+$0	0.00	S|crawford|nvidia|firmpac|ld=0|y24=0
+$1,500	1500.00	S|crawford|nvidia|all|ld=0|y24=0
+$1,500	1500.00	S|crawford|nvidia|all|ld=1|y24=0
+$1,000	1000.00	S|crawford|nvidia|all|ld=0|y24=1
+$1,000	1000.00	S|crawford|nvidia|all|ld=1|y24=1
+$0	0.00	A|crawford|nvidia|in-kind or reimbursed
+$0	0.00	A|crawford|nvidia|uncashed+refunded
+$0	0.00	A|crawford|nvidia|company PAC
+$0	0.00	S|himes|nvidia|named|ld=0|y24=0
+$1,000	1000.00	S|himes|nvidia|other|ld=0|y24=0
+$1,000	1000.00	S|himes|nvidia|firmpac|ld=0|y24=0
+$2,000	2000.00	S|himes|nvidia|all|ld=0|y24=0
+$2,000	2000.00	S|himes|nvidia|all|ld=1|y24=0
+$2,000	2000.00	S|himes|nvidia|all|ld=0|y24=1
+$2,000	2000.00	S|himes|nvidia|all|ld=1|y24=1
+$0	0.00	A|himes|nvidia|in-kind or reimbursed
+$1,000	1000.00	A|himes|nvidia|uncashed+refunded
+$0	0.00	A|himes|nvidia|company PAC
+$2,625	2625.00	S|moolenaar|nvidia|named|ld=0|y24=0
+$250	250.00	S|moolenaar|nvidia|other|ld=0|y24=0
+$0	0.00	S|moolenaar|nvidia|firmpac|ld=0|y24=0
+$2,875	2875.00	S|moolenaar|nvidia|all|ld=0|y24=0
+$2,875	2875.00	S|moolenaar|nvidia|all|ld=1|y24=0
+$2,875	2875.00	S|moolenaar|nvidia|all|ld=0|y24=1
+$2,875	2875.00	S|moolenaar|nvidia|all|ld=1|y24=1
+$0	0.00	A|moolenaar|nvidia|in-kind or reimbursed
+$0	0.00	A|moolenaar|nvidia|uncashed+refunded
+$0	0.00	A|moolenaar|nvidia|company PAC
+$0	0.00	S|khanna|nvidia|named|ld=0|y24=0
+$0	0.00	S|khanna|nvidia|other|ld=0|y24=0
+$0	0.00	S|khanna|nvidia|firmpac|ld=0|y24=0
+$0	0.00	S|khanna|nvidia|all|ld=0|y24=0
+$0	0.00	S|khanna|nvidia|all|ld=1|y24=0
+$0	0.00	S|khanna|nvidia|all|ld=0|y24=1
+$0	0.00	S|khanna|nvidia|all|ld=1|y24=1
+$0	0.00	A|khanna|nvidia|in-kind or reimbursed
+$0	0.00	A|khanna|nvidia|uncashed+refunded
+$0	0.00	A|khanna|nvidia|company PAC
+$2,500	2500.00	S|scott|nvidia|named|ld=0|y24=0
+$23,000	23000.00	S|scott|nvidia|other|ld=0|y24=0
+$2,500	2500.00	S|scott|nvidia|firmpac|ld=0|y24=0
+$28,000	28000.00	S|scott|nvidia|all|ld=0|y24=0
+$5,000	5000.00	S|scott|nvidia|all|ld=1|y24=0
+$27,000	27000.00	S|scott|nvidia|all|ld=0|y24=1
+$4,000	4000.00	S|scott|nvidia|all|ld=1|y24=1
+$0	0.00	A|scott|nvidia|in-kind or reimbursed
+$0	0.00	A|scott|nvidia|uncashed+refunded
+$0	0.00	A|scott|nvidia|company PAC
+$0	0.00	S|warren|nvidia|named|ld=0|y24=0
+$0	0.00	S|warren|nvidia|other|ld=0|y24=0
+$0	0.00	S|warren|nvidia|firmpac|ld=0|y24=0
+$0	0.00	S|warren|nvidia|all|ld=0|y24=0
+$0	0.00	S|warren|nvidia|all|ld=1|y24=0
+$0	0.00	S|warren|nvidia|all|ld=0|y24=1
+$0	0.00	S|warren|nvidia|all|ld=1|y24=1
+$0	0.00	A|warren|nvidia|in-kind or reimbursed
+$0	0.00	A|warren|nvidia|uncashed+refunded
+$0	0.00	A|warren|nvidia|company PAC
+$6,625	6625.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|named|ld=0|y24=0
+$47,525	47525.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|other|ld=0|y24=0
+$9,000	9000.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|firmpac|ld=0|y24=0
+$63,150	63150.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|all|ld=0|y24=0
+$37,150	37150.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|all|ld=1|y24=0
+$61,650	61650.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|all|ld=0|y24=1
+$35,650	35650.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|all|ld=1|y24=1
+$973.31	973.31	A|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|in-kind or reimbursed
+$1,000	1000.00	A|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|uncashed+refunded
+$0	0.00	A|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|company PAC
+$1,000.00	1000.00	R|mast|MATTHEW B. KEELEN|2025-08-04
+$1,000	1000	Q|mast|MATTHEW B. KEELEN|2025-08-04
+$1,000	1000	Q|mast|MATTHEW B. KEELEN|2025-08-04
+$1,000	1000	Q|mast|MATTHEW B. KEELEN|2025-08-04
+$2,500.00	2500.00	R|mast|ANTHROPIC PBC POLITICAL ACTION COMMITTEE (ANTHROPAC)|2026-07-07
+$973.31	973.31	R|meeks|BGR GOVERNMENT AFFAIRS (organization report)|2026-04-17
+$973.00	973.00	Q|meeks|BGR GOVERNMENT AFFAIRS (organization report)|2026-04-17
+$2,500.00	2500.00	R|meeks|ANTHROPIC (organization report)|2026-06-29
+$1,000.00	1000.00	R|crawford|ANTHROPIC PBC POLITICAL ACTION COMMITTEE (ANTHROPAC)|2026-07-07
+$1,000.00	1000.00	R|himes|BHFS-E PC PAC (Brownstein Hyatt Farber Schreck PAC)|2025-09-02
+$1,000.00	-1000.00	Q|himes|BHFS-E PC PAC (Brownstein Hyatt Farber Schreck PAC)|2025-09-02
+$2,000.00	2000.00	R|himes|ANTHROPIC PBC POLITICAL ACTION COMMITTEE|2026-09-25
+$5,000.00	5000.00	R|mast|EDWARD RANDALL ROYCE|2025-05-22
+$125.00	125.00	R|mast|ADAM STEINMETZ|2025-11-20
+$973.31	973.31	R|meeks|BGR GOVERNMENT AFFAIRS (organization report)|2026-04-17
+$1,000.00	1000.00	R|himes|BROWNSTEIN HYATT FARBER SCHRECK, LLP (organization report)|2023-09-18
+$500.00	500.00	R|moolenaar|TRIPP MCKEMEY|2024-04-10
+$3,971.85	3971.85	R|moolenaar|BGR GOVERNMENT AFFAIRS (organization report)|2024-07-29
+$5,000.00	5000.00	R|scott|NORMAN BROWNSTEIN|2023-05-23
+$900.00	900.00	R|scott|NORMAN BROWNSTEIN|2023-09-20
+$973.00	973.00	P|1994519|172
+$450.00	450.00	P|1959155|2489
+$1,000.00	1000.00	R|meeks|BHFS-E PC PAC (Brownstein Hyatt Farber Schreck PAC)|2026-09-24
+$12,625	12625.00	S|mast|nvidia|all|ld=1|y24=0
+$14,125	14125.00	S|mast|nvidia|all|ld=0|y24=0
+$1,500	1500.00	S|mast|nvidia|named|ld=1|y24=0
+$13,150	13150.00	S|meeks|nvidia|all|ld=1|y24=0
+$14,650	14650.00	S|meeks|nvidia|all|ld=0|y24=0
+$0	0.00	S|meeks|anthropic|all|ld=1|y24=0
+$1,500	1500.00	S|meeks|anthropic|all|ld=0|y24=0
+$1,000	1000.00	S|crawford|nvidia|all|ld=1|y24=1
+$1,500	1500.00	S|crawford|nvidia|all|ld=1|y24=0
+$6,000	6000.00	S|crawford|anthropic|all|ld=1|y24=0
+$3,500	3500.00	S|crawford|anthropic|named|ld=1|y24=0
+$2,000	2000.00	S|himes|nvidia|all|ld=1|y24=0
+$500	500.00	S|himes|anthropic|all|ld=1|y24=0
+$2,875	2875.00	S|moolenaar|nvidia|all|ld=1|y24=0
+$2,625	2625.00	S|moolenaar|nvidia|named|ld=1|y24=0
+$4,000	4000.00	S|scott|nvidia|all|ld=1|y24=1
+$28,000	28000.00	S|scott|nvidia|all|ld=0|y24=0
+$2,500	2500.00	S|scott|nvidia|named|ld=1|y24=0
+$500	500.00	S|scott|anthropic|all|ld=1|y24=0
+$1,500	1500.00	S|scott|anthropic|all|ld=0|y24=0
+$35,650	35650.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|all|ld=1|y24=1
+$63,150	63150.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|all|ld=0|y24=0
+$6,625	6625.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|nvidia|named|ld=1|y24=0
+$7,000	7000.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|all|ld=1|y24=0
+$9,500	9500.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|all|ld=0|y24=0
+$3,500	3500.00	S|mast+meeks+crawford+himes+moolenaar+khanna+scott+warren|anthropic|named|ld=1|y24=0

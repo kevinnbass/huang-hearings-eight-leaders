@@ -1,0 +1,19 @@
+C1	totals agree three ways and with rankings.tsv	PASS	0	caught	
+C2	every printed number registered and re-derived	PASS	0	caught	
+C3	quotations word for word in saved pages or posts	PASS	0	caught	
+C4	no street address, email or phone	PASS	0	caught	
+C5	card count <= 20; PNGs 1290 wide, <= 3300 tall, newer than HTML	PASS	0	caught	
+C6	headlines equal story.tsv	PASS	0	caught	
+C7	timeline dots: one per gift, sums equal totals, rings = joint; one mark per lobbying report	PASS	0	caught	
+C8	where-it-ended-up bars equal where.tsv and the totals	PASS	0	caught	
+C9	contact and landmark passages on their pages	PASS	0	caught	
+C10	the posts stance column is never read	PASS	0	caught	
+C11	no giver named on any card	PASS	0	caught	
+C12	bill report counts on the either-chamber rule	PASS	0	caught	
+C13	every full date printed is in the tables	PASS	0	caught	
+C14	no headline sets money beside a sequence word	PASS	0	caught	
+C15	no "hearings" anywhere (header, labels, text); Dec. 1 is an interview, Dec. 3 a hearing	PASS	0	caught	
+C16	nothing written outside the output folder	PASS	0	caught	
+C17	cut quotations open or close with an ellipsis (headlines too)	PASS	0	caught	
+C18	footer "Independently audited; v2." only with one disposition per non-confirmed v1 finding	PASS	0	caught	
+checks: 18, FAIL 0

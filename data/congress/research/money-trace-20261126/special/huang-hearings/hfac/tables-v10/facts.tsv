@@ -1,0 +1,254 @@
+key	value	how
+mast_usd	57000.0	sum gifts.tsv usd, member=mast
+mast_gifts	10	rows gifts.tsv member=mast
+mast_people	7	distinct person_key gifts.tsv member=mast
+mast_rank	10	ranks.tsv rank_counted
+mast_jfc_usd	17000.0	gifts to his joint fundraising committee
+mast_first	2025-10-06	first gift date
+mast_last	2026-05-11	last gift date
+mast_largest	15000.0	largest gift
+mast_to_campaign	49000.0	where_ended.tsv Mast for Congress
+mast_to_lpac	5000.0	where_ended.tsv Valor PAC
+mast_to_party	3000.0	where_ended.tsv NRCC
+mast_pac	2500.0	anthropac.tsv
+mast_pac_date	2026-07-07	anthropac.tsv
+meeks_usd	53000.0	sum gifts.tsv usd, member=meeks
+meeks_gifts	11	rows gifts.tsv member=meeks
+meeks_people	7	distinct person_key gifts.tsv member=meeks
+meeks_rank	13	ranks.tsv rank_counted
+meeks_jfc_usd	25000.0	gifts to his joint fundraising committee
+meeks_first	2025-10-10	first gift date
+meeks_last	2026-06-29	last gift date
+meeks_largest	8500.0	largest gift
+meeks_to_campaign	38500.0	where_ended.tsv Friends for Gregory Meeks
+meeks_to_lpac	14500.0	where_ended.tsv Build America PAC
+meeks_pac	2500.0	anthropac.tsv
+meeks_pac_date	2026-06-29	anthropac.tsv
+house_n	433	ranks.tsv printed_rank_text
+pair_usd	110000.0	sum of both
+pair_gifts	21	sum of both
+pair_people	13	distinct person_key over both
+both_people	1	gave to both
+mast_win_usd	52000.0	Mast gifts 2026-04-29..2026-05-11
+mast_win_gifts	9	count
+mast_win_people	7	people
+mast_win_days	13	days, both ends counted
+mast_may4_usd	24000.0	Mast gifts dated 2026-05-04
+mast_may4_gifts	3	count
+mast_before_win_usd	5000.0	Mast gifts before the run
+meeks_oct_usd	28000.0	Meeks gifts dated 2025-10
+meeks_jun_usd	25000.0	Meeks gifts dated 2026-06
+meeks_oct_gifts	8	count
+meeks_jun_gifts	3	count
+pair_first	2025-10-06	first gift to either
+roundtable_days	209	days from the Amodei roundtable to the first gift
+givers_other_n	8	givers.tsv other_leaders_n > 0
+ziegler_leaders	6	Ziegler: other leaders + Mast + Meeks
+other_to_himes	20500.0	givers.tsv other_leaders_detail
+other_to_khanna	21500.0	givers.tsv other_leaders_detail
+other_to_moolenaar	28000.0	givers.tsv other_leaders_detail
+other_to_scott	46000.0	givers.tsv other_leaders_detail
+other_to_crawford	42000.0	givers.tsv other_leaders_detail
+hr6875_anthropic	8	bill_reports.tsv
+hr6875_anthropic_inhouse	3	bill_reports.tsv
+hr6875_anthropic_outside	5	bill_reports.tsv
+hr6875_nvidia	6	bill_reports.tsv
+hr6875_nvidia_inhouse	3	bill_reports.tsv
+hr6875_nvidia_outside	3	bill_reports.tsv
+hr3447_anthropic	3	bill_reports.tsv
+hr3447_anthropic_inhouse	0	bill_reports.tsv
+hr3447_anthropic_outside	3	bill_reports.tsv
+hr3447_nvidia	11	bill_reports.tsv
+hr3447_nvidia_inhouse	6	bill_reports.tsv
+hr3447_nvidia_outside	5	bill_reports.tsv
+hr8170_anthropic	5	bill_reports.tsv
+hr8170_anthropic_inhouse	2	bill_reports.tsv
+hr8170_anthropic_outside	3	bill_reports.tsv
+hr8170_nvidia	0	bill_reports.tsv
+hr8170_nvidia_inhouse	0	bill_reports.tsv
+hr8170_nvidia_outside	0	bill_reports.tsv
+hr2683_anthropic	0	bill_reports.tsv
+hr2683_anthropic_inhouse	0	bill_reports.tsv
+hr2683_anthropic_outside	0	bill_reports.tsv
+hr2683_nvidia	5	bill_reports.tsv
+hr2683_nvidia_inhouse	3	bill_reports.tsv
+hr2683_nvidia_outside	2	bill_reports.tsv
+hr6879_anthropic	0	bill_reports.tsv
+hr6879_anthropic_inhouse	0	bill_reports.tsv
+hr6879_anthropic_outside	0	bill_reports.tsv
+hr6879_nvidia	0	bill_reports.tsv
+hr6879_nvidia_inhouse	0	bill_reports.tsv
+hr6879_nvidia_outside	0	bill_reports.tsv
+three_anthropic	8	distinct reports naming any of H.R. 6875, 3447, 8170
+three_nvidia	11	distinct reports naming any of H.R. 6875, 3447, 8170
+approved_n	4	committee_votes.tsv rows
+approved_named_n	3	approved bills named, companion rule
+hr6875_vote	42–2	committee_votes.tsv
+hr6875_date	2026-01-21	committee_votes.tsv
+hr3447_vote	42–0	committee_votes.tsv
+hr3447_date	2026-03-26	committee_votes.tsv
+hr8170_vote	36–8	committee_votes.tsv
+hr8170_date	2026-04-22	committee_votes.tsv
+hr2683_vote	51–0	committee_votes.tsv
+hr2683_date	2025-04-09	committee_votes.tsv
+mast_posts_huang	2	posts_huang.tsv counted=yes
+meeks_posts_huang	3	posts_huang.tsv counted=yes
+posts_first	2026-10-27	posts_span.tsv
+posts_last	2026-11-26	posts_span.tsv
+landmarks_n	14	landmarks.tsv rows
+hr6875_report_dates_n	8	hr6875_report_dates.tsv rows
+ad_start	2026-08-19	pfa_ad_mast.tsv
+ad_end	2026-09-02	pfa_ad_mast.tsv
+ad_days	15	pfa_ad_mast.tsv (Google count)
+ad_min	20000.0	pfa_ad_mast.tsv
+ad_max	25000.0	pfa_ad_mast.tsv
+ad_zips	38	pfa_ad_mast.tsv
+tv_stations_n	5	pfa_tv_mast.tsv stations with an order
+tv_ordered_n	6	pfa_tv_mast.tsv orders, spots
+tv_ordered_usd	7325.0	orders, gross
+tv_aired_n	5	pfa_tv_mast.tsv invoices, spot lines
+tv_aired_usd	5725.0	invoices, gross
+tv_first_air	2026-08-23	earliest invoice airing
+tv_last_air	2026-08-30	latest invoice airing
+ad_zips_in	38	pfa_ad_zips_cd.tsv in_fl21=yes
+ad_zips_whole	27	pfa_ad_zips_cd.tsv wholly_fl21=yes
+pfa_stated_n	12	pfa_release_list.tsv stated_n (the release says 12)
+pfa_listed_n	11	pfa_release_list.tsv rows (names listed)
+repo_mast_usd	43000.0	reconcile_repo.tsv repository
+repo_mast_people	5	reconcile_repo.tsv
+swap_lines	4	lines in this set only
+swap_usd	14000.0	their dollars
+win_members_n	33	window_members.tsv rows
+win_next_usd	29000.0	window_members.tsv second row
+win_next_name	Adam Smith	window_members.tsv second row
+pac_first_date	2026-06-29	anthropac_dates_census.tsv
+pac_first_n	7	anthropac_first_day.tsv rows
+pac_first_names	Tom Barrett, Bill Huizenga, Gregory W. Meeks, Blake D. Moore, Patty Murray, Jay Obernolte, Rudy Yakym III	anthropac_first_day.tsv names
+hr6875_a_either	8	bill_reports_companion.tsv either
+hr6875_a_inhouse	3	companion rule, in-house
+hr6875_a_outside	5	companion rule, outside
+hr6875_a_componly	0	reports naming only the companion
+hr3447_a_either	5	bill_reports_companion.tsv either
+hr3447_a_inhouse	2	companion rule, in-house
+hr3447_a_outside	3	companion rule, outside
+hr3447_a_componly	2	reports naming only the companion
+hr8170_a_either	5	bill_reports_companion.tsv either
+hr8170_a_inhouse	2	companion rule, in-house
+hr8170_a_outside	3	companion rule, outside
+hr8170_a_componly	0	reports naming only the companion
+hr2683_a_either	0	bill_reports_companion.tsv either
+hr2683_a_inhouse	0	companion rule, in-house
+hr2683_a_outside	0	companion rule, outside
+hr2683_a_componly	0	reports naming only the companion
+hr6879_a_either	0	bill_reports_companion.tsv either
+hr6879_a_inhouse	0	companion rule, in-house
+hr6879_a_outside	0	companion rule, outside
+hr6879_a_componly	0	reports naming only the companion
+three_a_either	8	distinct reports naming any of the three or its companion
+win_house_n	20	window_house.tsv rows (House members with gifts dated in the 13 days)
+win_house_next_usd	29000.0	window_house.tsv second row
+win_house_next_name	Adam Smith	window_house.tsv second row
+pac_jun29_n	13	anthropac_jun29.tsv rows (the PAC's report, gifts dated June 29, 2026)
+pac_jun29_members	7	kind=member
+pac_jun29_other	6	kind=other committee
+nrcc_memo_usd	3000.0	nrcc_memo_mast.tsv (FEC file 2000696 memo line)
+nvidia_lines	0	nvidia_gifts_check.tsv
+six_committees_n	6	nvidia_gifts_check.tsv rows
+hr6875_n_either	6	nvidia_bill_reports.tsv either
+hr3447_n_either	11	nvidia_bill_reports.tsv either
+hr8170_n_either	0	nvidia_bill_reports.tsv either
+hr2683_n_either	5	nvidia_bill_reports.tsv either
+hr6879_n_either	0	nvidia_bill_reports.tsv either
+three_n_either	11	distinct Nvidia reports naming any of the first three or its companion
+nv_approved_named_n	3	approved bills Nvidia reports name
+both_approved_named_n	2	approved bills both companies' reports name
+nv_mast_usd	0.0	nvidia_side.tsv nvidia_usd (N by_member.tsv)
+nv_mast_people	0	nvidia_side.tsv
+nv_meeks_usd	0.0	nvidia_side.tsv nvidia_usd (N by_member.tsv)
+nv_meeks_people	0	nvidia_side.tsv
+conduit_through	2026-10-14	conduit_reports.tsv: latest coverage date, both conduits
+nvpac_form1	2026-08-27	nvpac.tsv form1_date (FEC file 2009877)
+nvpac_through	2026-09-30	nvpac.tsv report_through (FEC file 2022059)
+nvpac_gifts	0	nvpac.tsv Schedule B gift lines
+sia_mast_usd	3500.0	trade_pac_gifts.tsv sia mast
+sia_mast_n	2	count
+sia_mast_d1	2025-10-28	trade_pac_gifts.tsv
+sia_mast_d2	2026-04-28	trade_pac_gifts.tsv
+sia_meeks_usd	2500.0	trade_pac_gifts.tsv sia meeks
+sia_meeks_n	1	count
+sia_meeks_date	2026-05-07	trade_pac_gifts.tsv
+sia_meeks_receipt	2026-05-20	trade_pac_gifts.tsv receipt_date
+iti_mast_usd	1000.0	trade_pac_gifts.tsv iti mast
+iti_mast_date	2025-12-30	trade_pac_gifts.tsv
+technet_gifts	0	trade_groups.tsv technet
+lists_saved	2026-11-14	trade_groups.tsv list_saved
+lob_mast_a_total	0.0	lobbyists.tsv mast anthropic_total_usd
+lob_mast_a_named	0.0	lobbyists.tsv mast anthropic_named_usd
+lob_mast_a_other	0.0	lobbyists.tsv mast anthropic_other_usd
+lob_mast_a_firmpac	0.0	lobbyists.tsv mast anthropic_firmpac_usd
+lob_mast_a_ld203	0.0	lobbyists.tsv mast anthropic_lobbyist_reports_basis_usd
+lob_mast_a_committee	0.0	lobbyists.tsv mast anthropic_committee_reports_only_usd
+lob_mast_a_f24	0.0	lobbyists.tsv mast anthropic_from2024_total_usd
+lob_mast_a_f24ld203	0.0	lobbyists.tsv mast anthropic_from2024_lobbyist_reports_basis_usd
+lob_mast_a_withcomm	0.0	lobbyists.tsv mast anthropic_with_committee_reports_usd
+lob_mast_a_gifts	0	lobbyists.tsv mast anthropic_total_gifts
+lob_mast_a_min	0.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
+lob_mast_a_people	0	distinct lobbyists counted (firm PACs apart)
+lob_mast_a_named_people	0	distinct lobbyists named for the company that quarter
+lob_mast_n_total	14125.0	lobbyists.tsv mast nvidia_total_usd
+lob_mast_n_named	1500.0	lobbyists.tsv mast nvidia_named_usd
+lob_mast_n_other	8125.0	lobbyists.tsv mast nvidia_other_usd
+lob_mast_n_firmpac	4500.0	lobbyists.tsv mast nvidia_firmpac_usd
+lob_mast_n_ld203	12625.0	lobbyists.tsv mast nvidia_lobbyist_reports_basis_usd
+lob_mast_n_committee	1500.0	lobbyists.tsv mast nvidia_committee_reports_only_usd
+lob_mast_n_f24	14125.0	lobbyists.tsv mast nvidia_from2024_total_usd
+lob_mast_n_f24ld203	12625.0	lobbyists.tsv mast nvidia_from2024_lobbyist_reports_basis_usd
+lob_mast_n_withcomm	14125.0	lobbyists.tsv mast nvidia_with_committee_reports_usd
+lob_mast_n_gifts	18	lobbyists.tsv mast nvidia_total_gifts
+lob_mast_n_min	12625.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
+lob_mast_n_people	15	distinct lobbyists counted (firm PACs apart)
+lob_mast_n_named_people	3	distinct lobbyists named for the company that quarter
+lob_meeks_a_total	1500.0	lobbyists.tsv meeks anthropic_total_usd
+lob_meeks_a_named	0.0	lobbyists.tsv meeks anthropic_named_usd
+lob_meeks_a_other	1500.0	lobbyists.tsv meeks anthropic_other_usd
+lob_meeks_a_firmpac	0.0	lobbyists.tsv meeks anthropic_firmpac_usd
+lob_meeks_a_ld203	0.0	lobbyists.tsv meeks anthropic_lobbyist_reports_basis_usd
+lob_meeks_a_committee	1500.0	lobbyists.tsv meeks anthropic_committee_reports_only_usd
+lob_meeks_a_f24	1500.0	lobbyists.tsv meeks anthropic_from2024_total_usd
+lob_meeks_a_f24ld203	0.0	lobbyists.tsv meeks anthropic_from2024_lobbyist_reports_basis_usd
+lob_meeks_a_withcomm	1500.0	lobbyists.tsv meeks anthropic_with_committee_reports_usd
+lob_meeks_a_gifts	2	lobbyists.tsv meeks anthropic_total_gifts
+lob_meeks_a_min	0.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
+lob_meeks_a_people	2	distinct lobbyists counted (firm PACs apart)
+lob_meeks_a_named_people	0	distinct lobbyists named for the company that quarter
+lob_meeks_n_total	14650.0	lobbyists.tsv meeks nvidia_total_usd
+lob_meeks_n_named	0.0	lobbyists.tsv meeks nvidia_named_usd
+lob_meeks_n_other	13650.0	lobbyists.tsv meeks nvidia_other_usd
+lob_meeks_n_firmpac	1000.0	lobbyists.tsv meeks nvidia_firmpac_usd
+lob_meeks_n_ld203	13150.0	lobbyists.tsv meeks nvidia_lobbyist_reports_basis_usd
+lob_meeks_n_committee	1500.0	lobbyists.tsv meeks nvidia_committee_reports_only_usd
+lob_meeks_n_f24	14650.0	lobbyists.tsv meeks nvidia_from2024_total_usd
+lob_meeks_n_f24ld203	13150.0	lobbyists.tsv meeks nvidia_from2024_lobbyist_reports_basis_usd
+lob_meeks_n_withcomm	14650.0	lobbyists.tsv meeks nvidia_with_committee_reports_usd
+lob_meeks_n_gifts	18	lobbyists.tsv meeks nvidia_total_gifts
+lob_meeks_n_min	13150.0	the smallest of the measurement's bases (own reports alone; with the committees' reports; from 2023 or 2024)
+lob_meeks_n_people	13	distinct lobbyists counted (firm PACs apart)
+lob_meeks_n_named_people	0	distinct lobbyists named for the company that quarter
+lob_nv_floor	12500.0	largest multiple of 500 below the smaller Nvidia-side sum on every basis (by_member.tsv)
+lob_people_all	30	lobbyists counted for either company, both members
+lob_named_all	3	of them, named for that company
+lob_before_reg_usd	1000.0	lobbyists_rows.tsv: the one gift dated before its firm's registration (by the committee's date, rule R199), not counted
+cov_mast_rep_min	2026-10-14	L coverage.tsv: earliest report coverage end of the member's committees
+cov_mast_rep_max	2026-10-14	L coverage.tsv: latest report coverage end
+cov_mast_notice	2026-10-29	L coverage.tsv: last 48-hour notice line date
+cov_meeks_rep_min	2026-09-30	L coverage.tsv: earliest report coverage end of the member's committees
+cov_meeks_rep_max	2026-10-14	L coverage.tsv: latest report coverage end
+cov_meeks_notice	2026-10-30	L coverage.tsv: last 48-hour notice line date
+empdiff_gifts	1	employer_sources.tsv: counted gifts (one conduit earmark each) whose sources differ
+empdiff_usd	7000.0	employer_sources.tsv: the committee lines of that gift
+empdiff_date	2025-10-25	employer_sources.tsv date
+empdiff_conduit_emp	OPENAI	employer_sources.tsv conduit_employers
+empdiff_member	meeks	employer_sources.tsv member
+empdiff_giver	MARKOV,TODOR	employer_sources.tsv giver
+lob_confirm_n	38	lobbyists_confirm.tsv rows (every counted line re-read)
+meeks_letter_date	2025-07-28	quotes.tsv row 7 date (Meeks-Krishnamoorthi letter)

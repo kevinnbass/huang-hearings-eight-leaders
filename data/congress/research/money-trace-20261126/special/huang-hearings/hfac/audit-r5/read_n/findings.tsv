@@ -1,0 +1,108 @@
+key	card	element	card_value	source_value	source	verdict	note
+hfac	1	headline total	$110,000	57,000+53,000=110,000	filings C00632257/2043226,1932456; C00583161/1989553; C00430991/1939817; C00833319/2025484 (SA lines re-read)	confirmed	
+hfac	1	headline Nvidia none	none	0 Nvidia lines in 6 committees (55 reports scanned) and 18 ActBlue/WinRed reports (Jan 2025-Oct 14 2026); control: 7 Anthropic earmark lines found in ActBlue	filings/<6 ids>/*.fec; fec-efile-bulk ActBlue 1909062..2038132, WinRed 1945557..2038450	confirmed	
+hfac	1	Mast total / people / gifts	$57,000; 7 people; 10 gifts	57,000; 7; 10	Mast for Congress 1932456 l.692, 2043226 l.177,406,885,886,890,2119,2120; Mast Victory 1989553 l.34,43	confirmed	
+hfac	1	Mast date span	Oct. 6, 2025 to May 11, 2026	2025-10-06 .. 2026-05-11	same	confirmed	
+hfac	1	Mast rank	#10 of all 433	rank_counted 10 among 433 House non-candidates	rankings.tsv (recomputed sort)	confirmed	
+hfac	1	Mast where ended	campaign $49,000; leadership PAC $5,000; NRCC $3,000	49,000 / 5,000 (Valor PAC 1989313 l.24) / 3,000 (NRCC 2000696 l.56447 memo)	Mast for Congress 2043226 SA12 l.2647,2656,2657; Valor 1989313; NRCC 2000696	confirmed	
+hfac	1	Mast AnthroPAC	$2,500, reported sent July 7, 2026	SB23 2026-07-07 $2,500 (receipt 2026-07-29 in 2004593 l.956)	AnthroPAC 2007147 (C00946111)	confirmed	
+hfac	1	Meeks total / people / gifts	$53,000; 7 people; 11 gifts	53,000; 7; 11	Friends for Meeks 1939817 l.14-66; Meeks Victory 2025484 l.68,72,84	confirmed	
+hfac	1	Meeks date span	Oct. 10, 2025 to June 29, 2026	2025-10-10 .. 2026-06-29	same	confirmed	
+hfac	1	Meeks rank	#13 of all 433	13	rankings.tsv	confirmed	
+hfac	1	Meeks where ended	campaign $38,500; leadership PAC $14,500	28,000+3x3,500=38,500; Build America PAC 4,500+5,000+5,000=14,500	C00430991 2046473 l.507,509,518; C00377143 2013052 l.11,13,15	confirmed	
+hfac	1	Meeks AnthroPAC	$2,500, reported sent June 29, 2026	SB23 2026-06-29 $2,500; campaign SA11C 2026-07-14	AnthroPAC 1999114 l.95; C00430991 2046473 l.389	confirmed	
+hfac	1	Nov. 12 letter quotes	appear for a closed-door, transcribed interview on December 1, 2026 / or a subpoena will be issued / confirm by Nov. 13	verbatim; Nov. 13 8 p.m.; signed Mast, Moolenaar, Crawford	pages/hfac-letter-huang-20261112.ocr.txt	confirmed	
+hfac	1	8-K dates	resignation accepted Nov. 11; reinstated Nov. 22	Nov. 11, 2026 accepted resignation as President, CEO and member of the Board; Nov. 22 reinstated	pages/nvda-20261111-8k.htm, nvda-20261122-8k.htm	confirmed	
+hfac	1	Nov. 23 confirmation	three chairmen said Huang had confirmed	statement Nov. 23, 2026	pages/hfac-huang-reinstatement-20261123.html	confirmed	
+hfac	1	Nvidia employer window	through Oct. 14, 2026	committees 12G reports to Oct. 14 (Meeks Victory JFC last report to Sept. 30; conduit reports to Oct. 14)	index.tsv	confirmed	minor: one of six committees (Meeks Victory) files quarterly, last coverage Sept. 30; conduits cover it to Oct. 14
+hfac	1	NVPAC	registered Aug. 27, reported none through Sept. 30	Form 1 2026-08-27; Q3 report only SB21b fees (15 lines), no SB23	pages/fec-nvpac-2009877.fec, 2022059.fec	confirmed	
+hfac	1	occupation-field lines	four of Mast lines ($14,000)	Ziegler x2, Johnston x2 = 14,000 with ANTHROPIC in occupation field	2043226 l.885,886,2119,2120	confirmed	
+hfac	1	small-gift sentence	must list by name only once gifts pass $200	11 CFR 104.3(a)(4): aggregate in excess of $200 per election cycle (authorized committee); conduits itemize earmarks of $200 or less	pages/ecfr-11cfr104.3.html; fec-help-pac-earmarked-contributions.html	confirmed	
+hfac	1	Dec. 1 wording	closed-door interview, not hearing	no use of hearing for Dec. 1	card text	confirmed	
+hfac	2	headline $52,000 of $57,000 in 13 days	$52,000; Apr. 29-May 11, 2026; 13 days	9 gifts dated 2026-04-29..05-11 = 52,000; 13 days inclusive	gifts above	confirmed	
+hfac	2	headline no other House member over $29,000	none over $29,000	next: Adam Smith 29,000.00 (not over)	members.sqlite gifts_card date window, House non-candidates	confirmed	
+hfac	2	footnote count of House members	20 had such gifts	20 House non-candidate members (Mast..Salazar); Wiener (candidate) excluded	members.sqlite gifts_card + rankings.tsv chamber/is_candidate	confirmed	
+hfac	2	figure gift dots	23 dots sum Mast 57,000 / Meeks 53,000	sum data-usd: 57,000 and 53,000; positions within 1 day of dates (axis Feb 1 2025=48, 0.5065 px/day)	card svg	confirmed	
+hfac	2	figure PAC squares	Mast July 7, Meeks June 29	x centers 311.9 (Jul 7) and 307.9 (Jun 29)	card svg	confirmed	
+hfac	2	landmarks 1-14 dates and positions	Mar 11 2025 ... Dec 1 2026	each marker within 1 day; report markers at 6 distinct posting dates Apr 19,20; Jul 19,20; Oct 18,20	LD-2 dt_posted (lobbyists-both raw/filings); pages/*	confirmed	
+hfac	2	landmark 5 span	April 19-Oct. 20, 2026, Anthropic reports name H.R. 6875	8 reports posted 2026-04-19 .. 2026-10-20	raw/filings anthropic-2026-*.json	confirmed	
+hfac	2	landmark 3	Dec. 18, 2025 Mast files H.R. 6875; Meeks files H.R. 6879	both introducedDate 2025-12-18	BILLSTATUS-119hr6875.xml, hr6879.xml	confirmed	
+hfac	2	landmark 4	Jan. 21, 2026 approved; Meeks cosponsors	ordered reported 42-2 2026-01-21; Meeks sponsorshipDate 2026-01-21	BILLSTATUS-119hr6875.xml	confirmed	
+hfac	2	landmark 11	Nov. 4 letter released Nov. 5: briefing Nov. 18	letter dated Nov. 4; release Nov. 5; Nov. 18 briefing	pages/hfac-letter-huang-20261104.txt; hfac-huang-request-20261105.html	confirmed	
+hfac	3	row Daniel Ziegler	Mast 7,000; Meeks 7,000; also Crawford, Moolenaar, Khanna, Tim Scott	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Peter Lofgren	Mast 7,000; Meeks -; also Crawford, Moolenaar, Khanna, Tim Scott	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Tao Lin	Mast -; Meeks 7,000; also Moolenaar, Khanna, Tim Scott	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Steven Bills	Mast -; Meeks 7,000; also Himes, Khanna	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Michael Lucy	Mast -; Meeks 8,500; also Himes	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Trenton Bricken	Mast 7,000; Meeks -; also Moolenaar	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Scott Johnston	Mast 7,000; Meeks -; also Tim Scott	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Todor Markov	Mast -; Meeks 7,000; also Tim Scott	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Rishi Gupta	Mast 15,000; Meeks -; also -	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Ross Nordby	Mast -; Meeks 8,500; also -	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Raphael Lee	Mast -; Meeks 8,000; also -	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Carson Denison	Mast 7,000; Meeks -; also -	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	row Andrew Jones	Mast 7,000; Meeks -; also -	same	committee SA lines above; members.sqlite gifts_card by person_key for crawford, himes, moolenaar, khanna, scott, warren	confirmed	
+hfac	3	headline 9 of 13	9 of the 13 givers	9	same	confirmed	
+hfac	3	Ziegler 6 of eight	6 of the eight leaders	Mast, Meeks, Crawford, Moolenaar, Khanna, Scott	same	confirmed	
+hfac	3	job titles as filed	e.g. MACHINE LEARNING RESEARCHER, Technical Staff	match Mast/Meeks filings (Ziegler title from Mast filing)	filings	confirmed	
+hfac	4	headline two waves	$28,000 Oct. 2025; $25,000 June 29, 2026; PAC $2,500 same day	28,000 (Oct 10-28, 2025); 25,000 (2026-06-29); AnthroPAC SB23 2026-06-29	filings above	confirmed	
+hfac	4	Mast list 10 rows	dates, names, amounts	all 10 match SA dates/amounts; joint rows Gupta 15,000, Lofgren 2,000	filings above	confirmed	
+hfac	4	Meeks list 12 rows	dates, names, amounts	all 11 gifts match; PAC row July 14 receipt	filings above	confirmed	
+hfac	4	AnthroPAC first date and 13 gifts	June 29, 2026 first; 13 gifts; 7 members; 6 committees	earliest SB23 date 2026-06-29 (only 2026-05-29 lines are interest/merchant fee); 13 SB23 that day; names match	filings/C00946111/*.fec (all 7 reports)	confirmed	
+hfac	4	NRCC share	$3,000 to NRCC as its share	NRCC SA12 memo 2026-05-04 $3,000 JFC ATTRIB: MAST VICTORY COMMITTEE	NRCC 2000696 l.56447	confirmed	
+hfac	4	SIA PAC	Mast $3,500 (two gifts); Meeks $2,500 (May 7, 2026)	SIA SB23 Mast 2025-10-28 $1,000 and 2026-04-28 $2,500; Meeks 2026-05-07 $2,500	pages/fec-siapac-1925030, 1976467, 1983907	confirmed	
+hfac	4	ITI PAC	Mast $1,000	SB23 2025-12-30 $1,000; Meeks none	pages/fec-itipac-1942128.fec; committee scans	confirmed	
+hfac	4	TechNet PAC	gave neither	no TechNet line in six committees	filings scan	confirmed	
+hfac	4	member lists	SIA, ITI list Nvidia not Anthropic; TechNet both	as stated	pages/sia-, iti-, technet-members.txt	confirmed	
+hfac	5	Meeks Nvidia total (printed)	$16,423.31	14,623.31 by the card's own BGR row and its own bar (segments 13,650 + 973.31; bar width 96.69% of Mast 15,125)	card 5 own text/svg; lobbyists-both tables/by_member.tsv; LD-203s	wrong	BLOCKING: digits transposed. Fix the figure to the corrected total (see the BGR finding: $13,650 if the BGR item is dropped; $14,623.31 only if it stays).
+hfac	5	Meeks BGR row: the firm's PAC ($973.31)	firm's PAC $973.31	"LD-203 92ab9d22 is BGR Government Affairs' own organization report, contributor SELF, ""pacs"": [] (no PAC named); item $973.31 to Friends for Gregory Meeks 2026-03-26. Not on any Meeks report. Meeks's campaign instead reports paying BGR PAC $973.00 on 2026-06-30 for ""Catering & Venue Rental"" (SB17)"	raw/ld203/reg5357-2026-p003.json uuid 92ab9d22; filings/C00430991/1994519.fec line 172	wrong	"BLOCKING: not the firm's PAC and outside the card's own rule (lobbyist or firm PAC); the committee's report shows it paid BGR PAC $973 for catering and venue, consistent with an event cost repaid. Fix: drop it (Meeks Nvidia side $13,650; 17 gifts; LD-203 basis $13,150), or keep it only as a separate disclosed line (""the firm itself reports $973.31 in kind; Meeks's campaign paid BGR PAC $973 for catering and venue on June 30, 2026"") outside the total."
+hfac	5	headline: over $14,000 each	over $14,000 each (Nvidia's firms)	Mast: 15,125 all; 14,125 without doubt; 13,625 by LD-203s alone; 12,625 LD-203s without doubt. Meeks: 14,623.31 / 14,123.31 as printed, but 13,650 / 13,150 without the BGR firm item	LD-203s + committee reports above	wrong	"BLOCKING: false under the card's own basis ""by the lobbyists' own reports alone"" (Mast $13,625; $12,625 without the doubt gift) and, once the BGR item is removed, under every basis for Meeks ($13,650). Fix: e.g. ""gave Mast $15,125 and Meeks $13,650"" with the narrower figures in the body, or a floor true on every basis: ""over $12,500 each""."
+hfac	5	Mast Nvidia total	$15,125	19 gifts: Brownstein lobbyists 6,625 + BHFS-E PAC 4,500 (500+3,000+1,000) + BGR Munson 3,000 + Vogel Keelen 1,000	LD-203s (raw/ld203) and Mast for Congress 1920222, 1932456, 1959155, 2025503	confirmed	
+hfac	5	Mast Brownstein row	14 lobbyists (3 named, $1,500) and PAC ($4,500); Sept. 2025-Sept. 2026; $11,125	14 names; Anderson, Joynes, Reising named on Brownstein Q4 2025 LD-2 for Nvidia, $500 each; PAC 4,500; 2025-09-29..2026-09-30; 11,125	LD-203s; Mast reports; roster from LD-2 (raw/filings nvidia-2025)	confirmed	
+hfac	5	Mast BGR row	1 lobbyist, not named; March 2026; $3,000	Lester Munson $3,000 (committee 2026-03-14, LD-203 2026-03-15); BGR Nvidia registration effective 2025-08-14	1959155 l.2241; LD-203 6cd8a425	confirmed	
+hfac	5	Mast Vogel row	1 lobbyist, not named; date in doubt; $1,000	Keelen LD-203 $1,000 2025-12-31	LD-203 c6933b47	confirmed	
+hfac	5	Date in doubt paragraph	Mast's campaign lists $1,000 from him on Aug. 4, 2025 ... and none from him on the later date	True as far as it goes, but Mast for Congress also lists $1,000 from Jennifer Keelen, same Apollo Beach address, employer KEELEN COMM, on Dec. 31, 2025 (the LD-203 date)	filings/C00632257/1920222.fec l.1209; 1932456.fec l.1738; LD-203 c6933b47	not supported	"BLOCKING (mild): the paragraph implies Keelen's LD-203 may misdate his Aug. 4 gift, while the committee shows a $1,000 gift from his household on the very date he reported; a reader cannot see that the doubt is about whose name the committee used, not the date. Fix: add ""; on Dec. 31, 2025 it lists $1,000 from Jennifer Keelen at the same address"" and call it ""gift in doubt"" rather than ""date in doubt""."
+hfac	5	Without-doubt figures	Mast $14,125, or $12,625 by the lobbyists' own reports	15,125-1,000; 13,625-1,000	arithmetic	confirmed	
+hfac	5	LD-203-only figures	Mast $13,625, Meeks $14,123.31	Mast 13,625 (minus Diekman 250, Maier 250, PAC 1,000 of 2026-09-30 not on LD-203s). Meeks 14,123.31 includes the BGR firm item; without it 13,150	LD-203s	wrong	BLOCKING (follows the BGR finding): Meeks by the lobbyists' own reports is $13,150 without the firm's own $973.31.
+hfac	5	Meeks BGR row	13 lobbyists (none named) ...; Dec. 2025-June 2026; $14,623.31	13 lobbyists, 17 gifts = 13,650 (Turner 2025-12-15 .. Brim/Mantz 2026-06-19); none on BGR's Nvidia LD-2 lists (Greenwood, Wells, Lai, Rzepka, Pfrang)	C00430991 1939817, 1964600, 1986530, 1994519; LD-203s	wrong	BLOCKING: row total should be $13,650 once the $973.31 firm item is removed (see above).
+hfac	5	Meeks Thorn Run row	2 lobbyists (none named for Anthropic); Sept. 2026; $1,500	Yul Edwards $500 2026-09-02, Jason Rosenstock $1,000 2026-09-17; Thorn Run Anthropic registration effective 2025-12-01; named: Jewett, Phillips, Chapman	C00430991 2046473 l.18,46; raw/filings anthropic-2025 RR	confirmed	
+hfac	5	Mast Anthropic firms $0	$0	none counted; Navigators' Keiser $1,000 2025-12-31 predates Navigators' Anthropic registration (2026-02-11)	LD-203 6d48169e; raw/filings anthropic-2026 RR	confirmed	
+hfac	5	3 of the 31 lobbyists named	3 of 31	14+1+1+13+2=31 distinct; 3 named	tables/gifts.tsv rows re-read against LD-2 lists	confirmed	
+hfac	5	figure segments	named 1,500; other 8,125; PAC 4,500; doubt 1,000; Meeks other 13,650; PAC 973.31; Anthropic 1,500	sum Mast 15,125; Meeks bar 14,623.31 (with the mislabeled BGR item)	card svg	wrong	BLOCKING: remove the meeks-n-firmpac segment (973.31) with the BGR fix.
+hfac	5	later gift outside window	(not shown)	BHFS-E PC PAC (Brownstein, registered for Nvidia) $1,000 to Friends for Gregory Meeks, 2026-10-26, on 48-hour notice 2042448	fec-efile-bulk 20261028.zip 2042448.fec	wording	POLISH: outside the card's stated window (committee reports through Oct. 14); worth one clause if the headline is rewritten, since it would add Brownstein to Meeks's Nvidia side.
+hfac	5	Steinmetz $125	counted from LD-203 (under $200, not itemised)	LD-203 e4ea141b $125 via WinRed 2025-11-20	LD-203	confirmed	
+hfac	5	registration dates	Vogel registration took effect day after Aug. 4	Vogel RR effective_date 2025-08-05	raw/filings nvidia-2025 RR	confirmed	
+hfac	6	H.R. 6875 counts	Anthropic 8 (3 own, 5 firms); Nvidia 6	8 (Anthropic 3; Aquia 3, Fierce 2); Nvidia 6	raw/filings LD-2 text search (latest version per filer-quarter through Q3 2026)	confirmed	
+hfac	6	H.R. 3447 counts	Anthropic 5 (2 own, 3 firms; 2 only S. 1705); Nvidia 11	5 (Anthropic 2 S.1705-only; Fierce 2, Aquia 1); Nvidia 11	same	confirmed	
+hfac	6	H.R. 8170 counts	Anthropic 5 (2 own, 3 firms); Nvidia 0	5; 0	same	confirmed	
+hfac	6	H.R. 2683 counts	0 / 5	0 / 5	same	confirmed	
+hfac	6	H.R. 6879 counts	0 / 0	0 / 0	same	confirmed	
+hfac	6	any of first three	8 / 11	union 8 / 11	same	confirmed	
+hfac	6	votes and dates	42-2 Jan. 21, 2026; 42-0 Mar. 26, 2026; 36-8 Apr. 22, 2026; 51-0 Apr. 9, 2025; 6879 introduced Dec. 18, 2025	as in actions	pages/BILLSTATUS-*.xml	confirmed	
+hfac	6	Senate versions	S. 4456, S. 1705, S. 4281, S. 3519; 6879 none	same short titles in Senate status files; H.R. 3447 relatedBills S. 1705	M/bills/BILLSTATUS-119s*.xml	confirmed	
+hfac	6	sponsor roles	Mast sponsor, Meeks cosponsor of 6875; Meeks sponsor of 6879	as stated	BILLSTATUS xml	confirmed	
+hfac	6	headline	Anthropic names three approved bills; Nvidia three, two the same	Anthropic: 6875, 3447, 8170; Nvidia: 6875, 3447, 2683	LD-2 search	confirmed	
+hfac	6	Axios quote	Anthropic supports all three bills ...	verbatim; Axios names the three by title (AI OVERWATCH, Chip Security, MATCH), not number	pages/axios-iti-20260908-yahoo.html	confirmed	
+hfac	7	Mar 11 2025 quote	hosted a full-committee, closed door roundtable with Anthropic CEO and Co-Founder Dario Amodei	verbatim	pages/majorityleader-20250311-amodei.html	confirmed	
+hfac	7	May 2 2025 quotes	Fortune and Reuters quotes; neither gives the date	"verbatim; Reuters says ""on Thursday"" without a date"	pages/fortune-..., reuters-dunya-...	confirmed	
+hfac	7	May 4 2026 trip	companies list; May 4 gathering; staffer: Mast and Meeks	verbatim facts in Axios May 1	pages/axios-hfac-valley-20260501.web.txt	confirmed	
+hfac	7	Hudson quotes and ellipses	"""...Anthropic identified holes ... so we won that."" / ""We didn't win."""	"verbatim; cuts marked; ""It never ends."" supports endless"	pages/hudson-mast-20260625.html	confirmed	
+hfac	7	PFA $40 million and quote	$40 million; cannot be used to influence ...	$20M Feb 12 + $20M Jul 21 = $40M; quote verbatim	pages/anthropic-publicfirst-20260721.html	confirmed	
+hfac	7	PFA ads	38 zips, $20,000-$25,000, Aug. 19-Sept. 2; 5 TV spots $5,725	Google ad CR08230337604738875393: 38 zips all touching FL-21 (27 wholly), 2026-08-19..09-02, $20k-25k; TV invoiced 1+1+1+2 spots = 250+1,575+900+3,000 = 5,725	pages/repo-google-political-ads-pfa-20260916.csv; census tab20; fcc-*.txt	confirmed	
+hfac	7	Sept. 18 letter quote	...researchers from Anthropic and Open AI — America's top two AI labs — warned the world ...	verbatim (dash as in letter)	pages/txt/hfacdem-ai-dialogue-letter-20260918.pdf.txt	confirmed	
+hfac	7	headline	Amodei and Huang each met Mast's committee behind closed doors in 2025	Amodei closed-door roundtable Mar 11 2025; Reuters: closed-door meeting of Nvidia executives with HFAC; Fortune: Huang addressed HFAC meeting	pages above	confirmed	
+hfac	8	quote Nov. 23 statement	as printed	verbatim	pages/hfac-huang-reinstatement-20261123.html	confirmed	
+hfac	8	quote Nov. 23 post	as printed	verbatim	pages/posts_all.tsv x.com/RepBrianMast/status/2124871506182197620	confirmed	
+hfac	8	quote Nov. 9 Fox	as printed	verbatim	"pages/fox-mast-20261109.html (Fox ""The Story"", Monday Nov. 9)"	confirmed	
+hfac	8	quote Jan. 14 opening	as printed	verbatim	pages/hfac-mast-opening-20260114.html (dated January 14, 2026)	confirmed	
+hfac	8	quote Nov. 24 Meeks	as printed	verbatim	pages/hfacdem-meeks-public-hearing-20261124.html (Nov 24, 2026)	confirmed	
+hfac	8	quote Jan. 21 Roll Call	as printed	verbatim	pages/rollcall-overwatch-20260121.html	confirmed	
+hfac	8	quote July 28, 2025 letter	as printed	verbatim	pages/hfacdem-meeks-h20-20250728.html (Jul 28, 2025; with Krishnamoorthi)	confirmed	
+hfac	8	post counts	Mast 2 (Nov. 21, Nov. 23); Meeks 3 reposts	Mast 2 (Jensen Beach post excluded); Meeks 3 reposts of @HouseForeign, @HouseJudiciary	research/posts-study-20261126/posts_all.tsv	confirmed	
+hfac	8	first gift date	Oct. 6, 2025	Lofgren to Mast 2025-10-06	1932456 l.692	confirmed	
+hfac	9	NRCC memo	file 2000696	SA12 memo $3,000	NRCC 2000696	confirmed	
+hfac	9	ads detail	release 12 / lists 11; 38 zips (27 wholly); 6 spots $7,325 gross; 5 aired $5,725 Aug. 23-30; one invoice missing	11 names listed; orders 1+1+1+1+2 = 6, gross 7,325; WPTV invoice absent	pages/pfa-consensus-20260717.html; fcc-*	confirmed	
+hfac	9	lobbyists: all 39 counted gifts re-read	39	19+18+2=39 as built; 38 if the BGR firm item is dropped	tables	wording	POLISH: update to 38 with the BGR fix.
+hfac	9	Banking notice	Dec. 3 hearing with Huang	Thursday, December 3, 2026; witness Jensen Huang	pages/banking-huang-hearing-notice.html	confirmed	
+hfac	9	NVPAC files	2009877 and 2022059	Form 1 and Q3 report	pages	confirmed	
+hfac	all	no street address of any person	none printed	none found in card text	copy_n/*.html	confirmed	

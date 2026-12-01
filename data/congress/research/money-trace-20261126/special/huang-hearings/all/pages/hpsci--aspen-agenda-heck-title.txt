@@ -1,0 +1,616 @@
+Microsoft Word - 2026_4_3_Italy Aspen Institute Inc_Letters_2 (https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf)
+[wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 19; Source: open({"ref_id":"https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf","lineno":171}); Total lines: 416
+L99@P7: ● Rep. Bryan Steil - Committee on House Administration
+L100@P7: ● Rep. Dale Strong - Committee on Homeland Security
+L101@P7: ● Rep. Claudia Tenney - Committee on Science, Space, and Technology
+L102@P7: ● Rep. Ann Wagner - Permanent Select Committee on Intelligence
+L103@P7: ● Rep. Daniel Webster - Committee on Science, Space, and Technology
+L104@P7-8: ● Rep. George Whitesides - House Committee on Armed ServicesQuestion 12: For each sponsor required to submit a sponsor form, describe the sponsor’s
+L105@P8: interest in the subject matter of the trip and its role in organizing and/or conducting the
+L106@P8: trip.
+L107@P8: Aspen Institute’s Congressional Program provides nonpartisan educational forums for members
+L108@P8: of Congress on public policy issues and organizes the conferences along with selecting members.
+L109@P8: The conference will take an in depth look at the Artificial Intelligence and how the development
+L110@P8: of AI will continue to influence industries, economies, and governance structures in the U.S. and
+L111@P8: across the globe. Federal policymakers will learn to understand a rapidly evolving technology
+L112@P8: that impacts every day life which includes communications, privacy, and ethics. This will
+L113@P8: continue to be a leading topic of conversation across all aspects of public policy. Aspen Institute
+L114@P8: has a special interest in Artificial Intelligence as signified by having a Digital Department within
+L115@P8: the Institute. Aspen Institute Congressional Program is paying for airfare, ground transportation,
+L116@P8-9: other transportation, meals and incidentals, and lodging.AI and the Shape of Global Power
+L117@P9: April 6 - 11 2026 | Bellagio, Italy
+L118@P9: Name Departs US Arrives in Malan Notes
+L119@P9: Rep. Amo April 6 departs Boston, MA at 3:38 PM April 7 arrives at 10:45 AM
+L120@P9: Rep. Ansari April 6 departs San Francisco, CA at
+L121@P9: 7:00 AM
+L122@P9: April 7 arrives at 10:45 AM
+L123@P9: Rep. Bost April 4 departs London, England at 10:10
+L124@P9: AM
+L125@P9: April 4 arrives at 1:15 PM Overnights in Milan on the 4th, 5th,
+L126@P9: 6th at personal expense
+L127@P9: Rep. Cammack April 3 departs Jacksonville, FL at 11 AM April 4 arrives at 10:45 AM Overnights in Milan on the 4th, 5th,
+L128@P9: 6th at personal expense
+L129@P9: Rep. Correa April 6 departs Los Angeles, CA at 8:25
+L130@P9: AM
+L131@P9: April 7 arrives at 10:45 AM
+L132@P9: Rep. Estes April 6 departs Wichita, KS at 1:31 PM April 7 arrives at 1:20 PM
+L133@P9: Rep.
+L134@P9: Newhouse
+L135@P9: April 3 departs Pasco, WA April 4 arrives at 10:45 Overnights in Milan on the 4th, 5th,
+L136@P9: 6th at personal expense
+L137@P9: Rep. Norcross April 6 departs Newark, NJ at 8:30 PM April 7 arrives at 10:45 AM
+L138@P9: Rep.
+L139@P9: Olbernolte
+L140@P9: April 3 departs San Diego, CA at 7:40 PM April 4 arrives at 9:40 PM Overnights the 4th, 5th, 6th at
+L141@P9: personal expense
+L142@P9: Rep. Pfluger April 5 departs San Angelo, TX at 6:33
+L143@P9: PM
+L144@P9: April 7 arrives at 9:05 AM Overnights in Dallas on the 5th at
+L145@P9: personal expense
+L146@P9: Rep. Harris April 4 departs Washington, DC at 1:00
+L147@P9: PM
+L148@P9: April 5 arrives at 7:30 AM Overnights in Milan on the 5th and
+L149@P9: 6th at personal expense
+L150@P9: MONDAY, April 6
+L151@P9: Participants depart the U.S.
+L152@P9-10: TUESDAY, April 7:Participants arrive in Milan, Italy throughout the day and are transported
+L153@P10: to Bellagio, Italy.
+L154@P10: 11:00-12:00 PM: Morning Briefing with Vivian Schiller
+L155@P10: Discussion between members of Congress and Vivian Schiller regarding what to expect
+L156@P10: for the upcoming week.
+L157@P10: 1:00-2:30 PM: Working Lunch with Charlie Dent
+L158@P10: Seating is arranged to expose participants to a diverse range of views and provide the
+L159@P10: opportunity for a meaningful exchange of ideas. Discussions will include a general
+L160@P10: overview of the AI topics for the week.
+L161@P10: 3:00-4:00 PM: Tour of the Facility with Aspen Staff
+L162@P10: Bellagio Center is known to host notable scientists, artists, and leaders that foster
+L163@P10: innovation and tackle global challenges, including AI. The tour will show notable rooms
+L164@P10: where there has been change.
+L165@P10: 5:30 – 6:30 PM: Pre-Dinner Remarks: AI State of the Union
+L166@P10: Speakers:
+L167@P10: Vilas Dhar, President of McGovern Foundation
+L168@P10: In conversation with Vivian Schiller, Vice President and Executive Director, Aspen
+L169@P10: Digital
+L170@P10: 7 – 9 PM: Working Dinner
+L171@P10: Seating is arranged to expose participants to a diverse range of views and provide the
+L172@P10: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L173@P10: daily. Discussions will focus on the geopolitics of AI.
+L174@P10: Overnight at Bellagio Center
+L175@P10: WEDNESDAY, April 8 :
+L176@P10: 7 – 8:45 AM: Breakfast
+L177@P10: 9:00-11:00 AM: Roundtable Discussion:
+L178@P10: AI and Cybersecurity: Defending Against Next Generation Threats
+L179@P10: Speakers:
+L180@P10-11: Chris Krebs, Founder, The Krebs Group; former CISA DirectorDespina Spanou , Directorate-General for Communications Networks, Content and
+L181@P11: Technology for the European Commission
+L182@P11: Artificial intelligence is fundamentally reshaping the cybesecurity threat landscape.
+L183@P11: From AI-powered malware and disinformation to next-generation defensive tools, how
+L184@P11: can defenders advance resilience, regulation, and the rules of engagement in an era of
+L185@P11: AI-enabled threats.
+L186@P11: 11 – 11:15 AM: Break
+L187@P11: 11:15 – 1:00 PM: Roundtable Discussion:
+L188@P11: View from the AI Labs: National Security, Infrastructure, and Beyond
+L189@P11: Speakers:
+L190@P11: ● Sarah Heck, Head of Public Policy, Anthropic
+L191@P11: ● Ann OLeary, Vice President, Global Policy, OpenAI
+L192@P11: The AI systems shaping the future of national security, critical infrastructure, and public
+L193@P11: life are being built right now — and the companies building them are faced with
+L194@P11: significant choices about how to balance capability with safety, openness with security,
+L195@P11: and innovation with accountability. This session will address how two of the most
+L196@P11: significant AI labs think about security threats, government collaboration, and the hard
+L197@P11: tradeoffs at the frontier of AI development.
+L198@P11: 1:00-2:00 PM: Working Lunch
+L199@P11: Discussion continues between members of Congress and scholars on AI, military power,
+L200@P11: and national security. Lunch will focus on learnings provided by Sarah Heck, Ann
+L201@P11: O’Leary, and Timothy Haugh.
+L202@P11: 2:00-4:00 PM: Discussions with Scholars
+L203@P11: Scholars will meet with members of Congress for in-depth discussion of ideas raised in
+L204@P11: the morning sessions, including Sarah Heck, Ann O’Leary, and Timothy Haugh.
+L205@P11: 4:00-5:00 PM: Pre-Dinner Remarks: AI and National Security: The Big
+L206@P11: Picture
+L207@P11: Speaker:
+L208@P11: ● Dean Ball, Foundation for American Innovation
+L209@P11-12: In conversation with Brad Carson Americans for Responsible Innovation7:00 – 9:00 PM: Working Dinner
+L210@P12: Seating is arranged to expose participants to a diverse range of views and provide the
+L211@P12: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L212@P12: daily. Discussions will focus on global AI competition and AI’s economic impacts.
+L213@P12: Overnight at Bellagio Center
+L214@P12: THURSDAY, April 9
+L215@P12: 7:00-8:45 AM: Breakfast
+L216@P12: Roundtables:
+L217@P12: 9:00 – 11:00 AM: Roundtable Discussion:
+L218@P12: AI and Military Power: The Future of Warfare and National Security
+L219@P12: Speakers:
+L220@P12: ● General Timothy D. Haugh, former Director of the NSA and Commander of
+L221@P12: U.S. Cyber Command - Confirmed
+L222@P12: ● Joel Predd, Director, Center for the Geopolitics, Rand
+L223@P12: From autonomous weapons systems to AI-driven intelligence analysis, artificial
+L224@P12: intelligence is fundamentally transforming how militaries operate, make decisions, and
+L225@P12: compete for strategic advantage. The United States and its adversaries are racing to
+L226@P12: integrate AI across every domain of warfare — and the decisions made today will affect
+L227@P12: both the militaries and civil populations for years to come.
+L228@P12: 11 – 11:15 AM: Break
+L229@P12: 11:15 AM – 1:00 PM: Roundtable Discussion:
+L230@P12: AI and Reality Distortion: The Security Risks of the Information
+L231@P12: Ecosystem
+L232@P12: Speakers:
+L233@P12: Nabiha Syed, CEO of Mozilla Foundation
+L234@P12: Peter Munford, CEO of Vantix Partners
+L235@P12: Artificial intelligence is transforming how information is created, distributed, and
+L236@P12-13: consumed at a scale and speed that is outpacing the ability for both businesses andpublic policy to keep up. This session examines the sweeping implications from
+L237@P13: AI-generated content flooding news feeds to the shift of unreliable chatbot responses
+L238@P13: and how this will affect an everchanging world.
+L239@P13: 1:00-2:00 PM: Working Lunch
+L240@P13: Discussion continues between members of Congress and scholars on AI, military power,
+L241@P13: and national security. Lunch will focus on learnings provided by Nabiha Syed, Peter
+L242@P13: Munford, Chris Krebs, and Despina Spanou.
+L243@P13: 2:00 -6:00 PM: Discussions with Scholars
+L244@P13: Scholars will meet with members of Congress for in-depth discussion of ideas raised in
+L245@P13: the morning sessions, including Nahiba Syed, Peter Munford, Chris Krebs, and Despina
+L246@P13: Spanou.
+L247@P13: 6:00-7:00 PM: Pre-Dinner Remarks: AI Governance, Risk, and the
+L248@P13: American Workforce
+L249@P13: Speaker:
+L250@P13: ● Gillian Hadfield, Johns Hopkins University
+L251@P13: 7 – 9 PM: Working Dinner,
+L252@P13: Seating is arranged to expose participants to a diverse range of views and provide the
+L253@P13: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L254@P13: daily. Discussions will focus on AI and cybersecurity, AI-driven energy demands, and
+L255@P13: AI-generated information manipulation.
+L256@P13: Overnight at Bellagio Center
+L257@P13: FRIDAY, April 10:
+L258@P13: 7 – 8:45 AM: Breakfast
+L259@P13: Roundables:
+L260@P13: 9 – 11 AM: Roundtable Discussion: The China Paradox
+L261@P13: Speakers:
+L262@P13: ● Klon Kitchen, Beacon Global Strategies
+L263@P13-14: ● Sean O hEigeartaigh, Center for the Studies of Existential RiskChina has made artificial intelligence a cornerstone of its national strategy, pouring
+L264@P14: resources into research, talent, and military application — but significant gaps
+L265@P14: complicate the picture of an unstoppable advancement. This session offers an
+L266@P14: assessment of where China is ahead, where it is overhyped, and what the U.S. must
+L267@P14: understand about Beijing's AI ambitions to craft an effective competitive strategy.
+L268@P14: 11 – 11:15 AM: Break
+L269@P14: 11:15 AM – 12:45 PM: Policy Reflections for Members of Congress
+L270@P14: This time is set aside for members of Congress to reflect on what they have learned
+L271@P14: during the conference and discuss their views on implications for U.S. policy. Drawing
+L272@P14: on the full range of conversations throughout the week, members will seek to identify
+L273@P14: for each other the most promising takeaways for the United States policy process, with a
+L274@P14: special focus on opportunities for bipartisan cooperation. This is a members-only
+L275@P14: conversation.
+L276@P14: 12:30 – 1:30 PM: Working Lunch
+L277@P14: Discussion continues between members of Congress and scholars on AI, military power,
+L278@P14: and national security. Discussion will be focused on learnings form Klon Kitchen and
+L279@P14: Sean O hEigeartaigh.
+L280@P14: 7 – 9:00 PM: Working Dinner
+L281@P14: Seating is arranged to expose participants to a diverse range of views and provide the
+L282@P14: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L283@P14: daily. Discussions will focus on AI policy reflections from the week.
+L284@P14: Overnight at Bellagio Center
+L285@P14: SATURDAY, April 11:
+L286@P14: Check out, and depart for MXP. Participants depart for U.S.
+L287@P14: Departures
+L288@P14: Name Departs Milan Arrives in US Notes
+L289@P14: Rep. Amo April 10 departs at 12:25 PM April 10 arrives in Boston, MA at 8:04
+L290@P14: PM
+L291@P14-15: Rep. Ansari April 10 departs at 12:25 PM April 10 arrives in Washington, DC at9:31 PM
+L292@P15: Rep. Bost April 11 departs at 3:20 PM April 11 arrives in St. Louis, MO at
+L293@P15: 9:13 PM
+L294@P15: Rep. Cammack April 11 departs at 12:25 PM April 11 arrives in Jacksonville, FL at
+L295@P15: 10:56 PM
+L296@P15: Rep. Correa April 11 departs at 12:25 PM April 11 arrives in LAX at 9:39 PM
+L297@P15: Rep. Estes April 11 departs at 3:20 PM April 11 arrives in Wichita, KS at
+L298@P15: 10:35 PM
+L299@P15: Rep.
+L300@P15: Newhouse
+L301@P15: April 11 departs at 12:25 PM April 11 arrives in Sarasota at 11:59
+L302@P15: PM
+L303@P15: Rep. Norcross April 11 departs at 12:25 PM April 11 arrives in Newark, NJ at 3:45
+L304@P15: PM
+L305@P15: Rep.
+L306@P15: Olbernolte
+L307@P15: April 9 departs at 3:20 PM April 9 arrives in San Diego, CA at
+L308@P15: 10:59 PM
+L309@P15: Rep. Pfluger April 12 departs at 11:00 AM Arrives 12 in San Angelo, TX at 11:57
+L310@P15: PM
+L311@P15: Extension on personal expense
+L312@P15: Rep. Harris April 11 departs at 9:45 AM April 11 arrives in Washington, DC at
+L313@P15-16: 4:24 PM______________________________________
+L314@P16:  1 Please be aware that the Committee’s review of the proposed trip does not extend to either the security
+L315@P16: situation in the destination country or security related to foreign travel in general. We recommend you contact the
+L316@P16: Office of House Security (OHS) for a safety and security briefing prior to your departure. OHS may be reached at
+L317@P16: (202) 226-2044 or ohsstaff@mail.house.gov. House travelers should also register for the U.S. State Department’s
+--------------------------------------------------------------------------------
+Microsoft Word - 2026_4_3_Italy Aspen Institute Inc_Letters_2 (https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf)
+[wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 19; Source: open({"ref_id":"https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf","lineno":402}); Total lines: 416
+L335@P16: attachments) you previously submitted to the Committee in seeking pre-approval for this trip.
+L336@P16: You must also report all travel expenses totaling more than $525 from a single source on the
+L337@P16: “Travel” schedule of your annual Financial Disclosure Statement covering this calendar year.
+L338@P16: Finally, Travel Regulation § 404(d) also requires you to keep a copy of all request forms and
+L339@P16: supporting information provided to the Committee for three subsequent Congresses from the date
+L340@P16: of travel.
+L341@P16: Because the trip may involve meetings with foreign government representatives, we note
+L342@P16: that House Members may accept, under the Foreign Gifts and Decorations Act (FGDA), gifts “of
+L343@P16: minimal value [currently $525] tendered as a souvenir or mark of courtesy” by a foreign
+L344@P16: government. Any tangible gifts valued in excess of minimal value received from a foreign
+L345@P16: government must, within 60 days of acceptance, be disclosed on a Form for Disclosing Gifts
+L346@P16: from Foreign Governments and either turned over to the Clerk of the House, or, with the written
+L347@P16: approval of the Committee, retained for official use.
+L348@P16: Michael Guest, Mississippi
+L349@P16: Chairman
+L350@P16: Mark DeSaulnier, California
+L351@P16: Ranking Member
+L352@P16: Andrew R. Garbarino, New York
+L353@P16: Ashley Hinson, Iowa
+L354@P16: Nathaniel Moran, Texas
+L355@P16: Brad Knott, North Carolina
+L356@P16: Deborah K. Ross, North Carolina
+L357@P16: Glenn F. Ivey, Maryland
+L358@P16: Sylvia R. Garcia, Texas
+L359@P16: Suhas Subramanyam, Virginia
+L360@P16:  ONE HUNDRED NINETEENTH CONGRESS
+L361@P16:  COMMITTEE ON ETHICS
+L362@P16: 
+L363@P16: Thomas A. Rust
+L364@P16: Staff Director and Chief Counsel
+L365@P16: Jordan Downs
+L366@P16: Chief of Staff to the Chairman
+L367@P16: David Arrojo
+L368@P16: Counsel to the Ranking Member
+L369@P16: 1015 Longworth House Office Building
+L370@P16: Washington, D.C. 20515–6328
+L371@P16: Telephone: (202) 225–7103
+L372@P16-17: https://Ethics.House.govIf you have any further questions, please contact the Committee’s Office of Advice and
+L373@P17: Education at extension 5-7103.
+L374@P17: Sincerely,
+L375@P17:  Michael Guest Mark DeSaulnier
+L376@P17:  Chairman Ranking Member
+L377@P17: MG/MD:amr
+L378@P17-18:  The Honorable Gabe Amo
+L379@P18: U.S. House of Representatives
+L380@P18: Washington, DC 20515-0306
+L381@P18: Dear Representative Amo,
+L382@P18: I would like to invite you to our bipartisan, bicameral congressional conference on Securing U.S.
+L383@P18: Advantage in an Era of Evolving AI in Bellagio, Italy, April 6-11, 2026, including travel dates. Please get
+L384@P18: back to us with interest to attend the conference by Friday, February 13, 2026. These conference spots fill
+L385@P18: up quickly due to heavy interest, so we may have to move you to a waitlist if we don’t hear back in time. This
+L386@P18: invitation does not guarantee your participation in the conference.
+L387@P18: Artificial Intelligence has emerged as a defining force shaping the global economy and the international
+L388@P18: balance of power, with profound implications for U.S. economic competitiveness and national security.
+L389@P18: Control over a complex ecosystem of strategic assets—including compute, data, energy, critical minerals,
+L390@P18: and human capital—will determine technological leadership and resilience in an era of intensifying
+L391@P18: competition with China and other global actors. Through roundtable discussions and exchanges with leading
+L392@P18: policy experts, Members of Congress will examine how advances in AI are reshaping U.S. business,
+L393@P18: infrastructure, and defense; assess regulatory and trade-offs; and explore integrated strategies to secure
+L394@P18: technological advantage, manage systemic vulnerabilities, and help shape global regulatory and ethical
+L395@P18: standards that advance American vitality and security.
+L396@P18: Conference attendance is by invitation only. No outside observers, no lobbyists, no congressional staff, and
+L397@P18: no media are allowed to participate. All conference sessions are off-the-record. No foreign governments are
+L398@P18: accepted to fund the Aspen Institute Congressional Program. As required by the Senate and House ethics
+L399@P18: rules, we will provide congressional participants with completed and signed ethics private sponsor forms.
+L400@P18: Travel expenses, including business class airfare, meals, and lodging will be paid for by the Aspen Institute;
+L401@P18: no expenses for entertainment or recreation are paid for in compliance with ethics rules.
+L402@P18: The Congressional Program is part of the Aspen Institute, Inc. a nonprofit organization founded in 1949. The
+L403@P18: Congressional Program was created to promote leadership on public policy by bringing legislators together
+L404@P18: from both political parties with internationally renowned scholars for high level discussions and analysis.
+L405@P18: Since our program’s inception, more than 639 members of Congress have participated in our 167 domestic
+L406@P18: and international conferences.
+L407@P18: We hope you can join us for this important conference.
+L408@P18: Sincerely,
+L409@P18: Charlie Dent
+L410@P18: Charles W. Dent
+L411@P18: Former Member, U.S. Congress (PA-15th, 2005-2018)
+L412@P18: Vice President and Executive Director
+L413@P18: Aspen Institute Congressional Program
+L414@P18: 2300 N Street NW, Suite 700, Washington, DC 20037
+L415@P18: Mobile: (484) 553-1837
+--------------------------------------------------------------------------------
+Internal Error ()
+[wordlim: 200] Unable to resolve screenshot call because content type is not application/pdf and web screenshot is not enabled
+--------------------------------------------------------------------------------
+Internal Error ()
+[wordlim: 200] Unable to resolve screenshot call because content type is not application/pdf and web screenshot is not enabled
+
+Microsoft Word - 2026_4_3_Italy Aspen Institute Inc_Letters_2 (https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf)
+[wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 19; Source: find({"ref_id":"https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf","pattern":"Anthropic"}); Total lines: 416
+L178@P10: AI and Cybersecurity: Defending Against Next Generation Threats
+L179@P10: Speakers:
+L180@P10-11: Chris Krebs, Founder, The Krebs Group; former CISA DirectorDespina Spanou , Directorate-General for Communications Networks, Content and
+L181@P11: Technology for the European Commission
+L182@P11: Artificial intelligence is fundamentally reshaping the cybesecurity threat landscape.
+L183@P11: From AI-powered malware and disinformation to next-generation defensive tools, how
+L184@P11: can defenders advance resilience, regulation, and the rules of engagement in an era of
+L185@P11: AI-enabled threats.
+L186@P11: 11 – 11:15 AM: Break
+L187@P11: 11:15 – 1:00 PM: Roundtable Discussion:
+L188@P11: View from the AI Labs: National Security, Infrastructure, and Beyond
+L189@P11: Speakers:
+L190@P11: ● Sarah Heck, Head of Public Policy, Anthropic
+L191@P11: ● Ann OLeary, Vice President, Global Policy, OpenAI
+L192@P11: The AI systems shaping the future of national security, critical infrastructure, and public
+L193@P11: life are being built right now — and the companies building them are faced with
+L194@P11: significant choices about how to balance capability with safety, openness with security,
+L195@P11: and innovation with accountability. This session will address how two of the most
+L196@P11: significant AI labs think about security threats, government collaboration, and the hard
+L197@P11: tradeoffs at the frontier of AI development.
+L198@P11: 1:00-2:00 PM: Working Lunch
+L199@P11: Discussion continues between members of Congress and scholars on AI, military power,
+L200@P11: and national security. Lunch will focus on learnings provided by Sarah Heck, Ann
+L201@P11: O’Leary, and Timothy Haugh.
+L202@P11: 2:00-4:00 PM: Discussions with Scholars
+L203@P11: Scholars will meet with members of Congress for in-depth discussion of ideas raised in
+L204@P11: the morning sessions, including Sarah Heck, Ann O’Leary, and Timothy Haugh.
+L205@P11: 4:00-5:00 PM: Pre-Dinner Remarks: AI and National Security: The Big
+L206@P11: Picture
+L207@P11: Speaker:
+L208@P11: ● Dean Ball, Foundation for American Innovation
+L209@P11-12: In conversation with Brad Carson Americans for Responsible Innovation7:00 – 9:00 PM: Working Dinner
+L210@P12: Seating is arranged to expose participants to a diverse range of views and provide the
+L211@P12: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L212@P12: daily. Discussions will focus on global AI competition and AI’s economic impacts.
+L213@P12: Overnight at Bellagio Center
+L214@P12: THURSDAY, April 9
+L215@P12: 7:00-8:45 AM: Breakfast
+L216@P12: Roundtables:
+L217@P12: 9:00 – 11:00 AM: Roundtable Discussion:
+--------------------------------------------------------------------------------
+Microsoft Word - 2026_4_3_Italy Aspen Institute Inc_Letters_2 (https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf)
+[wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 19; Source: find({"ref_id":"https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf","pattern":"Jack Clark"}); Total lines: 416
+No matching text found for "Jack Clark"--------------------------------------------------------------------------------
+Microsoft Word - 2026_4_3_Italy Aspen Institute Inc_Letters_2 (https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf)
+[wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 19; Source: find({"ref_id":"https://disclosures-clerk.house.gov/gtimages/MT/2026/500033911.pdf","pattern":"AI and the Shape of Global Power"}); Total lines: 416
+L13@P0: b. Dates at Personal Expense, if any: OR None
+L14@P0: 4. Departure City: Destination: Return City:
+L15@P0: 5. Sponsor(s), Who Paid for the Trip:
+L16@P0: 6. Describe Meetings and Events Attended (attach additional pages if necessary):
+L17@P0: 7. Attached to this form are each of the following, signify that each item is attached by checking the corresponding box:
+L18@P0: a. a completedSponsorPost-TravelDisclosureForm;
+L19@P0: b. the Primary Trip Sponsor Form completed by the trip sponsor prior to the trip, including all attachments and the
+L20@P0: Additional Sponsor Form(s);
+L21@P0: c. page 2 of the completed Traveler Form submitted by the Member or officer; and
+L22@P0: d. the letterfromtheCommittee on Ethics approving my participation on thistrip.
+L23@P0: 8. a. I represent that I participated in each of the activities reflected in the attached sponsor's agenda. Signify
+L24@P0: statement is true by checking the box.
+L25@P0: b. If not, explain:
+L26@P0: I certify that the information contained in thisform istrue, complete, and correct to the best of my knowledge. I have
+L27@P0: determined that all of the expenses on the attached Sponsor Post-Travel Disclosure Form were necessary and that the travel
+L28@P0: was in connection with my duties as a Member or officer of the U.S. House of Representatives and would not create the
+L29@P0: appearance that I am using public office for private gain.
+L30@P0: Member / Officer Signature:
+L31@P0: Date:
+L32@P0-6: last updated 7/2023House Appendix
+L33@P6: Aspen Institute Congressional Program
+L34@P6: AI and the Shape of Global Power
+L35@P6: April 6-11, 2025
+L36@P6: Question 4: Provide names and titles of all House Members you are inviting. For each
+L37@P6: House Invitee, provide an explanation of why the individual was invited.
+L38@P6: These members are invited due to their subject matter interest and expertise in the geopolitical
+L39@P6: issues to be discussed at the conference.
+L40@P6: ● Rep. Yassamin Ansari - Committee on Oversight and Government Reform
+L41@P6: ● Rep. Don Beyer - Committee on Science, Space, and Technology
+L42@P6: ● Rep. Kat Cammack - Committee on Energy and Commerce
+L43@P6: ● Rep. Lou Correa - Judiciary Committee
+L44@P6: ● Rep. Andy Harris - House Appropriations Committee
+L45@P6: ● Rep. Donald Norcross - House Armed Services Committee
+L46@P6: ● Rep. Jay Obernolte - Committee on Science, Space, and Technology
+L47@P6: ● Rep. Emilia Sykes - Committee on Science, Space, and Technology
+L48@P6: ● Rep. Mike Bost - Committee on Veterans’ Affairs
+L49@P6: ● Rep. Ron Estes - Committee on Ways and Means
+L50@P6: ● Rep. August Pfluger - Committee on Homeland Security
+L51@P6: ● Rep. Dan Newhouse - House Appropriations Committee
+L52@P6: ● Rep. Gabe Amo - House Committee on Foreign Affairs
+L53@P6: ● Rep. Robert Aderholt - House Appropriations Committee
+L54@P6: ● Rep. Mark Alford - House Appropriations Committee
+L55@P6: ● Rep. Brian Babin - Committee on Science, Space, and Technology
+L56@P6: ● Rep. Michael Baumgartner - House Foreign Affairs Committee
+L57@P6: ● Rep. Stephanie Bice - House Appropriations Committee
+L58@P6: ● Rep. Gus Bilirakis - House Energy and Commerce Committee
+L59@P6: ● Rep. Eric Burlison - Committee on Oversight and Accountability
+L105@P8: interest in the subject matter of the trip and its role in organizing and/or conducting the
+L106@P8: trip.
+L107@P8: Aspen Institute’s Congressional Program provides nonpartisan educational forums for members
+L108@P8: of Congress on public policy issues and organizes the conferences along with selecting members.
+L109@P8: The conference will take an in depth look at the Artificial Intelligence and how the development
+L110@P8: of AI will continue to influence industries, economies, and governance structures in the U.S. and
+L111@P8: across the globe. Federal policymakers will learn to understand a rapidly evolving technology
+L112@P8: that impacts every day life which includes communications, privacy, and ethics. This will
+L113@P8: continue to be a leading topic of conversation across all aspects of public policy. Aspen Institute
+L114@P8: has a special interest in Artificial Intelligence as signified by having a Digital Department within
+L115@P8: the Institute. Aspen Institute Congressional Program is paying for airfare, ground transportation,
+L116@P8-9: other transportation, meals and incidentals, and lodging.AI and the Shape of Global Power
+L117@P9: April 6 - 11 2026 | Bellagio, Italy
+L118@P9: Name Departs US Arrives in Malan Notes
+L119@P9: Rep. Amo April 6 departs Boston, MA at 3:38 PM April 7 arrives at 10:45 AM
+L120@P9: Rep. Ansari April 6 departs San Francisco, CA at
+L121@P9: 7:00 AM
+L122@P9: April 7 arrives at 10:45 AM
+L123@P9: Rep. Bost April 4 departs London, England at 10:10
+L124@P9: AM
+L125@P9: April 4 arrives at 1:15 PM Overnights in Milan on the 4th, 5th,
+L126@P9: 6th at personal expense
+L127@P9: Rep. Cammack April 3 departs Jacksonville, FL at 11 AM April 4 arrives at 10:45 AM Overnights in Milan on the 4th, 5th,
+L128@P9: 6th at personal expense
+L129@P9: Rep. Correa April 6 departs Los Angeles, CA at 8:25
+L130@P9: AM
+L131@P9: April 7 arrives at 10:45 AM
+L132@P9: Rep. Estes April 6 departs Wichita, KS at 1:31 PM April 7 arrives at 1:20 PM
+L133@P9: Rep.
+L134@P9: Newhouse
+L135@P9: April 3 departs Pasco, WA April 4 arrives at 10:45 Overnights in Milan on the 4th, 5th,
+L136@P9: 6th at personal expense
+L137@P9: Rep. Norcross April 6 departs Newark, NJ at 8:30 PM April 7 arrives at 10:45 AM
+L138@P9: Rep.
+L139@P9: Olbernolte
+L140@P9: April 3 departs San Diego, CA at 7:40 PM April 4 arrives at 9:40 PM Overnights the 4th, 5th, 6th at
+L141@P9: personal expense
+L142@P9: Rep. Pfluger April 5 departs San Angelo, TX at 6:33
+L143@P9: PM
+L144@P9: April 7 arrives at 9:05 AM Overnights in Dallas on the 5th at
+L145@P9: personal expense
+L146@P9: Rep. Harris April 4 departs Washington, DC at 1:00
+L147@P9: PM
+L148@P9: April 5 arrives at 7:30 AM Overnights in Milan on the 5th and
+L149@P9: 6th at personal expense
+L150@P9: MONDAY, April 6
+L151@P9: Participants depart the U.S.
+L152@P9-10: TUESDAY, April 7:Participants arrive in Milan, Italy throughout the day and are transported
+L153@P10: to Bellagio, Italy.
+L154@P10: 11:00-12:00 PM: Morning Briefing with Vivian Schiller
+L155@P10: Discussion between members of Congress and Vivian Schiller regarding what to expect
+L156@P10: for the upcoming week.
+L157@P10: 1:00-2:30 PM: Working Lunch with Charlie Dent
+L158@P10: Seating is arranged to expose participants to a diverse range of views and provide the
+L159@P10: opportunity for a meaningful exchange of ideas. Discussions will include a general
+L160@P10: overview of the AI topics for the week.
+L161@P10: 3:00-4:00 PM: Tour of the Facility with Aspen Staff
+L162@P10: Bellagio Center is known to host notable scientists, artists, and leaders that foster
+L163@P10: innovation and tackle global challenges, including AI. The tour will show notable rooms
+L164@P10: where there has been change.
+L165@P10: 5:30 – 6:30 PM: Pre-Dinner Remarks: AI State of the Union
+L166@P10: Speakers:
+L167@P10: Vilas Dhar, President of McGovern Foundation
+L168@P10: In conversation with Vivian Schiller, Vice President and Executive Director, Aspen
+L169@P10: Digital
+L170@P10: 7 – 9 PM: Working Dinner
+L171@P10: Seating is arranged to expose participants to a diverse range of views and provide the
+L172@P10: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L173@P10: daily. Discussions will focus on the geopolitics of AI.
+L174@P10: Overnight at Bellagio Center
+L175@P10: WEDNESDAY, April 8 :
+L176@P10: 7 – 8:45 AM: Breakfast
+L177@P10: 9:00-11:00 AM: Roundtable Discussion:
+L178@P10: AI and Cybersecurity: Defending Against Next Generation Threats
+L179@P10: Speakers:
+L180@P10-11: Chris Krebs, Founder, The Krebs Group; former CISA DirectorDespina Spanou , Directorate-General for Communications Networks, Content and
+L181@P11: Technology for the European Commission
+L182@P11: Artificial intelligence is fundamentally reshaping the cybesecurity threat landscape.
+L183@P11: From AI-powered malware and disinformation to next-generation defensive tools, how
+L184@P11: can defenders advance resilience, regulation, and the rules of engagement in an era of
+L185@P11: AI-enabled threats.
+L186@P11: 11 – 11:15 AM: Break
+L187@P11: 11:15 – 1:00 PM: Roundtable Discussion:
+L188@P11: View from the AI Labs: National Security, Infrastructure, and Beyond
+L189@P11: Speakers:
+L190@P11: ● Sarah Heck, Head of Public Policy, Anthropic
+L191@P11: ● Ann OLeary, Vice President, Global Policy, OpenAI
+L192@P11: The AI systems shaping the future of national security, critical infrastructure, and public
+L193@P11: life are being built right now — and the companies building them are faced with
+L194@P11: significant choices about how to balance capability with safety, openness with security,
+L195@P11: and innovation with accountability. This session will address how two of the most
+L196@P11: significant AI labs think about security threats, government collaboration, and the hard
+L197@P11: tradeoffs at the frontier of AI development.
+L198@P11: 1:00-2:00 PM: Working Lunch
+L199@P11: Discussion continues between members of Congress and scholars on AI, military power,
+L200@P11: and national security. Lunch will focus on learnings provided by Sarah Heck, Ann
+L201@P11: O’Leary, and Timothy Haugh.
+L202@P11: 2:00-4:00 PM: Discussions with Scholars
+L203@P11: Scholars will meet with members of Congress for in-depth discussion of ideas raised in
+L204@P11: the morning sessions, including Sarah Heck, Ann O’Leary, and Timothy Haugh.
+L205@P11: 4:00-5:00 PM: Pre-Dinner Remarks: AI and National Security: The Big
+L206@P11: Picture
+L207@P11: Speaker:
+L208@P11: ● Dean Ball, Foundation for American Innovation
+L209@P11-12: In conversation with Brad Carson Americans for Responsible Innovation7:00 – 9:00 PM: Working Dinner
+L210@P12: Seating is arranged to expose participants to a diverse range of views and provide the
+L211@P12: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L212@P12: daily. Discussions will focus on global AI competition and AI’s economic impacts.
+L213@P12: Overnight at Bellagio Center
+L214@P12: THURSDAY, April 9
+L215@P12: 7:00-8:45 AM: Breakfast
+L216@P12: Roundtables:
+L217@P12: 9:00 – 11:00 AM: Roundtable Discussion:
+L218@P12: AI and Military Power: The Future of Warfare and National Security
+L219@P12: Speakers:
+L220@P12: ● General Timothy D. Haugh, former Director of the NSA and Commander of
+L221@P12: U.S. Cyber Command - Confirmed
+L222@P12: ● Joel Predd, Director, Center for the Geopolitics, Rand
+L223@P12: From autonomous weapons systems to AI-driven intelligence analysis, artificial
+L224@P12: intelligence is fundamentally transforming how militaries operate, make decisions, and
+L225@P12: compete for strategic advantage. The United States and its adversaries are racing to
+L226@P12: integrate AI across every domain of warfare — and the decisions made today will affect
+L227@P12: both the militaries and civil populations for years to come.
+L228@P12: 11 – 11:15 AM: Break
+L229@P12: 11:15 AM – 1:00 PM: Roundtable Discussion:
+L230@P12: AI and Reality Distortion: The Security Risks of the Information
+L231@P12: Ecosystem
+L232@P12: Speakers:
+L233@P12: Nabiha Syed, CEO of Mozilla Foundation
+L234@P12: Peter Munford, CEO of Vantix Partners
+L235@P12: Artificial intelligence is transforming how information is created, distributed, and
+L236@P12-13: consumed at a scale and speed that is outpacing the ability for both businesses andpublic policy to keep up. This session examines the sweeping implications from
+L237@P13: AI-generated content flooding news feeds to the shift of unreliable chatbot responses
+L238@P13: and how this will affect an everchanging world.
+L239@P13: 1:00-2:00 PM: Working Lunch
+L240@P13: Discussion continues between members of Congress and scholars on AI, military power,
+L241@P13: and national security. Lunch will focus on learnings provided by Nabiha Syed, Peter
+L242@P13: Munford, Chris Krebs, and Despina Spanou.
+L243@P13: 2:00 -6:00 PM: Discussions with Scholars
+L244@P13: Scholars will meet with members of Congress for in-depth discussion of ideas raised in
+L245@P13: the morning sessions, including Nahiba Syed, Peter Munford, Chris Krebs, and Despina
+L246@P13: Spanou.
+L247@P13: 6:00-7:00 PM: Pre-Dinner Remarks: AI Governance, Risk, and the
+L248@P13: American Workforce
+L249@P13: Speaker:
+L250@P13: ● Gillian Hadfield, Johns Hopkins University
+L251@P13: 7 – 9 PM: Working Dinner,
+L252@P13: Seating is arranged to expose participants to a diverse range of views and provide the
+L253@P13: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L254@P13: daily. Discussions will focus on AI and cybersecurity, AI-driven energy demands, and
+L255@P13: AI-generated information manipulation.
+L256@P13: Overnight at Bellagio Center
+L257@P13: FRIDAY, April 10:
+L258@P13: 7 – 8:45 AM: Breakfast
+L259@P13: Roundables:
+L260@P13: 9 – 11 AM: Roundtable Discussion: The China Paradox
+L261@P13: Speakers:
+L262@P13: ● Klon Kitchen, Beacon Global Strategies
+L263@P13-14: ● Sean O hEigeartaigh, Center for the Studies of Existential RiskChina has made artificial intelligence a cornerstone of its national strategy, pouring
+L264@P14: resources into research, talent, and military application — but significant gaps
+L265@P14: complicate the picture of an unstoppable advancement. This session offers an
+L266@P14: assessment of where China is ahead, where it is overhyped, and what the U.S. must
+L267@P14: understand about Beijing's AI ambitions to craft an effective competitive strategy.
+L268@P14: 11 – 11:15 AM: Break
+--------------------------------------------------------------------------------
+ (https://disclosures-clerk.house.gov/gtimages/MT/2026/500033711.pdf)
+[wordlim: 200] Crawled: last month; Content type: application/pdf; Number of pages: 20; Source: find({"ref_id":"https://disclosures-clerk.house.gov/gtimages/MT/2026/500033711.pdf","pattern":"Anthropic"}); Total lines: 653
+L427@P11: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L428@P11: daily. Discussions will focus on the geopolitics of AI.
+L429@P11: Overnight at Bellagio Center
+L430@P11: WEDNESDAY, April 8 :
+L431@P11: 7 – 8:45 AM: Breakfast
+L432@P11: 9:00-11:00 AM: Roundtable Discussion:
+L433@P11: AI and Cybersecurity: Defending Against Next Generation Threats
+L434@P11: Speakers:
+L435@P11-12: Chris Krebs, Founder, The Krebs Group; former CISA DirectorDespina Spanou , Directorate-General for Communications Networks, Content and
+L436@P12: Technology for the European Commission
+L437@P12: Artificial intelligence is fundamentally reshaping the cybesecurity threat landscape.
+L438@P12: From AI-powered malware and disinformation to next-generation defensive tools, how
+L439@P12: can defenders advance resilience, regulation, and the rules of engagement in an era of
+L440@P12: AI-enabled threats.
+L441@P12: 11 – 11:15 AM: Break
+L442@P12: 11:15 – 1:00 PM: Roundtable Discussion:
+L443@P12: View from the AI Labs: National Security, Infrastructure, and Beyond
+L444@P12: Speakers:
+L445@P12: ● Sarah Heck, Head of Public Policy, Anthropic
+L446@P12: ● Ann OLeary, Vice President, Global Policy, OpenAI
+L447@P12: The AI systems shaping the future of national security, critical infrastructure, and public
+L448@P12: life are being built right now — and the companies building them are faced with
+L449@P12: significant choices about how to balance capability with safety, openness with security,
+L450@P12: and innovation with accountability. This session will address how two of the most
+L451@P12: significant AI labs think about security threats, government collaboration, and the hard
+L452@P12: tradeoffs at the frontier of AI development.
+L453@P12: 1:00-2:00 PM: Working Lunch
+L454@P12: Discussion continues between members of Congress and scholars on AI, military power,
+L455@P12: and national security. Lunch will focus on learnings provided by Sarah Heck, Ann
+L456@P12: O’Leary, and Timothy Haugh.
+L457@P12: 2:00-4:00 PM: Discussions with Scholars
+L458@P12: Scholars will meet with members of Congress for in-depth discussion of ideas raised in
+L459@P12: the morning sessions, including Sarah Heck, Ann O’Leary, and Timothy Haugh.
+L460@P12: 4:00-5:00 PM: Pre-Dinner Remarks: AI and National Security: The Big
+L461@P12: Picture
+L462@P12: Speaker:
+L463@P12: ● Dean Ball, Foundation for American Innovation
+L464@P12-13: In conversation with Brad Carson Americans for Responsible Innovation7:00 – 9:00 PM: Working Dinner
+L465@P13: Seating is arranged to expose participants to a diverse range of views and provide the
+L466@P13: opportunity for a meaningful exchange of ideas. Scholars and lawmakers are rotated
+L467@P13: daily. Discussions will focus on global AI competition and AI’s economic impacts.
+

@@ -3,7 +3,7 @@ card	part	printed	kind	ref	fmt
 1	head	eight	fact	leaders_n	word
 1	head	$347,050	fact	all_usd	usd
 1	head	2025	fact	first_year	str
-1	head	$23,552	fact	nv_all_usd	usd
+1	head	$24,802	fact	nv_all_usd	usd
 1	body	10	cell	members.tsv :: key=mast :: rank	int
 1	body	433	cell	members.tsv :: key=mast :: rank_of	int
 1	body	7	fact	mast_people	int
@@ -49,15 +49,22 @@ card	part	printed	kind	ref	fmt
 1	body	38	fact	senate_zero	int
 1	body	D	literal	party	
 1	body	$0	fact	warren_counted_usd	usd
-1	body	$709.50	fact	nv_warren_usd	usd2
+1	body	$1,959.50	fact	nv_warren_usd	usd2
 1	body	8	literal	SEC form name 8-K	
 1	body	Nov. 11, 2026	cell	records.tsv :: rid=R7 :: date	dlong
 1	body	Nov. 22, 2026	cell	records.tsv :: rid=R8 :: date	dlong
 1	body	67	fact	gifts_n	int
 1	body	30	fact	people_n	int
-1	body	$23,552	fact	nv_all_usd	usd
-1	body	29	fact	nv_people_n	int
+1	body	$24,802	fact	nv_all_usd	usd
+1	body	30	fact	nv_people_n	int
 1	body	$22,760	fact	nv_khanna_usd	usd
+1	body	2023	fact	lob_from_year	int
+1	body	six	fact	lob_nvidia_n	word
+1	body	$63,150	fact	lob_nvidia_all_usd	usd
+1	body	four	fact	lob_anthropic_n	word
+1	body	$9,500	fact	lob_anthropic_all_usd	usd
+1	body	$37,150	fact	lob_nvidia_all_own_usd	usd
+1	body	$7,000	fact	lob_anthropic_all_own_usd	usd
 1	body	$200	literal	FEC itemisation threshold (11 CFR 104.3(a)(4)(i); tables/small_gift_rule.tsv)	
 1	body	four	fact	occ_only_lines	word
 1	body	1	literal	page number	
@@ -179,10 +186,8 @@ card	part	printed	kind	ref	fmt
 4	body	$0	literal	nv_moolenaar_usd is 0 (nvidia_by_member.tsv)	
 4	body	$23k	fact	nv_khanna_usd	klab
 4	body	$83	fact	nv_scott_usd	usd
-4	body	$710	fact	nv_warren_usd	usd
+4	body	$2k	fact	nv_warren_usd	klab
 4	body	$1,000	literal	label rule threshold	
-4	body	$82.95	fact	nv_scott_usd	usd2
-4	body	$709.50	fact	nv_warren_usd	usd2
 4	body	Oct. 21, 2026	fact	q3_last_posted	dlong
 4	body	two	cell	bills.tsv :: family=GAIN AI Act :: reports_without_number	word
 4	body	2025	literal	gain_nonum.tsv year	
@@ -190,7 +195,8 @@ card	part	printed	kind	ref	fmt
 4	body	2025	literal	gain_nonum.tsv year	
 4	body	two	fact	nv_gain_nonum_n	word
 4	body	3505	literal	S.Amdt. 3505, nvidia_gain_nonum.tsv how_named	
-4	body	5	fact	nvrep_remoteaccesssecurityact	int
+4	body	5	cell	chip_bills_unnamed.tsv :: family=Remote Access Security Act :: nvidia_reports	int
+4	body	598	literal	S.Res. 598, chip_bills_unnamed.tsv bills (chip-bills-gap leaders.tsv)	
 4	body	4	literal	page number	
 4	body	17	literal	page count	
 5	head	seven	fact	acts_n	word
@@ -250,7 +256,13 @@ card	part	printed	kind	ref	fmt
 6	body	$14,000	cell	givers.tsv :: person_key=BRICKEN,TRENTON :: usd	usd
 6	body	22	fact	singles_n	int
 6	body	$124,550	literal	sum of givers.tsv usd where members_n=1	
-6	body	29	fact	nv_people_n	int
+6	body	30	fact	nv_people_n	int
+6	body	Two	fact	es_anthropic_lines	Word
+6	body	two	fact	es_anthropic_lines	word
+6	body	$3,500	fact	es_anthropic_line_usd	usd
+6	body	Oct. 25, 2025	fact	es_anthropic_date	dlong
+6	body	$7,000	fact	es_anthropic_usd	usd
+6	body	$53,000	fact	meeks_counted_usd	usd
 6	body	6	literal	page number	
 6	body	17	literal	page count	
 7	head	thirteen	fact	khanna_givers_n	word
@@ -358,8 +370,8 @@ card	part	printed	kind	ref	fmt
 8	body	tech researcher	fact	oe_occupation	str
 8	body	two	fact	nv_scott_people	word
 8	body	$82.95	fact	nv_scott_usd	usd2
-8	body	five	fact	nv_warren_people	word
-8	body	$709.50	fact	nv_warren_usd	usd2
+8	body	six	fact	nv_warren_people	word
+8	body	$1,959.50	fact	nv_warren_usd	usd2
 8	body	8	literal	page number	
 8	body	17	literal	page count	
 9	head	$110,000	fact	where_in_no_report	usd
@@ -379,7 +391,7 @@ card	part	printed	kind	ref	fmt
 9	body	$110,000	fact	where_in_no_report	usd
 9	body	$35,000	cell	members.tsv :: key=crawford :: in_no_report	usd
 9	body	$75,000	cell	members.tsv :: key=scott :: in_no_report	usd
-9	body	$23,552	fact	nv_all_usd	usd
+9	body	$24,802	fact	nv_all_usd	usd
 9	body	$49,000	cell	hfac_where_ended.tsv :: member=mast && recipient_kind=his campaign :: usd	usd
 9	body	$5,000	cell	hfac_where_ended.tsv :: member=mast && recipient_kind=his leadership PAC :: usd	usd
 9	body	$3,000	cell	hfac_where_ended.tsv :: member=mast && recipient_kind=party committee :: usd	usd
@@ -463,7 +475,7 @@ card	part	printed	kind	ref	fmt
 11	body	Nov. 23	fact	tp_technet_to	dshort
 11	body	11	literal	page number	
 11	body	17	literal	page count	
-12	head	$23,552	fact	nv_all_usd	usd
+12	head	$24,802	fact	nv_all_usd	usd
 12	head	$22,760	fact	nv_khanna_usd	usd
 12	head	$347,050	fact	all_usd	usd
 12	body	$57,000	fact	mast_counted_usd	usd
@@ -481,7 +493,7 @@ card	part	printed	kind	ref	fmt
 12	body	$75,000	fact	scott_counted_usd	usd
 12	body	$82.95	fact	nv_scott_usd	usd2
 12	body	$0	fact	warren_counted_usd	usd
-12	body	$709.50	fact	nv_warren_usd	usd2
+12	body	$1,959.50	fact	nv_warren_usd	usd2
 12	body	$22,760	fact	nv_khanna_usd	usd
 12	body	22	fact	nv_khanna_people	int
 12	body	74	fact	nv_khanna_gifts	int
@@ -490,37 +502,56 @@ card	part	printed	kind	ref	fmt
 12	body	$1,191	fact	nv_khanna_cond_usd	usd
 12	body	12	fact	nv_khanna_cond_new_people	int
 12	body	$3,500	fact	nv_khanna_note_usd	usd
-12	body	48	literal	48-hour notice	
 12	body	Oct. 19, 2026	fact	nv_notice_date	dlong
+12	body	48	literal	48-hour notice	
+12	body	Oct. 21	fact	nv_notice_filed	dshort
+12	body	Two	fact	es_nvidia_gifts	Word
+12	body	$22,760	fact	nv_khanna_usd	usd
+12	body	$20	fact	es_nv_a_usd	usd
+12	body	April 22, 2025	fact	es_nv_a_date	dlong
+12	body	$250	fact	es_nv_b_usd	usd
+12	body	July 16, 2026	fact	es_nv_b_date	dlong
 12	body	22	fact	nv_khanna_ca_n	int
 12	body	17th	literal	roster_serving.csv CA-17	
 12	body	$82.95	fact	nv_scott_usd	usd2
 12	body	two	fact	nv_scott_people	word
 12	body	three	fact	nv_scott_gifts	word
-12	body	$709.50	fact	nv_warren_usd	usd2
-12	body	five	fact	nv_warren_people	word
-12	body	57	fact	nv_warren_gifts	int
-12	body	$54	fact	nv_warren_rep_usd	usd
+12	body	$1,959.50	fact	nv_warren_usd	usd2
+12	body	six	fact	nv_warren_people	word
+12	body	59	fact	nv_warren_gifts	int
+12	body	$1,304	fact	nv_warren_rep_usd	usd
 12	body	$655.50	fact	nv_warren_cond_usd	usd2
+12	body	two	fact	nv_firstfiled_lines	word
+12	body	2026	literal	year of the two first-filed lines, new_lines.tsv	
 12	body	2020	fact	nv_early_from	str
 12	body	2024	fact	nv_early_to	str
 12	body	$8,250	fact	nv_khanna_early_usd	usd
-12	body	$6,560	fact	nv_warren_early_usd	usd
+12	body	$8,028	fact	nv_warren_early_usd	usd
+12	body	$675	fact	nv_warren_early_refund_usd	usd
 12	body	$50	fact	nv_scott_early_usd	usd
+12	body	$8,250	fact	nv_khanna_early_usd	usd
+12	body	$500	fact	es_nvidia_early_usd	usd
+12	body	Sept. 11, 2024	fact	es_nv_early_date	dlong
 12	body	48	literal	48-hour notice	
 12	body	$1,000	literal	48-hour notice threshold, 11 CFR 104.5(f)	
 12	body	20	literal	48-hour notice window, 11 CFR 104.5(f)	
 12	body	$200	literal	FEC itemisation threshold (11 CFR 104.3(a)(4)(i); tables/small_gift_rule.tsv)	
 12	body	12	literal	page number	
 12	body	17	literal	page count	
+13	head	2023	fact	lob_from_year	int
 13	head	six	fact	lob_nvidia_n	word
-13	head	$64,123	fact	lob_nvidia_all_usd	usd
+13	head	$63,150	fact	lob_nvidia_all_usd	usd
 13	head	four	fact	lob_anthropic_n	word
 13	head	$9,500	fact	lob_anthropic_all_usd	usd
+13	body	2026	literal	lobbyists’ own reports through June 30, 2026 (facts lob_ld203_to)	
+13	body	$37,150	fact	lob_nvidia_all_own_usd	usd
+13	body	six	fact	lob_nvidia_own_n	word
+13	body	$7,000	fact	lob_anthropic_all_own_usd	usd
+13	body	three	fact	lob_anthropic_own_n	word
 13	body	$0	literal	lob_anthropic_mast_usd is 0 (lobbyists_by_member.tsv)	
-13	body	$15,125	fact	lob_nvidia_mast_usd	usd
+13	body	$14,125	fact	lob_nvidia_mast_usd	usd
 13	body	$1,500	fact	lob_anthropic_meeks_usd	usd
-13	body	$14,623.31	fact	lob_nvidia_meeks_usd	usd2
+13	body	$14,650	fact	lob_nvidia_meeks_usd	usd
 13	body	$6,000	fact	lob_anthropic_crawford_usd	usd
 13	body	$1,500	fact	lob_nvidia_crawford_usd	usd
 13	body	$500	fact	lob_anthropic_himes_usd	usd
@@ -533,26 +564,28 @@ card	part	printed	kind	ref	fmt
 13	body	$28,000	fact	lob_nvidia_scott_usd	usd
 13	body	$0	literal	lob_anthropic_warren_usd is 0 (lobbyists_by_member.tsv)	
 13	body	$0	literal	lob_nvidia_warren_usd is 0 (lobbyists_by_member.tsv)	
-13	body	$64,123.31	fact	lob_nvidia_all_usd	usd2
+13	body	$63,150	fact	lob_nvidia_all_usd	usd
 13	body	$6,625	fact	lob_nvidia_all_named_usd	usd
-13	body	$48,525	fact	lob_nvidia_all_other_usd	usd
-13	body	$8,973.31	fact	lob_nvidia_all_firmpac_usd	usd2
+13	body	$47,525	fact	lob_nvidia_all_other_usd	usd
+13	body	$9,000	fact	lob_nvidia_all_firmpac_usd	usd
 13	body	$9,500	fact	lob_anthropic_all_usd	usd
 13	body	$3,500	fact	lob_anthropic_all_named_usd	usd
 13	body	$6,000	fact	lob_anthropic_all_other_usd	usd
 13	body	$23,000	fact	lob_nvidia_scott_cmte_only_usd	usd
 13	body	$28,000	fact	lob_nvidia_scott_usd	usd
 13	body	Aug. 12	fact	lob_scott_cmte_from	dshort
-13	body	Sept. 16, 2026	fact	lob_scott_cmte_to	dlong
-13	body	$5,000	fact	lob_nvidia_scott_ld203_usd	usd
-13	body	$1,000	fact	lob_nvidia_mast_doubt_usd	usd
-13	body	Dec. 31, 2025	fact	lob_doubt_ld203_date	dlong
-13	body	$1,000	fact	lob_nvidia_mast_doubt_usd	usd
-13	body	Aug. 4, 2025	fact	lob_doubt_cmte_date	dlong
-13	body	Oct. 14, 2026	fact	lob_cmte_to	dlong
+13	body	Aug. 31, 2026	fact	lob_scott_cmte_to	dlong
+13	body	$5,000	fact	lob_nvidia_scott_own_usd	usd
+13	body	48	literal	48-hour notice	
+13	body	Nov. 30, 2026	fact	lob_cov_asof	dlong
+13	body	Sept. 30	fact	lob_cov_min	dshort
+13	body	Oct. 31, 2026	fact	lob_cov_max	dlong
+13	body	Sept. 30	fact	lob_cov_banking_min	dshort
+13	body	Oct. 14	fact	lob_cov_banking_max	dshort
+13	body	$1,000	fact	lob_before_reg_usd	usd
 13	body	Jan. 30, 2027	fact	lob_ld203_next_due	dlong
 13	body	$347,050	fact	all_usd	usd
-13	body	$23,552	fact	nv_all_usd	usd
+13	body	$24,802	fact	nv_all_usd	usd
 13	body	13	literal	page number	
 13	body	17	literal	page count	
 14	body	Nov. 17, 2026	cell	quotes.tsv :: qid=CH3 :: date	dlong
@@ -575,6 +608,8 @@ card	part	printed	kind	ref	fmt
 15	body	Nov. 24, 2026	cell	quotes.tsv :: qid=RM4 :: date	dlong
 15	body	Nov. 23, 2026	cell	quotes.tsv :: qid=RM5 :: date	dlong
 15	body	April 16, 2025	cell	records.tsv :: rid=R3 :: date	dlong
+15	body	April 9, 2026	fact	stanford_event_date	dlong
+15	body	April 10	fact	stanford_report_date	dshort
 15	body	0	literal	posts_huang.tsv own count	
 15	body	3	literal	posts_huang.tsv repost count	
 15	body	0	literal	posts_huang.tsv own count	
@@ -607,6 +642,7 @@ card	part	printed	kind	ref	fmt
 17	body	Oct. 19, 2026	fact	nv_last_date	dlong
 17	body	four	fact	nv_confirmed_n	word
 17	body	Nov. 14, 2026	fact	tg_saved	dlong
+17	body	48	literal	48-hour notice	
 17	body	April 3	fact	pac_reports_from	dshort
 17	body	Oct. 14, 2026	fact	pac_reports_to	dlong
 17	body	April 16, 2025	cell	records.tsv :: rid=R3 :: date	dlong

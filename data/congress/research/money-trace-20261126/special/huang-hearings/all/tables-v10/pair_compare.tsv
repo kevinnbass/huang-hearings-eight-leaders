@@ -1,0 +1,37 @@
+member	pair	field	this_set	pair_set	result
+mast	hfac	counted_usd	57000.00	57000.00	same
+mast	hfac	people	7	7	same
+mast	hfac	gifts	10	10	same
+mast	hfac	rank	10	10	same
+meeks	hfac	counted_usd	53000.00	53000.00	same
+meeks	hfac	people	7	7	same
+meeks	hfac	gifts	11	11	same
+meeks	hfac	rank	13	13	same
+crawford	hpsci	counted_usd	45500.00	45500.00	same
+crawford	hpsci	people	3	3	same
+crawford	hpsci	gifts	5	5	same
+crawford	hpsci	rank	23	23	same
+himes	hpsci	counted_usd	29000.00	29000.00	same
+himes	hpsci	people	3	3	same
+himes	hpsci	gifts	6	6	same
+himes	hpsci	rank	63	63	same
+moolenaar	china	counted_usd	31750.00	31750.00	same
+moolenaar	china	people	6	6	same
+moolenaar	china	gifts	7	7	same
+moolenaar	china	rank	51	51	same
+khanna	china	counted_usd	55800.00	55800.00	same
+khanna	china	people	13	13	same
+khanna	china	gifts	19	19	same
+khanna	china	rank	11	11	same
+scott	banking	counted_usd	75000.00	75000.00	same
+scott	banking	people	9	9	same
+scott	banking	gifts	9	9	same
+scott	banking	rank	19	19	same
+warren	banking	counted_usd	0.00	0.00	same
+warren	banking	people	0	0	same
+warren	banking	gifts	0	0	same
+warren	banking	rank	63		same (no rank printed for $0 on either side)
+mast	hfac	where: his leadership PAC	0.00	5000.00	DIFFERENT (basis: hfac places joint shares by memo lines; rankings.tsv leaves them unsplit)
+mast	hfac	where: his campaign	42000.00	49000.00	DIFFERENT (basis: hfac places joint shares by memo lines; rankings.tsv leaves them unsplit)
+meeks	hfac	where: his leadership PAC	0.00	14500.00	DIFFERENT (basis: hfac places joint shares by memo lines; rankings.tsv leaves them unsplit)
+meeks	hfac	where: his campaign	28000.00	38500.00	DIFFERENT (basis: hfac places joint shares by memo lines; rankings.tsv leaves them unsplit)

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Checks: sums a second way, controls against the repository, the planted line, the second routes. Prints PASS/FAIL lines; exit 1 on any FAIL.
   python3 -I tools/checks.py      (runs tools/gifts.py --plant itself, which writes only to work/plant/)"""
-import pathlib as _rp; _RC = str(_rp.Path(__file__).resolve().parents[6]); _RNV = str(_rp.Path(__file__).resolve().parents[7] / 'nvidia'); _RCH = str(_rp.Path(__file__).resolve().parents[7] / 'huang-three-chairmen-ties')  # repository paths (scripts/repo_paths.py)
 import csv, json, glob, os, re, sys, subprocess, collections
 O = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = _RCH
+REPO = '/home/kevin/code/huang-three-chairmen-ties'
 fails = 0
 def check(ok, what, detail=''):
     global fails

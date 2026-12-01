@@ -1,0 +1,57 @@
+member	pair	field	this_set	pair_set	result
+mast	hfac	lobbyists anthropic usd (anthropic_lobbyists_usd)	0.00	0.00	same
+mast	hfac	lobbyists anthropic named_usd (anthropic_lobbyists_named_usd)	0.00	0.00	same
+mast	hfac	lobbyists nvidia usd (nvidia_lobbyists_usd)	15125.00	15125.00	same
+mast	hfac	lobbyists nvidia named_usd (nvidia_lobbyists_named_usd)	1500.00	1500.00	same
+mast	hfac	lobbyists nvidia ld203_usd (nvidia_lobbyists_ld203_usd)	13625.00	13625.00	same
+mast	hfac	lobbyists anthropic ld203_usd (anthropic_lobbyists_ld203_usd)	0.00	0.00	same
+mast	hfac	nvidia employer usd (nvidia_employer_usd)	0.00	0.00	same
+meeks	hfac	lobbyists anthropic usd (anthropic_lobbyists_usd)	1500.00	1500.00	same
+meeks	hfac	lobbyists anthropic named_usd (anthropic_lobbyists_named_usd)	0.00	0.00	same
+meeks	hfac	lobbyists nvidia usd (nvidia_lobbyists_usd)	14623.31	14623.31	same
+meeks	hfac	lobbyists nvidia named_usd (nvidia_lobbyists_named_usd)	0.00	0.00	same
+meeks	hfac	lobbyists nvidia ld203_usd (nvidia_lobbyists_ld203_usd)	14123.31	14123.31	same
+meeks	hfac	lobbyists anthropic ld203_usd (anthropic_lobbyists_ld203_usd)	0.00	0.00	same
+meeks	hfac	nvidia employer usd (nvidia_employer_usd)	0.00	0.00	same
+crawford	hpsci	lobbyists anthropic usd (lobbyists_anthropic_firms_usd)	6000.00	6000.00	same
+crawford	hpsci	lobbyists anthropic named_usd (lobbyists_anthropic_named_usd)	3500.00	3500.00	same
+crawford	hpsci	lobbyists nvidia usd (lobbyists_nvidia_firms_usd)	1500.00	1500.00	same
+crawford	hpsci	lobbyists nvidia named_usd (lobbyists_nvidia_named_usd)	0.00	0.00	same
+crawford	hpsci	lobbyists nvidia ld203_usd	1500.00		not in the pair table yet (it carries lobbyist_usd = 6000.00)
+crawford	hpsci	lobbyists anthropic ld203_usd	6000.00		not in the pair table yet (it carries lobbyist_usd = 6000.00)
+crawford	hpsci	nvidia employer usd (nvidia_employees_usd)	0.00	0.00	same
+himes	hpsci	lobbyists anthropic usd (lobbyists_anthropic_firms_usd)	500.00	500.00	same
+himes	hpsci	lobbyists anthropic named_usd (lobbyists_anthropic_named_usd)	0.00	0.00	same
+himes	hpsci	lobbyists nvidia usd (lobbyists_nvidia_firms_usd)	2000.00	2000.00	same
+himes	hpsci	lobbyists nvidia named_usd (lobbyists_nvidia_named_usd)	0.00	0.00	same
+himes	hpsci	lobbyists nvidia ld203_usd	2000.00		not in the pair table yet (it carries lobbyist_usd = 500.00)
+himes	hpsci	lobbyists anthropic ld203_usd	500.00		not in the pair table yet (it carries lobbyist_usd = 500.00)
+himes	hpsci	nvidia employer usd (nvidia_employees_usd)	0.00	0.00	same
+moolenaar	china	lobbyists anthropic usd (anthropic_lobbyists_usd)	0.00	0.00	same
+moolenaar	china	lobbyists anthropic named_usd (anthropic_lobbyists_named_usd)	0.00	0.00	same
+moolenaar	china	lobbyists nvidia usd (nvidia_lobbyists_usd)	2875.00	2875.00	same
+moolenaar	china	lobbyists nvidia named_usd (nvidia_lobbyists_named_usd)	2625.00	2625.00	same
+moolenaar	china	lobbyists nvidia ld203_usd	2875.00		not in the pair table yet
+moolenaar	china	lobbyists anthropic ld203_usd	0.00		not in the pair table yet
+moolenaar	china	nvidia employer usd (nvidia_employees_usd)	0.00	0.00	same
+khanna	china	lobbyists anthropic usd (anthropic_lobbyists_usd)	0.00	0.00	same
+khanna	china	lobbyists anthropic named_usd (anthropic_lobbyists_named_usd)	0.00	0.00	same
+khanna	china	lobbyists nvidia usd (nvidia_lobbyists_usd)	0.00	0.00	same
+khanna	china	lobbyists nvidia named_usd (nvidia_lobbyists_named_usd)	0.00	0.00	same
+khanna	china	lobbyists nvidia ld203_usd	0.00		not in the pair table yet
+khanna	china	lobbyists anthropic ld203_usd	0.00		not in the pair table yet
+khanna	china	nvidia employer usd (nvidia_employees_usd)	22760.00	22760.00	same
+scott	banking	lobbyists anthropic usd (lobbyists_anthropic_firms_usd)	1500.00	1500.00	same
+scott	banking	lobbyists anthropic named_usd (lobbyists_anthropic_firms_named_usd)	0.00	0.00	same
+scott	banking	lobbyists nvidia usd (lobbyists_nvidia_firms_usd)	28000.00	28000.00	same
+scott	banking	lobbyists nvidia named_usd (lobbyists_nvidia_firms_named_usd)	2500.00	2500.00	same
+scott	banking	lobbyists nvidia ld203_usd (lobbyists_nvidia_firms_ld203_usd)	5000.00	5000.00	same
+scott	banking	lobbyists anthropic ld203_usd (lobbyists_anthropic_firms_ld203_usd)	500.00	500.00	same
+scott	banking	nvidia employer usd (nvidia_employer_usd)	82.95	82.95	same
+warren	banking	lobbyists anthropic usd (lobbyists_anthropic_firms_usd)	0.00	0.00	same
+warren	banking	lobbyists anthropic named_usd (lobbyists_anthropic_firms_named_usd)	0.00	0.00	same
+warren	banking	lobbyists nvidia usd (lobbyists_nvidia_firms_usd)	0.00	0.00	same
+warren	banking	lobbyists nvidia named_usd (lobbyists_nvidia_firms_named_usd)	0.00	0.00	same
+warren	banking	lobbyists nvidia ld203_usd (lobbyists_nvidia_firms_ld203_usd)	0.00	0.00	same
+warren	banking	lobbyists anthropic ld203_usd (lobbyists_anthropic_firms_ld203_usd)	0.00	0.00	same
+warren	banking	nvidia employer usd (nvidia_employer_usd)	709.50	709.50	same

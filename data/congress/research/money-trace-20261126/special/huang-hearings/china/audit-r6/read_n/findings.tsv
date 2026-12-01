@@ -1,0 +1,99 @@
+key	card	element	card_value	source_value	source	verdict	note
+china	1	headline total Anthropic-employer	$87,550	31,750+55,800=87,550 (26 SA lines + 1 ActBlue-only line)	filings/C00561530/*.fec; filings/C00503185/*.fec; ActBlue 1909062	confirmed	
+china	1	headline Nvidia-employer total, all to Khanna	$22,760	22,760 (43 committee lines 18,069 + 30 ActBlue-only 1,191 + 48h notice 3,500); Moolenaar 0	Khanna reports 1886959..2036910 (Q2 2026 per amendment 2016366); ActBlue 1909062,1953256,1949164,1955709,2034257-2034271,2033365,2038132; F6 2034953	confirmed	
+china	1	Moolenaar dollars/people/gifts/dates	$31,750; 6 people; 7 gifts; Sept. 29, 2025-Oct. 14, 2026	31,750; Ziegler, Lin, Bricken, Lofgren, Burns, Huang = 6; 7 lines; 20250929-20261014	1920520 l158; 1993939 l41,70,75,83; 2039153 l7,18	confirmed	
+china	1	Moolenaar House rank	#51 of all 433	rank by counted $ among 433 serving House members (Wiener candidate excluded) = 51	rankings.tsv counted column recomputed	confirmed	
+china	1	Moolenaar Nvidia employer	$0	0 lines in campaign, JFC, TULIP PAC reports, 48h notices, WinRed (6 versions in force) or ActBlue	fec scan; WinRed 1942656,1945557,1965426,2002713,2026143,2038450	confirmed	
+china	1	Moolenaar lobbyists Nvidia firms / Anthropic firms	$2,875 ; $0	Pfrang 875x3 + Smedile 250 = 2,875 on committee reports and on LD-203s; 0 Anthropic on every basis column	1920520 l174; 1972977 l83; 1962240 l170; 1993939 l50; LD-203 6dbeac15,1f67a7dc,cd1c2f90; lobbyists-both by_member.tsv	confirmed	
+china	1	Khanna dollars/people/gifts/dates	$55,800; 13; 19; March 5, 2025-Sept. 25, 2026	55,800; 13; 19; 20250305-20260925	1886959 l425; 1901934 l586,587,607; 1920491 (8 lines); 2025567 (6 lines); ActBlue 1909062 Gardner-Price $50	confirmed	
+china	1	Khanna House rank	#11 of all 433	11 (counted basis; rankings.tsv printed_rank column says 17 but rank_counted 11 and my recount 11)	rankings.tsv	confirmed	
+china	1	Khanna Nvidia line	$22,760 from 22 people, 74 gifts, Jan. 7, 2025-Oct. 19, 2026, last on 48-hour notice	74 gifts, 22 people by name, 20250107-20261019; Albanese $3,500 on F6 2034953	as above	confirmed	
+china	1	Khanna lobbyists either side	$0	0 on every basis	lobbyists-both by_member.tsv; LD-203 raw (only Khanna-named item is to Lisa for Virginia)	confirmed	
+china	1	Together people/gifts	16 people, 26 gifts	13+6-3 (Lofgren, Lin, Ziegler) = 16; 7+19 = 26	gifts above	confirmed	
+china	1	Anthropic PAC nothing; Nvidia PAC registered Aug. 27, 2026, no gifts through Sept. 30	as printed	no AnthroPAC/NVPAC receipt on any pair report; NVPAC F1N 20260827 (2009877); F3XN Q3 20260817-20260930 has no SB23 (2022059)	nvside nvpac/*.fec; pair reports	confirmed	
+china	1	$200 itemisation sentence	pass $200	FEC: itemized when it exceeds $200 or aggregates over $200 in the election cycle	pages/fec-individual-contributions.html	confirmed	
+china	1	Nov. 12 quote	“a closed-door, transcribed interview on December 1, 2026.”	word for word	pages/chairmen-letter-20261112.ocr.txt	confirmed	
+china	1	Clark testified June 25, 2025; both questioned him	as printed	transcript: Moolenaar chair questions Clark; Khanna questions Clark	pages/hearing-20250625-transcript.txt	confirmed	
+china	1	three of four bills each side, not the same three	Anthropic 3/4; Nvidia 3/4	Anthropic: 6875, 3447 (twin), 8170; Nvidia: 6875, 3447, 2683	LDA raw JSON (repo data/lobbying/raw/lda; pages/lob-raw-filings-nvidia-*)	confirmed	
+china	2	headline top three givers gave to one or both	top 3 = Lofgren, Bills, Ziegler	recomputed ranks from donor_gifts.tsv (serving members): Lofgren 1, Bills 2, Ziegler 3	donor_gifts.tsv	confirmed	
+china	2	table rows Lofgren..Bleich amounts	as printed	all 13 rows match committee lines	pair reports	confirmed	
+china	2	giver ranks	#1,#7,#3,#2,#24,#55,#55,#27,#55,#14,#19,#15,#69	same	donor_gifts.tsv recomputed (ties share)	confirmed	
+china	2	occupations as filed	as printed	match filings (Lofgren MoTS on Moolenaar's, Software Engineer on Khanna's)	pair reports	confirmed	
+china	2	three more <$300	$250 / $300 ($550)	Huang 250 (M); Kernion 250 + Gardner-Price 50 (K)	2039153 l18; 1886959 l425; ActBlue 1909062	confirmed	
+china	2	column total Khanna	$58,500	$55,800 (sum of the column's own cells and of the filings)	filings; card 1/3	wrong	BLOCKING: transposed digits. Fix the 16-people row to $55,800.
+china	2	column total Moolenaar	$31,750	31,750	filings	confirmed	
+china	2	top three gave these two	$31,500	14,000+7,000+10,500	filings	confirmed	
+china	2	three gave to both	Lofgren, Lin, Ziegler	same	filings	confirmed	
+china	2	Kate Jensen reattribution	$7,000 two lines May 14, 2025; first filed as spouse's on March 14, 2025 other employer; memo “Reattributed from 3/14/2025 from spouse”	1886959: Christian Jensen 20250314 (Dragoneer); 1901934 l586-587 memo “* Reattributed from 3/14/2025 from spouse”; spouse -7000 line	1886959; 1901934	confirmed	
+china	2	Jandali refund mark	$3,500 of $7,000 marked	2025567 l3881 memo “Refund or reattribution will be made within 60 days”	2025567	confirmed	
+china	2	Nvidia side box	$22,760 / 22 / Moolenaar $0; lobbyists $2,875 Moolenaar, Khanna none	same	as card 1	confirmed	
+china	3	headline	22 people, $22,760, 74 gifts, half $25 or less; 13, $55,800, 19, 15 of $3,500	median 25, 42 of 74 at or below $25; 15 of 19 at $3,500	recomputed	confirmed	
+china	3	table dollars/people/gifts/median/largest	as printed	22,760/55,800; 22/13; 74/19; $25/$3,500; $3,500/$3,500	recomputed	confirmed	
+china	3	givers in California	22 of 22; 12 of 13	Nvidia all CA; Anthropic 12 CA, Tao Lin Worcester MA on Khanna's report	filings	confirmed	
+china	3	split	$18,069 from 9 people on reports; $1,191 in 30 gifts from 12 more people only ActBlue itemises; $3,500 notice	18,069/9/43 confirmed; 1,191/30 confirmed, but only 19 of the 30 gifts ($886) come from the 12 new people; 11 gifts ($305) are McCaffrey $130, Alvarez $150, Hagog $25, three of the 9	ActBlue lines vs Khanna reports	wording	BLOCKING (minor): as written the $1,191 in 30 gifts is attributed to the 12 more people, which the record does not support. Fix: “$1,191 in 30 gifts that only ActBlue, which passed them on, itemises (19 of them from 12 people not on his reports)”.
+china	3	notice filed two days later, no report covers yet	Oct. 19 gift, filed 2 days later	F6 2034953 received 20261021; post-general report due Dec. 3	index.tsv; 2034953	confirmed	
+china	3	Qadri row	6 gifts $6,250; San Jose / Santa Clara	1000+2500+1000+500+250+1000; cities as filed	1920491 l1795; 1940216 l4222,4861; 1978561 l2487; 2025567 l6712,6714	confirmed	
+china	3	Jahshan row	2 gifts $5,000 Los Altos Hills	3500+1500	2016366 l2090-2091	confirmed	
+china	3	20 more people	66 gifts $11,510	74-8, 22,760-11,250	recomputed	confirmed	
+china	3	district sentence	17th District; Santa Clara and Alameda; NVIDIA Headquarters among sites	same	pages/xc8-khanna-our-district.html	confirmed	
+china	3	Nvidia address Santa Clara	Santa Clara, Calif.	2788 San Tomas Expressway, Santa Clara CA on Nvidia LD-2s	pages/lob-raw-filings-nvidia-2026-p001.json	confirmed	
+china	3	Moolenaar none incl. WinRed/ActBlue; no PACs SIA/ITI/TechNet/AnthroPAC/NVPAC	none	0 lines (control: scan found Anthropic WinRed lines and individual 'Semiconductor' lines)	pair reports; WinRed versions	confirmed	
+china	3	earlier 2019-24	$8,250 from 7 people; none to Moolenaar or from Anthropic	8,250: Sikka, Merget, Vaidya (4 name forms, one person), Qadri, Albanese, Pritchard, Dave = 7; Moolenaar/Anthropic 0	lake.fec_individual_contributions_2020/2022/2024	confirmed	
+china	3	either-filing gifts	“Two gifts list Nvidia on one filing only”: Pritchard $500 9/11/2024; Qadri $250 7/16/2026	Three: also Cynthia Countouris $20 of April 22, 2025 (Khanna's report 1901934 l347: Nvidia, Tech; ActBlue MY 2025 report 1909062 SA11AI_708108520: NOT EMPLOYED). She is counted in the $22,760. 2025-26 differing gifts total $270	1901934; 1909062; 2034267; lake 2024	wrong	BLOCKING: count and list incomplete. Fix: “Three gifts list Nvidia on one filing only and count (card 10): $500 of Sept. 11, 2024 (ActBlue: UCI & Nvidia; Khanna's report: UC Irvine), Cynthia Countouris's $20 of April 22, 2025 (Khanna's report: Nvidia; ActBlue: not employed) and Qadri's $250 of July 16, 2026 (Khanna's report: Nvidia; ActBlue: Seeloz).”
+china	3	Pritchard employers	ActBlue: UCI & Nvidia; Khanna's report: UC Irvine	ActBlue M10 2024 file 1833806 UCI & NVIDIA; Khanna Q3 2024 file 1828358 UC IRVINE	lake 2024 sub_id 4103120241032444551 / 4110520241050872867	confirmed	
+china	3	Qadri $250 employers	Khanna's report: Nvidia; ActBlue: Seeloz	2025567 l6712 Nvidia; ActBlue M8 amended 2034267 SEELOZ, VP ENGINEERING	2025567; 2034267	confirmed	
+china	3	lobbyists	$2,875 in four gifts: $2,625 Pfrang (BGR, named on its Nvidia filings), $250 Tiber Creek lobbyist not named	Pfrang named on every BGR Nvidia filing Q3 2025-Q3 2026; Smedile on none of Tiber Creek's	LDA raw; committee lines	confirmed	
+china	4	headline bursts	$25,000 Khanna Sept. 15-16, 2025; $21,000 Moolenaar May 16-20, 2026	25,000 in 8 lines; 21,000 in 3 lines; no other 7-day window >= $10,000 except Sept. 20-25, 2026 $14,000	filings	confirmed	
+china	4	burst table	8 gifts / 3 gifts / Sept. 20-25 2026 $14,000 in 4	same	filings	confirmed	
+china	4	gift marks (26) dates and amounts	data-date/data-usd	each equals a filing line; sum 31,750 and 55,800; all within 3 days of axis (0.4252 px/day; 2025/2026 ticks agree)	china-4.html svg	confirmed	
+china	4	bill/landmark/report marks	dates	bill dates = status XML; 10 reports = LD-2 posted dates; L09 Dec. 1 drawn as open 'interview (to come)' marker, distinct from 'Hearing'	BILLSTATUS XML; LDA JSON	confirmed	
+china	4	legend posts	Khanna 4 own, 1 repost; Moolenaar 7 reposts	same	research/posts-study-20261126/posts_all.tsv	confirmed	
+china	4	legend 10 reports	10	union of reports naming any of the six bills or twins = 10	LDA JSON	confirmed	
+china	4	Nvidia not drawn, no week reached $10,000	as printed	best 7-day window $5,265 (May 17-23, 2026)	recomputed	confirmed	
+china	4	PFA $40 million and two quotes	as printed	word for word	pages/anthropic-20260721-pfa.txt	confirmed	
+china	4	ad dates and on-screen words	Aug. 5-Aug. 24, 2026; “backing legislation to put export controls on advanced chips”; asks viewers to call	first shown Aug 5, last shown Aug 24; on-screen text matches; CALL CONGRESSMAN JOHN MOOLENAAR	pages/repo-ad-moolenaar-mi2.txt	confirmed	
+china	5	quote	“Congress must immediately pass the AI OVERWATCH Act, Chip Security Act, MATCH Act, and Remote Access Security Act in the NDAA.”	word for word (sentence begins “This situation is a prime example of why”; quoting from 'Congress' is a clean clause start)	pages/chinaselect-20261112-second-request.txt	confirmed	
+china	5	attribution	Mast, Crawford, Moolenaar; China committee release Nov. 12	“said Chairmen Mast, Moolenaar, and Crawford”; selectcommitteeontheccp page	same	confirmed	
+china	5	H.R. 6875 counts	Anthropic 8 (3 in-house, 5 firms, Apr. 19-Oct. 20, 2026); Nvidia 6	8: 90cc74f3, 812e5787, d0b9f104 in-house; 342832c2, eae91755, 9389667a, 7c921e66, 2cc797fa; Nvidia 6	LDA JSON	confirmed	
+china	5	H.R. 3447 counts	Anthropic 5 (0/3, July 20-Oct. 20, + 2 S. 1705 only); Nvidia 11	same	LDA JSON	confirmed	
+china	5	H.R. 8170 counts	Anthropic 5 (2/3); Nvidia 0	same	LDA JSON	confirmed	
+china	5	H.R. 2683 counts	0 / 5	same	LDA JSON	confirmed	
+china	5	roles/dates	Moolenaar original cosponsor 12/18/25, 5/15/25, 4/2/26, 4/7/25; Khanna cosponsor 10/1/26	same	pages/BILLSTATUS-119hr*.xml	confirmed	
+china	5	official titles	as printed	same	BILLSTATUS XML	confirmed	
+china	6	GAIN AI Act	sponsor Oct. 31, 2025; Anthropic 2 (1 in-house Jan. 20, 2026 + 1 S. 3150 only); Nvidia 1	same (Nvidia: Tiber Creek Q4 2025 names H.R. 5885)	BILLSTATUS; LDA JSON	confirmed	
+china	6	four more reports without House number	2 Anthropic (Q3 2025 in-house, Q4 2025 Aquia) name the act; 2 Nvidia (Q3, Q4 2025) cite only S.A. 3505 in NDAA line	ba2fc44f 'GAIN AI Act' via S.Amdt. 3505; 7d16065c 'GAIN AI Act'; Nvidia adf866b5, e76ce48d: 'S.2296 ... including S.A. 3505' without the name	LDA JSON	confirmed	
+china	6	Ratepayer Protection Act	cosponsor Sept. 2, 2026; Anthropic 1 in-house Oct. 20, 2026; Nvidia 0	same	BILLSTATUS; LDA JSON	confirmed	
+china	6	other bills not named by Anthropic	Moolenaar 11, Khanna 12, listed	counts of listed bills 11/12; none of the 20 numbers appears in any Anthropic LD-2 (control: H.R. 6875 found by same regex); roles to June 18, 2026 confirmed in lake.congress_bill_cosponsors / congress_bills	LDA JSON; lake	confirmed	
+china	6	roles after June 18, 2026 (H.R. 4640, 9323, 9546, 9985, 10044, 10538, 11048, H.Res. 1471, Moolenaar on H.R. 3562)	as printed	lake bill tables end 2026-06-18; no status file for these in pages/	-	cannot check	
+china	7	title, date, witnesses	Algorithms and Authoritarians, June 25, 2025; Clark co-founder and head of policy; two other witnesses	Mahnken, Beall, Clark	transcript	confirmed	
+china	7	Khanna ranking member Jan. 7, 2026	as printed	release published 2026-01-07	pages/khanna-ranking-member-20260107.txt	confirmed	
+china	7	Moolenaar question	“Can you speak to this need ... throughout the world?”	word for word; speaker Chairman Moolenaar	transcript	confirmed	
+china	7	Clark answer 1	“I think there are two essential goals here. One is deny the direct flow of compute into the PRC.”	word for word	transcript	confirmed	
+china	7	Khanna question with trailing ellipsis; opener	as printed	word for word; cut before “, even if” marked …	transcript	confirmed	
+china	7	Clark answer 2	“…my sense is it is too early, and we first need to design those tests …”	word for word, both cuts marked	transcript	confirmed	
+china	8	Khanna posts 3 quotes and dates	Nov. 24, 23, 19	word for word (&amp; decoded); dates as posts_all	posts_all.tsv	confirmed	
+china	8	Stanford event April 9, 2026 title	as printed	event page title; Stanford Daily Apr. 10 reports it took place	pages/stanford-20260409-event.txt; stanforddaily-20260410.txt	confirmed	
+china	8	Moolenaar Nov. 10 words via committee; headline quote	as printed	ChinaSelect post 2120230007381610775	posts_all.tsv	confirmed	
+china	8	Moolenaar Nov. 12 statement	as printed	word for word	pages/chinaselect-20261112-moolenaar-statement.txt	confirmed	
+china	8	Nov. 17 @ChinaSelect “See you December 1, @JensenHuang.”	as printed	same	posts_all.tsv	confirmed	
+china	8	counts	15 reposts, 7 name Huang/Nvidia; no own post; 204 Khanna two accounts; 17 Moolenaar; Oct. 27-Nov. 26	134+48 @RoKhanna + 22 @RepRoKhanna = 204; Moolenaar 2 own + 15 reposts (all ChinaSelect); 7 name Huang/Nvidia; neither own post names them	posts_all.tsv	confirmed	
+china	9	Aug. 10 letter: Khanna and 23 others	24 signers	24 'Member of Congress' signatures incl. Khanna	pages/khanna-letter-amodei-20260810.txt	confirmed	
+china	9	letter quotes	three quotes	word for word; cuts marked	same	confirmed	
+china	9	Sept. 17 release quotes	as printed	word for word	pages/khanna-select-dems-20260917.txt	confirmed	
+china	10	money method, $50 Gardner-Price dated from ActBlue	June 13, 2025	ActBlue 1909062 SA11AI date 20250613, ANTHROPIC, REAL ESTATE; not on Khanna's reports	ActBlue 1909062	confirmed	
+china	10	Moolenaar Victory Fund five filings, no Anthropic	5 (3 reports, 2 statements)	F1N 1945893, F1A 1945987, F3XN 1962167, 1995116, 2024366; 0 Anthropic lines	index.tsv; filings	confirmed	
+china	10	Khanna has no JFC in record	none	not established from primary here	-	cannot check	
+china	10	Jandali memo; next report Dec. 3	as printed	memo word for word; post-general report due 2026-12-03	2025567 l3881	confirmed	
+china	10	Jandali sentence 'his next report'	“it is counted, and his next report, due Dec. 3, 2026, may change it”	the report is Khanna's committee's, not Jandali's	-	wording	POLISH: 'his' reads as Jandali's. Fix: “Khanna's next report, due Dec. 3, 2026”.
+china	10	“two here, both Nvidia's” (either-filing gifts)	two	three (Pritchard 2024, Countouris 2025, Qadri 2026), all Nvidia's; none on Anthropic's side (ActBlue and WinRed lines for all Anthropic gifts give Anthropic)	1901934 l347; 1909062; 2034267; lake 2024; WinRed 1942656, 2038450; ActBlue 2033365	wrong	BLOCKING: fix to “three here, all Nvidia's” (same correction as card 3).
+china	10	repo: Moolenaar same $31,750 from 6 people	as printed	EMP002 $31,750, 6 people, 7 gifts	/home/kevin/code/huang-three-chairmen-ties/data/money/rows/employee_totals.tsv	confirmed	
+china	10	lobbyist coverage dates	Jan. 2023-June 2026; Moolenaar campaign Oct. 31, LPAC Oct. 14, JFC Sept. 30; Khanna Oct. 27	same	lobbyists-both tables/coverage.tsv	confirmed	
+china	10	Moolenaar $2,875 same on LD-203s alone	same	LD-203 items: 875 (9/30/25), 875 (12/31/25), 875 (3/31/26), 250 (4/29/26)	lobbyists-both raw/ld203	confirmed	
+china	10	not counted before registration	3 Anthropic-firm items (2023-24), Keiser $500 June 28, 2024 named on Navigators' ARI filing; 9 Nvidia-firm items (2023-25)	Keiser 2023, Cox 2023, Keiser 2024; Monroe, Turner, McKemey x2, BGR org, Pfrang x4	lobbyists-both gifts.tsv rows; LD-203 raw	confirmed	
+china	10	4 committee lines matching a lobbyist's name only	4	no row-level source located for this count in the folders read	-	cannot check	
+china	10	eight leaders, Nvidia firms total	$65,130 ($37,150 own reports alone), $6,625 named	rows of by_member.tsv and counted rows of gifts.tsv sum to $63,150; $37,150 and $6,625 confirmed	lobbyists-both tables/by_member.tsv, gifts.tsv (v2)	wrong	BLOCKING: no basis gives $65,130. Fix to $63,150.
+china	10	eight leaders, Anthropic firms	$9,500 ($7,000), $3,500 named	same	by_member.tsv; gifts.tsv	confirmed	
+china	10	Dec. 1 line	Intel release Nov. 17 “transcribed interviews”; Nov. 12 letter “a closed-door, transcribed interview on December 1, 2026”; Nov. 4 letter “a joint, closed-door briefing” on Nov. 18	all word for word; Nov. 4 letter asks for Nov. 18, 2026 in room 2172 Rayburn	pages/intel-20261117-press.txt; chairmen-letter-20261112.ocr.txt; chairmen-letter-20261104.txt	confirmed	
+china	10	bills/hearing/posts/not-shown paragraphs	as printed	consistent with sources above	-	confirmed	
+china	all	Dec. 1 never called a hearing; no street address	-	no card calls Dec. 1 a hearing; no street address printed	cards	confirmed	
+china	all	Anthropic lines on pair committees not counted or disclosed	-	none: all other Anthropic-employer lines are redesignation memo lines (Ziegler, Lin, Bricken, Lofgren on Moolenaar's) or conduit memo copies; no refunds to counted givers; no AnthroPAC	all pair reports, ActBlue, WinRed	confirmed	

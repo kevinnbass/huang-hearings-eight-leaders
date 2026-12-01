@@ -141,6 +141,20 @@ def compute():
     put('three_n_either', len(set().union(*(set(nb[b]['uuids'].split()) for b in appr[:3]))), 'distinct Nvidia reports naming any of the first three or its companion')
     put('nv_approved_named_n', sum(1 for b in appr if int(nb[b]['either']) > 0), 'approved bills Nvidia reports name')
     put('both_approved_named_n', sum(1 for b in appr if int(nb[b]['either']) > 0 and F[b.replace('H.R. ', 'hr') + '_a_either'] > 0), 'approved bills both companies\' reports name')
+    # v11 (B1, chip-bills-gap-20261130): the committee approved seven chip-export bills (committee_approved_chip_bills.tsv); the three added (April 22, 2026)
+    # are named in no report of either company (the measurement's family counts, companions included). The headline counts are recomputed over all seven.
+    cab = rd('committee_approved_chip_bills.tsv'); assert [r['bill'] for r in cab[:4]] == list(appr)
+    for r in cab[4:]:
+        c = r['bill'].replace('H.R. ', 'hr')
+        put(f'{c}_a_either', int(r['anthropic_reports']), 'committee_approved_chip_bills.tsv anthropic_reports (chip-bills-gap family count)')
+        put(f'{c}_n_either', int(r['nvidia_reports']), 'committee_approved_chip_bills.tsv nvidia_reports (chip-bills-gap family count)')
+    cd = lambda b: b.replace('H.R. ', 'hr')
+    put('approved_all_n', len(cab), 'committee_approved_chip_bills.tsv rows (chip-export bills the committee approved)')
+    put('approved_added_n', len(cab) - len(appr), 'rows added in v11 (B1)')
+    assert len({r['date'] for r in cab[4:]}) == 1; put('approved_added_date', cab[4]['date'], 'committee_approved_chip_bills.tsv date of the added rows')
+    put('approved_named_n', sum(1 for r in cab if F[cd(r['bill']) + '_a_either'] > 0), 'approved bills (all seven) Anthropic reports name, companion rule')
+    put('nv_approved_named_n', sum(1 for r in cab if F[cd(r['bill']) + '_n_either'] > 0), 'approved bills (all seven) Nvidia reports name')
+    put('both_approved_named_n', sum(1 for r in cab if F[cd(r['bill']) + '_n_either'] > 0 and F[cd(r['bill']) + '_a_either'] > 0), 'approved bills (all seven) both companies\' reports name')
     # v8 (round "Nvidia's side"): people who list Nvidia as their employer, Nvidia's PAC, the trade groups' PACs (tools/nvidia_side.py tables)
     ns = {r['member']: r for r in rd('nvidia_side.tsv')}
     for m in ('mast', 'meeks'):
@@ -163,32 +177,51 @@ def compute():
     put('technet_gifts', int(tg['technet']['gifts_to_mast']) + int(tg['technet']['gifts_to_meeks']), 'trade_groups.tsv technet')
     assert tg['sia']['lists_nvidia'] == tg['iti']['lists_nvidia'] == tg['technet']['lists_nvidia'] == tg['technet']['lists_anthropic'] == 'yes'
     put('lists_saved', tg['sia']['list_saved'], 'trade_groups.tsv list_saved')
-    # v9 (round 4): both companies' lobbyists, one rule (tools/lobbyists.py tables, from the lobbyist measurement L)
+    # v10 (round 5): both companies' lobbyists from the corrected measurement (L v2), every basis it gives (tools/lobbyists.py tables)
+    def rd_l(n): return list(csv.DictReader(open(T.parents[1] / 'lobbyists-both-20261130' / 'tables' / n, newline='', encoding='utf-8'), delimiter='\t'))
     lb = {r['scope']: r for r in rd('lobbyists.tsv')}; lr = rd('lobbyists_rows.tsv')
+    BASES = {'total': 'total', 'named': 'named', 'other': 'other', 'firmpac': 'firmpac', 'ld203': 'lobbyist_reports_basis', 'committee': 'committee_reports_only',
+             'f24': 'from2024_total', 'f24ld203': 'from2024_lobbyist_reports_basis', 'withcomm': 'with_committee_reports'}
     for m in ('mast', 'meeks'):
         for sd, s2 in (('anthropic', 'a'), ('nvidia', 'n')):
             b = lb[m]
-            for k in ('total', 'named', 'other', 'firmpac', 'ld203_through_2026_06_30', 'doubt', 'committee_report_only'):
-                put(f'lob_{m}_{s2}_{k.split("_")[0]}', float(b[f'{sd}_{k}_usd']), f'lobbyists.tsv {m} {sd}_{k}_usd')
+            for k, col in BASES.items():
+                put(f'lob_{m}_{s2}_{k}', float(b[f'{sd}_{col}_usd']), f'lobbyists.tsv {m} {sd}_{col}_usd')
             put(f'lob_{m}_{s2}_gifts', int(b[f'{sd}_total_gifts']), f'lobbyists.tsv {m} {sd}_total_gifts')
-            put(f'lob_{m}_{s2}_nodoubt', F[f'lob_{m}_{s2}_total'] - F[f'lob_{m}_{s2}_doubt'], 'total less the gift whose date is in doubt')
-            put(f'lob_{m}_{s2}_ld203nd', F[f'lob_{m}_{s2}_ld203'] - F[f'lob_{m}_{s2}_doubt'], 'lobbyists\' own reports less the gift in doubt')
-            c = [r for r in lr if r['member'] == m and r['client_side'] == sd and r['status'] == 'counted' and r['firm_pac'] != 'yes']
+            put(f'lob_{m}_{s2}_min', min(F[f'lob_{m}_{s2}_{k}'] for k in ('total', 'ld203', 'f24', 'f24ld203', 'withcomm')), 'the smallest of the measurement\'s bases (own reports alone; with the committees\' reports; from 2023 or 2024)')
+            c = [r for r in lr if r['member'] == m and r['client_side'] == sd and r['counted'] == 'yes' and r['bucket'] != 'firmpac']
             put(f'lob_{m}_{s2}_people', len({r['giver'] for r in c}), 'distinct lobbyists counted (firm PACs apart)')
-            put(f'lob_{m}_{s2}_named_people', len({r['giver'] for r in c if r['named_for_client_that_quarter'] == 'yes'}), 'distinct lobbyists named for the company that quarter')
-    # the headline floor: both members' Nvidia-side sums exceed it under every reading (with or without the gift in doubt)
-    lo = min(F['lob_mast_n_nodoubt'], F['lob_meeks_n_nodoubt']); put('lob_nv_floor', float(int(lo // 1000) * 1000), 'thousands below the smaller Nvidia-side sum, gift in doubt left out')
-    assert F['lob_mast_n_nodoubt'] > F['lob_nv_floor'] and F['lob_meeks_n_nodoubt'] > F['lob_nv_floor']
+            put(f'lob_{m}_{s2}_named_people', len({r['giver'] for r in c if r['bucket'] == 'named'}), 'distinct lobbyists named for the company that quarter')
+    # the headline floor: the largest multiple of $500 below both members' Nvidia-side sums on every basis
+    lo = min(F['lob_mast_n_min'], F['lob_meeks_n_min']); fl = float(int(lo // 500) * 500)
+    if fl == lo: fl -= 500
+    put('lob_nv_floor', fl, 'largest multiple of 500 below the smaller Nvidia-side sum on every basis (by_member.tsv)')
+    assert F['lob_mast_n_min'] > F['lob_nv_floor'] and F['lob_meeks_n_min'] > F['lob_nv_floor']
     put('lob_people_all', sum(F[f'lob_{m}_{s}_people'] for m in ('mast', 'meeks') for s in ('a', 'n')), 'lobbyists counted for either company, both members')
     put('lob_named_all', sum(F[f'lob_{m}_{s}_named_people'] for m in ('mast', 'meeks') for s in ('a', 'n')), 'of them, named for that company')
-    kr = [r for r in lr if r['member'] == 'mast' and r['note'].startswith('DOUBT')]; assert len(kr) == 1
-    put('lob_doubt_ld203_date', kr[0]['ld203_date'], 'lobbyists_rows.tsv: the LD-203 date of the gift in doubt')
-    from datetime import datetime
-    put('lob_doubt_fec_date', datetime.strptime(re.search(r'Keelen on (\w+\.? \d+, \d{4})', kr[0]['note']).group(1).replace('.', ''), '%b %d, %Y').date().isoformat(), 'lobbyists_rows.tsv note: the committee\'s line (file 1920222 line 1209), confirmed in tools/lobbyists.py')
-    vg = [r for r in rd('lobbyists_firm_reg.tsv') if r['firm'] == 'THE VOGEL GROUP']; assert len(vg) == 1
-    put('lob_vogel_from', vg[0]['registered_from'], 'lobbyists_firm_reg.tsv (L roster.tsv): Vogel Group registered for Nvidia from')
-    assert (date.fromisoformat(F['lob_vogel_from']) - date.fromisoformat(F['lob_doubt_fec_date'])).days == 1
-    put('comm_cover_max', max(r['committee_reports_cover_to_max'] for r in rd('nvidia_side.tsv')), 'nvidia_side.tsv: the latest coverage date of the six committees\' reports on file')
+    nb = [r for r in lr if r['counted'] == 'no' and r['reason'].startswith('not counted: dated before the firm')]
+    assert len(nb) == 1 and nb[0]['member'] == 'mast'
+    put('lob_before_reg_usd', float(nb[0]['amount']), 'lobbyists_rows.tsv: the one gift dated before its firm\'s registration (by the committee\'s date, rule R199), not counted')
+    # coverage of the committees' reports and notices (L coverage.tsv, the same reading period for every lobbyist figure and every "nothing")
+    cov = [r for r in rd_l('coverage.tsv') if r['member'] in ('mast', 'meeks')]
+    for m in ('mast', 'meeks'):
+        cm = [r for r in cov if r['member'] == m]
+        put(f'cov_{m}_rep_min', min(r['report_coverage_end'] for r in cm), 'L coverage.tsv: earliest report coverage end of the member\'s committees')
+        put(f'cov_{m}_rep_max', max(r['report_coverage_end'] for r in cm), 'L coverage.tsv: latest report coverage end')
+        put(f'cov_{m}_notice', max(r['last_notice_line_date'] for r in cm if r['last_notice_line_date'] not in ('', '-')), 'L coverage.tsv: last 48-hour notice line date')
+    # v10 (item C): counted gifts whose conduit and committee lines give different employers (tools/employer_sources.py; R10/R36 applied to both companies)
+    es = [r for r in rd('employer_sources.tsv') if r['side'] == 'anthropic' and r['sources_differ'] == 'yes']
+    gifts_d = {}
+    for r in es: gifts_d.setdefault((r['member'], r['giver'], r['date'], r['conduit_pointers']), []).append(r)
+    assert len(gifts_d) == 1, gifts_d.keys()
+    (m_, g_, d_, cp_), rs = next(iter(gifts_d.items()))
+    put('empdiff_gifts', len(gifts_d), 'employer_sources.tsv: counted gifts (one conduit earmark each) whose sources differ')
+    put('empdiff_usd', sum(float(r['usd']) for r in rs), 'employer_sources.tsv: the committee lines of that gift')
+    put('empdiff_date', d_, 'employer_sources.tsv date'); put('empdiff_conduit_emp', rs[0]['conduit_employers'], 'employer_sources.tsv conduit_employers')
+    put('empdiff_member', m_, 'employer_sources.tsv member'); put('empdiff_giver', g_, 'employer_sources.tsv giver')
+    # v11 (B3, R201; r6 read_s 4, read_n): the gift is two lines on the campaign's report (one $7,000 line on ActBlue's); the card says "two gift lines"
+    put('empdiff_lines', len(rs), 'employer_sources.tsv: committee lines of that gift'); assert len({r['usd'] for r in rs}) == 1
+    put('empdiff_line_usd', float(rs[0]['usd']), 'employer_sources.tsv: each committee line')
     lc = rd('lobbyists_confirm.tsv'); put('lob_confirm_n', len(lc), 'lobbyists_confirm.tsv rows (every counted line re-read)')
     # card 7: the July 28, 2025 letter and the first gift, as two dated facts
     put('meeks_letter_date', rd('quotes.tsv')[7]['date'], 'quotes.tsv row 7 date (Meeks-Krishnamoorthi letter)')

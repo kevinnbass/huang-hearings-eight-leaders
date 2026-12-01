@@ -146,3 +146,23 @@ One entry per round: what it set out to do, what changed, what failed and why, w
 - Failed on the way (defect): the first rendering dropped the quotation marks of one cell (csv quoting); the pointer first matched
   only rows that say "lobbyist", missing Banking card 9 (a lobbyist card): it now also takes rows whose card headline is about lobbyists.
 - Next round must check first: the lobbyist measurement's v2 (summary by script, corrected tables) and the sets citing it.
+
+## Round 8 (2026-11-30): v11 sets (Banking v10): reader rounds 5 and 6; lobbyists v2; three measurements
+
+- Set out to: re-import with reader rounds 5 and 6 (`r5-planted.tsv`, `r6-planted.tsv` as their control records), the lobbyist
+  measurement v2, `nvidia-side-20261130/spelling-v2/`, `special/chip-bills-gap-20261130/`, `special/employer-conflicts-reverse-20261130/`
+  and ruling R201; leave out round 7; README tables (Nvidia column from spelling-v2, lobbyists on both bases, chip-export bills), status
+  with rounds 5 and 6, CHANGES sections, AGENTS on rerunning each measurement; replace the known issues.
+- Changed: import (rounds 5 and 6 controls; `rows:` mode for rulings R200 and R201; work files over 1 MB and spelling-v2's raw scans and
+  extracts left out, two files it reads kept, one of them as the lines it reads; pages a set cites by sha256 kept byte for byte, also in
+  the measurement folders; `scripts/excerpt_extra.tsv` for a post's byline a check reads; a set's version is the first in its last round
+  heading); `steps.tsv` runs each set's `tools/employer_sources.py` before its tables (the combined set's build requires it).
+- Failed on the way (defect each): the combined set needed `employer_sources.py` first; the import's path rewrite changed a chip-bills page
+  and a measurement tool the sets cite by sha256; Banking's v9 source check looked for absolute paths; the excerpt of Heck's post lost the
+  byline a check reads; hpsci's version came out "v2" (a heading also names "spelling v2"); a measurement's summary format changed.
+- Known issues: all eight earlier rows checked against the new card text and found fixed (Meeks $14,650 not $14,623.31; no "over $14,000";
+  the doubtful Keelen gift no longer counted; Foreign Affairs card 1 no longer says "questioning"; Banking card 9 states both senators'
+  coverage dates and splits the firm PAC's $2,500; the combined total is $63,150; one window with 48-hour notices); replaced by two rows.
+- The first hidden-source check failed (main versus clone): three sets' checks read files by absolute project paths from columns of
+  `pages/SOURCES.tsv` other than `file` (`copied_from`, `source_path`); the import now points every such column at the repository's copy.
+- Result: `--check` green with the three source folders hidden; card pages and card text equal the project's.

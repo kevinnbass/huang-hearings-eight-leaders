@@ -48,12 +48,25 @@ C49	card 7: the July 2025 letter and the first gift as two dated facts, no befor
 C50	the round's new pages and the N files it cites are in pages/SOURCES.tsv with matching sha256 (control: a row removed)	PASS	0	caught	
 C51	card 2 footnote: members with gifts in the 13 days counted among the 433 serving members only (r4 read_n; control: the v8 build prints 21)	PASS	0	caught	
 C52	contacts card, Hudson entry: Mythos explained from Anthropic's saved page, two sentences, ends of the quotation kept (r4 read_s; control: the v8 build)	PASS	0	caught	
-C53	lobbyist card: bars, headline and body equal the lobbyist measurement for both companies (with and without the gift in doubt); limits and dates stated (control: Meeks's Nvidia total planted $1,000 lower)	PASS	0	caught	
+C53	lobbyist card (v10): bars, firm rows and body equal the corrected lobbyist measurement (L v2) for both companies; no doubt/in-kind language; limits stated (control: Meeks's Nvidia total planted at $13,650)	PASS	0	caught	
 C54	"no ""earmark"" on any card (r4 read_s; control: the v8 build)"	PASS	0	caught	
 C55	the one small-gift sentence, exactly and once; no older variant; its parts on the saved FEC pages (control: the v8 build)	PASS	0	caught	
 C56	cross-references point to the right card; card 1 headline limited to people who list Nvidia, with a pointer to the lobbyist card (control: the v8 build)	PASS	0	caught	
-C57	pair_summary.tsv: Nvidia-employer and both companies' lobbyist columns equal N and L; money columns equal this set (control: the v8 table lacks them)	PASS	0	caught	
+C57	pair_summary.tsv: Nvidia-employer and both companies' lobbyist columns equal N and L; money columns equal this set (v10: the v2 fields incl. own-reports-only, from-2024 and coverage; control: the v9 table)	PASS	0	caught	
 C58	every counted lobbyist line confirmed on its report (three largest per member among them); L's files in SOURCES.tsv with sha256 (control: a row removed)	PASS	0	caught	
 C59	the r4 readers' planted faults are not in the build; the true texts stand (control: the planted copies)	PASS	0	caught	
+C60	"headline rule: card 5 headline true on every basis of L v2 by_member.tsv (own reports alone, with committees' reports, from 2023/2024); a figure true on one basis names it (control: the v9 headline ""over $14,000""; ""$1,500 to Meeks"" with no basis)"	PASS	0	caught	
+C61	"coverage rule: the lobbyist card states the reading period per member exactly as L coverage.tsv; ""none""/""$0"" sit on the same basis as their neighbour (control: the v9 card, ""the latest through Oct. 14, 2026"")"	PASS	0	caught	
+C62	card 1 headline and pointer, card 7 ads line, sources card count of counted lobbyist gifts (r5 read_s; read_n 6; control: the v9 build)	PASS	0	caught	
+C63	the r5 readers' planted faults are not in the build; the true texts stand (control: the planted copies)	PASS	0	caught	
+C64	employer source rule (R10/R36, both companies): every counted gift compared with its conduit earmarks (any employer); each difference (1 gift: Markov $7,000, ActBlue OpenAI) stated on card 3; Nvidia none by either source (control: a planted conduit line with another employer)	PASS	0	caught	
+C65	B1: card 6 lists all seven chip-export bills the committee approved (set table, votes from the saved files, roles = leaders.tsv), the added three in no report of either company; headline true over all seven (control: the v10 build)	PASS	0	caught	
+C66	"card 1: ""Dec. 1"" non-breaking in the headline; definition gives the two-filing case (Markov's two lines, R201) (control: the v10 build)"	PASS	0	caught	
+C67	"card 3: Markov's ""two gift lines"" ($3,500 each); ""also gave to"" counts only gifts filed with Anthropic (Tao Lin's METR-filed gift to Crawford not added) (control: the v10 build)"	PASS	0	caught	
+C68	"card 7 ""Reported May 2, 2025""; card 6 ""The counts were made twice, separately; both readings find the same reports."" (control: the v10 build)"	PASS	0	caught	
+C69	"section C wording set-wide: coverage ""through""; no gift ""for"" a company; no headline intensifier; no ""was billed""; $40 million as two announcements (control: the v10 build, ""notices to"")"	PASS	0	caught	
+C70	the r6 readers' planted faults are not in the build; the true texts stand (control: the planted copies)	PASS	0	caught	
+C71	the round's bill status copies and cited measurement files (B1, B3) in pages/SOURCES.tsv with matching sha256 (control: a row removed)	PASS	0	caught	
+C72	pair_summary.tsv (read by the combined set) carries the v11 fields: chip-export bills per member (leaders.tsv), seven approved, two-filing lines (control: tables-v10)	PASS	0	caught	
 C33	checks.py exits non-zero when any check FAILs (control: a run with one planted FAIL, read with its exit status)	PASS	0	caught	
 C11	nothing written outside the output folder	PASS	0	caught	

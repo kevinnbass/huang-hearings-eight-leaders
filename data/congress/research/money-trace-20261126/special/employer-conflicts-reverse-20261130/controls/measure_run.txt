@@ -1,0 +1,18 @@
+{'source_table': 'donor_gifts', 'klass': 'both Anthropic, spelling differs', 'rows': 77, 'usd': '375550.00'}
+{'source_table': 'donor_gifts', 'klass': 'committee Anthropic / conduit other', 'rows': 20, 'usd': '83750.00'}
+{'source_table': 'donor_gifts', 'klass': 'committee employer not read (pack row, no committee line located)', 'rows': 3, 'usd': '19000.00'}
+{'source_table': 'donor_gifts', 'klass': 'committee line not found (conduit-only gift)', 'rows': 50, 'usd': '36703.67'}
+{'source_table': 'donor_gifts', 'klass': 'conduit Anthropic / committee other', 'rows': 16, 'usd': '74887.00'}
+{'source_table': 'donor_gifts', 'klass': 'no conduit line found', 'rows': 61, 'usd': '271900.00'}
+{'source_table': 'donor_gifts', 'klass': 'not decidable yet (after the last conduit report)', 'rows': 63, 'usd': '207000.00'}
+{'source_table': 'donor_gifts', 'klass': 'not through a conduit', 'rows': 453, 'usd': '2911921.73'}
+{'source_table': 'donor_gifts', 'klass': 'one side blank (committee blank)', 'rows': 2, 'usd': '3700.00'}
+{'source_table': 'donor_gifts', 'klass': 'same', 'rows': 679, 'usd': '3527814.58'}
+{'source_table': 'donor_other_federal', 'klass': 'both Anthropic, spelling differs', 'rows': 52, 'usd': '261000.00'}
+{'source_table': 'donor_other_federal', 'klass': 'committee Anthropic / conduit other', 'rows': 17, 'usd': '48500.00'}
+{'source_table': 'donor_other_federal', 'klass': 'committee line not found (conduit-only gift)', 'rows': 34, 'usd': '157543.00'}
+{'source_table': 'donor_other_federal', 'klass': 'conduit Anthropic / committee other', 'rows': 2, 'usd': '13500.00'}
+{'source_table': 'donor_other_federal', 'klass': 'no conduit line found', 'rows': 57, 'usd': '91802.00'}
+{'source_table': 'donor_other_federal', 'klass': 'not through a conduit', 'rows': 8, 'usd': '16051.29'}
+{'source_table': 'donor_other_federal', 'klass': 'one side blank (conduit blank)', 'rows': 2, 'usd': '7000.00'}
+{'source_table': 'donor_other_federal', 'klass': 'same', 'rows': 538, 'usd': '2738513.00'}

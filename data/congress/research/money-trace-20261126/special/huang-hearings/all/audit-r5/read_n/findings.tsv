@@ -1,0 +1,179 @@
+key	card	element	card_value	source_value	source	verdict	note
+all	1	headline total Anthropic-employer to the eight	$347,050	$347,050.00 (67 lines, each read on the committee filing or ActBlue report)	65 lines by tran id in committee .fec files; Edwards-Appell C00776526/2026545 line 21; Gardner-Price ActBlue 1909062 SA11AI_718970028	confirmed	
+all	1	headline: seven of eight; Warren none	7; Warren $0	7 with gifts; no Anthropic line on any Warren committee report (C00500843, C00916700, C00912543)	scan of all 22 receiving committees	confirmed	
+all	1	headline Nvidia-employer total	$23,552	$22,760 + $82.95 + $709.50 = $23,552.45	Khanna C00503185 reports, F6 2034953, ActBlue earmarks; WinRed 2026143/2038450; Warren C00500843 + ActBlue	confirmed	
+all	1	Mast dollars / rank / people / Nvidia	$57,000; #10 of 433; 7 people; Nvidia $0	same (rank recomputed from rankings.tsv counted, serving members; people by name as filed)	committee filings; M/rankings.tsv	confirmed	
+all	1	Meeks dollars / rank / people / Nvidia	$53,000; #13 of 433; 7 people; Nvidia $0	same (rank recomputed from rankings.tsv counted, serving members; people by name as filed)	committee filings; M/rankings.tsv	confirmed	
+all	1	Crawford dollars / rank / people / Nvidia	$45,500; #23 of 433; 3 people; Nvidia $0	same (rank recomputed from rankings.tsv counted, serving members; people by name as filed)	committee filings; M/rankings.tsv	confirmed	
+all	1	Himes dollars / rank / people / Nvidia	$29,000; #63 (tied) of 433; 3 people; Nvidia $0	same (rank recomputed from rankings.tsv counted, serving members; people by name as filed)	committee filings; M/rankings.tsv	confirmed	
+all	1	Moolenaar dollars / rank / people / Nvidia	$31,750; #51 of 433; 6 people; Nvidia $0	same (rank recomputed from rankings.tsv counted, serving members; people by name as filed)	committee filings; M/rankings.tsv	confirmed	
+all	1	Khanna dollars / rank / people / Nvidia	$55,800; #11 of 433; 13 people; Nvidia $22,760	same (rank recomputed from rankings.tsv counted, serving members; people by name as filed)	committee filings; M/rankings.tsv	confirmed	
+all	1	Scott dollars / rank / people / Nvidia	$75,000; #19 of 100; 9 people; Nvidia $82.95	same (rank recomputed from rankings.tsv counted, serving members; people by name as filed)	committee filings; M/rankings.tsv	confirmed	
+all	1	Warren: one of 38 senators with none; Nvidia $709.50	38; $709.50	38 serving senators at $0; $54 + $655.50	rankings.tsv; C00500843 1994840, 2048590; ActBlue	confirmed	
+all	1	67 gifts from 30 people; Nvidia 29 people	67/30; 29	67/30; 22+2+5=29	gifts recomputed	confirmed	
+all	1	four lines to Mast with Anthropic in occupation field	4	Ziegler x2 (SA11A.682557/8), Johnston x2 (SA11A.684104/5), C00632257 2004593	M--2004593.fec	confirmed	
+all	1	quote: “a closed-door, transcribed interview on December 1, 2026.”	as printed	exact	pages/hpsci--chinaselect-20261112-letter-reading.txt	confirmed	
+all	1	Nov. 23 chairs said he had confirmed	Nov. 23	“Jensen Huang and Tim Teter have confirmed…”	pages/hpsci--hpsci-20261123-reinstatement.html	confirmed	
+all	1	quote Meeks office “Huang is scheduled…next week.”	as printed	exact	pages/hfac--hfacdem-meeks-public-hearing-20261124.html	confirmed	
+all	1	quotes Banking notice “will meet in OPEN SESSION …”; “The witness will be: Mr. Jensen Huang …”	as printed, cut with ellipses	exact substrings; cuts marked	pages/banking--banking_huang_scheduled.html	confirmed	
+all	1	8-K resignation Nov. 11 and reinstatement Nov. 22, 2026	Nov. 11 / Nov. 22	“On November 11, 2026, the Board … accepted the resignation”; “On November 22, 2026 … reinstated”	pages/repo--nvda-20261111-8k.htm, repo--nvda-20261122-8k.htm	confirmed	
+all	1	small-giver sentence (names required once gifts pass $200)	pass $200	FEC: itemize when aggregate exceeds $200 per cycle	pages/fetch-v9--fecgov--help-...individual-contributions.html	confirmed	
+all	2	headline: more than half on eight days in 20 months	>50%, 8 days	top 8 days = $178,500 = 51.4%; gifts Mar 2025-Oct 2026	gifts recomputed	confirmed	
+all	2	one day 77% of Crawford; 57% of Scott	77%; 57%	Oct. 5, 2026 $35,000/45,500 = 76.9%; July 13, 2026 $42,500/75,000 = 56.7%	gifts recomputed	confirmed	
+all	2	gift marks: 67 marks sum to member totals	totals as card 1	sums equal per member; dates/amounts equal filed lines	all-2.html data-date/data-usd	confirmed	
+all	2	gift marks within a week of their dates	“a dot may sit less than a week from its date”	131 of 133 main-axis marks within 7 days; Himes July 15, 2026 $3,500 sits 7.26 days off, Mast Apr. 29, 2026 $3,500 7.14 days (x vs month gridlines, 0.5 px/day, Jan 1 2026 at x=219.8)	all-2.html	wording	POLISH: two dots exceed the stated “less than a week” by under 0.3 day (about 0.1 px). Fix: cap jitter at ±3.4 px or say “about a week”.
+all	2	post counts per leader (2; +3; 1 +4; +1; +7; 4 +1; 2; 5 +1)	as printed	same (posts_all.tsv, Oct. 27-Nov. 26, text match; Mast “Jensen Beach” post correctly excluded)	research/posts-study-20261126/posts_all.tsv	confirmed	
+all	2	PAC marks Meeks June 29, Mast July 7, Crawford July 7, Himes Sept. 25	as printed	AnthroPAC SB23 dates	C00946111 1999114, 2007147, 2031402	confirmed	
+all	2	10 Anthropic reports naming a backed bill, Jan. 20 to Oct. 20, 2026	10; Jan. 20-Oct. 20	10 (Fierce, Anthropic Q4-25; Aquia, Anthropic Q1; Aquia, Fierce, Anthropic Q2, Q3); posted 2026-01-20 to 2026-10-20	lobbyists-both raw/filings/anthropic-*.json (LDA API)	confirmed	
+all	2	reattributed diamonds May 14, 2025 x2	2 marks	1901934 trans 13148552/3	C00503185/1901934.fec	confirmed	
+all	2	landmarks (Mar 11 2025; Jun 25 2025; Jun 10 2026; Nov 3,4,12,17,23; Dec 1,3)	as printed	each on its saved page (roundtable “On Tuesday, March 11”; transcript June 25, 2025; letter June 10, 2026; letter Nov 4 / release Nov 5; Nov 12 letter; Nov 17 and Nov 23 releases; notice)	pages/*	confirmed	
+all	2	one $50 gift dated by ActBlue	$50	Gardner-Price $50 2025-06-13 ActBlue earmark, employer ANTHROPIC; no line on any Khanna report	ActBlue 1909062; C00503185 reports	confirmed	
+all	3	headline: four bills; Anthropic names three, Nvidia three, two both; six of eight back one	as printed	Anthropic: Overwatch 8, Chip Security 5, MATCH 5, Remote Access 0; Nvidia: 6, 11, 0, 5; both = Overwatch, Chip Security; backers Mast, Meeks, Crawford, Moolenaar, Khanna, Warren	LDA API raw filings; BILLSTATUS XML	confirmed	
+all	3	AI OVERWATCH report counts	Anthropic 8 (3 own, 5 firms); Nvidia 6 (3/3)	same (latest version per registrant-quarter, either chamber number)	lobbyists-both raw/filings/*.json	confirmed	
+all	3	Chip Security report counts	Anthropic 5 (2/3); Nvidia 11 (6/5)	same (latest version per registrant-quarter, either chamber number)	lobbyists-both raw/filings/*.json	confirmed	
+all	3	MATCH report counts	Anthropic 5 (2/3); Nvidia 0	same (latest version per registrant-quarter, either chamber number)	lobbyists-both raw/filings/*.json	confirmed	
+all	3	Remote Access Security report counts	Anthropic 0; Nvidia 5 (3/2)	same (latest version per registrant-quarter, either chamber number)	lobbyists-both raw/filings/*.json	confirmed	
+all	3	sponsors/cosponsors per bill	Mast sponsor H.R. 6875; Meeks, Crawford, Moolenaar, Warren cosponsors etc.	all roles confirmed; no withdrawn cosponsorship; Himes and Scott on none of the four	BILLSTATUS-119hr6875/3447/8170/2683, s4456/1705/4281/3519	confirmed	
+all	3	quote chairs Nov. 12 “… Congress must immediately pass … in the NDAA.”	as printed	exact; leading cut marked	pages/china--chinaselect-20261112-second-request.txt	confirmed	
+all	3	quote Heck Nov. 22 on X	as printed	exact; Nov 22, 2026	pages/hpsci--heck-20261122-post.html	confirmed	
+all	3	Anthropic last filed Oct. 21, 2026	Oct. 21	Navigators Q3 posted 2026-10-21	raw/filings/anthropic-2026	confirmed	
+all	4	headline: seven bills; Nvidia three of them; Moolenaar and Warren five each	7; 3; 5/5	Overwatch, Chip Security, MATCH, GAIN, Ratepayer, KOSA, BLADE; Nvidia names Overwatch, Chip Security, GAIN (Tiber Creek Q4-25 H.R. 5885); Moolenaar 5, Warren 5	LDA raw; BILLSTATUS	confirmed	
+all	4	matrix marks and Bills-of-7 row (1,1,4,0,5,1,1,5)	as printed	same; sponsor marks Mast (Overwatch), Moolenaar (GAIN)	BILLSTATUS XML	confirmed	
+all	4	report counts GAIN 2/1, Ratepayer 1/0, KOSA 1/0, BLADE 1/0	as printed	same	LDA raw	confirmed	
+all	4	money rows ($57k…; Nvidia $0…$23k, $83, $710)	as printed	same (rounded)	recomputed	confirmed	
+all	4	GAIN no-number reports (Anthropic Q3-25 S.Amdt 3505 to S.2296; Aquia Q4-25 by name; Nvidia Q3/Q4-25 S.A. 3505)	as printed	same	LDA raw	confirmed	
+all	4	BLADE Act introduced Aug. 5, 2026 by four senators of both parties	4	Hagerty (R) with original cosponsors Kim (D), Scott (R), Cortez Masto (D)	BILLSTATUS-119s5252.xml	confirmed	
+all	4	Remote Access (Moolenaar; 5 Nvidia); SAFE Chips (Warren; no Nvidia report)	as printed	Remote Access confirmed; SAFE Chips no Nvidia report found	LDA raw	confirmed	
+all	5	March 11, 2025: Mast roundtable with Amodei	March 11, 2025	confirmed on saved page	pages/hfac--majorityleader-20250311-amodei.html (“On Tuesday, March 11, the Chairman Mast hosted…”)	confirmed	
+all	5	June 25, 2025: Clark testifies; Moolenaar and Khanna question him	June 25, 2025	confirmed on saved page	pages/china--hearing-20250625-transcript-nvstore.txt	confirmed	
+all	5	Feb. 10, 2026: Warren meets Amodei (Axios)	Feb. 10, 2026	confirmed on saved page	pages/banking--axios-amodei-meeting-rendered.txt (2026-02-10, “on Tuesday”)	confirmed	
+all	5	March 23, 2026: Warren letter to Hegseth, “supply chain risk”	March 23, 2026	confirmed on saved page	pages/banking--pentagon-anthropic-letters.pdf (signed Elizabeth Warren)	confirmed	
+all	5	May 12, 2026: Himes (MeriTalk)	May 12, 2026	confirmed on saved page	pages/hpsci--meritalk-20260512-himes.html	confirmed	
+all	5	June 10, 2026: Anthropic letter to Scott and Warren; quote “penalize PRC labs…”	June 10, 2026	confirmed on saved page	pages/banking--anthropic_scott_letter_20260610.pdf (exact)	confirmed	
+all	5	June 11, 2026: hearing Scott led; witness quote at 1:01:36	June 11, 2026	confirmed on saved page	pages/banking--banking_ai_release_20260611.html (“Chairman Scott Leads AI Hearing”); transcript (exact apart from an inline [1:01:42] time stamp)	confirmed	
+all	5	Aug. 10, 2026: Khanna and 23 other members; quotes	Aug. 10, 2026	confirmed on saved page	pages/china--khanna-letter-amodei-20260810.txt (24 signers; quotes exact)	confirmed	
+all	5	Sept. 17, 2026: Khanna quote	Sept. 17, 2026	confirmed on saved page	pages/china--khanna-select-dems-20260917.txt (exact)	confirmed	
+all	5	Sept. 18, 2026: Meeks letter quote	Sept. 18, 2026	confirmed on saved page	pages/hfac--hfacdem-ai-dialogue-letter-20260918.pdf (exact)	confirmed	
+all	5	Oct. 27, 2026: Warren IPO letter	Oct. 27, 2026	confirmed on saved page	pages/banking--warren-ipo-letter.pdf	confirmed	
+all	5	headline: seven of eight; Warren three times; Anthropic wrote to her	7; 3	Mast, Moolenaar, Khanna, Warren, Himes, Scott, Meeks; Warren Feb 10, Mar 23, Oct 27; June 10 letter	pages above	confirmed	
+all	6	headline: eight of 30 gave to more than one; top three $134,500, 38.8%	8; $134,500; 38.8%	8; 68,000+40,000+26,500 = 134,500 = 38.76%	recomputed from filings	confirmed	
+all	6	Peter Lofgren total, occupations/employers as filed, member marks	$68,000	same	filings	confirmed	
+all	6	Daniel Ziegler total, occupations/employers as filed, member marks	$40,000	same	filings	confirmed	
+all	6	Tao Lin total, occupations/employers as filed, member marks	$26,500	same	filings	confirmed	
+all	6	Steven Bills total, occupations/employers as filed, member marks	$26,000	same	filings	confirmed	
+all	6	Michael Lucy total, occupations/employers as filed, member marks	$17,000	same	filings	confirmed	
+all	6	Scott Johnston total, occupations/employers as filed, member marks	$15,500	same	filings	confirmed	
+all	6	Todor Markov total, occupations/employers as filed, member marks	$15,500	same	filings	confirmed	
+all	6	Trenton Bricken total, occupations/employers as filed, member marks	$14,000	same	filings	confirmed	
+all	6	22 others $124,550	$124,550	347,050 - 222,500 = 124,550; 22 people	recomputed	confirmed	
+all	6	none of 29 Nvidia givers gave to more than one	none	none (Khanna 22, Scott 2, Warren 5 distinct)	recomputed	confirmed	
+all	7	headline: 13 to Khanna, most; nine to none of the others; 22 Nvidia	13; 9; 22	13 (Scott 9 next); 9 Khanna-only; 22 Nvidia givers	recomputed	confirmed	
+all	7	Peter Lofgren row	Mast, Crawford, Moolenaar, Scott; $7,000	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Daniel Ziegler row	Mast, Meeks, Crawford, Moolenaar, Scott; $3,500	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Tao Lin row	Meeks, Moolenaar, Scott; $4,000	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Steven Bills row	Meeks, Himes; $7,000	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Abdul Rahman Jandali row	-; $7,000	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Kate Jensen row	-; $7,000	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Drake Thomas row	-; $7,000	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Evan Hubinger row	-; $3,500	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Jan Leike row	-; $3,500	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	William Saunders row	-; $3,500	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Jeff Bleich row	-; $2,500	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	2 more under $300 row	-; $300	same	C00503185 filings; ActBlue 1909062	confirmed	
+all	7	Jandali memo quote and no refund through pre-general	as printed	exact (2025567 tran 14968179); no Jandali line in 2036910	C00503185/2025567.fec, 2036910.fec	confirmed	
+all	7	Kate Jensen reattribution (May 14, 2025; 1901934; spouse Mar 14, 2025, other employer)	as printed	“* Reattributed from 3/14/2025 from spouse”; spouse line -7,000 Dragoneer	C00503185/1901934.fec	confirmed	
+all	8	headline: 13 more people, $90,250; largest $15,000 to Mast	13; $90,250; $15,000	same	recomputed from filings	confirmed	
+all	8	Rishi Gupta row	Mast $15,000	same	filings	confirmed	
+all	8	Carson Denison row	Mast $7,000	same	filings	confirmed	
+all	8	Andrew Jones row	Mast $7,000	same	filings	confirmed	
+all	8	Ross Nordby row	Meeks $8,500	same	filings	confirmed	
+all	8	Raphael Lee row	Meeks $8,000	same	filings	confirmed	
+all	8	Thomas Brown (ANTRHOPIC) row	Crawford $3,500	same	filings	confirmed	
+all	8	Jacob Goldman-Wetzler row	Himes $8,500	same	filings	confirmed	
+all	8	Collin Burns row	Moolenaar $3,500	same	filings	confirmed	
+all	8	Brian Chen row	Scott $8,500	same	filings	confirmed	
+all	8	Elizabeth Edwards Appell row	Scott $8,500	same	filings	confirmed	
+all	8	Jacob Ehrlich row	Scott $8,500	same	filings	confirmed	
+all	8	Neerav Kingsland row	Scott $3,500	same	filings	confirmed	
+all	8	1 more under $300 row	Moolenaar $250	same	filings	confirmed	
+all	8	Tao Lin METR lines to Crawford Sept. 8, 2025 $3,500 + $2,500	as printed	SA11A.15872/15873, employer METR, TECH RESEARCHER	C00462374/1919777.fec	confirmed	
+all	8	Nvidia: two to Scott only ($82.95), five to Warren only ($709.50)	as printed	Du Weiping 24.30+12.75, Jennifer Green 45.90 (WinRed); Warren 5 people $709.50	WinRed 2026143, 2038450; ActBlue; C00500843	confirmed	
+all	9	headline and row $110,000 to two JFCs not yet passed on	$110,000	Crawford Victory $35,000 + Tim Scott Victory Fund $75,000; JFC reports show no transfer to the members (Scott JFC Q3 transfers only to NRSC, with no Anthropic givers attributed)	C00927939, C00776526/2026545.fec; NRSC reports	confirmed	
+all	9	own campaign $182,050; leadership PAC $15,000; through JFC unsplit $37,000; party via Mast JFC $3,000	as printed	180,050 direct + Lofgren $2,000 passed whole to Mast campaign = 182,050; BEEPAC 15,000; Mast 12,000 + Meeks 25,000 = 37,000; 3,000; sum 347,050	filings incl. 2043226 SA12 memo lines	confirmed	
+all	9	one step further: Mast $49,000 / Valor $5,000 / NRCC $3,000; Meeks $38,500 / Build America $14,500	as printed	Mast 40,000 + 7,000 + 2,000; Valor 5,000 (1989313); NRCC = 15,000-7,000-5,000; Meeks 28,000 + 3×3,500 (2046473); BAPAC 4,500+5,000+5,000 (2013052)	filings	confirmed	
+all	9	Nvidia: none to a JFC	none	no Nvidia line on any of the eight JFC reports	scan of 22 committees	confirmed	
+all	10	headline sum: three of nine gave NRSC	$116,800	$118,600 (Ziegler 44,300 Feb 5; Lofgren 18,300 Feb 17 + 26,000 Feb 18; Markov 15,000 Apr 28 + 15,000 Aug 20 via WinRed); the card's own table rows also sum to $118,600	C00027466/1955499.fec, 1977833.fec, 2014360.fec	wrong	BLOCKING: headline total does not match the filings or the card's own table. Fix: “…also gave $118,600 to the Senate Republicans’ party committee…”.
+all	10	row Feb. 5, 2026 Daniel Ziegler	$44,300 directly	same	NRSC filings	confirmed	
+all	10	row Feb. 17, 2026 Peter Lofgren	$18,300 directly	same	NRSC filings	confirmed	
+all	10	row Feb. 18, 2026 Peter Lofgren	$26,000 directly	same	NRSC filings	confirmed	
+all	10	row April 28, 2026 Todor Markov	$15,000 directly	same	NRSC filings	confirmed	
+all	10	row Aug. 20, 2026 Todor Markov	$15,000 through WinRed	same	NRSC filings	confirmed	
+all	10	$292,486.63 from five of nine via nine other JFCs	as printed	Ehrlich 146,363.63 + Lofgren 130,623 + Lin 8,500 + Ziegler 3,500 + Edwards-Appell 3,500; 9 JFCs, none Scott's	NRSC 2000421, 2008793, 2032982, 2038496 SA12/SA17 memo attributions	confirmed	
+all	10	quote “… National Republican Senatorial Committee Chair Tim Scott (R-SC) …” Nov. 13, 2024	as printed	exact; page dated 2024-11-13	pages/banking--gop_leadership.html	confirmed	
+all	10	NRSC ten reports Jan 1-Oct 14; AnthroPAC $15,000; Nvidia $226.82 one person	as printed	10 reports (1949363…2038496); Chang, Jung 3+15.62+104.10+104.10 = 226.82	C00027466 filings	confirmed	
+all	11	headline: $8,000 to FA and Intelligence leaders; none to China/Banking; Nvidia PAC registered Aug. 27, none through Sept. 30	as printed	Meeks 2,500, Mast 2,500, Crawford 1,000, Himes 2,000; F1 2026-08-27; Q3 report Aug 17-Sept 30 has no SB23	C00946111 filings; pages/nvidia-side--2009877.fec, 2022059.fec	confirmed	
+all	11	Meeks row	sent June 29 to 6 campaigns; received July 14; $2,500	same (CCM lines that day counted)	C00946111 1999114/2007147/2031402; receiving reports 2046473, 2004593, 2025883, 2023953	confirmed	
+all	11	Mast row	sent July 7 to 7 campaigns; received July 29; $2,500	same (CCM lines that day counted)	C00946111 1999114/2007147/2031402; receiving reports 2046473, 2004593, 2025883, 2023953	confirmed	
+all	11	Crawford row	sent July 7 to 7 campaigns; received Aug. 5; $1,000	same (CCM lines that day counted)	C00946111 1999114/2007147/2031402; receiving reports 2046473, 2004593, 2025883, 2023953	confirmed	
+all	11	Himes row	sent Sept. 25 to 41 campaigns; received Sept. 30; $2,000	same (CCM lines that day counted)	C00946111 1999114/2007147/2031402; receiving reports 2046473, 2004593, 2025883, 2023953	confirmed	
+all	11	party committees $15,000 each: NRCC June 29; NRSC Aug 6 rec Aug 26; DSCC Aug 6; DCCC Sept 25	as printed	same	C00946111; NRSC 2014360	confirmed	
+all	11	seven PAC reports Apr 3-Oct 14; same four gifts no other	as printed	7 reports; only 4 SA11C AnthroPAC lines across the 22 committees	C00946111; committee scan	confirmed	
+all	11	Nvidia PAC: first transaction bank fee Aug 17; no later report on file	as printed	SB21b bank fee 2026-08-17; bulk index shows no later NVPAC F3X through 2026-11-24	pages/nvidia-side--2022059.fec; fec-efile-bulk/index.tsv	confirmed	
+all	11	SIA PAC to Mast Oct. 28, 2025	$1,000	same; no other SIA/ITI gift to the eight in their 2025-26 reports	efile 1925030, 1942128, 1976467, 1983907; all SIA/ITI F3X in bulk	confirmed	
+all	11	ITI PAC to Mast Dec. 30, 2025	$1,000	same; no other SIA/ITI gift to the eight in their 2025-26 reports	efile 1925030, 1942128, 1976467, 1983907; all SIA/ITI F3X in bulk	confirmed	
+all	11	SIA PAC to Mast April 28, 2026	$2,500	same; no other SIA/ITI gift to the eight in their 2025-26 reports	efile 1925030, 1942128, 1976467, 1983907; all SIA/ITI F3X in bulk	confirmed	
+all	11	SIA PAC to Meeks May 7, 2026	$2,500	same; no other SIA/ITI gift to the eight in their 2025-26 reports	efile 1925030, 1942128, 1976467, 1983907; all SIA/ITI F3X in bulk	confirmed	
+all	11	TechNet PAC gave none of the eight; member lists (SIA/ITI list Nvidia not Anthropic)	as printed	no SB line to the eight in TechNet PAC C00328369 reports 2025-Nov 23 2026; lists say “Nvidia is listed. Anthropic is not listed.”	fec-efile-bulk; pages/repo--sia-members.txt, repo--iti-members.txt	confirmed	
+all	12	headline: $23,552, $22,760 to Khanna; Anthropic $347,050	as printed	same	as card 1	confirmed	
+all	12	Khanna: 22 people, 74 gifts; $18,069 (9 people) / $1,191 (12 more) / $3,500 notice	as printed	43 committee lines $18,069 (9 people); 30 ActBlue-only lines $1,191 (12 new people); F6 Albanese $3,500	C00503185 reports; ActBlue 1909062, 1953256, 2034257-2034271, 2033365, 2038132; efile 2034953	confirmed	
+all	12	“one gift on a 48-hour notice of Oct. 19, 2026”	notice of Oct. 19	gift dated Oct. 19, 2026; the notice itself is dated/filed Oct. 21, 2026	pages/efile--2034953.fec	wording	POLISH: “notice of Oct. 19” reads as the notice date. Fix: “one gift of Oct. 19, 2026, on a 48-hour notice (filed Oct. 21) that no report covers yet”.
+all	12	All 22 filed California addresses; CA-17 takes in part of Santa Clara County; HQ in Santa Clara	as printed	all ZIPs 9xxxx/state CA; CD 0617 rows Alameda and Santa Clara counties; 8-K address 2788 San Tomas Expressway, Santa Clara	filings; census file; 8-K	confirmed	
+all	12	Scott $82.95, two people, three WinRed gifts; Warren $709.50, five people, 57 gifts ($54 / $655.50)	as printed	same	WinRed 2026143, 2038450; C00500843 1994840, 2048590; ActBlue	confirmed	
+all	12	earlier years: Khanna $8,250, Warren $6,560	as printed	Khanna 7,750 itemized + 500 ActBlue earmark (Pritchard 2024) = 8,250; Warren 1,744+12+4,804 = 6,560	lake.fec_individual_contributions_2020/2022/2024	confirmed	
+all	12	earlier years: Scott $50	$50	not found under Scott's committee ids or WinRed earmarks naming Tim Scott in lake bulk tables	lake.fec_individual_contributions_20xx	cannot check	
+all	12	earlier years: Anthropic gave the eight nothing	nothing	only “philanthropic” occupation matches; none Anthropic	lake bulk tables	confirmed	
+all	12	48-hour notice definition	$1,000+ in the 20 days before an election	FEC: $1,000+ received less than 20 days but more than 48 hours before the election	FEC help pages	confirmed	close enough for a general reader
+all	13	headline: Anthropic’s firms, four of the eight	$5,900	$9,500 (Meeks 1,500 + Crawford 6,000 + Himes 500 + Scott 1,500); the card's own figure and body say $9,500	LD-203 items (raw/ld203) and committee lines 2046473 l.18/46, C00570770 Keiser 2026-04-14, C00462374 Zaki, C00434191 Rosenstock, C00827519/2026408 l.19, C00495887 Anderson	wrong	BLOCKING: headline contradicts the card's figure and body and the records. Fix: “…for Anthropic, four of them $9,500”.
+all	13	headline: Nvidia’s firms six of eight $64,123	$64,123	$64,123.31 counting the Keelen $1,000 at its LD-203 date; $63,123.31 if dated by Mast's committee report (Aug. 4, 2025, the day before Vogel Group's Nvidia registration took effect on Aug. 5, 2025)	LD-203 THE VOGEL GROUP 2025 year_end; C00632257 1920222/1932456 KEELEN lines; LDA RR effective 2025-08-05	not supported	BLOCKING: the set dates an individual's gift by the receiving committee's date; by that rule this gift precedes the registration and is not counted. Mast's report also shows a $1,000 from Jennifer Keelen on Dec. 31, 2025, the LD-203 date. Fix: drop it (Nvidia's firms $63,123; Mast $14,125; other lobbyists $47,525; “six of the eight” still holds) or give the headline as $63,123 to $64,123.
+all	13	Mast Anthropic’s firms / Nvidia’s firms (figure bars and labels)	$0 / $15,125	same; each counted row matches an LD-203 item naming the member or a committee line; bar widths match	raw/ld203; committee filings	confirmed	
+all	13	Meeks Anthropic’s firms / Nvidia’s firms (figure bars and labels)	$1,500 / $14,623.31	same; each counted row matches an LD-203 item naming the member or a committee line; bar widths match	raw/ld203; committee filings	confirmed	
+all	13	Crawford Anthropic’s firms / Nvidia’s firms (figure bars and labels)	$6,000 / $1,500	same; each counted row matches an LD-203 item naming the member or a committee line; bar widths match	raw/ld203; committee filings	confirmed	
+all	13	Himes Anthropic’s firms / Nvidia’s firms (figure bars and labels)	$500 / $2,000	same; each counted row matches an LD-203 item naming the member or a committee line; bar widths match	raw/ld203; committee filings	confirmed	
+all	13	Moolenaar Anthropic’s firms / Nvidia’s firms (figure bars and labels)	$0 / $2,875	same; each counted row matches an LD-203 item naming the member or a committee line; bar widths match	raw/ld203; committee filings	confirmed	
+all	13	Khanna Anthropic’s firms / Nvidia’s firms (figure bars and labels)	$0 / $0	same; each counted row matches an LD-203 item naming the member or a committee line; bar widths match	raw/ld203; committee filings	confirmed	
+all	13	Scott Anthropic’s firms / Nvidia’s firms (figure bars and labels)	$1,500 / $28,000	same; each counted row matches an LD-203 item naming the member or a committee line; bar widths match	raw/ld203; committee filings	confirmed	
+all	13	Warren Anthropic’s firms / Nvidia’s firms (figure bars and labels)	$0 / $0	same; each counted row matches an LD-203 item naming the member or a committee line; bar widths match	raw/ld203; committee filings	confirmed	
+all	13	Nvidia breakdown $6,625 named / $48,525 other / $8,973.31 firms’ PACs	as printed	sums correct; named lobbyists (Anderson, Joynes, Reising, Pfrang, Rzepka) on the firms' Nvidia LD-2s that quarter	raw/filings nvidia-*.json	confirmed	
+all	13	$973.31 to Meeks counted as “the firms’ PACs” / legend “the firm’s own PAC”	firm PAC	BGR Government Affairs organization LD-203 (2026 mid-year): contributor “SELF”, pacs list empty; i.e. the firm itself, not a PAC; not on Meeks's reports	raw/ld203 BGR 2026 mid_year item 2026-03-26 $973.31	not supported	BLOCKING: the record shows a contribution by the firm, not a PAC. Fix: “$8,000 from the firms’ PACs and $973.31 reported by one firm (BGR) itself” or relabel the class “the firm or its PAC”.
+all	13	Anthropic breakdown $3,500 named / $6,000 other / none from PACs	as printed	Keiser (named on Navigators Anthropic Q1-Q3 2026 LD-2) 3,500; Zaki 2,500, Rosenstock 500, Edwards 500, Rosenstock 1,000, Reid 1,000, Anderson 500	raw/ld203; raw/filings; committee lines	confirmed	
+all	13	Scott: $23,000 on committees’ reports Aug. 12-Sept. 16, 2026; $5,000 on LD-203s through June 2026	as printed	Kuipers Blake 12,000 (Aug 15), Brownstein 5,000 (Aug 12), Hoffmann 3,500 (Aug 17), BHFS PAC 2,500 (Sept 16); Rzepka 2,500, Olson 1,000, Savary Taylor 1,000 (2023; Nickles registered 2023-06-01), Grinney 500	C00776526/2026545 l.34/46/49; C00495887/2026478 l.36; raw/ld203	confirmed	
+all	13	Meeks: two Thorn Run lobbyists Sept. 2026	as printed	Rosenstock 1,000 Sept 17; Yul Edwards 500 Sept 2 (both Thorn Run lobbyists on LD-203s; Thorn Run registered for Anthropic 2025-12-01)	C00430991/2046473.fec l.18, l.46	confirmed	
+all	13	Mast: Keelen $1,000 Dec. 31 (LD-203) vs Aug. 4, 2025 (committee), day before registration	as printed	same facts	see headline row	confirmed	
+all	13	most lobbyists not named for that company	most	Nvidia 89.7% of dollars not named; Anthropic 63.2%	computed	confirmed	
+all	13	Khanna and Warren none from either	none	no counted row; one Warren row (Grunes 2024) precedes BHFS registration	lobbyists-both tables/gifts.tsv checked against registrations	confirmed	
+all	14	quote: “The American people need answers on Mr. Huang and Nvidia’s role … chips …” Nov. 17	as printed	exact (cuts marked where cut)	pages/hpsci--hpsci-20261117-huang-agree.html	confirmed	
+all	14	quote: Mast Nov. 23 X “As Chairman of the @HouseForeignGOP…”	as printed	exact (cuts marked where cut)	pages/posts_all.tsv RepBrianMast 2124871506182197620	confirmed	
+all	14	quote: Mast Fox Nov. 9 “If China gets American chips, then America loses”	as printed	exact (cuts marked where cut)	pages/hfac--fox-mast-20261109.html	confirmed	
+all	14	quote: Crawford Nov. 16 X “The potential security breach…”	as printed	exact (cuts marked where cut)	pages/posts_all.tsv 2122351596738654716	confirmed	
+all	14	quote: Moolenaar Nov. 12 statement	as printed	exact (cuts marked where cut)	pages/china--chinaselect-20261112-moolenaar-statement.txt	confirmed	
+all	14	quote: Moolenaar Nov. 10 via ChinaSelect post he reposted	as printed	exact (cuts marked where cut)	pages/posts_all.tsv 2120230007381610775 (RepMoolenaar, is_repost yes)	confirmed	
+all	15	quote: Meeks Nov. 24 “A transcribed interview…convene one.”	as printed	exact (cuts marked where cut)	pages/hfac--hfacdem-meeks-public-hearing-20261124.html	confirmed	
+all	15	quote: Himes NPR Nov. 10	as printed	exact (cuts marked where cut)	pages/hpsci--npr-kunc-20261110-himes.html	confirmed	
+all	15	quote: Himes Nov. 23 statement	as printed	exact (cuts marked where cut)	pages/hpsci--hpscidem-1523-himes-reinstatement.html	confirmed	
+all	15	quote: Khanna Nov. 24 X	as printed	exact (cuts marked where cut)	pages/posts_all.tsv 2125352263300595870	confirmed	
+all	15	quote: Khanna Nov. 23 X	as printed	exact (cuts marked where cut)	pages/posts_all.tsv 2124939751316947075	confirmed	
+all	15	quote: Stanford event title	as printed	exact (cuts marked where cut)	pages/china--stanford-20260409-event.txt	confirmed	
+all	16	quote: Scott Nov. 12 X (two quotes)	as printed	exact (cuts marked where cut)	pages/posts_all.tsv 2121031195165172192	confirmed	
+all	16	quote: Scott Nov. 19 X	as printed	exact (cuts marked where cut)	pages/posts_all.tsv 2123534258413384189	confirmed	
+all	16	quote: Warren Oct. 29 X	as printed	exact (cuts marked where cut)	pages/posts_all.tsv 2115818455920267636	confirmed	
+all	16	quote: Warren Nov. 23 X	as printed	exact (cuts marked where cut)	pages/posts_all.tsv 2124890812521549834	confirmed	
+all	16	quote: hearing title “Protecting America’s AI Advantage…”	as printed	exact (cuts marked where cut)	pages/banking--banking_huang_scheduled.html	confirmed	
+all	14	post counts Mast 2/0, Crawford 1/4, Moolenaar 0/7	as printed	same	posts_all.tsv	confirmed	
+all	15	post counts Meeks 0/3, Himes 0/1, Khanna 4/1; Moolenaar & Krishnamoorthi letter Apr. 16, 2025	as printed	same; letter dated April 16, 2025 naming both	posts_all.tsv; pages/repo--2025-04-16_Nvidia-Letter.pdf	confirmed	
+all	16	post counts Scott 2/0, Warren 5/1; Warren cosponsors Senate versions of three named bills	as printed	same; S. 4456, S. 1705, S. 4281	posts_all.tsv; BILLSTATUS	confirmed	
+all	16	headline partial Warren quote “make sure NVIDIA does not lobby to kill”	as printed	exact substring; rest paraphrased outside quotation marks	posts_all.tsv	confirmed	
+all	17	method restatements (67 lines, $50 ActBlue, reattribution $7,000, Tao Lin, Thomas Brown $52.50 to Warren, not employed)	as printed	same; Warren 1942459 Brown, Thomas 15+15+15+7.50, employer None	C00500843/1942459.fec	confirmed	
+all	17	first letter Nov. 4 released Nov. 5, briefing Nov. 18; second Nov. 12 interview Dec. 1 or subpoena	as printed	“November 18, 2026, to brief our committees”; “or a subpoena will be issued”	pages/china--chairmen-letter-20261104.txt; hpsci--chinaselect-20261112-letter-reading.txt	confirmed	
+all	17	Nvidia window Jan. 5, 2025 to Oct. 19, 2026	as printed	first Berling ActBlue 2025-01-05; last Albanese notice gift dated 2026-10-19	ActBlue 1909062; efile 2034953	confirmed	
+all	17	a separate study of the three chairs gives the same totals	same	not re-read (outside my primary records)	-	cannot check	
+all	0	rule: Dec. 1 never called a hearing; no street address; PAC dated by sending report	-	no breach found in text	all 17 pages	confirmed	

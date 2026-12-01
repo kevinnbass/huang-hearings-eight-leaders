@@ -1,0 +1,9 @@
+PASS	C1 every counted line classed once	pairs 1424 lines $7,512,226.98; donor_gifts 1424 lines $7,512,226.98
+PASS	C2 Markov-Meeks instance reproduced	3500.00 C:Anthropic PBC K:OPENAI C00401224 file 1953256 tran SA11AI_751257465 2025-10-25 7000; 3500.00 C:Anthropic PBC K:OPENAI C00401224 file 1953256 tran SA11AI_751257465 2025-10-25 7000
+PASS	C3 hfac round-5 result (Mast+Meeks: only Markov differs) agrees	2 lines: MARKOV,TODOR
+PASS	C4 planted conduit lines with another employer are reported (and were not before)	ALSHEIKH,SAMI elsayed 2026-10-12 3500.00: before 'same', after 'committee Anthropic / conduit other' (ANTHROPIC / PLANTED OTHER CO); ASCHENBRENNER,AVITAL obernolte 2026-08-13 2826.50: before 'not through a conduit', after 'committee Anthropic / conduit other' (PLANTED OTHER CO)
+PASS	C5 the known other-direction list (complete/k2/employer_conflicts.tsv) is found by the same script	13 listed rows; missing: none
+PASS	C6 bulk file holds the conduit lines of the raw WinRed Q3 report (sample of 6 givers)	16 of 16 raw lines found in the bulk extract by transaction id
+PASS	C7 a "no conduit line" verdict holds in the raw conduit report (Ziegler to Britt, Sept. 21, 2026)	pairs row 1; raw WinRed Q3 lines of Ziegler earmarked for C00823930: 0
+PASS	C8 no line left unclassed	both Anthropic, spelling differs, committee Anthropic / conduit other, committee employer not read (pack row, no committee line located), committee line not found (conduit-only gift), conduit Anthropic / committee other, no conduit line found, not decidable yet (after the last conduit report), not through a conduit, one side blank (committee blank), same
+FAIL 0

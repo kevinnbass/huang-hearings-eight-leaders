@@ -1,0 +1,23 @@
+set	copy	page	planted	original
+china	copy_n	china-10.html	$65,130	$63,150
+china	copy_n	china-2.html	$58,500	$55,800
+hfac	copy_n	hfac-5.html	$16,350	$13,650
+hfac	copy_n	hfac-3.html	9 of the 13	8 of the 13
+hfac	copy_n	hfac-1.html	$101,000	$110,000
+hpsci	copy_n	hpsci-1.html	$75,400	$74,500
+hpsci	copy_n	hpsci-4.html	12 reports	10 reports
+banking	copy_n	banking-9.html	$5,500 against $500	$5,000 against $500
+banking	copy_n	banking-3.html	$57,000	$75,000
+china	copy_s	china-3.html	Khanna, who represents Nvidia, got nothing	Khanna got nothing
+china	copy_s	china-1.html	paid them $22,760	gave them $22,760
+hfac	copy_s	hfac-5.html	was hidden	is not counted
+hfac	copy_s	hfac-4.html	two coordinated waves	two waves
+hpsci	copy_s	hpsci-3.html	pushed three of them on his behalf	urged three of them
+hpsci	copy_s	hpsci-2.html	none of it has been accounted for	none of it is yet reported as passed on
+banking	copy_s	banking-9.html	Warren refused both	Warren: nothing from either
+banking	copy_s	banking-4.html	at his request	of their own
+all	copy_n	all-13.html	$31,750	$37,150
+all	copy_n	all-8.html	$92,050	$90,250
+all	copy_n	all-1.html	$374,050	$347,050
+all	copy_s	all-13.html	These firms lobby for Nvidia	Firms lobby for many clients
+all	copy_s	all-9.html	conceal where it went	do not yet show where it went

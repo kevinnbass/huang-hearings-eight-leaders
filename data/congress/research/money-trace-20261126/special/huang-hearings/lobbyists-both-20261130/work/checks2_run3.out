@@ -1,0 +1,45 @@
+PASS by_member.tsv equals an independent sum of gifts.tsv: every member, company, kind and basis (all, LD-203 alone, from 2024, company PAC apart)  [[]]
+PASS READ_SUMMARY.txt: all 229 dollar figures written by tools/summary2.py and each equals its recomputation from gifts.tsv  [[]]
+PASS control: a planted wrong total in the summary text ($10,000 for $9,500) makes the summary check fail
+PASS control: a figure whose recorded value differs from the rows makes the summary check fail
+PASS LD-203 basis re-derived from the raw pages by a second, independent reading gives the same dollars per member, side and kind (v1 check, on the v2 LD-203 table)  [[]]
+PASS control: crawford anthropic $6,000 (README / research/lobbyist_gifts.csv) reproduced, window 2024 - June 2026  [mine 6000.0, repo csv 6000.0]
+PASS control: crawford anthropic equals data/money/rows/lobbyist_gifts.tsv total  [6000.00]
+PASS control: crawford nvidia $1,000 (README / research/lobbyist_gifts.csv) reproduced, window 2024 - June 2026  [mine 1000.0, repo csv 1000.0]
+PASS control: crawford nvidia equals data/money/rows/lobbyist_gifts.tsv total  [1000.00]
+PASS control: mast nvidia $13,625 (README / research/lobbyist_gifts.csv) reproduced, window 2024 - June 2026  [mine 13625.0, repo csv 13625.0]
+PASS control: mast nvidia equals data/money/rows/lobbyist_gifts.tsv total  [13625.00]
+PASS control: moolenaar nvidia $2,875 (README / research/lobbyist_gifts.csv) reproduced, window 2024 - June 2026  [mine 2875.0, repo csv 2875.0]
+PASS control: moolenaar nvidia equals data/money/rows/lobbyist_gifts.tsv total  [2875.00]
+PASS control: mast anthropic $0 (README / research/lobbyist_gifts.csv) reproduced, window 2024 - June 2026  [mine 0, repo csv 0]
+PASS control: mast anthropic equals data/money/rows/lobbyist_gifts.tsv total  [0.00]
+PASS control: moolenaar anthropic $0 (README / research/lobbyist_gifts.csv) reproduced, window 2024 - June 2026  [mine 0, repo csv 0]
+PASS control: moolenaar anthropic equals data/money/rows/lobbyist_gifts.tsv total  [0.00]
+PASS control: crawford anthropic named lobbyists $3,500 reproduced  [mine 3500.0, repo 3500.0]
+PASS control: moolenaar nvidia named lobbyists $2,625 reproduced  [mine 2625.0, repo 2625.0]
+PASS control: mast nvidia named lobbyists $1,500 reproduced  [mine 1500.0, repo 1500.0]
+PASS control: item by item, the repository's 22 Anthropic/Nvidia rows = these rows in its window  [only repo []; only here []]
+PASS difference from the repository outside its window explained: only Ledwin (Tiber Creek) $500 to Crawford, June 30, 2023 (the repository reads from 2024)  [[('crawford', 'LINDSEY LEDWIN', '500.00')]]
+PASS all 267 near-match honoree/payee lines read (none is one of the eight)
+PASS every counted LD-203 item dated before July 2025 is also in the lake copy (lake.lda_contributions)  [[]]
+PASS 2026: all 40 roster-firm reports found by the honoree search (8 names) are in the registrant pull
+PASS control: a planted LD-203 item (Tiber Creek lobbyist, Himes for Congress, $777, May 5, 2026) is found and counted by tools/gifts2.py  [PLANT found [{'member': 'himes', 'payee_as_filed': 'HIMES FOR CONGRESS', 'honoree_as_filed': 'Rep. J]
+PASS the v2 reading of the committees' filings (all reports and notices) gives the same LD-203 matches as v1 (107 items)
+PASS coverage.tsv: 22 committees; last report end and notice counts equal the FEC listings; every current 2025-26 report and every 48-hour notice is on disk  [[]]
+PASS control (the v1 gap): Fight and Win Fund is read through its Sept. 30, 2026 report
+PASS control: the on-disk test can fail (a file number not fetched is reported absent)
+PASS every PAC row inside a registration carries its PAC report line, dated as the raw .fec line of the PAC's own report; every individual row with a committee line is dated by it  [[]]
+PASS control (the reader's case): BHFS-E PC PAC report 2012734 line 211 pays Tomorrow Is Meaningful PAC $2,500 on Aug. 31, 2026, and the row is dated so  [['2026-08-31']]
+PASS registration test redone on each row's gift date: every counted row inside, every before/after row outside  [[]]
+PASS control: the Keelen row would pass the test on the LD-203 date and fails it on the committee's date (the test can tell the dates apart)
+PASS Keelen: raw lines read again: Matthew Keelen $1,000 Aug. 4, 2025 (1920222/1209); Jennifer Keelen $1,000 Dec. 31, 2025 (1932456/1738); same house number, street words and ZIP+4 (not printed)
+PASS no counted row is in-kind, paid back, reported by the firm itself, or a company PAC  [[]]
+PASS Meeks/BGR: raw line 1994519/172 is the campaign paying BGR PAC $973.00 on June 30, 2026 ('Catering & Venue Rental'); BGR PAC's own report lists in-kind contributions summing to $973.31; the row is not counted
+PASS control: a planted refund ($500 to Jason Rosenstock by Himes for Congress, May 1, 2026) is found, nets out that one gift and no other
+PASS control: a planted same-surname line beside an LD-203-only item (Steinmetz, Nov. 20, 2025, $125) is found as context
+PASS CHANGES_v2.tsv lists every change in counted rows (1 net moves in member/company counts; 3 listed)
+PASS CHANGES_v2.tsv lists every changed by_member.tsv cell  [[]]
+PASS no street address of the 49 matched committee lines appears in tables/, CHANGES_v2.tsv or READ_SUMMARY.txt  [0 found]
+PASS raw/MANIFEST.tsv: 197 saved responses/files, sha256 match, none unlisted  [[] listed 197 on disk 197]
+PASS fec/MANIFEST.tsv: 305 saved responses/files, sha256 match, none unlisted  [[] listed 305 on disk 305]
+0 FAIL

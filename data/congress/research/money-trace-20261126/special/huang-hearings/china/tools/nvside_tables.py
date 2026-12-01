@@ -105,6 +105,12 @@ for k in KEYS:
     e_usd = round(sum(float(r['amount']) for r in e), 2)
     assert abs(e_usd - float(b['nvidia_2020_2024_usd'])) < 0.005
     tp = [r for r in PAC if r['member'] == k]
+    # v11 (reader r6 N4): which conduit-only gifts come from people the committee's own reports also name, and which from new people
+    pk = lambda n: re.sub(r'[^A-Z]', '', n.upper())
+    on_rep = {pk(r['giver']) for r in by_kind['counted']}
+    cnew = [r for r in by_kind['counted (conduit)'] if pk(r['giver']) not in on_rep]
+    cold = [r for r in by_kind['counted (conduit)'] if pk(r['giver']) in on_rep]
+    assert len({pk(r['giver']) for r in cnew}) == int(b['nvidia_conduit_only_new_people'] or 0), (k, len({pk(r['giver']) for r in cnew}))
     out.append({
         'member_key': k, 'nv_usd': f'{usd:.2f}', 'nv_people': b['nvidia_people'], 'nv_gifts': len(c),
         'nv_first': min((r['date'] for r in c), default=''), 'nv_last': max((r['date'] for r in c), default=''),
@@ -114,6 +120,9 @@ for k in KEYS:
         'nv_reports_usd': f'{float(b["nvidia_from_committee_reports_usd"]):.2f}', 'nv_reports_people': b['nvidia_from_committee_reports_people'],
         'nv_reports_gifts': b['nvidia_from_committee_reports_gifts'],
         'nv_conduit_usd': f'{float(b["nvidia_conduit_only_usd"]):.2f}', 'nv_conduit_gifts': b['nvidia_conduit_only_gifts'], 'nv_conduit_new_people': b['nvidia_conduit_only_new_people'],
+        'nv_conduit_new_people_gifts': len(cnew), 'nv_conduit_new_people_usd': f'{sum(float(r["amount"]) for r in cnew):.2f}',
+        'nv_conduit_reported_people': len({pk(r['giver']) for r in cold}), 'nv_conduit_reported_people_gifts': len(cold),
+        'nv_conduit_reported_people_usd': f'{sum(float(r["amount"]) for r in cold):.2f}',
         'nv_notice_usd': f'{float(b["nvidia_notice_only_usd"]):.2f}', 'nv_notice_gifts': b['nvidia_notice_only_gifts'],
         'nv_notice_date': (by_kind['counted (notice)'][0]['date'] if by_kind['counted (notice)'] else ''),
         'nv_notice_filing': (by_kind['counted (notice)'][0]['filing'] if by_kind['counted (notice)'] else ''),

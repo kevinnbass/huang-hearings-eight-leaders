@@ -1,0 +1,105 @@
+member	pair	field	this_set	pair_set	result
+mast	hfac	lobbyists anthropic usd (anthropic_lobbyists_usd)	0.00	0.00	same
+mast	hfac	lobbyists anthropic named_usd (anthropic_lobbyists_named_usd)	0.00	0.00	same
+mast	hfac	lobbyists anthropic firmpac_usd (anthropic_lobbyists_firmpac_usd)	0.00	0.00	same
+mast	hfac	lobbyists anthropic own_usd (anthropic_lobbyists_ld203_usd)	0.00	0.00	same
+mast	hfac	lobbyists anthropic from2024_usd (anthropic_lobbyists_from2024_usd)	0.00	0.00	same
+mast	hfac	lobbyists anthropic from2024_own_usd (anthropic_lobbyists_from2024_ld203_usd)	0.00	0.00	same
+mast	hfac	lobbyists nvidia usd (nvidia_lobbyists_usd)	14125.00	14125.00	same
+mast	hfac	lobbyists nvidia named_usd (nvidia_lobbyists_named_usd)	1500.00	1500.00	same
+mast	hfac	lobbyists nvidia firmpac_usd (nvidia_lobbyists_firmpac_usd)	4500.00	4500.00	same
+mast	hfac	lobbyists nvidia own_usd (nvidia_lobbyists_ld203_usd)	12625.00	12625.00	same
+mast	hfac	lobbyists nvidia from2024_usd (nvidia_lobbyists_from2024_usd)	14125.00	14125.00	same
+mast	hfac	lobbyists nvidia from2024_own_usd (nvidia_lobbyists_from2024_ld203_usd)	12625.00	12625.00	same
+mast	hfac	nvidia employer usd (nvidia_employer_usd)	0.00	0.00	same
+meeks	hfac	lobbyists anthropic usd (anthropic_lobbyists_usd)	1500.00	1500.00	same
+meeks	hfac	lobbyists anthropic named_usd (anthropic_lobbyists_named_usd)	0.00	0.00	same
+meeks	hfac	lobbyists anthropic firmpac_usd (anthropic_lobbyists_firmpac_usd)	0.00	0.00	same
+meeks	hfac	lobbyists anthropic own_usd (anthropic_lobbyists_ld203_usd)	0.00	0.00	same
+meeks	hfac	lobbyists anthropic from2024_usd (anthropic_lobbyists_from2024_usd)	1500.00	1500.00	same
+meeks	hfac	lobbyists anthropic from2024_own_usd (anthropic_lobbyists_from2024_ld203_usd)	0.00	0.00	same
+meeks	hfac	lobbyists nvidia usd (nvidia_lobbyists_usd)	14650.00	14650.00	same
+meeks	hfac	lobbyists nvidia named_usd (nvidia_lobbyists_named_usd)	0.00	0.00	same
+meeks	hfac	lobbyists nvidia firmpac_usd (nvidia_lobbyists_firmpac_usd)	1000.00	1000.00	same
+meeks	hfac	lobbyists nvidia own_usd (nvidia_lobbyists_ld203_usd)	13150.00	13150.00	same
+meeks	hfac	lobbyists nvidia from2024_usd (nvidia_lobbyists_from2024_usd)	14650.00	14650.00	same
+meeks	hfac	lobbyists nvidia from2024_own_usd (nvidia_lobbyists_from2024_ld203_usd)	13150.00	13150.00	same
+meeks	hfac	nvidia employer usd (nvidia_employer_usd)	0.00	0.00	same
+crawford	hpsci	lobbyists anthropic usd (lobbyists_anthropic_firms_usd)	6000.00	6000.00	same
+crawford	hpsci	lobbyists anthropic named_usd (lobbyists_anthropic_named_usd)	3500.00	3500.00	same
+crawford	hpsci	lobbyists anthropic firmpac_usd (lobbyists_anthropic_firm_pac_usd)	0.00	0.00	same
+crawford	hpsci	lobbyists anthropic own_usd (lobbyists_anthropic_firms_usd_lobbyist_reports_only)	6000.00	6000.00	same
+crawford	hpsci	lobbyists anthropic from2024_usd (lobbyists_anthropic_firms_usd_from_2024)	6000.00	6000.00	same
+crawford	hpsci	lobbyists anthropic from2024_own_usd (lobbyists_anthropic_firms_usd_from_2024_lobbyist_reports_only)	6000.00	6000.00	same
+crawford	hpsci	lobbyists nvidia usd (lobbyists_nvidia_firms_usd)	1500.00	1500.00	same
+crawford	hpsci	lobbyists nvidia named_usd (lobbyists_nvidia_named_usd)	0.00	0.00	same
+crawford	hpsci	lobbyists nvidia firmpac_usd (lobbyists_nvidia_firm_pac_usd)	0.00	0.00	same
+crawford	hpsci	lobbyists nvidia own_usd (lobbyists_nvidia_firms_usd_lobbyist_reports_only)	1500.00	1500.00	same
+crawford	hpsci	lobbyists nvidia from2024_usd (lobbyists_nvidia_firms_usd_from_2024)	1000.00	1000.00	same
+crawford	hpsci	lobbyists nvidia from2024_own_usd (lobbyists_nvidia_firms_usd_from_2024_lobbyist_reports_only)	1000.00	1000.00	same
+crawford	hpsci	nvidia employer usd (nvidia_employees_usd)	0.00	0.00	same
+himes	hpsci	lobbyists anthropic usd (lobbyists_anthropic_firms_usd)	500.00	500.00	same
+himes	hpsci	lobbyists anthropic named_usd (lobbyists_anthropic_named_usd)	0.00	0.00	same
+himes	hpsci	lobbyists anthropic firmpac_usd (lobbyists_anthropic_firm_pac_usd)	0.00	0.00	same
+himes	hpsci	lobbyists anthropic own_usd (lobbyists_anthropic_firms_usd_lobbyist_reports_only)	500.00	500.00	same
+himes	hpsci	lobbyists anthropic from2024_usd (lobbyists_anthropic_firms_usd_from_2024)	500.00	500.00	same
+himes	hpsci	lobbyists anthropic from2024_own_usd (lobbyists_anthropic_firms_usd_from_2024_lobbyist_reports_only)	500.00	500.00	same
+himes	hpsci	lobbyists nvidia usd (lobbyists_nvidia_firms_usd)	2000.00	2000.00	same
+himes	hpsci	lobbyists nvidia named_usd (lobbyists_nvidia_named_usd)	0.00	0.00	same
+himes	hpsci	lobbyists nvidia firmpac_usd (lobbyists_nvidia_firm_pac_usd)	1000.00	1000.00	same
+himes	hpsci	lobbyists nvidia own_usd (lobbyists_nvidia_firms_usd_lobbyist_reports_only)	2000.00	2000.00	same
+himes	hpsci	lobbyists nvidia from2024_usd (lobbyists_nvidia_firms_usd_from_2024)	2000.00	2000.00	same
+himes	hpsci	lobbyists nvidia from2024_own_usd (lobbyists_nvidia_firms_usd_from_2024_lobbyist_reports_only)	2000.00	2000.00	same
+himes	hpsci	nvidia employer usd (nvidia_employees_usd)	0.00	0.00	same
+moolenaar	china	lobbyists anthropic usd (anthropic_lobbyists_usd)	0.00	0.00	same
+moolenaar	china	lobbyists anthropic named_usd (anthropic_lobbyists_named_usd)	0.00	0.00	same
+moolenaar	china	lobbyists anthropic firmpac_usd (anthropic_lobbyists_firmpac_usd)	0.00	0.00	same
+moolenaar	china	lobbyists anthropic own_usd (anthropic_lobbyists_lobbyist_reports_basis_usd)	0.00	0.00	same
+moolenaar	china	lobbyists anthropic from2024_usd (anthropic_lobbyists_from2024_total_usd)	0.00	0.00	same
+moolenaar	china	lobbyists anthropic from2024_own_usd (anthropic_lobbyists_from2024_lobbyist_reports_basis_usd)	0.00	0.00	same
+moolenaar	china	lobbyists nvidia usd (nvidia_lobbyists_usd)	2875.00	2875.00	same
+moolenaar	china	lobbyists nvidia named_usd (nvidia_lobbyists_named_usd)	2625.00	2625.00	same
+moolenaar	china	lobbyists nvidia firmpac_usd (nvidia_lobbyists_firmpac_usd)	0.00	0.00	same
+moolenaar	china	lobbyists nvidia own_usd (nvidia_lobbyists_lobbyist_reports_basis_usd)	2875.00	2875.00	same
+moolenaar	china	lobbyists nvidia from2024_usd (nvidia_lobbyists_from2024_total_usd)	2875.00	2875.00	same
+moolenaar	china	lobbyists nvidia from2024_own_usd (nvidia_lobbyists_from2024_lobbyist_reports_basis_usd)	2875.00	2875.00	same
+moolenaar	china	nvidia employer usd (nvidia_employees_usd)	0.00	0.00	same
+khanna	china	lobbyists anthropic usd (anthropic_lobbyists_usd)	0.00	0.00	same
+khanna	china	lobbyists anthropic named_usd (anthropic_lobbyists_named_usd)	0.00	0.00	same
+khanna	china	lobbyists anthropic firmpac_usd (anthropic_lobbyists_firmpac_usd)	0.00	0.00	same
+khanna	china	lobbyists anthropic own_usd (anthropic_lobbyists_lobbyist_reports_basis_usd)	0.00	0.00	same
+khanna	china	lobbyists anthropic from2024_usd (anthropic_lobbyists_from2024_total_usd)	0.00	0.00	same
+khanna	china	lobbyists anthropic from2024_own_usd (anthropic_lobbyists_from2024_lobbyist_reports_basis_usd)	0.00	0.00	same
+khanna	china	lobbyists nvidia usd (nvidia_lobbyists_usd)	0.00	0.00	same
+khanna	china	lobbyists nvidia named_usd (nvidia_lobbyists_named_usd)	0.00	0.00	same
+khanna	china	lobbyists nvidia firmpac_usd (nvidia_lobbyists_firmpac_usd)	0.00	0.00	same
+khanna	china	lobbyists nvidia own_usd (nvidia_lobbyists_lobbyist_reports_basis_usd)	0.00	0.00	same
+khanna	china	lobbyists nvidia from2024_usd (nvidia_lobbyists_from2024_total_usd)	0.00	0.00	same
+khanna	china	lobbyists nvidia from2024_own_usd (nvidia_lobbyists_from2024_lobbyist_reports_basis_usd)	0.00	0.00	same
+khanna	china	nvidia employer usd (nvidia_employees_usd)	22760.00	22760.00	same
+scott	banking	lobbyists anthropic usd (lobbyists_anthropic_firms_usd)	1500.00	1500.00	same
+scott	banking	lobbyists anthropic named_usd (lobbyists_anthropic_firms_named_usd)	0.00	0.00	same
+scott	banking	lobbyists anthropic firmpac_usd (lobbyists_anthropic_firms_firmpac_usd)	0.00	0.00	same
+scott	banking	lobbyists anthropic own_usd (lobbyists_anthropic_firms_ld203_usd)	500.00	500.00	same
+scott	banking	lobbyists anthropic from2024_usd	1500.00		not in the pair table yet
+scott	banking	lobbyists anthropic from2024_own_usd	500.00		not in the pair table yet
+scott	banking	lobbyists nvidia usd (lobbyists_nvidia_firms_usd)	28000.00	28000.00	same
+scott	banking	lobbyists nvidia named_usd (lobbyists_nvidia_firms_named_usd)	2500.00	2500.00	same
+scott	banking	lobbyists nvidia firmpac_usd (lobbyists_nvidia_firms_firmpac_usd)	2500.00	2500.00	same
+scott	banking	lobbyists nvidia own_usd (lobbyists_nvidia_firms_ld203_usd)	5000.00	5000.00	same
+scott	banking	lobbyists nvidia from2024_usd	27000.00		not in the pair table yet
+scott	banking	lobbyists nvidia from2024_own_usd	4000.00		not in the pair table yet
+scott	banking	nvidia employer usd (nvidia_employer_usd)	82.95	82.95	same
+warren	banking	lobbyists anthropic usd (lobbyists_anthropic_firms_usd)	0.00	0.00	same
+warren	banking	lobbyists anthropic named_usd (lobbyists_anthropic_firms_named_usd)	0.00	0.00	same
+warren	banking	lobbyists anthropic firmpac_usd (lobbyists_anthropic_firms_firmpac_usd)	0.00	0.00	same
+warren	banking	lobbyists anthropic own_usd (lobbyists_anthropic_firms_ld203_usd)	0.00	0.00	same
+warren	banking	lobbyists anthropic from2024_usd	0.00		not in the pair table yet
+warren	banking	lobbyists anthropic from2024_own_usd	0.00		not in the pair table yet
+warren	banking	lobbyists nvidia usd (lobbyists_nvidia_firms_usd)	0.00	0.00	same
+warren	banking	lobbyists nvidia named_usd (lobbyists_nvidia_firms_named_usd)	0.00	0.00	same
+warren	banking	lobbyists nvidia firmpac_usd (lobbyists_nvidia_firms_firmpac_usd)	0.00	0.00	same
+warren	banking	lobbyists nvidia own_usd (lobbyists_nvidia_firms_ld203_usd)	0.00	0.00	same
+warren	banking	lobbyists nvidia from2024_usd	0.00		not in the pair table yet
+warren	banking	lobbyists nvidia from2024_own_usd	0.00		not in the pair table yet
+warren	banking	nvidia employer usd (nvidia_employer_usd)	709.50	709.50	same

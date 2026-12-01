@@ -1,0 +1,5 @@
+cycle	list_rows	nvidia_name_or_connected_org	anthropic_name_control	list_ingested	source_url	queried_utc
+2020	36572	0	0	2026-04-11	https://www.fec.gov/files/bulk-downloads/2020/cm20.zip	2026-11-30T19:30:19Z
+2022	39588	0	0	2026-04-11	https://www.fec.gov/files/bulk-downloads/2022/cm22.zip	2026-11-30T19:30:19Z
+2024	41882	0	0	2026-04-11	https://www.fec.gov/files/bulk-downloads/2024/cm24.zip	2026-11-30T19:30:19Z
+2026	19661	0	1	2026-05-15	https://www.fec.gov/files/bulk-downloads/2026/cm26.zip	2026-11-30T19:30:19Z

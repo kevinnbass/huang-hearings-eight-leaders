@@ -219,3 +219,62 @@
 - Dispositions: audit-r4/dispositions.tsv, 13 rows. Delivered <owner's machine>/huang-hearings-all-cards-v9 (17 PNGs).
 - Next round must check first: a fresh read of card 13 and the new card 5, 11, 12 wording; L's next round (LD-203s due Jan. 30, 2027; post-general reports
   Dec. 3); whether L's READ_SUMMARY is corrected to $9,500.
+
+## Round 11 (v10), 2026-11-30T22:32Z: reader round 5 (audit-r5), L's corrected lobbyist measurement (v2), employer sources for both companies
+- Aim: dispose of both r5 reads (read_n 8 non-confirmed, read_s 6), rebuild card 13 and every lobbyist figure from L v2's rows, launch points 1-6, brief part C.
+  v9 kept: build-v9/, tools-v9/, tables-v9/ (SOURCES-pages-v9.tsv), story-v9.tsv, cards_dropped-v9.tsv.
+- Planted controls (r5-planted.tsv): all four caught (n $5,900, n $116,800, s motive sentence, s "nine days"); none in the build (C78).
+- Records read first: Mast 1920222 line 1209 (Keelen $1,000, Aug. 4, 2025; Vogel registered Aug. 5); L v2 gifts.tsv (BGR $973.31 in-kind, paid back
+  June 30, 2026; Brownstein PAC $1,000 to Meeks, PAC report Sept. 24); FEC e-file index 2034953 (signed/filed Oct. 21); lake 2022 sub_id 4011720231703296154
+  (Scott's $50, WinRed, other_id C00540302); three ActBlue earmark lines extracted from fec-efile-bulk (pages/fetch-v10/platform_lines_targeted.tsv).
+- Changed: build_tables.py 121ffcd1 (block (e) rewritten on L v2: counted=yes, buckets, own-reports / committee-only / from-2024 per member, asserted
+  against by_member.tsv; coverage facts from coverage.tsv; pac-report dating; nv_notice_filed; employer-source facts; pair_compare_v10.tsv with v2 aliases;
+  all_summary.tsv with v2 fields); new tools/employer_sources.py bc11a16c -> tables/employer_sources.tsv (+ _summary, _lake cache); build_cards.py 625beabc
+  (card 13 headline with both bases, kicker, vertical-stripe fill, legend, Keelen/BGR out, one plain line, coverage text; card 1 pointer; card 2 "about a
+  week"; card 5 headline; card 6 Markov sentence; card 12 notice wording and the Nvidia differing-filings sentence; card 17 notices); checks.py ae753a03
+  (C25, C71, C73, C77, F11 adapted; new C78-C83, C85-C90). story.tsv rows 1, 5, 13. cards_text 5b7bd468.
+- Employer sources (part C): rule R36/R10/R38/R58 (a gift counts when either filing names the company; the card says what both show), same for both
+  companies. Differences: Anthropic 1 gift (Markov $7,000 to Meeks, two committee lines; ActBlue: OpenAI); Nvidia 2025-26: 2 gifts to Khanna, $270
+  (ActBlue: not employed; Seeloz); Nvidia 2020-24: 1, $500 (Khanna's campaign: UC Irvine). No total changes. Control: --plant flips one platform line.
+- Checks: "checks: 101, FAIL 0" three runs 2026-11-30T22:31:33Z-22:32:07Z (build/checks/v10run1-3.txt), every control caught.
+- Heights: 3300 3282 3219 3288 3267 2922 3291 2661 2445 2178 3279 3297 3264 2949 2745 2658 3270 (1290 wide). Changed and looked at whole: 1, 2, 5, 6, 12, 13, 17.
+- Failed on the way: height overflow again (cards 1, 2, 12, 13, 17 after additions; a 5- and 6-day cap on card 2's spread overflowed it, so the cap stays
+  6.9 and the note says "about a week"); the Anthropic pattern first matched "philanthropy"/"anthropologist" (word-bounded); Meeks's $7,000 ActBlue earmark
+  split into two $3,500 committee lines (matched by sum); an rm of a stray control output was refused by the delete guard (build/checks/employer_sources_plant.tsv
+  left in place; the control now writes into the checks' own output folder).
+- Pair compare (sibling inputs unchanged since 22:30Z): hfac v10 and hpsci v10 (round entries written) final; china and banking tables as of 22:22Z/22:26Z,
+  their rounds not yet written. pair_compare 32 same + 4 basis rows; Nvidia 27 same; v10 lobbyist fields 96 same, 8 not carried (banking from-2024).
+- Dispositions: audit-r5/dispositions.tsv, 14 rows. Delivered <owner's machine>/huang-hearings-all-cards-v10 (17 PNGs).
+- Next round must check first: re-run build_tables.py once china v10 and banking v9 write their rounds (pair_compare_v10); a fresh read of card 13's
+  headline, cards 6/12 differing-filings sentences, card 5's headline; the project-wide conflict scan only looks for platform-says-Anthropic (Markov's
+  reverse case is absent from M/complete/k2/employer_conflicts.tsv); L's next round (Dec. 3 reports, Jan. 30, 2027 LD-203s).
+- Addendum 2026-11-30T22:50Z (coordinator): (a) pair_compare re-checked against all four siblings' final tables (china v10, banking v9, hfac v10, hpsci v10):
+  every sibling input sha256 in tables/inputs.tsv equals the file on disk now and no sibling table is newer than facts.tsv (22:30:43Z), so the v10 tables
+  already compare against the finals; not rebuilt. (b) Employer-source difference with china/tables/employer_source.tsv: Cynthia Countouris, $20, Apr. 22,
+  2025, to Khanna. Khanna's report 1901934 line 347 (SA11AI tran 13020811, Nvidia / Tech, aggregate $270, "* Earmarked Contribution", memo line 348 names
+  ActBlue C00401224); ActBlue's report 1909062 tran SA11AI_708108520 (same name, address, date, $20, aggregate $270, "Earmarked for RO FOR CONGRESS
+  (C00503185)", employer NOT EMPLOYED; pages/fetch-v10/platform_lines_targeted.tsv). Same gift, filings differ: this set's count (2 gifts, $270) stands;
+  china marks it "no partner line" (its partner search did not read ActBlue's Jan.-June 2025 report). Card 12 unchanged.
+
+## Round 12 (v11), 2026-11-30T23:41Z: reader round 6 (audit-r6), measurements B1-B3, wording rules C
+- Aim: dispose of both r6 reads (read_n 9 non-confirmed, read_s 7) and apply B1 (chip-export bills), B2 (Nvidia spelling/refunds v2), B3 (R201, both
+  directions). v10 kept: build-v10/, tools-v10/, tables-v10/ (SOURCES-pages-v10.tsv), story-v10.tsv, cards_dropped-v10.tsv.
+- Planted controls (r6-planted.tsv): all five caught (n $374,050, $92,050, $31,750; s "conceal", "These firms lobby for Nvidia"); none in the build (C101).
+- Records read first: N v2 raw/2024347.tsv (McIntyre $1,000 and $250, employer Nvidia) and M/filings/C00500843/2048590.fec lines 12832-3 (Nuidiacarp);
+  refunds.tsv ($675, 1812571); L gifts.tsv Keelen (committee Aug. 4, LD-203 Dec. 31, 2025; Vogel Aug. 5); the 27 BILLSTATUS records of chip-bills-gap
+  (every leader row confirmed by bioguide); Stanford Daily Apr. 10, 2026 (event took place); Aspen trip disclosure (Heck, Head of Public Policy, Anthropic).
+- Changed: build_tables.py d392be0e (N v2 block: two first-filed lines added to nvidia_gifts.tsv, NBM overlaid with by_member_v2, early years + new lines -
+  refund, asserted = v2; chip_bills_unnamed.tsv + leaders.tsv checks; Heck, Stanford, R201 facts; all_summary + 4 v2 fields), employer_sources.py 6ebc256f
+  (v2 lines), build_cards.py 884d70ea (cards 1, 2, 4, 6, 12, 13, 15, 17), checks.py 83c2d1c7 (C28, C43, C54, C55, C63, C65, C69, C71, C80, C82, C88, F03,
+  F10, F24 adapted; new C91-C104). story.tsv rows 1, 2, 12, 13. cards_text 9b3c2098. audit-r6/dispositions.tsv 16 rows.
+- Not applied as proposed: n5's "was billed to" (a saved report shows the event took place: stated with its date and the report); n12's $5,885 (superseded by
+  N v2's $8,028); n8 Heck (record found, no change); n9 repository study (no change).
+- Height (defect, third round running): cards 4, 12, 17 went to 3,477/3,477/3,306 px; fixed by cuts only (card 4 chip list grouped by leader, money-row labels,
+  legend, BLADE clause; card 12 source parentheses moved to card 17, the platform gloss (defined on card 1), the duplicate "own money" and "no one gave to
+  two"; card 17 the FEC-rule clause pointed to card 7).
+- Checks: "checks: 115, FAIL 0" three runs 23:40:39Z-23:41:30Z on the final bytes (build/checks/v11run1-3.txt); every control caught.
+- Heights: 3300 3282 3219 3282 3267 2964 3291 2661 2445 2178 3279 3261 3222 2949 2787 2658 3270 (1290 wide); changed cards 1, 2, 4, 6, 8, 9, 12, 13, 15, 17 looked at whole.
+- Pair compare (23:40Z): china v11, hfac v11, hpsci v11 and banking v10 (round ended 23:39Z; its pair_summary.tsv 23:36Z, older than this build's tables, C62) final: pair_compare 32 same + 4
+  basis rows; Nvidia 27 same; lobbyist fields 96 same, 8 not carried (banking from-2024).
+- Next round must check first: a fresh read of cards 4 (chip list grouped by leader), 12 (Khanna
+  differing-filings sentence, Warren first-filed clause, refund) and 13 (headline + bold line); Khanna's post-general report (Dec. 3-4).

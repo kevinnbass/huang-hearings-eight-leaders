@@ -65,6 +65,7 @@ EXTRA = """
 .gt.sum{border-top:1.5px solid #E1DCD0;font-weight:700}
 .src{font-size:10.2px;line-height:1.45;color:#4A4843;padding:5px 0;border-top:1px solid #EEEBE2}
 .src b{color:#141413}
+.box.tight .src{padding:3px 0;line-height:1.4}
 .ic{display:inline-block}
 .duo .nv{font-size:10.6px;color:#141413;margin-top:6px;line-height:1.35;padding-top:5px;border-top:1px dashed #E1DCD0}
 .cmp{display:grid;grid-template-columns:1fr 92px 92px;gap:0 8px;align-items:baseline;font-size:11.4px;padding:3px 0;border-top:1px solid #EEEBE2;line-height:1.3}
@@ -95,6 +96,12 @@ def usd(v):
 def dlong(s):
     d = dt.date.fromisoformat(s)
     return f'{MON[d.month - 1]} {d.day}, {d.year}'
+
+
+def thru(a, b):
+    """v11 (wording rule C): a date range reads "<a> through <b>"; the first year is dropped when both share it."""
+    da, db = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
+    return (f'{MON[da.month - 1]} {da.day}' if da.year == db.year else dlong(a)) + ' through ' + dlong(b)
 
 
 def dshort(s):
@@ -140,6 +147,22 @@ UNDER200 = ('A committee must list a giver by name only once that person’s gif
             'giving platform (ActBlue, WinRed) lists carry no employer in the record and are counted for neither company.')
 LB = {r['member_key']: r for r in rd('lobbyists_both.tsv')}       # v9: both companies' lobbyists, one rule (../lobbyists-both-20261130)
 LBG = rd('lobbyists_both_gifts.tsv')
+LCOV = rd('lobbyists_coverage.tsv')                                    # v10: per committee, every report and 48-hour notice on file Nov. 30, 2026
+ES = rd('employer_source.tsv')                                          # v10: employer source rule (tools/emp_source.py; rulings R10, R36)
+ROLE_W = {'campaign': 'campaign', 'leadership PAC': 'leadership PAC', 'joint fundraising': 'joint fund'}
+
+
+def lob_cov(k, full=True):
+    """v10 (coverage rule): the committees' reading period for one leader, from tables/lobbyists_coverage.tsv, latest first."""
+    rs = sorted([r for r in LCOV if r['member_key'] == k], key=lambda r: r['coverage_end'], reverse=True)
+    if len(rs) == 1:
+        return f'{SUR[k]}’s {ROLE_W[rs[0]["role"]]} through {dlong(rs[0]["coverage_end"])}'
+    return (f'{SUR[k]}’s {ROLE_W[rs[0]["role"]]} through {dlong(rs[0]["coverage_end"])}, '
+            + ', '.join(f'his {ROLE_W[r["role"]]} {dshort(r["coverage_end"])}' for r in rs[1:]))
+
+
+def es_rows(side):
+    return [r for r in ES if r['side'] == side and r['employers_differ'] == 'yes']
 
 
 def cov_text():
@@ -230,26 +253,28 @@ def lob_col(k):
     """v9: both companies' lobbyists under each leader (tables/lobbyists_both.tsv), counted apart from the employer figures."""
     a, n = float(LB[k]['anthropic_total_usd']), float(LB[k]['nvidia_total_usd'])
     if a == 0 and n == 0:
-        return 'Lobbyists at either company’s firms: <b>$0</b>'
-    return (f'Lobbyists at Nvidia’s firms: <b>{usd(n)}</b>; at Anthropic’s: <b>{usd(a)}</b>')
+        return 'Lobbyists at firms registered for either company: <b>$0</b>'
+    return (f'Lobbyists at firms registered for Nvidia: <b>{usd(n)}</b>; for Anthropic: <b>{usd(a)}</b>')
 
 
 def lob_note():
     """v9 (reader S2; brief B): both companies' lobbyists for the pair, one rule, with the limits; every figure from tables/lobbyists_both*.tsv."""
     m, k = LB['moolenaar'], LB['khanna']
     assert all(float(LB[x]['anthropic_total_usd']) == 0 for x in KEYS) and float(k['nvidia_total_usd']) == 0
-    cg = [r for r in LBG if r['member_key'] == 'moolenaar' and r['status'] == 'counted' and r['client_side'] == 'nvidia']
+    cg = [r for r in LBG if r['member_key'] == 'moolenaar' and r['counted'] == 'yes' and r['client_side'] == 'nvidia']
     nm = [r for r in cg if r['named_for_client_that_quarter'] == 'yes']
     un = [r for r in cg if r['named_for_client_that_quarter'] != 'yes']
     assert len({r['giver'] for r in nm}) == 1 and len({r['giver'] for r in un}) == 1 and len({r['firm'] for r in nm}) == 1
     assert abs(sum(float(r['amount']) for r in nm) - float(m['nvidia_named_usd'])) < 0.005 and abs(sum(float(r['amount']) for r in cg) - float(m['nvidia_total_usd'])) < 0.005
+    # v10 headline/basis rule: Moolenaar's Nvidia figure is the same on every basis the card's words cover (own reports alone; with committees; from 2024)
+    assert all(float(m[f]) == float(m['nvidia_total_usd']) for f in ('nvidia_lobbyist_reports_basis_usd', 'nvidia_with_committee_reports_usd', 'nvidia_from2024_total_usd'))
+    assert float(m['nvidia_lobbyist_reports_basis_named_usd']) == float(m['nvidia_from2024_named_usd']) == float(m['nvidia_named_usd'])
+    assert all(float(LB[x][f'anthropic_{f}']) == 0 for x in KEYS for f in ('total_usd', 'with_committee_reports_usd', 'from2024_total_usd'))
     firm = lambda r: re.sub(r'\s*\(.*', '', r['firm']).title().replace('Bgr', 'BGR')
-    th = sorted({COV[x]['coverage_through'] for x in KEYS})
-    assert len(th) == 1
-    return (f'Lobbyists (never added): at Nvidia’s firms, Moolenaar {usd(float(m["nvidia_total_usd"]))} in {num_word(len(cg))} gifts '
-            f'({usd(float(m["nvidia_named_usd"]))} from {person_t(nm[0]["giver"])} of {firm(nm[0])}, named on its Nvidia filings then; '
-            f'{usd(sum(float(r["amount"]) for r in un))} from a {firm(un[0])} lobbyist not named), Khanna nothing; at Anthropic’s, nothing to either. '
-            f'Lobbyists’ reports through June 2026, committees’ through {dshort(th[0])}; rule, {cr("sources")}. Firms lobby for many clients. '
+    return (f'Lobbyists, counted apart: at firms registered for Nvidia, Moolenaar got {usd(float(m["nvidia_total_usd"]))} in {num_word(len(cg))} gifts: '
+            f'{usd(float(m["nvidia_named_usd"]))} from {person_t(nm[0]["giver"])} of {firm(nm[0])}, whom the firm’s Nvidia filings named as a lobbyist at the time of the gifts, and '
+            f'{usd(sum(float(r["amount"]) for r in un))} from a {firm(un[0])} lobbyist whom the firm’s Nvidia filings do not name. Khanna got nothing; '
+            f'nor did either from firms registered for Anthropic ({cr("sources")}). '
             'A lobbyist’s gift is the lobbyist’s own money; the reports do not show whether a client asked for it.')
 
 
@@ -457,7 +482,7 @@ def card2():
     assert not ncl, 'a reattribution line filed with Anthropic is not counted: the card wording assumes none'
     nc_note = (f' Open marks: {usd(sum(float(r["usd"]) for r in RA))} reattributed from a spouse’s gift ({cr("givers")}).') if RA else ''
     hl = STORY[str(POS['timeline'])]['headline']
-    body = (f'<div class="box chart"><div class="sec in">Gifts, actions and reports, Jan. 2025 to Dec. 2026</div>{"".join(svg)}'
+    body = (f'<div class="box chart"><div class="sec in">Gifts, actions and reports, Jan. 2025 through Dec. 2026</div>{"".join(svg)}'
             f'<div class="lgd">{lg}</div></div>'
             f'<div class="box">{dl}'
             f'<div class="note">{nv_burst_line()} {pfa_line()}</div></div>')   # v9: the open-mark note left to the legend and card 2 (card height)
@@ -486,6 +511,8 @@ def pfa_line():
     words on the gifts), Google's ad report (dates, district) and the ad's on-screen words (praise for his chip bills)."""
     a = (HERE / 'pages/anthropic-20260721-pfa.html').read_text(errors='replace')
     assert 'bringing our total support to $40 million' in a
+    at = re.sub(r'\s+', ' ', (HERE / 'pages/anthropic-20260721-pfa.txt').read_text(errors='replace'))   # v11: the two dates of the announcements
+    assert 'Feb 12, 2026 Anthropic is donating $20 million' in at and 'Published Jul 21, 2026' in at and 'Our first donation in February 2026' in at
     ad = (HERE / 'pages/repo-ad-moolenaar-mi2.txt').read_text()
     assert 'CONGRESSMAN JOHN MOOLENAAR BACKING LEGISLATION TO PUT EXPORT CONTROLS ON ADVANCED CHIPS' in ad and 'TELL HIM TO KEEP FIGHTING' in ad
     row = next(r for r in csv.DictReader(open(HERE / 'pages/xc7-google-political-ads-creative-stats.csv', newline='', encoding='utf-8'))
@@ -497,9 +524,9 @@ def pfa_line():
     a0, a1 = f'{md[fs[0]]} {fs[1]}', f'{md[ls[0]]} {ls[1]}, {ls[2]}'
     assert row['Date_Range_Start'] == f'{fs[2]}-08-0{fs[1]}' and row['Last_Served_Timestamp'] == '2026-08-25T05:00' and (fs[0], ls[0]) == ('Aug', 'Aug')
     assert 'CALL CONGRESSMAN JOHN MOOLENAAR' in ad
-    return (f'Anthropic says it has given Public First Action $40 million, “{q("Q26")}”, money that “{q("Q20")}”. '
-            f'The group’s ad in Moolenaar’s district (Google’s ad page: first shown {a0}, last shown {a1}) says on screen he is '
-            f'“{q("Q27")}” and asks viewers to call him; the record does not show which of its funds paid for it.')
+    return (f'Anthropic announced $40 million for Public First Action ($20 million each, Feb. 12 and July 21, 2026), “{q("Q26")}”, money that “{q("Q20")}”. '
+            f'The group’s ad in Moolenaar’s district (Google’s ad page: first shown {a0}, last {a1}) says on screen he is '
+            f'“{q("Q27")}” and asks viewers to call him; the record does not show what funds it drew on.')
 
 
 # ---------------------------------------------------------------- cards 3 and 4: the bills
@@ -511,8 +538,8 @@ def bill_block(b):
     a_c, a_e = int(b['anthropic_reports_companion_only']), int(b['anthropic_reports_either'])
     cnt = ''
     if a_e:
-        cnt = (f'Anthropic: {b["anthropic_in_house_own"]} in-house, {b["anthropic_outside_own"]} by firms it hired, filed {dlong(b["anthropic_first_posted"])}'
-               + (f' to {dlong(b["anthropic_last_posted"])}' if b['anthropic_last_posted'] != b['anthropic_first_posted'] else '')
+        cnt = (f'Anthropic: {b["anthropic_in_house_own"]} in-house, {b["anthropic_outside_own"]} by firms it hired, filed '
+               + (thru(b['anthropic_first_posted'], b['anthropic_last_posted']) if b['anthropic_last_posted'] != b['anthropic_first_posted'] else dlong(b['anthropic_first_posted']))
                + (f'; {a_c} more name{"s" if a_c == 1 else ""} only its Senate twin, {b["companion"]}' if a_c else ''))
     fa, fn = int(b['anthropic_family_extra']), int(b['nvidia_family_extra'])
     if fa or fn:
@@ -535,9 +562,9 @@ def bill_block(b):
         same = sorted(r['period'] for r in ga) == sorted(r['period'] for r in gn)
         # v9 (reader N4): Anthropic's two name the act; Nvidia's two cite it only as Senate amendment 3505 inside their defense-bill line
         assert all(r['how_named'] != 'Senate amendment 3505, without the act’s name' for r in ga) and all(r['how_named'] == 'Senate amendment 3505, without the act’s name' for r in gn)
-        cnt += (f'. {num_word(fa + fn).capitalize()} more reports, not counted above, refer to the act without its House number: '
-                f'{num_word(fa)} for Anthropic, which name it ({per(ga, True)}), and {num_word(fn)} for Nvidia ('
-                + ('the same quarters' if same else per(gn, False)) + '), which cite it only as Senate amendment 3505 in a line on the defense bill')
+        cnt += (f'. {num_word(fa + fn).capitalize()} more reports, not counted above, refer to the act without its House number. '
+                f'{num_word(fa).capitalize()} are Anthropic’s and name it ({per(ga, True)}). {num_word(fn).capitalize()} are Nvidia’s, for '
+                + ('the same quarters' if same else per(gn, False)) + ', and cite it only as Senate amendment 3505 in a line on the defense bill.')
     tag = ''   # v7 (reader S20): the "Named Nov. 12" badge dropped; the quotation above the table names all four
     return (f'<div class="bk"><div class="h"><span><span class="bn">{b["bill"]}</span> <span class="bt">{esc(b["short_title"])}</span>{tag}'
             f'<span class="of">{esc(b["official_title"])}</span></span>'
@@ -575,7 +602,7 @@ def card4():
         co = [o for o in os_ if o['role'] != 'sponsor']
         oth += (f'<div class="src"><b>{SUR[k]}</b>: {len(os_)} more. Sponsor: '
                 + '; '.join((f'{o["bill"]} {esc(o["title"])}' if len(o['title']) < 60 else o['bill']) for o in sp)
-                + '. Cosponsor: ' + ', '.join(o['bill'] for o in co) + '.</div>')
+                + '. Cosponsor: ' + ', '.join((f'{o["bill"]} ({esc(o["title"])}, {dlong(o["date"])})' if o['code'] == 'hr6322' else o['bill']) for o in co) + '.</div>')
     named_k = [b for b in BL if b['role_khanna'] and int(b['anthropic_reports_either']) > 0]
     hl = STORY[str(POS['bills2'])]['headline']
     assert len(named_k) == 1 and named_k[0]['code'] == 'hr8170'
@@ -611,14 +638,14 @@ def card6():
     Q13A, Q13B = _q[:_i], _q[_i:].strip()
     assert f'“{Q13B.rstrip(".")}”' in STORY[str(POS['words'])]['headline']
     hl = STORY[str(POS['words'])]['headline']
-    win = f'{dlong(min(s_m["posts_window_first"], s_k["posts_window_first"]))} to {dlong(max(s_m["posts_window_last"], s_k["posts_window_last"]))}'
+    win = thru(min(s_m["posts_window_first"], s_k["posts_window_first"]), max(s_m["posts_window_last"], s_k["posts_window_last"]))
     shown = 3
     body = (f'<div class="box"><div class="sec">Khanna · {s_k["posts_huang_nvidia_own"]} own posts on Huang or Nvidia ({shown} shown), '
             f'{s_k["posts_huang_nvidia_reposts"]} repost</div>'
             f'<div class="q"><span class="sp">{dlong(Q["Q09"]["date"])}</span>“{q("Q09")}”</div>'
             f'<div class="q"><span class="sp">{dlong(Q["Q10"]["date"])}</span>“{q("Q10")}”</div>'
             f'<div class="q"><span class="sp">{dlong(Q["Q11"]["date"])}</span>“{q("Q11")}”</div>'
-            f'<div class="q a"><span class="sp">An event, not a post · {dlong(Q["Q15"]["date"])}</span>He shared a Stanford stage with Huang: “{q("Q15")}.”</div></div>'
+            f'<div class="q a"><span class="sp">An event, not a post · {dlong(Q["Q15"]["date"])}</span>He shared a Stanford stage with Huang: “{q("Q15")}”.</div></div>'
             f'<div class="box"><div class="sec">Moolenaar · his own words</div>'
             f'<div class="q"><span class="sp">{dlong(Q["Q13"]["date"])} · his words, posted by the committee he chairs</span>“{Q13A}” '
             'Then the headline’s words.</div>'
@@ -645,7 +672,7 @@ def card7():
     hl = STORY[str(POS['pressed'])]['headline']
     body = ('<div class="box">'
             f'<div class="q"><span class="sp">{dlong(letter)} · letter to Dario Amodei, signed by Khanna and {signers - 1} other members of Congress</span>'
-            f'On three incidents in which, the letter says, “{q("Q19")}”: “{q("Q16")}.” And: “{q("Q17")}.”</div>'
+            f'On three incidents in which, the letter says, “{q("Q19")}”: “{q("Q16")} …” And: “{q("Q17")} …”</div>'
             f'<div class="q"><span class="sp">{dlong(sept)} · Khanna, announcing “{q("Q23")}”</span>“{q("Q18")}.”</div></div>'
             '<div class="note">Whether Anthropic replied was not searched.</div>')
     _TEXT.append((POS['pressed'], 'body', re.sub(r'<[^>]+>', ' ', body)))
@@ -695,7 +722,7 @@ def card8():
             f'<div class="box"><div class="sec">Nvidia’s side</div>'
             f'<div class="note" style="margin-top:0">Counted the same way, people who list Nvidia as their employer gave Khanna {usd(float(NS["khanna"]["nv_usd"]))} '
             f'from {NS["khanna"]["nv_people"]} people and Moolenaar {usd(float(NS["moolenaar"]["nv_usd"]))}: who they are on {cr("nvside")}. '
-            f'Lobbyists’ gifts, counted apart, are there too: Moolenaar {usd(float(LB["moolenaar"]["nvidia_total_usd"]))} from lobbyists at firms lobbying for Nvidia; '
+            f'Lobbyists’ gifts, counted apart, are there too: Moolenaar {usd(float(LB["moolenaar"]["nvidia_total_usd"]))} from lobbyists at firms registered for Nvidia; '
             f'Khanna none from either company’s.</div></div>')
     _TEXT.append((POS['givers'], 'body', re.sub(r'<[^>]+>', ' ', body)))
     page(POS['givers'], 'Who gave', hl, body)
@@ -711,24 +738,28 @@ def dagger_line():
 
 
 def lob_sources(n_ld, n_rs):
-    """v9 (brief B): both companies by one rule (tables/lobbyists_both*.tsv); the v4-v8 'not searched' line answered and gone."""
+    """v10 (lobbyist measurement v2): both companies by one rule; coverage per committee; the eight's figures on both bases (pages/lob2-tables-by_member.tsv)."""
     m = LB['moolenaar']
     assert int(m['anthropic_not_counted_before_registration']) == n_ld
-    nvb = [r for r in LBG if r['member_key'] == 'moolenaar' and r['status'] == 'not counted' and 'registered nvidia' in r['counted_on_basis'] + r['note']]
+    nvb = [r for r in LBG if r['member_key'] == 'moolenaar' and r['counted'] == 'no' and r['shown_apart_as'] == 'before or after registration' and '(nvidia ' in r['reason']]
     assert len(nvb) == int(m['nvidia_not_counted_before_registration'])
-    yrs = sorted({(r['committee_date'] or r['ld203_date'])[:4] for r in nvb})
-    e8 = {r['member']: r for r in tsv(HERE / 'pages/lob-tables-by_member.tsv')}
-    nn, na = (sum(float(r[f'{s_}_named_usd']) for r in e8.values()) for s_ in ('nvidia', 'anthropic'))
-    tn, ta = (sum(float(r[f'{s_}_total_usd']) for r in e8.values()) for s_ in ('nvidia', 'anthropic'))
-    assert len(e8) == 8 and nn < tn / 2 and na < ta / 2
+    yrs = sorted({r['gift_date'][:4] for r in nvb})
+    e8 = {r['member']: r for r in tsv(HERE / 'pages/lob2-tables-by_member.tsv')}
+    assert len(e8) == 8
+    S8 = lambda f: sum(float(r[f]) for r in e8.values())
+    nt, nl, nn = S8('nvidia_total_usd'), S8('nvidia_lobbyist_reports_basis_usd'), S8('nvidia_named_usd')
+    at, al, an = S8('anthropic_total_usd'), S8('anthropic_lobbyist_reports_basis_usd'), S8('anthropic_named_usd')
+    assert S8('anthropic_firmpac_usd') == 0 and S8('nvidia_firmpac_usd') > 0   # v11: "lobbyists and firm PACs" only where a PAC is in the sum
+    assert S8('nvidia_lobbyist_reports_basis_named_usd') == nn and S8('anthropic_lobbyist_reports_basis_named_usd') == an   # named: same on both bases
     return (f'One rule for both companies: a gift counts when the giver is a lobbyist at, or the PAC of, a firm registered to lobby for the company on the '
-            f'gift’s date, and it went to the leader’s own committees; read from the lobbyists’ own reports (Jan. 2023 to June 2026; those for July–Dec. 2026 '
-            f'are due Jan. 30, 2027) and, where none matches, the committee’s report (through {dlong(_th[-1])}). Anthropic’s firms: nothing to either. Nvidia’s firms: Moolenaar '
-            f'{usd(float(m["nvidia_total_usd"]))} ({cr("nvside")}), Khanna nothing. Never added to the employer totals. '
-            f'Not counted, dated before the firm registered for the company: {n_ld} items naming Moolenaar from lobbyists at Anthropic’s firms '
-            f'(2023–24{ari_line()}) and {len(nvb)} from lobbyists at Nvidia’s firms or a firm’s own report ({yrs[0]}–{yrs[-1][2:]}); and {n_rs} lines on the '
-            f'committees’ reports that match a lobbyist’s name only (employer and occupation as filed fit neither). Across all eight leaders measured, '
-            f'most such gifts came from lobbyists the firm’s filings do not name for the company. Firms lobby for many clients. '
+            f'gift’s date, and it went to the leader’s own committees. '
+            f'Read in the lobbyists’ own reports (Jan. 2023 through June 2026; July–Dec. 2026 due Jan. 30, 2027) and every committee report and '
+            f'48-hour notice on file Nov. 30, 2026 ({lob_cov("moolenaar")}; {lob_cov("khanna")}). Results on {cr("nvside")}; Moolenaar’s '
+            f'{usd(float(m["nvidia_total_usd"]))} is the same in the lobbyists’ own reports alone. '
+            f'Not counted, dated before the firm registered for the company: {n_ld} items naming Moolenaar from lobbyists at firms later registered for Anthropic '
+            f'(2023–24) and {len(nvb)} from lobbyists or firms later registered for Nvidia ({yrs[0]}–{yrs[-1][2:]}); and {n_rs} lines on the '
+            f'committees’ reports that match a lobbyist’s name only (employer and occupation as filed fit neither). Across the eight committee leaders in this series, '
+            f'lobbyists and firm PACs of firms registered for Nvidia gave {usd(nt)} ({usd(nl)} in the lobbyists’ own reports alone), {usd(nn)} of it from lobbyists named for Nvidia; lobbyists at firms registered for Anthropic, {usd(at)} ({usd(al)}), {usd(an)} named. Firms lobby for many clients. '
             'A lobbyist’s gift is the lobbyist’s own money; the reports do not show whether a client asked for it.')
 
 
@@ -774,9 +805,11 @@ def card_nv():
             ('Givers in California, as filed', f'{k["nv_givers_ca"]} of {k["nv_people"]}', f'{k["an_givers_ca"]} of {k["an_people"]}'),
             ]
     cmp_ = ''.join(f'<div class="cmp"><span>{esc(a)}</span><span class="r">{esc(str(b))}</span><span class="r">{esc(str(c))}</span></div>' for a, b, c in rows)
-    split = (f'Nvidia’s side, {dlong(k["nv_first"])} to {dlong(k["nv_last"])}: {usd(float(k["nv_reports_usd"]))} from {k["nv_reports_people"]} people on his campaign’s reports; '
-             f'{usd(float(k["nv_conduit_usd"]))} in {k["nv_conduit_gifts"]} gifts from {k["nv_conduit_new_people"]} more people that only ActBlue, which '
-             f'passed them on, itemises; {usd(float(k["nv_notice_usd"]))}, one gift of {dlong(k["nv_notice_date"])}, on a notice filed '
+    assert int(k['nv_conduit_new_people_gifts']) + int(k['nv_conduit_reported_people_gifts']) == int(k['nv_conduit_gifts'])
+    assert abs(float(k['nv_conduit_new_people_usd']) + float(k['nv_conduit_reported_people_usd']) - float(k['nv_conduit_usd'])) < 0.005
+    split = (f'Nvidia’s side, {thru(k["nv_first"], k["nv_last"])}: {usd(float(k["nv_reports_usd"]))} from {k["nv_reports_people"]} people on his reports; '
+             f'{usd(float(k["nv_conduit_usd"]))} in {k["nv_conduit_gifts"]} gifts that only ActBlue, which passed them on, itemises '
+             f'({k["nv_conduit_new_people_gifts"]} of them from {k["nv_conduit_new_people"]} people not on his reports); {usd(float(k["nv_notice_usd"]))}, one gift of {dlong(k["nv_notice_date"])}, on a notice filed '
              f'{num_word(notice_days())} days later that no report covers yet.')
     # givers table: $300 or more by name, the rest folded (as the givers card)
     big = sorted([r for r in NSG if float(r['usd']) >= BIGG], key=lambda r: -float(r['usd']))   # v9: $5,000 or more by name (card height)
@@ -796,26 +829,36 @@ def card_nv():
         trs += (f'<div class="nt"><span><span class="nm">{num_word(len(small)).capitalize()} more people</span><span class="o">each gave less than {usd(BIGG)}</span></span>'
                 f'<span class="r">{sum(int(r["gifts"]) for r in small)}</span><span class="r">{usd(sum(float(r["usd"]) for r in small))}</span></div>')
     trs += (f'<div class="nt sum"><span>{k["nv_people"]} people</span><span class="r">{k["nv_gifts"]}</span><span class="r">{usd(float(k["nv_usd"]))}</span></div>')
-    dist = (f'All {k["nv_people"]} file California addresses. Khanna represents California’s 17th District; his House website says it takes in cities in '
-            'Santa Clara and Alameda counties and lists Nvidia’s headquarters among its sites. Nvidia’s own lobbying reports give its address as Santa Clara, Calif.')
+    dist = (f'Khanna represents California’s 17th District; his House website says it takes in cities in '
+            'Santa Clara and Alameda counties and lists Nvidia’s headquarters among its sites.')   # v11: Nvidia's LDA address sentence cut for height (the HQ is on his page)
     e_first, e_last = k['nv_2020_2024_first'], k['nv_2020_2024_last']
     assert float(k['an_2020_2024_usd']) == 0 and float(m['an_2020_2024_usd']) == 0 and float(m['nv_2020_2024_usd']) == 0
+    # v11 (reader N3, B3): three gifts list Nvidia on one of their two filings; each said in which total it is (the earlier $8,250 or the $22,760)
+    pr = [r for r in es_rows('nvidia') if r['counted_from'].endswith('(2019-24)')]
+    cur = sorted((r for r in es_rows('nvidia') if not r['counted_from'].endswith('(2019-24)')), key=lambda r: r['date'])
+    assert len(pr) == 1 and len(cur) == 2 and pr[0]['counted_from'].startswith('conduit') and all(r['counted_from'] == 'committee' for r in cur)
+    pr = pr[0]
+    co, qa = cur
+    assert 'COUNTOURIS' in co['giver_as_filed'].upper() and co['other_source_employers'] == 'NOT EMPLOYED' and 'QADRI' in qa['giver_as_filed'].upper()
+    assert all(any(g['date'] == r['date'] and abs(float(g['amount']) - float(r['usd'])) < 0.005 and g['kind'].startswith('counted')
+                   for g in NSL if g['giver'].upper().split(',')[0] == r['giver_as_filed'].upper().split(',')[0]) for r in cur)   # both in the $22,760
     earlier = (f'Earlier, kept apart: {usd(float(k["nv_2020_2024_usd"]))} to Khanna from {k["nv_2020_2024_people"]} people who list Nvidia, '
-               f'{e_first[:4]}–{e_last[2:4]}; none to Moolenaar or from people who list Anthropic.')
+               f'{e_first[:4]}–{e_last[2:4]}; none to Moolenaar or from people who list Anthropic. Three gifts list Nvidia on one filing only and count ({cr("sources")}): '
+               f'in the {usd(float(k["nv_2020_2024_usd"]))}, {usd(float(pr["usd"]))} of {dlong(pr["date"])} (ActBlue: UCI & Nvidia; Khanna’s report: UC Irvine); '
+               f'in the {usd(float(k["nv_usd"]))}, {usd(float(co["usd"]))} of {dlong(co["date"])} and {person(qa["giver_as_filed"]).split()[-1]}’s {usd(float(qa["usd"]))} of '
+               f'{dlong(qa["date"])} (Khanna’s report: Nvidia for both; ActBlue: not employed, and {qa["other_source_employers"].title()}).')
+    assert 'UCI & NVIDIA' in pr['employer_counted_line'].upper() and 'UC IRVINE' in pr['other_source_employers'].upper()
     assert float(m['trade_pac_usd']) == 0 and float(k['trade_pac_usd']) == 0
-    moo = ('Moolenaar: none, in the reports of his campaign, joint fund and leadership PAC (a PAC a member runs to give to others) or of WinRed and ActBlue.')
+    moo = ('Moolenaar: none, in the reports of his campaign, joint fund and leadership PAC (a PAC a member runs to give to others), WinRed or ActBlue.')
     assert all(float(SUM[x]['anthropac_usd']) == 0 for x in KEYS)
-    pacs = (f'{nvpac_line()} Anthropic’s PAC: nothing found for either; nor from PACs of trade groups that include Nvidia '
-            '(Semiconductor Industry Association, ITI, TechNet).')
+    pacs = ('PACs of trade groups that include Nvidia (Semiconductor Industry Association, ITI, TechNet): none.')   # v11: both companies' own PACs left to cards 1 and 10 (height)
     body = (f'<div class="box">'
             f'<div class="cmp hd"><span>To Khanna, counted alike</span><span style="text-align:right">List Nvidia</span><span style="text-align:right">List Anthropic</span></div>{cmp_}'
             f'<div class="note">{esc(split)}</div></div>'
             f'<div class="box">'
             f'<div class="nt hd"><span>Who gave on Nvidia’s side · as filed</span><span style="text-align:right">Gifts</span><span style="text-align:right">To Khanna</span></div>{trs}'
-            f'<div class="note">{esc(dist)}</div>'
-            f'<div class="note">{esc(moo)} {esc(pacs)}</div>'
-            f'<div class="note">{esc(earlier)}</div>'
-            f'<div class="note">{esc(UNDER200)}</div>'
+            f'<div class="note">{esc(dist)} {esc(moo)} {esc(pacs)}</div>'
+            f'<div class="note">{esc(earlier)} {esc(UNDER200)}</div>'
             f'<div class="note">{esc(lob_note())}</div></div>')
     _TEXT.append((POS['nvside'], 'body', re.sub(r'<[^>]+>', ' ', body)))
     page(POS['nvside'], 'Nvidia’s side', hl, body)
@@ -866,7 +909,7 @@ def reattrib_line(short=False):
     fec = HERE / 'pages/xc5-khanna-1901934.fec'
     f3 = next(ln.split('\x1c') for ln in fec.read_text(errors='replace').split('\n') if ln.startswith('F3'))
     a, b = (dt.date(int(v[:4]), int(v[4:6]), int(v[6:8])) for v in (f3[15], f3[16]))
-    period = f'{MON[a.month - 1]}–{MON[b.month - 1]} {b.year}' if a.year == b.year else f'{dlong(a.isoformat())} to {dlong(b.isoformat())}'
+    period = f'{MON[a.month - 1]}–{MON[b.month - 1]} {b.year}' if a.year == b.year else thru(a.isoformat(), b.isoformat())
     assert all(r['memo_code'] == 'X' for r in nc) and len({r['date'] for r in nc}) == 1 and len({r['memo_text'] for r in nc}) == 1
     assert len({r['person_key'] for r in nc}) == 1 and all('emp=Anthropic' not in r['counterpart'] for r in nc)
     who = person(next(g['name_as_filed'] for g in G if g['gift_id'] == nc[0]['gift_id']))
@@ -889,7 +932,7 @@ def flag_line():
         same = [g for g in G if g['person_key'] == r['person_key'] and g['member_key'] == r['member_key'] and g['date'] == r['date']]
         lead = (f'One of {who}’s {num_word(len(same))} {usd(float(r["usd"]))} gifts of {dlong(r["date"])}' if len(same) > 1
                 else f'{who}’s {usd(float(r["usd"]))} gift of {dlong(r["date"])}')
-        out.append(f'{lead} is marked on {SUR[r["member_key"]]}’s report “{r["memo_text"]}”; it is counted, and his next report, due '
+        out.append(f'{lead} is marked on {SUR[r["member_key"]]}’s report “{r["memo_text"]}”; it is counted, and {SUR[r["member_key"]]}’s next report, due '
                    f'{dlong(r["next_report_due"])}, may change it.')
     return ' '.join(out)
 
@@ -904,7 +947,7 @@ def memo_line():
     f3 = next(ln.split('\x1c') for ln in fec.read_text(errors='replace').split('\n') if ln.startswith('F3'))
     cov = [v for v in f3 if re.fullmatch(r'\d{8}', v)][:2]
     a, b = (dt.date(int(v[:4]), int(v[4:6]), int(v[6:8])) for v in cov)
-    period = f'{MON[a.month - 1]}–{MON[b.month - 1]} {b.year}' if a.year == b.year else f'{dlong(a.isoformat())} to {dlong(b.isoformat())}'
+    period = f'{MON[a.month - 1]}–{MON[b.month - 1]} {b.year}' if a.year == b.year else thru(a.isoformat(), b.isoformat())
     assert all(r['memo_code'] == 'X' for r in nc) and len({r['date'] for r in nc}) == 1 and len({r['memo_text'] for r in nc}) == 1
     parts = ', '.join(f'{usd(float(r["usd"]))} {r["election"]}' for r in nc)
     return (f'Not counted: Khanna’s report for {period} lists {usd(sum(float(r["usd"]) for r in nc))} reattributed on {dlong(nc[0]["date"])} to a person '
@@ -928,11 +971,24 @@ def nv_method_line():
             f'figure here. Nvidia’s PAC: none (registered {dlong(n["nvpac_form1_date"])}; no gifts through {dlong(n["nvpac_report_through"])}).')
 
 
+_n4 = re.sub(r'\s+', ' ', (HERE / 'pages/chairmen-letter-20261104.txt').read_text(errors='replace'))
+assert 'joint, closed-door briefing' in _n4 and 'November 18, 2026' in _n4 and 'transcribed interview' not in _n4
+assert 'closed-door, transcribed interview on December 1, 2026' not in _n4
+DEC1_NOV4 = f'“{q("Q28")}” on Nov. 18'
+
+
+def es_line():
+    """v10 (brief C): the employer source rule in a few words, with this set's count from tables/employer_source.tsv."""
+    a, n = es_rows('anthropic'), es_rows('nvidia')
+    assert not a and len(n) == 3
+    return (f'A gift whose two filings differ on employer counts if either lists the company, for both companies: {num_word(len(n))} here, all Nvidia’s.')
+
+
 def card9():
     hl = STORY[str(POS['sources'])]['headline']
     s_m, s_k = SUM['moolenaar'], SUM['khanna']
     rec = rd('repo_reconcile.tsv')[0]
-    win = f'{dlong(min(s_m["posts_window_first"], s_k["posts_window_first"]))} to {dlong(max(s_m["posts_window_last"], s_k["posts_window_last"]))}'
+    win = thru(min(s_m["posts_window_first"], s_k["posts_window_first"]), max(s_m["posts_window_last"], s_k["posts_window_last"]))
     nc_usd = sum(float(r['usd']) for r in rd('not_counted.tsv') if r['usd'])
     lr = rd('anthropic_lobbyist_rows.tsv')
     n_ld = sum(1 for r in lr if r['table'].endswith('lob_not_counted.tsv'))
@@ -942,12 +998,11 @@ def card9():
         ('The money', f'Gifts filed with Anthropic as the employer, from the committees’ own FEC reports on file, {cov_text()}, each gift counted once '
                       f'and dated as the receiving committee reported it, {conduit_line()} Rank: among all 433 House members, same basis. '
                       f'{jfc_line()} A reattributed gift is counted for the person the report names ({cr("givers")}). {flag_line()} '
-                      f'Anthropic’s PAC: nothing found for either. {nv_method_line()}'),
+                      f'Anthropic’s PAC: nothing found for either. {nv_method_line()} {es_line()} A separate study in this series, of three committee chairmen, gives Moolenaar the same '
+                      f'{usd(float(rec["repo_figure_usd"]))} from {rec["repo_people"]} people.'),
         ('Lobbyists', lob_sources(n_ld, n_rs)),
-        ('Elsewhere', f'Our earlier study of the three chairmen gives Moolenaar the same {usd(float(rec["repo_figure_usd"]))} from '
-                      f'{rec["repo_people"]} people.'),
-        ('Dec. 1', 'The Intelligence Committee’s release of Nov. 17, 2026 (“transcribed interviews”) and the chairmen’s letters of Nov. 4 and '
-                   f'Nov. 12 (“{q("Q21")}”).'),
+        ('Dec. 1', 'The Intelligence Committee’s release of Nov. 17, 2026 (“transcribed interviews”) and the chairmen’s letter of Nov. 12 '
+                   f'(“{q("Q21")}”); their Nov. 4 letter had asked for {DEC1_NOV4}.'),
         ('The bills', 'Congress.gov status files for each bill (sponsor, cosponsors and dates). Lobbying reports: those filed with '
                       'the Senate by Anthropic, the firms it hired, and Nvidia. Bills on AI or chips: each member’s bills whose title or Congress’s '
                       'summary (or the sponsor’s release) mentions artificial intelligence or chip exports.'),
@@ -958,7 +1013,7 @@ def card9():
                       'so the latest weeks are incomplete.'),
     ]
     rows = ''.join(f'<div class="src"><b>{esc(a)}.</b> {esc(html.unescape(b))}</div>' for a, b in src)
-    body = f'<div class="box">{rows}</div>'
+    body = f'<div class="box tight">{rows}</div>'   # v10: card height (sources card only)
     _TEXT.append((POS['sources'], 'body', re.sub(r'<[^>]+>', ' ', body)))
     page(POS['sources'], 'How this was made', hl, body)
 

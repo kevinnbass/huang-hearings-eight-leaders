@@ -1,57 +1,58 @@
 what	lane_or_member	date	usd	shape	source	x_shift_days	svg	x	y	r
-gift	himes	2025-08-28	7000.00	circle	gifts.tsv 1920779 23095137	0.00	main	136.7	130.0	4.9
-gift	crawford	2025-09-11	3500.00	circle	gifts.tsv 1919777 SA11A.15900	0.00	main	145.0	94.0	3.5
-gift	crawford	2025-09-11	3500.00	circle	gifts.tsv 1919777 SA11A.15901	0.00	main	145.0	86.0	3.5
-gift	himes	2026-07-14	3500.00	circle	gifts.tsv 2023953 25325748	0.00	main	326.7	130.0	3.5
-gift	himes	2026-07-15	5000.00	bull	gifts.tsv 2004439 25422052	0.00	main	327.3	122.0	4.2
-gift	himes	2026-07-15	3500.00	circle	gifts.tsv 2023953 25325780	0.00	main	327.3	138.0	3.5
-gift	himes	2026-07-16	5000.00	bull	gifts.tsv 2004439 25422053	0.00	main	327.9	114.0	4.2
-gift	himes	2026-07-20	5000.00	bull	gifts.tsv 2004439 25422056	0.00	main	330.2	146.0	4.2
-gift	crawford	2026-07-22	3500.00	circle	gifts.tsv 2025883 SA11A.16588	0.00	main	331.4	94.0	3.5
-gift	crawford	2026-10-05	20000.00	ring	gifts.tsv 2038375 SA11AI.4131	0.00	main	376.0	94.0	8.3
-gift	crawford	2026-10-05	15000.00	ring	gifts.tsv 2038375 SA11AI.4129	0.00	main	376.0	79.0	7.2
-other money	crawford	2026-07-07	1000.00	square	other_money.tsv HM326	0.00	main	322.5	94.0	3.6
-other money	himes	2026-09-25	2000.00	square	other_money.tsv HM20523	0.00	main	370.0	130.0	3.6
-lobbyist gift	himes	2026-02-02	1000.00	hex	lobby_confirm.tsv ROBERT JOHN ROBILLIARD (nvidia)	0.00	main	230.5	130.0	3.6
-lobbyist gift	himes	2026-02-09	1000.00	hex	lobby_confirm.tsv BROWNSTEIN HYATT FARBER SCHRECK, LLP (organization report) (nvidia)	0.00	main	234.6	139.0	3.6
-lobbyist gift	crawford	2026-03-31	1000.00	hex	lobby_confirm.tsv MATTHEW LEFFINGWELL (nvidia)	0.00	main	264.3	94.0	3.6
-lobbyist gift	crawford	2026-04-14	3500.00	diamond	lobby_confirm.tsv ANDY KEISER (anthropic)	0.00	main	272.6	103.0	3.6
-lobbyist gift	himes	2026-04-23	500.00	diamond	lobby_confirm.tsv JASON M ROSENSTOCK (anthropic)	0.00	main	278.0	130.0	3.6
-lobbyist gift	crawford	2026-04-30	2500.00	diamond	lobby_confirm.tsv JASMINE ZAKI (anthropic)	0.00	main	282.1	94.0	3.6
-landmark	ca	2025-05-15		tri	bills.tsv H.R. 3447	0.00	main	74.3	161.0	4.0
-landmark	ha	2025-05-16		plus	quotes.tsv H1	0.00	main	74.9	187.0	4.0
-landmark	ca	2025-11-18		tri	bills.tsv H.R. 5885	0.00	main	185.4	161.0	4.0
-landmark	an	2025-11-18		star	quotes.tsv A2	0.00	main	185.4	209.0	4.0
-landmark	ca	2025-12-18		tri	bills.tsv H.R. 6875	0.00	main	203.2	161.0	4.0
-landmark	ca	2025-12-19		plus	quotes.tsv C1	0.00	main	203.8	153.0	4.0
-landmark	an	2026-01-20		doc	reports.tsv f1f12efe-e53f-4396-886b-2fb674e4e22e	0.00	main	222.8	209.0	4.0
-landmark	an	2026-01-20		doc	reports.tsv b0e6f976-3cb6-499d-885e-9ae42150c81e	0.00	main	222.8	201.0	4.0
-landmark	an	2026-04-19		doc	reports.tsv 342832c2-08e4-49cf-99d3-8c0a79549a6c	0.00	main	275.6	209.0	4.0
-landmark	an	2026-04-20		doc	reports.tsv 90cc74f3-1bd5-40c1-bba0-8d6e00fbb200	0.00	main	276.2	201.0	4.0
-landmark	ca	2026-04-21		tri	bills.tsv H.R. 8170	0.00	main	276.8	161.0	4.0
-landmark	ha	2026-05-12		plus	quotes.tsv H2	0.00	main	289.3	187.0	4.0
-landmark	ca	2026-07-09		tri	pages/bill-119hr9624-rh.html	0.00	main	323.7	161.0	4.0
-landmark	an	2026-07-19		doc	reports.tsv eae91755-71b5-4876-89fa-b65a1e0fb75a	0.00	main	329.7	209.0	4.0
-landmark	an	2026-07-20		doc	reports.tsv 9389667a-a5ea-4572-bf77-a71207627990	0.00	main	330.2	201.0	4.0
-landmark	an	2026-07-20		doc	reports.tsv 812e5787-90df-48ef-a801-500468d63047	0.00	main	330.2	193.0	4.0
-landmark	an	2026-10-18		doc	reports.tsv 7c921e66-2c9a-4838-afc6-82fc4633c673	0.00	main	383.7	209.0	4.0
-landmark	an	2026-10-20		doc	reports.tsv 2cc797fa-e091-4272-96a3-bc0f11dc1c3e	0.00	main	384.9	201.0	4.0
-landmark	an	2026-10-20		doc	reports.tsv d0b9f104-2212-4fcc-8304-5c978c366768	0.00	main	384.9	193.0	4.0
-landmark	ev	2026-11-03		flag	general election, Nov. 3, 2026	0.00	november	86.8	74.0	3.8
+gift	himes	2025-08-28	7000.00	circle	gifts.tsv 1920779 23095137	0.00	main	136.7	122.0	4.9
+gift	crawford	2025-09-11	3500.00	circle	gifts.tsv 1919777 SA11A.15900	0.00	main	145.0	86.0	3.5
+gift	crawford	2025-09-11	3500.00	circle	gifts.tsv 1919777 SA11A.15901	0.00	main	145.0	78.0	3.5
+gift	himes	2026-07-14	3500.00	circle	gifts.tsv 2023953 25325748	0.00	main	326.7	122.0	3.5
+gift	himes	2026-07-15	5000.00	bull	gifts.tsv 2004439 25422052	0.00	main	327.3	114.0	4.2
+gift	himes	2026-07-15	3500.00	circle	gifts.tsv 2023953 25325780	0.00	main	327.3	130.0	3.5
+gift	himes	2026-07-16	5000.00	bull	gifts.tsv 2004439 25422053	0.00	main	327.9	106.0	4.2
+gift	himes	2026-07-20	5000.00	bull	gifts.tsv 2004439 25422056	0.00	main	330.2	138.0	4.2
+gift	crawford	2026-07-22	3500.00	circle	gifts.tsv 2025883 SA11A.16588	0.00	main	331.4	86.0	3.5
+gift	crawford	2026-10-05	20000.00	ring	gifts.tsv 2038375 SA11AI.4131	0.00	main	376.0	86.0	8.3
+gift	crawford	2026-10-05	15000.00	ring	gifts.tsv 2038375 SA11AI.4129	0.00	main	376.0	71.0	7.2
+other money	crawford	2026-07-07	1000.00	square	other_money.tsv HM326	0.00	main	322.5	86.0	4.3
+other money	himes	2026-09-25	2000.00	square	other_money.tsv HM20523	0.00	main	370.0	122.0	4.3
+lobbyist gift	himes	2026-01-29	1000.00	hex	lobby_confirm.tsv BROWNSTEIN HYATT FARBER SCHRECK, LLP (organization report) (nvidia)	0.00	main	228.1	122.0	4.6
+lobbyist gift	himes	2026-02-02	1000.00	hex	lobby_confirm.tsv ROBERT JOHN ROBILLIARD (nvidia)	0.00	main	230.5	110.0	4.6
+lobbyist gift	crawford	2026-03-31	1000.00	hex	lobby_confirm.tsv MATTHEW LEFFINGWELL (nvidia)	0.00	main	264.3	86.0	4.6
+lobbyist gift	crawford	2026-04-14	3500.00	diamond	lobby_confirm.tsv ANDY KEISER (anthropic)	0.00	main	272.6	74.0	4.6
+lobbyist gift	himes	2026-04-23	500.00	diamond	lobby_confirm.tsv JASON M ROSENSTOCK (anthropic)	0.00	main	278.0	122.0	4.6
+lobbyist gift	crawford	2026-04-30	2500.00	diamond	lobby_confirm.tsv JASMINE ZAKI (anthropic)	0.00	main	282.1	86.0	4.6
+landmark	ca	2025-05-15		tri	bills.tsv H.R. 3447	0.00	main	74.3	159.0	4.4
+landmark	ha	2025-05-16		plus	quotes.tsv H1	0.00	main	74.9	185.0	4.4
+landmark	ca	2025-11-18		tri	bills.tsv H.R. 5885	0.00	main	185.4	159.0	4.4
+landmark	an	2025-11-18		star	quotes.tsv A2	0.00	main	185.4	207.0	4.4
+landmark	ca	2025-12-18		tri	bills.tsv H.R. 6875	0.00	main	203.2	159.0	4.4
+landmark	ca	2025-12-19		plus	quotes.tsv C1	0.00	main	203.8	151.0	4.4
+landmark	an	2026-01-20		doc	reports.tsv f1f12efe-e53f-4396-886b-2fb674e4e22e	0.00	main	222.8	207.0	4.4
+landmark	an	2026-01-20		doc	reports.tsv b0e6f976-3cb6-499d-885e-9ae42150c81e	0.00	main	222.8	199.0	4.4
+landmark	an	2026-04-19		doc	reports.tsv 342832c2-08e4-49cf-99d3-8c0a79549a6c	0.00	main	275.6	207.0	4.4
+landmark	an	2026-04-20		doc	reports.tsv 90cc74f3-1bd5-40c1-bba0-8d6e00fbb200	0.00	main	276.2	199.0	4.4
+landmark	ca	2026-04-21		tri	bills.tsv H.R. 8170	0.00	main	276.8	159.0	4.4
+landmark	ca	2026-04-21		tri	bills.tsv H.R. 6322	0.00	main	276.8	151.0	4.4
+landmark	ha	2026-05-12		plus	quotes.tsv H2	0.00	main	289.3	185.0	4.4
+landmark	ca	2026-07-09		tri	pages/bill-119hr9624-rh.html	0.00	main	323.7	159.0	4.4
+landmark	an	2026-07-19		doc	reports.tsv eae91755-71b5-4876-89fa-b65a1e0fb75a	0.00	main	329.7	207.0	4.4
+landmark	an	2026-07-20		doc	reports.tsv 9389667a-a5ea-4572-bf77-a71207627990	0.00	main	330.2	199.0	4.4
+landmark	an	2026-07-20		doc	reports.tsv 812e5787-90df-48ef-a801-500468d63047	0.00	main	330.2	191.0	4.4
+landmark	an	2026-10-18		doc	reports.tsv 7c921e66-2c9a-4838-afc6-82fc4633c673	0.00	main	383.7	207.0	4.4
+landmark	an	2026-10-20		doc	reports.tsv 2cc797fa-e091-4272-96a3-bc0f11dc1c3e	0.00	main	384.9	199.0	4.4
+landmark	an	2026-10-20		doc	reports.tsv d0b9f104-2212-4fcc-8304-5c978c366768	0.00	main	384.9	191.0	4.4
+landmark	ev	2026-11-03		flag	general election, Nov. 3, 2026	0.00	november	86.8	65.0	3.8
 landmark	ca	2026-11-04		plus	quotes.tsv D3	0.00	november	97.2	20.0	3.8
-landmark	ha	2026-11-10		plus	quotes.tsv H3	0.00	november	159.5	38.0	3.8
+landmark	ha	2026-11-10		plus	quotes.tsv H3	0.00	november	159.5	35.0	3.8
 landmark	ca	2026-11-12		plus	quotes.tsv C2	0.00	november	180.3	20.0	3.8
 landmark	ca	2026-11-13		plus	quotes.tsv J1	0.00	november	190.6	20.0	3.8
-landmark	ha	2026-11-13		plus	quotes.tsv J1	0.00	november	190.6	38.0	3.8
+landmark	ha	2026-11-13		plus	quotes.tsv J1	0.00	november	190.6	35.0	3.8
 landmark	ca	2026-11-15		plus	quotes.tsv C3	0.00	november	211.4	20.0	3.8
-landmark	ha	2026-11-15		plus	quotes.tsv H4	0.00	november	211.4	38.0	3.8
+landmark	ha	2026-11-15		plus	quotes.tsv H4	0.00	november	211.4	35.0	3.8
 landmark	ca	2026-11-16		plus	quotes.tsv C4	0.00	november	221.8	20.0	3.8
 landmark	ca	2026-11-17		plus	quotes.tsv C5	0.00	november	232.2	20.0	3.8
 landmark	ca	2026-11-22		plus	quotes.tsv C6	0.00	november	284.1	20.0	3.8
-landmark	an	2026-11-22		star	quotes.tsv A1	0.00	november	284.1	56.0	3.8
+landmark	an	2026-11-22		star	quotes.tsv A1	0.00	november	284.1	50.0	3.8
 landmark	ca	2026-11-23		plus	quotes.tsv D2	0.00	november	294.5	20.0	3.8
-landmark	ha	2026-11-23		plus	quotes.tsv H5	0.00	november	294.5	38.0	3.8
-landmark	ev	2026-12-01		down	quotes.tsv D1	0.00	november	377.6	74.0	3.8
+landmark	ha	2026-11-23		plus	quotes.tsv H5	0.00	november	294.5	35.0	3.8
+landmark	ev	2026-12-01		down	quotes.tsv D1	0.00	november	377.6	65.0	3.8
 dated row		2025-05-16		plus	Himes and others back limits on Nvidia chip exports					
 dated row		2025-11-18		star	Anthropic–Nvidia partnership announced					
 dated row		2025-12-19		plus	Crawford: “starve China of the compute …”					

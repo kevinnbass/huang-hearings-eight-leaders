@@ -100,16 +100,43 @@ LB = M / 'special/huang-hearings/lobbyists-both-20261130'
 for f, use in [('tables/by_member.tsv', 'lobbyists-both measurement: per member, lobbyists\' and firm PACs\' gifts, Anthropic\'s firms and Nvidia\'s firms, split named / other / firm PAC'),
                ('tables/gifts.tsv', 'lobbyists-both measurement: every gift read, counted or not, with its LD-203 and FEC pointers'),
                ('tables/roster.tsv', 'lobbyists-both measurement: the firms registered for each company, with dates, and the lobbyists named'),
-               ('READ_SUMMARY.txt', 'lobbyists-both measurement: the rule, the results, what is not yet public')]:
+               ('READ_SUMMARY.txt', 'lobbyists-both measurement (v2, written by its tools/summary2.py): the rule, the results, what is not yet public'),
+               # v10: the corrected measurement's change list, coverage per committee and its checks (the v1 summary is no longer cited: same path, v2 bytes)
+               ('CHANGES_v2.tsv', 'lobbyists-both measurement: every change from v1 to v2 (re-dated PAC rows, counted/not counted)'),
+               ('tables/coverage.tsv', 'lobbyists-both measurement v2: every report and 48-hour notice on file per committee, and the coverage end of each'),
+               ('tools/checks2.py', 'lobbyists-both measurement v2: its checks, each with a control')]:
     ROWS.append(('lobbyists-both-' + f.split('/')[-1], LB / f, 'special/huang-hearings/lobbyists-both-20261130/' + f, use))
 for cid, fn, use in [('C00462374', '1995534', 'Crawford for Congress, report covering April 2026: Jasmine Zaki (Ballard Partners) $2,000 + $500, Apr. 30, 2026'),
                      ('C00462374', '2037456', 'Crawford for Congress, report covering Jan.-March 2026 (amended): Matthew Leffingwell (Tiber Creek Group) $1,000, Mar. 31, 2026'),
-                     ('C00434191', '1965764', 'Himes for Congress, Jan.-March 2026 report: Robert Robilliard $1,000 (Feb. 2) and the Brownstein firm PAC $1,000 (Feb. 9)'),
+                     ('C00434191', '1965764', 'Himes for Congress, Jan.-March 2026 report: Robert Robilliard $1,000 (Feb. 2) and the Brownstein firm PAC $1,000 (received Feb. 9; the PAC dates it Jan. 29)'),
                      ('C00434191', '2014801', 'Himes for Congress, April-June 2026 report: Jason Rosenstock (Thorn Run Partners) $500, Apr. 23, 2026')]:
     ROWS.append((f'fec-{fn}.fec', M / f'filings/{cid}/{fn}.fec', f'https://docquery.fec.gov/dcdev/posted/{fn}.fec', use))
+# v10: the Brownstein firm PAC's own report (BHFS-E PC PAC, C00390583), which dates its $1,000 to Himes Jan. 29, 2026 (line 120)
+ROWS.append(('fec-1947386.fec', LB / 'fec/files/C00390583/1947386.fec', 'https://docquery.fec.gov/dcdev/posted/1947386.fec',
+             'BHFS-E PC PAC (Brownstein Hyatt Farber Schreck PAC), report covering Jan. 2026: $1,000 to Himes for Congress dated Jan. 29, 2026 (line 120)'))
 for fn in ['reg85071-2026-p001', 'reg401104288-2026-p001', 'reg20744-2026-p001', 'reg20744-2023-p001', 'reg7257-2026-p003', 'reg7257-2026-p004', 'reg400534596-2026-p002']:
     ROWS.append((f'ld203-{fn}.json', LB / f'raw/ld203/{fn}.json', 'https://lda.gov/api/v1/contributions/?registrant_id=' + fn.split('-')[0][3:] + '&filing_year=' + fn.split('-')[1],
                  'LD-203 contribution reports of the registrant (lobbyists and firm), as the lobbyists-both measurement pulled them (raw/MANIFEST.tsv)'))
+# v11 (r6 brief B1-B3): the three measurements of 2026-11-30, copied whole (sha256 below)
+CBG = M / 'special/chip-bills-gap-20261130'
+for fn, use in [('READ_SUMMARY.txt', 'chip-export bills: what the project lists miss (22 measures; Crawford five, Himes none)'),
+                ('leaders.tsv', 'chip-export bills of the eight leaders with Anthropic and Nvidia report counts (Crawford: H.R. 3447, 5885, 6322, 6875, 8170)'),
+                ('contradictions.tsv', 'corrected wording per set and card (hpsci card 4 headline, table head, table foot)'),
+                ('bills.tsv', 'the 22 chip-export measures and the borderline ones, with reasons')]:
+    ROWS.append((f'chipgap-{fn}', CBG / fn, 'measurement special/chip-bills-gap-20261130/' + fn, use))
+ROWS.append(('BILLSTATUS-119hr6322.xml', CBG / 'pages/BILLSTATUS-119hr6322.xml', 'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6322.xml',
+             'bill status: H.R. 6322, Stop Stealing our Chips Act (Kean); Crawford cosponsor April 21, 2026; CRS summary'))
+SPV = M / 'special/huang-hearings/nvidia-side-20261130/spelling-v2'
+for fn, use in [('READ_SUMMARY.txt', 'Nvidia employer spellings and refunds v2: Crawford and Himes $0 in both periods (unchanged)'),
+                ('by_member_v2.tsv', 'Nvidia side by member, v2'), ('cards_affected.tsv', 'card wording changed by v2 (hpsci: every Nvidia figure unchanged)'),
+                ('refunds.tsv', 'refunds to counted Nvidia givers'), ('first_filed.tsv', 'lines decided by the first-filed rule'), ('new_lines.tsv', 'lines added by the v2 spelling list')]:
+    ROWS.append((f'nvspell2-{fn}', SPV / fn, 'measurement special/huang-hearings/nvidia-side-20261130/spelling-v2/' + fn, use))
+ECR = M / 'special/employer-conflicts-reverse-20261130'
+for fn, use in [('READ_SUMMARY.txt', 'employer on two filings (committee vs conduit), both directions (ruling R201)'),
+                ('conflicts.tsv', 'every counted line whose two filings give different employers (none for Crawford or Himes)'),
+                ('card_sentences.tsv', 'card sentences per conflict (none for Crawford or Himes)'),
+                ('pairs.tsv', 'every counted line paired with its other filing (11 Crawford/Himes lines: 6 same, 5 not through a conduit)')]:
+    ROWS.append((f'emprev-{fn}', ECR / fn, 'measurement special/employer-conflicts-reverse-20261130/' + fn, use))
 out = []
 for pid, src, url, use in ROWS:
     dst = P / pid

@@ -1,9 +1,11 @@
 set	order	argv
+hfac	0	tools/employer_sources.py
 hfac	1	tools/build_tables.py
 hfac	2	tools/landmarks.py
 hfac	3	tools/facts.py
 hfac	4	tools/build_cards.py
 hfac	9	tools/checks.py
+hpsci	0	tools/employer_sources.py
 hpsci	1	tools/build_tables.py
 hpsci	2	tools/build_cards.py
 hpsci	9	tools/checks.py
@@ -12,9 +14,11 @@ china	2	tools/nvidia_compare.py
 china	3	tools/build_tables.py
 china	4	tools/build_cards.py
 china	9	tools/checks.py
+banking	0	tools/employer_sources.py
 banking	1	tools/build_tables.py
 banking	2	tools/build_cards.py
 banking	9	tools/checks.py
+all	0	tools/employer_sources.py
 all	1	tools/build_tables.py
 all	2	tools/build_cards.py
 all	9	tools/checks.py

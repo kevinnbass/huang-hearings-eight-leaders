@@ -1,0 +1,44 @@
+PROPOSED FIX: the chip-export classifier and a check that fails while a listed bill is missing
+(chip-bills-gap-20261130; nothing shared was edited; the owner applies it.)
+
+Where the rule lives: scripts/ai_bills.py, SUBJ["chip exports"] (_CoSentence with _CE_ACT, _CE_OBJ, AI, the foreign-adversary pattern), read by
+general_rows() -> bills/member_subject_bills.tsv. Its rule: one sentence of one status-record field (titles, CRS summary, policy area, legislative
+subject) or the member's own release must name both an act (export, reexport, diversion, smuggling, sale, transfer, access, location verification)
+and an object (chip(s), semiconductors, integrated circuits, advanced computing, GPUs), or AI with a foreign adversary.
+
+Why it misses:
+ 1. H.R. 6322 / S. 1473, Stop Stealing our Chips Act: the title names "Chips" but its act is "Stealing" (not an act term); the CRS summary names
+    "export control laws", BIS and ECRA but never chips in the same sentence. S. 1473 is in the table only for Rounds and Warner, through their own
+    releases; H.R. 6322 is in it for nobody (13 serving sponsors and cosponsors).
+ 2. H.R. 2683 / S. 3519, Remote Access Security Act: export controls on remote (cloud) access to controlled items; no chip word anywhere in the
+    status record. Absent from the table for all 26 serving backers, though the five hearing sets and the Nov. 12 release count it a chip bill.
+ 3. H.R. 9546, Cloud Security Act: the status record is silent (opaque official title, no summary); only the sponsor's release says it closes a
+    loophole in AI chip export controls. The table gives the rule to Gottheimer (his release) and not to Moolenaar (cosponsor): the verdict is
+    per member, not per bill.
+ 4. False positives: H.R. 1615, S. 753 (Strengthening Exports Against China Act) and S. 5254 (Civil Nuclear Export Act) match on one Export-Import
+    Bank sentence ("export areas, such as artificial intelligence ... China"); 7 member rows.
+ 5. Two sources for one list: the per-member card builder (alt_member_dossier_x.backers()) takes chip bills from the nvidia project's
+    chip_bill_backers.csv plus backers_supplement.csv (11 bills), not from member_subject_bills.tsv; so the cards also miss H.R. 5022, H.R. 6879,
+    H.R. 3303, H.R. 8306, H.R. 6058, S. 5400, H.R. 8287, S.Res. 598, which the table has.
+
+Rule change (tested as tools/proposed_rule.py on all 20,220 bills of the 119th Congress; matches all 21 in-class bills whose status record says
+so, adds one borderline bill, H.R. 6996, and no out-of-class bill):
+ P1  title + record: a title (short, display, official) names the chip object AND any field of the same status record names an export-control
+     term: export control(s) | Export Control Reform Act | Export Administration Regulations | Bureau of Industry and Security | Entity List |
+     smuggl* | divert/diversion.                                                             -> H.R. 6322, S. 1473
+ P2  remote access: one sentence names "remote access" and export control(s) / the Export Control Reform Act.  -> H.R. 2683, S. 3519
+ P3  companions: a 119th-Congress related bill with the same short title as a matching bill matches.
+ N1  a sentence naming the Export-Import Bank, EXIM or "export areas" is not an export-control sentence.        -> drops H.R. 1615, S. 753, S. 5254
+ BL  bill level: a chip-export verdict from the SPONSOR's release holds for every cosponsor (as the A8 bill-level rule already does for AI).
+                                                                                              -> H.R. 9546 for Moolenaar
+ ONE SOURCE: the card builder takes its chip-export list from member_subject_bills.tsv (rule "chip exports", bills apart from resolutions), or
+     backers_supplement.csv gains the rows; printed_bill_mismatch.py then compares like with like.
+ Keyword list to add to the act half if a one-sentence rule is kept: steal(s|ing|en), theft, whistleblower (with export control), remote access.
+
+Check (tools/check_chip_bills.py; reference list chip_export_reference.tsv, 22 bills):
+   python3 -I check_chip_bills.py chip_export_reference.tsv <member_subject_bills.tsv> <bulk scan> [fresh scan]
+ exits 1 while any serving sponsor or cosponsor of a reference bill lacks a "chip exports" row, or the table carries "chip exports" on a bill
+ classed out. Controls (controls.tsv): FAILS on today's table (40 member-bill pairs on H.R. 2683, H.R. 6322, H.R. 9546, S. 3519; 7 rows wrongly
+ in); PASSES on a planted-complete copy; FAILS again with Crawford's H.R. 6322 row removed. To keep it from coming back, add the reference list
+ to ai_bills.py check() (beside its S. 1705 / S. 3374 / S. 4281 / S. 4456 controls: add H.R. 6322, S. 1473, H.R. 2683, S. 3519 must match;
+ H.R. 1615, S. 753, S. 5254 must not) and make the card builder's list pass the same check.

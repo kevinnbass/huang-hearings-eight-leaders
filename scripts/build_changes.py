@@ -108,53 +108,125 @@ def main():
                     break
         L.append('')
     LBD = MT / 'special/huang-hearings/lobbyists-both-20261130'
-    if (LBD / 'tables/by_member.tsv').exists():
-        hh = MT / 'special/huang-hearings'
-        short = {'all': 'combined', 'hfac': 'Foreign Affairs', 'hpsci': 'Intelligence', 'china': 'China', 'banking': 'Banking'}
-        r4 = {s_: next((r for r in RR.rounds(s_) if r['round'] == 'audit-r4'), None) for s_, _ in SETS}
-        if all(r4.values()):
-            L += ['## Reader round 4 (Nov. 30, 2026)', '',
+    hh = MT / 'special/huang-hearings'
+    short = {'all': 'combined', 'hfac': 'Foreign Affairs', 'hpsci': 'Intelligence', 'china': 'China', 'banking': 'Banking'}
+    c2 = lambda x: (f'${float(x):,.2f}' if float(x) != int(float(x)) else f'${float(x):,.0f}')
+
+    def summary_head(p, paras=2):
+        """The first paragraphs of a measurement's summary after its title line, as written."""
+        t = p.read_text(encoding='utf-8')
+        ps = [x for x in re.split(r'\n\s*\n', t) if x.strip()]
+        return ' '.join(clean(' '.join(x.split())) for x in ps[1:1 + paras])
+
+    def reader_round(rn, extra=None):
+        rr = {s_: next((r for r in RR.rounds(s_) if r['round'] == rn), None) for s_, _ in SETS}
+        if not all(rr.values()):
+            return
+        L.extend([f'## Reader round {rn.split("-r")[-1]} ({rr["all"]["date"] or "Nov. 30, 2026"})', '',
                   'Two independent readers per set (numbers and quotations; story and fairness), each reading a copy of the cards with faults '
-                  'planted in it (`audit-r4-controls/r4-planted.tsv`).', '',
-                  '| Set | Numbers reader: findings | Story reader: findings | Blocking findings, planted faults excepted (fixed) | Planted faults caught | Dispositions |',
-                  '|---|---|---|---|---|---|']
-            for s_, _ in SETS:
-                r = r4[s_]
-                vc = {n.split(' ')[1]: f'{k}: ' + ', '.join(f'{c} {v}' for v, c in vv) for n, k, vv in r['readers']}
-                L.append(f'| {short[s_]} | {vc.get("N", "–")} | {vc.get("S", "–")} | {r["blocking_real"]} | {r["caught"]} of {r["planted"]} | {r["dispositions"]} |')
-            L += ['', 'Each set\'s dispositions are listed under the set below (`audit-r4`).', '']
+                  f'planted in it (`{rn}-controls/{rn.split("-")[1]}-planted.tsv`). "Blocking" is the class the set\'s dispositions give a '
+                  'finding (planted faults excepted); every one was fixed in the next version.', '',
+                  '| Set | Numbers reader: findings | Story reader: findings | Blocking findings (fixed) | Planted faults caught | Dispositions |',
+                  '|---|---|---|---|---|---|'])
+        for s_, _ in SETS:
+            r = rr[s_]
+            vc = {n.split(' ')[1]: f'{k}: ' + ', '.join(f'{c} {v}' for v, c in vv) for n, k, vv in r['readers']}
+            L.append(f'| {short[s_]} | {vc.get("N", "–")} | {vc.get("S", "–")} | {r["blocking_real"]} | {r["caught"]} of {r["planted"]} | {r["dispositions"]} |')
+        for s_, _ in SETS:
+            for m in rr[s_]['missed_rows']:
+                L.append('')
+                L.append(f'Missed by its reader ({short[s_]}): ' + clean(' — '.join(v for k, v in m.items() if v and k not in ('record', 'check'))))
+            for f in rr[s_]['reverify']:
+                rv = RR.rd(hh / s_ / rn / f)
+                L.append(f'Re-verified after the miss ({short[s_]}, `{rn}/{f}`): {len(rv)} numbers re-read from the records.')
+        L.extend(['', f'Each set\'s dispositions are listed under the set below (`{rn}`).', ''])
+        if extra:
+            extra()
+
+    def lobbyists():
+        if not (LBD / 'tables/by_member.tsv').exists():
+            return
         rs = RR.rd(LBD / 'tables/by_member.tsv')
-        summ = (LBD / 'READ_SUMMARY.txt').read_text(encoding='utf-8')
-        rule = re.search(r'Rule \(one rule, both companies, all eight\)\.(.*?)\n\n', summ, re.S).group(1)
-        names = {r['member']: r['name'] for r in rs}
-        c2 = lambda x: (f'${float(x):,.2f}' if float(x) != int(float(x)) else f'${float(x):,.0f}')
-        L += ['## Lobbyists at both companies\' firms, counted the same way (Nov. 30, 2026)', '',
-              'The current versions state what lobbyists and the PACs of firms registered to lobby for Anthropic, and for Nvidia, gave the eight. '
-              'The measurement is in `data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/` (`READ_SUMMARY.txt`, '
-              '`tables/`, `tools/`, the saved LD-203 and filing responses in `raw/` with `raw/MANIFEST.tsv`).', '',
-              '**What was counted:** ' + clean(' '.join(rule.split())), '',
-              '| Leader | Anthropic\'s firms: named | other | firm PAC | total (gifts) | Nvidia\'s firms: named | other | firm PAC | total (gifts) |',
-              '|---|---|---|---|---|---|---|---|---|']
-        tots = [0.0] * 8
+        rule = re.search(r'^Rule(?: \(one rule, both companies, all eight\))?\.(.*?)\n\n', (LBD / 'READ_SUMMARY.txt').read_text(encoding='utf-8'), re.S | re.M)
+        L.extend(['## Lobbyists at both companies\' firms, counted the same way', '',
+                  'Since their round-4 versions the sets state what lobbyists and the registered PACs of firms lobbying for Anthropic, and for Nvidia, '
+                  'gave the eight. The measurement is in `data/congress/research/money-trace-20261126/special/huang-hearings/lobbyists-both-20261130/` '
+                  '(`READ_SUMMARY.txt`, written by its script; `tables/`; `tools/`; `CHANGES_v2.tsv`; the saved lda.gov responses in `raw/` with '
+                  '`raw/MANIFEST.tsv`; the first version\'s tables in `tables-v1/`).', '',
+                  '**What is counted (v2):** ' + (clean(' '.join(rule.group(1).split())) if rule else '(see READ_SUMMARY.txt)'), '',
+                  '| Leader | Anthropic\'s firms: named | other | firm PAC | with the committees\' reports (gifts) | by the lobbyists\' own reports alone | '
+                  'Nvidia\'s firms: named | other | firm PAC | with the committees\' reports (gifts) | by the lobbyists\' own reports alone |',
+                  '|---|---|---|---|---|---|---|---|---|---|---|'])
+        cols = ['anthropic_named_usd', 'anthropic_other_usd', 'anthropic_firmpac_usd', 'anthropic_total_usd', 'anthropic_lobbyist_reports_basis_usd',
+                'nvidia_named_usd', 'nvidia_other_usd', 'nvidia_firmpac_usd', 'nvidia_total_usd', 'nvidia_lobbyist_reports_basis_usd']
+        tots = [0.0] * len(cols)
         for r in rs:
-            v = [r['anthropic_named_usd'], r['anthropic_other_usd'], r['anthropic_firmpac_usd'], r['anthropic_total_usd'],
-                 r['nvidia_named_usd'], r['nvidia_other_usd'], r['nvidia_firmpac_usd'], r['nvidia_total_usd']]
+            v = [r[c] for c in cols]
             tots = [a + float(b) for a, b in zip(tots, v)]
-            L.append(f'| {names[r["member"]]} | {c2(v[0])} | {c2(v[1])} | {c2(v[2])} | {c2(v[3])} ({r["anthropic_total_gifts"]}) | '
-                     f'{c2(v[4])} | {c2(v[5])} | {c2(v[6])} | {c2(v[7])} ({r["nvidia_total_gifts"]}) |')
+            cell = [c2(x) for x in v]
+            cell[3] += f' ({r["anthropic_total_gifts"]})'; cell[8] += f' ({r["nvidia_total_gifts"]})'
+            L.append(f'| {r["name"]} | ' + ' | '.join(cell) + ' |')
         L.append('| **The eight** | ' + ' | '.join(f'**{c2(round(t, 2))}**' for t in tots) + ' |')
-        corr = (LBD / 'READ_SUMMARY_CORRECTION.txt')
-        chk = (hh / 'all/tools/checks.py').read_text(encoding='utf-8')
-        guards = re.findall(r"check\('(C7[37])', '([^']*)'", chk)
-        L += ['', '**A total the measurement\'s summary misstated.** Its summary gives Anthropic\'s side for the eight as $10,000; its own table sums '
-              f'to {c2(round(tots[3], 2))} (named {c2(tots[0])} + other {c2(tots[1])}). The correction appended to the summary: '
-              + (clean(corr.read_text(encoding='utf-8').strip()) if corr.exists() else '(none)') + ' The cards print the table\'s sum. '
-              'The sets cite the summary as it stood before the correction (its sha256 in their `pages/SOURCES.tsv`), so this repository keeps that '
-              'version as `READ_SUMMARY.txt` and the correction beside it as `READ_SUMMARY_CORRECTION.txt`. The checks that now guard the figure '
-              '(the combined set\'s `tools/checks.py`): ' + '; '.join(f'{k}: {clean(d)}' for k, d in guards) + '.', '',
-              '**Limits** (as the cards state them): a lobbyist\'s gift is the lobbyist\'s own money; most of these lobbyists were not named on the '
-              'firm\'s filings for that company; firms lobby for many clients; these sums are never added to the employer-listed totals; lobbyists\' '
-              'reports for July to December 2026 are due Jan. 30, 2027.', '']
+        ch = RR.rd(LBD / 'CHANGES_v2.tsv') if (LBD / 'CHANGES_v2.tsv').exists() else []
+        grp = lambda pat: [r for r in ch if re.search(pat, r['why'], re.I)]
+        L.extend(['', '**The measurement\'s correction (v2).** Its first version (tables kept in `tables-v1/`) was wrong in five ways; '
+                  f'`CHANGES_v2.tsv` lists every changed cell and row ({len(ch)}), each with its reason and source:', ''])
+        for label, pat in (('an in-kind event cost counted as a firm PAC\'s gift (BGR\'s $973.31 to Meeks, which his campaign paid back as '
+                            '"Catering & Venue Rental"); now shown apart', r'reimbursed|in-kind|firm itself reports'),
+                           ('a gift dated before the firm\'s registration counted (Matthew Keelen\'s $1,000 to Mast, a day before The Vogel Group\'s '
+                            'Nvidia registration by the committee\'s date); now not counted', r'before the firm|registration test'),
+                           ('uneven coverage: each committee read to a different end date, and no 48-hour notice read; now one window for all, every '
+                            'report and notice on file on Nov. 30, 2026', r'one window|48-hour notice'),
+                           ('PAC gifts dated by the receiving committee; now by the PAC\'s own report (ruling R199)', r'R199|dated by the PAC'),
+                           ('a total typed into the summary that did not equal the rows ($10,000 for $9,500); the summary is now written by script '
+                            'from the tables, and the combined set\'s checks C73 and C77 hold the cards to the sums of `by_member.tsv`', r'typed a total')):
+            L.append(f'- {label} ({len(grp(pat))} rows of `CHANGES_v2.tsv`).')
+        L.extend(['', '**Limits** (as the cards state them): a lobbyist\'s gift is the lobbyist\'s own money; most of these lobbyists were not named on '
+                  'the firm\'s filings for that company; firms lobby for many clients; these sums are never added to the employer-listed totals; '
+                  'lobbyists\' reports for July to December 2026 are due Jan. 30, 2027.', ''])
+
+    def measurements():
+        L.extend(['## Three measurements the round-6 versions rest on', ''])
+        cb = MT / 'special/chip-bills-gap-20261130'
+        if (cb / 'leaders.tsv').exists():
+            ld, bills, contra = RR.rd(cb / 'leaders.tsv'), RR.rd(cb / 'bills.tsv'), RR.rd(cb / 'contradictions.tsv')
+            L.extend(['### Chip-export bills (`data/congress/research/money-trace-20261126/special/chip-bills-gap-20261130/`)', '',
+                      summary_head(cb / 'READ_SUMMARY.txt', 1), '',
+                      f'Found: {sum(1 for r in bills if r.get("class") == "in")} chip-export measures in all (`bills.tsv`, class "in"; '
+                      f'{sum(1 for r in bills if r.get("class") == "borderline")} more borderline, listed apart); '
+                      f'{len(ld)} sponsor or cosponsor rows for the eight ({len({r["bill"] for r in ld})} measures; `leaders.tsv`, with the number of '
+                      'reports of each company naming each); '
+                      f'{sum(1 for r in contra if r.get("true_false") == "false")} sentences the sets printed that it shows false, each with its correction '
+                      '(`contradictions.tsv`). The README\'s table of chip-export bills is drawn from `leaders.tsv`.', ''])
+        sp = MT / 'special/huang-hearings/nvidia-side-20261130/spelling-v2'
+        if (sp / 'by_member_v2.tsv').exists():
+            bm = {r['member']: r for r in RR.rd(sp / 'by_member_v2.tsv')}
+            rf = [r for r in RR.rd(sp / 'refunds.tsv') if r['company'] == 'nvidia' and r['nets'].startswith('netted')]; nl = RR.rd(sp / 'new_lines.tsv')
+            L.extend(['### Nvidia spellings and refunds (`.../nvidia-side-20261130/spelling-v2/`)', '',
+                      summary_head(sp / 'READ_SUMMARY.txt', 1), '',
+                      f'Result: {len(nl)} lines added (misspelt employers, and lines first filed as Nvidia and amended later, counted by the first filing, '
+                      f'ruling R11); {len(rf)} refund(s) netted. Warren 2025-26: {c2(bm["warren"]["p2526_printed_measurement"])} before, '
+                      f'{c2(bm["warren"]["p2526_corrected"])} now, from {bm["warren"]["p2526_people"]} people; the eight: '
+                      f'{c2(bm["the eight"]["p2526_printed_measurement"])} before, {c2(bm["the eight"]["p2526_corrected"])} now, '
+                      f'from {bm["the eight"]["p2526_people"]} people. Its Anthropic control: the same code reproduces every Anthropic figure '
+                      '(`anthropic_2526_control`).', ''])
+        ec = MT / 'special/employer-conflicts-reverse-20261130'
+        if (ec / 'conflicts.tsv').exists():
+            co, cs = RR.rd(ec / 'conflicts.tsv'), RR.rd(ec / 'card_sentences.tsv')
+            r201 = next((r for r in RR.rd(MT / 'rulings.tsv') if r['id'] == 'R201'), None)
+            eight = {'mast', 'meeks', 'crawford', 'himes', 'moolenaar', 'khanna', 'scott', 'warren'}
+            L.extend(['### Employers on two filings (`data/congress/research/money-trace-20261126/special/employer-conflicts-reverse-20261130/`)', '',
+                      '**Ruling R201:** ' + (clean(r201['rule']) if r201 else '(not on file)'), '',
+                      f'The measurement pairs each counted gift with the other filing of the same gift (the conduit\'s earmark or the committee\'s line) '
+                      f'and compares the employers: {len(co)} rows in `conflicts.tsv` across Congress, '
+                      f'{sum(1 for r in co if r.get("member_key") in eight)} of them for the eight; `card_sentences.tsv` gives the two-filings sentence '
+                      f'a card prints for each ({len(cs)} rows).', ''])
+
+    reader_round('audit-r4')
+    reader_round('audit-r5')
+    lobbyists()
+    reader_round('audit-r6')
+    measurements()
     for s, title in SETS:
         L += [f'## {title}', '', '### Versions', '']
         for head, items in rounds(s):

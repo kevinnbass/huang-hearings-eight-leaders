@@ -176,3 +176,58 @@
 - Dispositions: audit-r4/dispositions.tsv (8 rows).
 - Next round checks first: Khanna's post-general report and NVPAC's (due Dec. 3); lobbyists' LD-203s for July-Dec. 2026 (due Jan. 30, 2027);
   a fresh read of cards 1, 3, 4, 10.
+
+## Round 10 (v10, reader round 5; lobbyist measurement v2; employer source rule) — 2026-11-30T22:35Z
+- Set out: disposition audit-r5 (read_n 7, read_s 5 non-confirmed; 4 planted controls); take every lobbyist figure from ../lobbyists-both-20261130 v2;
+  apply the employer source rule (brief C) to both companies, all years; launch points 1-6; keep v9; deliver <owner's machine>/huang-hearing-china-cards-v10
+- Kept v9: build-v9/, tools-v9/, tables-v9/, story-v9.tsv, cards_dropped-v9.tsv, pages/SOURCES-pages-v9.tsv (copies; nothing removed).
+- Planted controls: all 4 caught ($2,265; $12,000; "the timing shows"; "elite corruption"); the build has the true words (C74).
+- Confirmed in the record first: Nov. 4 letter asks for "a joint, closed-door briefing" on November 18, 2026, no "transcribed interview" (pages/chairmen-letter-20261104.txt);
+  Pritchard $500 2024-09-11: ActBlue 24T "UCI & NVIDIA", Khanna 15E "UC IRVINE" (lake); Qadri $250 2026-07-16: Khanna 15E NVIDIA (bulk sub_id 4111820261703027690),
+  ActBlue 24T SEELOZ (4111620261689712055); Khanna letter continues "logs, and" and "incident and answer"; Anthropic's sentence ends "for federal, state, or local office."
+- New: tools/emp_source.py (+ emp_source/extract.sh, one pass over M/bulk/indiv26-20261122.zip -> emp_source/indiv26_pair.txt; lake_2019_2024.tsv one cached query) ->
+  tables/employer_source.tsv: 116 counted gifts (26 Anthropic, 90 Nvidia), same gift found in the other source for 31, 2 differ (both Nvidia's), 83 without a partner
+  line (conduit-only, notice, or no conduit line in the bulk file). Rule applied: M/rulings.tsv R10/R36 (counts if either filing lists the company; card says what each
+  shows), both companies -> figures unchanged ($22,760/22/74; earlier $8,250/7). tools/v10_pages.py: lob2-* pages (6, sha256), old summary row dropped;
+  tables/lobbyists_both.tsv, lobbyists_both_gifts.tsv (v2 columns, every basis), lobbyists_coverage.tsv. build_tables.py: pair_summary v2 basis fields.
+- Changed: build_cards.py (lob_note, lob_sources, lob_cov, es_line, Dec. 1 line + Q28, earlier/Qadri note, GAIN split, Q16/Q17 ellipses, Q15 period outside, PAC short
+  form on card 3, .box.tight on card 10); quotes.tsv Q20 (to "office"), Q28 new; checks.py (C29, C20, C39/C47/C68 GAIN9, C45/C69 PFA9, C57, C65, C72, C5 updated;
+  C74-C85 new). Hashes: build_cards.py 21108ab47a5e; checks.py f4f07e1836e3; emp_source.py 6615271bf9e2; v10_pages.py fd4dcebdccb1; build_tables.py b9b68e1e7923;
+  build/cards_text.tsv 4f078b299b9c; story.tsv e590354036d0 (notes only; headlines unchanged).
+- General problem found from N5: two more quotations closed with a period the source lacks (card 9 Q16, card 8 event title); fixed; C79 scans all quoted spans.
+- Failed and cause (defect of layout): card 3 first 3,750, card 10 3,720 px -> per-committee dates printed once (card 10), notes merged, PAC repeat shortened on card 3,
+  "Elsewhere" folded into "The money", the lobbyist dating clause dropped, card 10 rows tightened (padding 3px, line-height 1.4). First lake query (per giver, lower(name)
+  like) ran over 2 min: replaced by one trigram query, cached. C81's first sentence split cut at "Sept." (fixed).
+- Control: checks.py --build build-v9 -> FAIL 15 (build/checks/v10_control_on_v9.txt). Final: checks 86, FAIL 0, three runs (build/checks/v10_run1..3.txt).
+- Heights: 3261, 3261, 3282, 3267, 2949, 2871, 2259, 3225, 1614, 3261 (all 1290). Looked at 3, 4, 6, 8, 9, 10 whole; 1, 2, 5, 7 differ from v9 only by an unused css rule.
+- Dispositions: audit-r5/dispositions.tsv (12 rows).
+- Next round checks first: Khanna's and Moolenaar's post-general reports (due Dec. 3) and the lobbyist measurement's rerun after them; whether the Qadri/Pritchard notes
+  on card 3 read clearly; card 10 density (3,261 px, at the limit).
+
+## Round 11 (v11, reader round 6; measurements B1-B3; wording rules C) — 2026-11-30T23:38Z
+- Set out: disposition audit-r6 (read_n 9, read_s 5 non-confirmed; 4 planted controls, one MISSED by reader S: "paid them"); B1 chip-export bills, B2 Nvidia spelling v2,
+  B3 employer on two filings (R201); rule C wording set-wide; keep v10; deliver <owner's machine>/huang-hearing-china-cards-v11
+- Kept v10: build-v10/, tools-v10/, tables-v10/, story-v10.tsv, cards_dropped-v10.tsv, pages/SOURCES-pages-v10.tsv (copies; nothing removed).
+- Confirmed in the record first: Countouris $20 2025-04-22 Khanna 1901934 tran 13020811 NVIDIA / ActBlue 1909062 SA11AI_708108520 NOT EMPLOYED; the $1,191 split
+  (19 gifts, $886 from 12 new people; 11, $305 from McCaffrey, Alvarez, Hagog); late bill roles on their status XMLs; H.R. 6322 Moolenaar cosponsor 2025-12-01.
+- Cause of N3 (defect, general): emp_source.py read only conduit lines that named a company, so a partner line listing another employer was never seen; it also
+  matched on surname only. New emp_source/conduit_extract.sh (wrun on worker1; all 21 ActBlue/WinRed reports in force, every line naming the pair's committees,
+  166,790 SA lines, resumable per report) and surname + first-initial matching. Rerun over all 116 counted gifts: 3 differ, all Nvidia, 0 Anthropic (agrees with
+  employer-conflicts-reverse: no pair row). Totals unchanged. Limit: 2019-24 conduit lines under $200 are not in the archive or the lake (13 such gifts unpaired).
+- B1: the shared table bills/member_subject_bills.tsv took the chip-bills fix during the round (H.R. 6322, H.R. 2683 now listed); build_tables now drops bills
+  already on cards 5-6 from the "more" list and checks every leaders.tsv bill is on a card. Card 6: Moolenaar 12 more (H.R. 6322 with name and date). Card 5 unchanged
+  in substance (dates "through"). B2: pair unchanged (by_member_v2). Tables other sets read: pair_summary.tsv + employer_two_filings_*, chip_export_bills*,
+  other_subject_bills_not_named; nvside_summary.tsv + nv_conduit_new_people_gifts/_usd, nv_conduit_reported_people*.
+- Changed: build_cards.py (thru(); card 1/2/3/10 "firms registered for"; card 3 split, three-gift note with totals, Pfrang, PAC fold, district line shortened; card 4 PFA
+  "announced" with both dates, no "paid"; card 6 list; card 10 ARI dropped, "Khanna's next report", "three here, all Nvidia's", "A separate study in this series");
+  checks.py (C29, C30, C40, C45, C56, C57, C58, C65, C69, C76, C77, C78 accept v11 wording; new C86-C95); new tools/v11_pages.py (8 pages + SOURCES rows).
+  Hashes: build_cards.py 2e5c6847ae80; checks.py 2d04b5d18ffb; emp_source.py a35358397920; nvside_tables.py bcd3c753ec90; build_tables.py ec867303adc1;
+  v11_pages.py f6f9dc29fa74; conduit_extract.sh 1659a39a5acb; build/cards_text.tsv 01b7a8a9ef07; story.tsv 1127dc26af60. Headlines unchanged.
+- Failed and cause (layout, third round running): card 3 3,468, card 4 3,315, card 10 3,306 px. Cut: Nvidia's LDA address sentence; "All 22 file California addresses"
+  (the table row says it); both companies' own PACs left to cards 1 and 10; "counted apart and never added" -> "counted apart"; card 4 ad sentence trimmed. Tried and
+  dropped: "omit" for "do not name" (reader-confirmed wording, restored); a 48-hour-notice rewording of the split (no saving).
+- Control: checks.py --build build-v10 -> FAIL 10 (C78, C85, C86-C92, C95; build/checks/v11_control). Final: checks 96, FAIL 0, three runs (build/checks/v11_run1..3.txt).
+- Heights: 3261, 3261, 3282, 3267, 2949, 2916, 2259, 3225, 1614, 3261 (all 1290). Looked at 1, 2, 3, 4, 5, 6, 8, 10 whole; 7 and 9 html identical to v10.
+- Dispositions: audit-r6/dispositions.tsv (15 rows: N1-N9, S1-S5, P4 missed plant).
+- Next round checks first: DESIGN.md; Khanna's and Moolenaar's post-general reports (due Dec. 3) and the employer scan rerun after them (conduit_extract.sh
+  skips done reports; add the new ones to the index first); a fresh read of cards 3, 6, 10 and the card 4 PFA sentence.

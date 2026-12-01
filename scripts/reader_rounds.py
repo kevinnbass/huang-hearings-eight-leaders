@@ -14,7 +14,8 @@ csv.field_size_limit(10 ** 9)
 READER = {'read_n': 'reader N (numbers and quotations)', 'read_s': 'reader S (story and fairness)'}
 # the table of planted faults for each reader round (the readers' copies of the cards carry them)
 PLANTED = {'audit-r2': HH / 'audit-r2-controls/r2-planted.tsv', 'audit-r3': HH / 'audit-r3-controls/r3-planted.tsv',
-           'audit-r4': HH / 'audit-r4-controls/r4-planted.tsv'}
+           'audit-r4': HH / 'audit-r4-controls/r4-planted.tsv', 'audit-r5': HH / 'audit-r5-controls/r5-planted.tsv',
+           'audit-r6': HH / 'audit-r6-controls/r6-planted.tsv'}
 VORDER = ['confirmed', 'wrong', 'not supported', 'wording', 'cannot check']
 
 
@@ -75,7 +76,7 @@ def rounds(s):
         drows = rd(dp) if dp.exists() else []
         pl = planted(s, d.name) if kind == 'reader round' else []
         low = [' '.join(v or '' for v in r.values() if isinstance(v, str)).lower() for r in drows]
-        missed = [r for r, t in zip(drows, low) if 'planted control' in t and 'not caught' in t]
+        missed = [r for r, t in zip(drows, low) if 'planted' in t and re.search(r'not caught|missed', t)]
         nwrong_n = 0
         for name, x, fr in who:
             if x.name == 'read_n':
@@ -92,8 +93,8 @@ def rounds(s):
                                         and 'planted' not in t) if pl else None,
                     # findings the session classed as blocking (its class column: "BLOCKING", "real, BLOCKING", "(applied: blocking)"),
                     # planted faults excepted; None where the dispositions carry no class column
-                    'blocking_real': (sum(1 for r in drows if re.search(r'^(?:real, )?BLOCKING|applied: blocking', r.get('class') or '')
-                                          and 'planted' not in (r.get('class') or '').lower()) if drows and 'class' in drows[0] else
+                    'blocking_real': (sum(1 for r, t in zip(drows, low) if re.search(r'BLOCKING|applied: blocking', r.get('class') or '')
+                                          and 'POLISH' not in (r.get('class') or '') and 'planted' not in t) if drows and 'class' in drows[0] else
                                      # no class column: the readers' "wrong" and "not supported" findings, planted faults excepted
                                      sum(1 for r, t in zip(drows, low) if (r.get('verdict') or '').strip().lower() in ('wrong', 'not supported')
                                          and 'planted' not in t) if drows and 'verdict' in drows[0] else None),

@@ -1,0 +1,24 @@
+Banking set, round 6: number and quotation read (read_n). Rows in findings.tsv (109).
+Counts by verdict: confirmed 101; wrong 5; not supported 1; wording 1; cannot check 1.
+
+Non-confirmed, most serious first:
+1. BLOCKING card 3 headline (b1): "the nine's $57,000". The nine gave $75,000 (FEC 2026545: 7 x 8,500 + 3,500 + 12,000); the body and all other cards say $75,000. Fix: "No report yet shows where the nine's $75,000 went: none of it is in the only transfer the fund made that quarter".
+2. BLOCKING card 9 sub-line (b2): "by the lobbyists' own reports alone, $5,500 against $500". The LD-203 items for Nvidia total $5,000 (Savary Taylor $1,000; Rzepka $2,500; Grinney $500; Olson $1,000). by_member.tsv also gives 5,000, card 1 says $5,000, and "$4,000 from 2024" implies $5,000. Fix: "$5,000 against $500".
+3. BLOCKING card 1 and card 7 (b3, b4): Nvidia to Warren is printed as $709.50 (5 people, 57 gifts, $54 on her campaign's reports). Warren for Senate's Q3 2026 report also lists Bruce McIntyre, Software Architect: $1,000 on 7/1/2026 and $250 on 9/23/2026 (tran 15127189, 15151360). His employer reads "Nvidia" in the original report (file 2024347) and "Nuidiacarp" in both amendments (2043267, and 2048590, in force). He files NVIDIA CORP(ORATION) at about ten other committees. No refund. The spelling list used (NVIDIA, NVDIA, NIVIDIA, NVIDA, NIVIDA, NVIDEA) lacks NUIDIA, though card 10 says misspellings count. Fix: $1,959.50 (six people, 59 gifts: $1,304 on her campaign's reports, $655.50 only through ActBlue), with one clause on the two filings; card 7 "$1,959.50 (card 1)".
+4. BLOCKING card 1 (b5): "2020 to 2024 ... Warren $6,560". The lake bulk tables carry McIntyre, employer "NUIDIA CORP", to C00500843: 10/23/2020 $520 (file 1557735); 2/8/2021 $541 and 3/22/2021 $541 (1557765); 5/3/2021 $100 and $441 (1557773); $2,143 in all. $6,560 = 1,744 + 12 + 4,804 is exactly the total without them. Fix: $8,703 (7 people).
+5. BLOCKING card 9 (b6): "$23,000 is only on his committees' July-Sept. 2026 reports (gifts of Aug. 12-31; no lobbyist's report yet covers them)". The firm PAC's $2,500 is also on the PAC's own FEC report (2012734, SB23 dated 8/31), the one the card dates it by. The sentence also follows "$23,000 from other lobbyists", a different set that includes 2023 and 2025 gifts on LD-203s. Fix: "Of the $28,000, $23,000 (Aug. 12-31, 2026) is on no lobbyist's report yet (due Jan. 30, 2027): $20,500 from three lobbyists, only on the Victory Fund's July-Sept. report, in the same quarter as the nine's $75,000, and the firm PAC's $2,500, on its own August report and his leadership PAC's."
+6. POLISH card 1 (p1): "($5,000 and $500 by their own reports alone)". "Their" can take in the firm PAC, whose own report would make it $7,500. Fix: "by the lobbyists' own reports alone".
+
+Specific checks:
+- Card 9: all 10 rows confirmed (dates, named/not named against the firms' LD-2 lists, firm, committee, amount). The firm PAC's Aug. 31 date comes from its own M9 report; the committee's date is 9/16.
+- Coverage: Scott's 4 committees through 9/30/2026 (no notices since 2022); Warren's campaign and JFC through 9/30, Fight PAC through 10/14 (12G); no notices since 10/2024. Confirmed.
+- Card 9 headline holds on every basis (28,000/27,000/5,000/4,000 vs 1,500/1,500/500/500); Warren 0 on all.
+- "Warren: nothing from either", own search: all 22 reports 2025-26 plus superseded Q3 versions, and lake lines 2023-24, matched against 428 lobbyist names. Only different people matched. No firm PAC line. The only roster LD-203 item to Warren is Grunes 7/7/2024, before Brownstein registered for Nvidia. No notices. Control: the scan finds all 8 Scott committee-line rows. Confirmed.
+- Near-miss correctly excluded: Hoffmann $3,500 on 8/11/2025, 3 days before BGR's registration (8/14/2025).
+- Card 1 lobbyist figures confirmed (wording point p1).
+- Card 10 trade-group line confirmed: 56 SIA/ITI/TechNet reports, 11/26/2024 to 10/14/2026, no line to the 7 committees; control finds the 3 lines to Mast.
+- No other line naming Anthropic in Scott's or Warren's committees' reports. NRSC counts on card 4 confirmed (17 memo lines $292,486.63; 14 more; $192.01 in payments).
+Could not check: ActBlue/WinRed 21 reports (74 GB; used saved extracts); Nvidia's membership in the trade groups; ranks for all senators (from rankings.tsv).
+
+ready to post: no (6 blocking)
+audit: complete
