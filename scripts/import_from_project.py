@@ -765,6 +765,12 @@ def localize_sources(rows):
                                 if bi is not None and len(c) > bi:
                                     c[bi] = str(len(b))
                             n += 1
+                        elif ci != fi and si is not None and len(c) > si and len(c[fi]) and (p.parent / c[fi]).is_file() \
+                                and sha((p.parent / c[fi]).read_bytes()) == c[si]:
+                            # a file the repository does not keep at that path (a page's origin in another store): it is byte for byte
+                            # the set's own copy (same sha256), so the column names that copy
+                            c[ci] = os.path.relpath(p.parent / c[fi], p.parent.parent)
+                            n += 1
                         break
             out.append('\t'.join(c))
         nt = '\n'.join(out)

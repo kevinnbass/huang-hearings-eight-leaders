@@ -186,4 +186,7 @@ One entry per round: what it set out to do, what changed, what failed and why, w
   Added the One Team Senate Majority note (41 share memo lines in Banking's table, 56 lines with 15 transfers in the combined set's count:
   the same lines; no card prints either). The Intelligence v12 rings row was verified (x_shift_days -14.33 and +14.33) and then dropped:
   v13 draws both Oct. 5 rings at Oct. 5 (shift 0).
+- The first clean clone failed (main versus clone): Intelligence v13's check C125 re-hashes each page's `origin` (here the METR page in
+  the Nvidia project's store, not copied); the import now points an origin the repository does not keep at the set's own copy when its
+  sha256 is the same (158 such rows across the sets).
 - Next round must check first: round 8 dispositions and r8-planted rows for the four other sets; whether Intelligence goes past v13.

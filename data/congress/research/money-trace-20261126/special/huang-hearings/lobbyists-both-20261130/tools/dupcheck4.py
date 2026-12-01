@@ -74,7 +74,7 @@ def efline(cid, fn, n):
     return (g(17) + ' ' + g(18)).strip() if g(0).upper().startswith('SA') else (g(20) + ' ' + g(21)).strip()
 def bulkpgi(sub_ids):
     if not sub_ids: return {}
-    q = "select sub_id, transaction_pgi, memo_text from lake.fec_individual_contributions_2024 where sub_id in (" + ','.join(str(int(s)) for s in sub_ids) + ")"
+    q = "select sub_id, transaction_pgi, memo_text from lake.fec_individual_contributions_2024 where sub_id in (" + ','.join("'" + str(int(s)) + "'" for s in sub_ids) + ")"
     r = subprocess.run(['lake-psql', '-At', '-F', '\t', '-c', q], capture_output=True, text=True)
     if r.returncode: sys.exit(r.stderr)
     return {l.split('\t')[0]: l.split('\t')[1:] for l in r.stdout.splitlines() if l}
