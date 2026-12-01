@@ -1,7 +1,7 @@
 Clean-clone check of this repository (written by the round that made it; see docs/ROUNDS.md)
 
-When: transcript run at 2026-11-30 18:13:39 local, US Central (written 2026-12-01T00:13:50Z)
-Commit checked: 3ed956e52115be39fa6ff615446cfa1b5dab0156
+When: transcript run at 2026-11-30 20:05:59 local, US Central (written 2026-12-01T02:06:09Z)
+Commit checked: 91ecb41a1d3693ffca6c3431632b47a2fc3d9afa
 Clone: git clone <this repository> <scratch>/repo   (a new folder on the owner's machine, outside the repository)
 
 Command, run in a sandbox (bubblewrap) with the whole file system read-only except the scratch folder, no network, and the
@@ -21,36 +21,36 @@ Transcript (scratch paths shortened to <scratch>):
 == network:
 OSError: [Errno 101] Network is unreachable
 == git:
-3ed956e All five sets after reader rounds 5 and 6 (combined, China, Foreign Affairs, Intelligence v11; Banking v10)
-bbb8b60 Clean-clone check with the known-faults section: rebuilt in a sandbox with the project hidden and no network, green
-6e9548b README: known faults in these versions, from docs/KNOWN_ISSUES.tsv, with a pointer under the lobbyist table
+91ecb41 Point page origins the repository does not keep at the set's identical copy (Intelligence v13 check C125)
+05d9f33 All five sets after reader round 7 (combined, China, Foreign Affairs v12; Banking v11; Intelligence v13 after its round 8)
+e85156b Known faults after reader round 7: a missed lobbyist gift and an earlier-years figure that counts one committee only
 == python3 scripts/build_all.py --check --work <scratch>/work
 build_all: check; sets hfac, hpsci, china, banking, all; python 3.14.4
-  verify_data: 605 files, FAIL 0
+  verify_data: 611 files, FAIL 0
   control: the checks rule judges 5 planted results as written (e.g. "FAIL 1" with exit 0 fails)
-  hfac: checks: 71, FAIL 0  (exit 0)
+  hfac: checks: 76, FAIL 0  (exit 0)
   hfac: same as committed
   hfac: control, a quotation altered on an excerpt: caught: pages/anthropic-publicfirst-20260721.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": 
-  hpsci: checks: 121, FAIL 0  (exit 0)
+  hpsci: checks: 134, FAIL 0  (exit 0)
   hpsci: same as committed
-  hpsci: control, a quotation altered on an excerpt: caught: pages/anthropic-20251118-nvidia-partnership.html (and 0 other copies), quotation "a deep technology partnership...": checks: 121, FAIL 2
-  china: checks: 96, FAIL 0  (exit 0)
+  hpsci: control, a quotation altered on an excerpt: caught: pages/anthropic-20251118-nvidia-partnership.html (and 0 other copies), quotation "a deep technology partnership...": checks: 134, FAIL 2
+  china: checks: 104, FAIL 0  (exit 0)
   china: same as committed
-  china: control, a quotation altered on an excerpt: caught: pages/anthropic-20260721-pfa.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": checks: 96, FAIL 3
-  banking: checks: 207, FAIL 0  (exit 0)
+  china: control, a quotation altered on an excerpt: caught: pages/anthropic-20260721-pfa.html (and 4 other copies), quotation "cannot be used to influence the election of any ca...": checks: 104, FAIL 3
+  banking: checks: 217, FAIL 0  (exit 0)
   banking: same as committed
-  banking: control, a quotation altered on an excerpt: caught: pages/anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 207, FAIL 2
-  all: checks: 115, FAIL 0  (exit 0)
+  banking: control, a quotation altered on an excerpt: caught: pages/anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 217, FAIL 2
+  all: checks: 126, FAIL 0  (exit 0)
   all: same as committed
-  all: control, a quotation altered on an excerpt: caught: pages/banking--anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 115, FAIL 2
+  all: control, a quotation altered on an excerpt: caught: pages/banking--anthropic_scott_letter_20260610.pdf (and 2 other copies), quotation "penalize prc labs responsible for distillation att...": checks: 126, FAIL 2
   build_changes: CHANGES.md is current
   make_evidence: docs/EVIDENCE.tsv is current
   build_readme: README.md is current
-build_all: OK; 0 files differ; 114s; log <scratch>/work/build_all.log
+build_all: OK; 0 files differ; 139s; log <scratch>/work/build_all.log
 exit=0
 
 Every file the process tree opened successfully, outside the clone, grouped (from <scratch>/open.log, strace):
-  59819 successful opens; 53501 inside the clone and its scratch work folder; the rest:
+  65637 successful opens; 59249 inside the clone and its scratch work folder; the rest:
     3142  /usr/lib/python3.14
     1444  /usr/lib/x86_64-linux-gnu
      609  /usr/lib/python3
@@ -63,6 +63,7 @@ Every file the process tree opened successfully, outside the clone, grouped (fro
       65  /usr/bin/python3
       65  /proc/sys/vm
       36  ~/.local/lib/python3.14
+      26  ../nvidia-side-20261130/spelling-v2/committees-v3
       22  /etc/apt/apt.conf.d
       21  /usr/lib/ssl
       17  /proc/filesystems
@@ -75,9 +76,15 @@ Every file the process tree opened successfully, outside the clone, grouped (fro
       12  ../../chip-bills-gap-20261130/leaders.tsv
       10  ../../chip-bills-gap-20261130/bills.tsv
       10  ../../employer-conflicts-reverse-20261130/card_sentences.tsv
+      10  ../lobbyists-both-20261130/READ_SUMMARY.txt
        8  ../nvidia-side-20261130/spelling-v2/READ_SUMMARY.txt
        8  ../nvidia-side-20261130/spelling-v2/by_member_v2.tsv
        8  ../nvidia-side-20261130/spelling-v2/cards_affected.tsv
+       8  ../lobbyists-both-20261130/CHANGES_v3.tsv
+       8  ../lobbyists-both-20261130/tables/in_doubt.tsv
+       8  ../lobbyists-both-20261130/cards_affected.tsv
+       8  ../lobbyists-both-20261130/tables/by_member.tsv
+       8  ../lobbyists-both-20261130/tables/gifts.tsv
        5  /etc/localtime
        4  /usr/share/dpkg
        4  ../nvidia-side-20261130/spelling-v2/refunds.tsv
@@ -85,12 +92,8 @@ Every file the process tree opened successfully, outside the clone, grouped (fro
        4  ../nvidia-side-20261130/spelling-v2/new_lines.tsv
        4  ../../employer-conflicts-reverse-20261130/READ_SUMMARY.txt
        4  ../../employer-conflicts-reverse-20261130/pairs.tsv
-       2  ../lobbyists-both-20261130/READ_SUMMARY.txt
-       2  ../lobbyists-both-20261130/CHANGES_v2.tsv
-       2  ../lobbyists-both-20261130/tables/by_member.tsv
-       2  ../lobbyists-both-20261130/tables/gifts.tsv
-       2  ../lobbyists-both-20261130/tables/coverage.tsv
-       2  ../lobbyists-both-20261130/work/checks2_run3.out
+       4  ../lobbyists-both-20261130/tables/coverage.tsv
+       2  pages/metr-about.html
        1  /etc/default/apport
        1  /etc/os-release
   (the interpreter and its standard library, shared libraries, poppler for pdftotext, locale and time-zone data;
